@@ -7,4 +7,5 @@ export const PROMO_VIDEOS: PromoVideo[] = [
   { id: '2-ai', title: "Hori AI ustoz", len: '18 s' },
   { id: '3-oyin', title: "O'yin kabi", len: '15 s' },
   { id: '4-imkoniyat', title: "Imkoniyatlar", len: '15 s' },
+  { id: 'fable', title: "Fable uslubida", len: '15 s' },
 ];
