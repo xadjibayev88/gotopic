@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="uz" data-composition-variables='[{"id":"endHold","type":"number","label":"Yakun (s)","default":1.2,"min":0.5,"max":6,"step":0.1}]'>
+<head>
+<meta charset="utf-8">
+<title>Go Topic — Siz yozgan so'zlar</title>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/om.js"></script>
+<script src="assets/kit.js"></script>
+<link rel="stylesheet" href="assets/kit.css">
+<style>
+  /* ref-20: harflar yoy bo'ylab uchib kelib so'zni yig'adi, fon och/to'q almashadi */
+  #flip { position:absolute; inset:0; background:#F3F1FB; opacity:0; }
+  #s1 .k { position:absolute; left:0; right:0; top:200px; text-align:center; font-size:44px; color:var(--muted); }
+  #s1 .h { position:absolute; left:40px; right:40px; top:270px; text-align:center; font-size:104px; }
+  .cm { position:absolute; display:flex; align-items:center; gap:18px; padding:20px 30px; border-radius:40px; font-size:44px; white-space:nowrap; }
+  .cm i { width:56px; height:56px; border-radius:50%; background:var(--grad); flex:none; }
+  .cm .kr { font-size:52px; }
+  #c1 { left:90px; top:760px; } #c2 { left:470px; top:900px; } #c3 { left:140px; top:1050px; } #c4 { left:520px; top:1200px; } #c5 { left:200px; top:1350px; }
+  .wd { position:absolute; inset:0; opacity:0; }
+  .wd .kw { position:absolute; left:0; right:0; top:560px; text-align:center; font-family:"Noto Sans KR"; font-weight:900; font-size:300px; line-height:1; white-space:nowrap; }
+  .wd .kw span { display:inline-block; }
+  .wd .rom { position:absolute; left:0; right:0; top:920px; text-align:center; font-size:56px; color:var(--violet); }
+  .wd .uz { position:absolute; left:0; right:0; top:1020px; text-align:center; font-size:120px; }
+  .wd .em { position:absolute; left:0; right:0; top:1210px; text-align:center; font-size:140px; }
+  .wd .no { position:absolute; left:0; right:0; top:420px; text-align:center; font-size:40px; letter-spacing:.2em; }
+  .light .kw, .light .uz { color:#1A1640; } .light .no { color:#6b6693; }
+  .dark .kw { color:#fff; } .dark .no { color:var(--muted); }
+  #s3 .q { position:absolute; left:40px; right:40px; top:380px; text-align:center; font-size:96px; }
+  #inp { position:absolute; left:110px; right:110px; top:820px; height:150px; border-radius:75px; display:flex; align-items:center; padding:0 44px; gap:20px; font-size:48px; }
+  #inp .cur { width:4px; height:56px; background:#FF8FD0; }
+  #inp .send { margin-left:auto; width:96px; height:96px; border-radius:50%; background:var(--grad); display:grid; place-items:center; color:#1b1240; font-size:44px; }
+  #hori { position:absolute; left:390px; top:1060px; width:300px; height:300px; border-radius:50%; background:rgba(255,255,255,.1); display:grid; place-items:center; }
+  #hori img { width:250px; }
+  #sub { position:absolute; left:150px; right:150px; top:620px; height:180px; border-radius:90px; background:var(--grad); color:#1b1240; display:flex; align-items:center; justify-content:center; gap:22px; font-size:56px; }
+  #heart { position:absolute; left:440px; top:900px; width:200px; height:200px; }
+  #lk { position:absolute; left:0; right:0; top:1130px; text-align:center; font-size:50px; color:var(--muted); }
+  #hand { position:absolute; left:620px; top:760px; font-size:120px; z-index:9; }
+  #tg { position:absolute; left:120px; right:120px; top:560px; padding:40px; border-radius:56px; }
+  #tg .top { display:flex; align-items:center; gap:28px; font-size:50px; }
+  #tg .top img { width:130px; height:130px; border-radius:50%; background:#fff; }
+  #tg .top small { display:block; font-size:34px; color:var(--muted); }
+  #tg .msg { margin-top:34px; padding:28px 34px; border-radius:36px; background:rgba(255,255,255,.08); font-size:42px; line-height:1.35; }
+  #tg .btn { margin-top:30px; height:120px; border-radius:60px; background:#229ED9; color:#fff; display:grid; place-items:center; font-size:46px; }
+</style>
+<script type="application/json" id="om-cues">{"source":"recording:voice.mp3","precision":"silence","offset":0,"duration":25.28,"words":[
+{"word":"Siz","start":0,"end":0.183},
+{"word":"izohlarda","start":0.183,"end":0.916},
+{"word":"o'z","start":0.916,"end":1.283},
+{"word":"so'zingizni","start":1.283,"end":2.015},
+{"word":"yozdingiz","start":2.015,"end":2.565},
+{"word":"Mana","start":2.857,"end":3.27},
+{"word":"ular","start":3.27,"end":4.256},
+{"word":"봄","start":4.726,"end":4.864},
+{"word":"bahor","start":4.864,"end":5.14},
+{"word":"바람","start":5.771,"end":6.608},
+{"word":"shamol","start":6.608,"end":7.088},
+{"word":"바다","start":7.682,"end":7.917},
+{"word":"dengiz","start":7.917,"end":8.152},
+{"word":"사랑","start":8.548,"end":8.836},
+{"word":"sevgi","start":8.836,"end":9.123},
+{"word":"꽃","start":9.659,"end":9.923},
+{"word":"gul","start":9.923,"end":10.186},
+{"word":"Sizniki","start":10.537,"end":11.013},
+{"word":"qaysi","start":11.013,"end":12.428},
+{"word":"chiqdi","start":12.428,"end":12.745},
+{"word":"Izohda","start":13.31,"end":13.939},
+{"word":"yozing","start":13.939,"end":14.358},
+{"word":"ma'nosini","start":14.766,"end":15.798},
+{"word":"aytib","start":15.798,"end":16.193},
+{"word":"beraman","start":16.193,"end":16.787},
+{"word":"Kanalga","start":17.248,"end":17.757},
+{"word":"obuna","start":17.757,"end":18.266},
+{"word":"bo'ling","start":18.266,"end":18.605},
+{"word":"videoga","start":18.622,"end":19.131},
+{"word":"layk","start":19.131,"end":19.301},
+{"word":"bosing","start":19.301,"end":19.64},
+{"word":"Go","start":19.964,"end":20.136},
+{"word":"Topic","start":20.136,"end":20.479},
+{"word":"Telegramda","start":20.479,"end":21.166},
+{"word":"ham","start":21.166,"end":21.337},
+{"word":"bor","start":21.337,"end":21.509},
+{"word":"Go","start":21.765,"end":22.019},
+{"word":"Topic","start":22.019,"end":22.528},
+{"word":"Uz","start":22.528,"end":22.782},
+{"word":"bot","start":22.782,"end":23.036},
+{"word":"Foydali","start":23.489,"end":24.079},
+{"word":"bo'lsa","start":24.079,"end":24.473},
+{"word":"saqlab","start":24.493,"end":24.886},
+{"word":"qo'ying","start":24.886,"end":25.28}
+]}</script>
+</head>
+<body>
+<div id="film" data-composition-id="film" data-width="1080" data-height="1920">
+  <audio id="om-voice" src="assets/voice.wav" data-start="0" data-duration="25.28" data-track-index="9" data-volume="1"></audio>
+  <div class="glow" id="g1"></div><div class="glow" id="g2"></div><div class="glow" id="g3"></div>
+  <div id="flip"></div>
+
+  <section class="scene first" id="s1" data-om-id="hook">
+    <div class="k">Tug'ilgan oy reeli · izohlaringiz</div>
+    <div class="h disp">Siz yozgan <span class="grad">so'zlar</span> 👇</div>
+    <div class="cm glass" id="c1"><i></i><span class="kr">봄</span> 🙌</div>
+    <div class="cm glass" id="c2"><i></i><span class="kr">바람</span> 🌬️</div>
+    <div class="cm glass" id="c3"><i></i><span class="kr">ㅂㅏㄷㅏ</span> ❤️</div>
+    <div class="cm glass" id="c4"><i></i>shu yerda ham <span class="kr">사랑</span> 😂</div>
+    <div class="cm glass" id="c5"><i></i>Gul</div>
+  </section>
+
+  <section class="wd dark" id="w1"><div class="no">1 / 5</div><div class="kw"></div><div class="rom">bom</div><div class="uz disp grad">bahor</div><div class="em">🌸</div></section>
+  <section class="wd light" id="w2"><div class="no">2 / 5</div><div class="kw"></div><div class="rom">baram</div><div class="uz disp">shamol</div><div class="em">🌬️</div></section>
+  <section class="wd dark" id="w3"><div class="no">3 / 5</div><div class="kw"></div><div class="rom">bada</div><div class="uz disp grad">dengiz</div><div class="em">🌊</div></section>
+  <section class="wd light" id="w4"><div class="no">4 / 5</div><div class="kw"></div><div class="rom">sarang</div><div class="uz disp">sevgi</div><div class="em">❤️</div></section>
+  <section class="wd dark" id="w5"><div class="no">5 / 5</div><div class="kw"></div><div class="rom">kkot</div><div class="uz disp grad">gul</div><div class="em">🌷</div></section>
+
+  <section class="scene" id="s3" data-om-id="ask">
+    <div class="q disp">Sizniki <span class="grad">qaysi</span> chiqdi?</div>
+    <div id="inp" class="glass"><span id="typed">Izohda yozing</span><span class="cur"></span><div class="send">➤</div></div>
+    <div id="hori"><img src="assets/hori.svg" alt=""></div>
+  </section>
+
+  <section class="scene" id="s4" data-om-id="cta">
+    <div class="disp" style="position:absolute;left:0;right:0;top:330px;text-align:center;font-size:84px">Bizga <span class="grad">qo'shiling</span></div>
+    <div id="sub">🔔 Obuna bo'lish</div>
+    <svg id="heart" viewBox="0 0 200 200"><path id="hp" d="M100 175 C40 130 15 100 15 65 C15 35 40 15 65 15 C82 15 94 25 100 38 C106 25 118 15 135 15 C160 15 185 35 185 65 C185 100 160 130 100 175 Z" fill="none" stroke="#FF8FD0" stroke-width="12"/></svg>
+    <div id="lk">videoga layk bosing</div>
+    <div id="hand">👆</div>
+  </section>
+
+  <section class="scene" id="s5" data-om-id="telegram">
+    <div class="disp" style="position:absolute;left:0;right:0;top:300px;text-align:center;font-size:80px">Go Topic <span class="grad">Telegramda</span><br>ham bor</div>
+    <div id="tg" class="glass">
+      <div class="top"><img src="assets/hori.svg" alt=""><div>Go Topic<small>@GoTopicUz_bot</small></div></div>
+      <div class="msg">안녕하세요! 👋 Men Ho'ri. So'zingizni yozing — ma'nosini aytaman.</div>
+      <div class="btn">▶ Boshlash</div>
+    </div>
+  </section>
+
+  <section class="scene endcard" id="s6" data-om-id="end">
+    <div class="icon"><img src="assets/gotopic-icon.svg" alt=""></div>
+    <div class="name disp grad">Go Topic</div>
+    <div class="line">Koreys tili · o'zbek tilida</div>
+    <div class="cta pill">🔖 Foydali bo'lsa, saqlab qo'ying</div>
+    <div class="links">@gotopic.uz · Telegram: @GoTopicUz_bot</div>
+  </section>
+</div>
+<script>
+  const V = OM.vars();
+  const tl = gsap.timeline({ paused: true, defaults: { ease: 'expo.out' } });
+  const K = KIT(tl, 0.3), w = K.w, fx = K.fx;
+  OM.music({ src: 'assets/playful-spark.mp3', start: 0 });
+  const END = w(25.08) + V.endHold;
+  K.glows(END);
+
+  const SC = [['#s1', 0, w(3.8)], ['#s3', w(13.2), w(17.0)], ['#s4', w(17.0), w(19.85)], ['#s5', w(19.85), w(23.3)], ['#s6', w(23.3), END]];
+  SC.forEach(([s, a, b], i) => {
+    if (i) { tl.set(s, { opacity: 1 }, a); tl.fromTo(s, { scale: 1.12, filter: 'blur(14px)' }, { scale: 1, filter: 'blur(0px)', duration: .45 }, a); fx('swish', a, .45); }
+    if (i < SC.length - 1) { tl.to(s, { scale: .92, filter: 'blur(14px)', duration: .28, ease: 'power3.in' }, b - .28); tl.set(s, { opacity: 0 }, b); }
+    tl.fromTo(s, { y: 0 }, { y: -24, duration: Math.max(.3, b - a - .75), ease: 'none', immediateRender: false }, a + .45);
+  });
+
+  // 1 — hook: izohlar pufakchalari suzib kiradi (frame 0 da ko'rinadi)
+  tl.fromTo('#s1', { scale: 1.3 }, { scale: 1, duration: .7 }, 0)
+    .fromTo('.cm', { x: (i) => (i % 2 ? 120 : -120) }, { x: 0, duration: .6, stagger: .08 }, 0)
+    .fromTo('.cm', { y: 0 }, { y: (i) => (i % 2 ? -20 : 20), duration: .8, yoyo: true, repeat: 3, ease: 'sine.inOut', immediateRender: false }, .7)
+    .fromTo('#s1 .h .grad', { scale: 1 }, { scale: 1.12, duration: .3, yoyo: true, repeat: 3, ease: 'sine.inOut', immediateRender: false }, w(1.4));
+  fx('whoosh', .02, .6); [0.1, .2, .3, .4, .5].forEach((t) => fx('pop', t, .25));
+
+  // 2 — so'zlar: bo'g'inlar yoy bo'ylab uchib kelib yig'iladi, fon och↔to'q
+  const WORDS = [['#w1', ['봄'], 3.88, 4.66, 5.72], ['#w2', ['바', '람'], 5.72, 6.66, 7.64], ['#w3', ['바', '다'], 7.64, 8.58, 9.68], ['#w4', ['사', '랑'], 9.68, 10.58, 11.6], ['#w5', ['꽃'], 11.6, 12.44, 13.2]];
+  WORDS.forEach(([s, syl, a, mean, b], i) => {
+    const el = document.querySelector(`${s} .kw`);
+    el.innerHTML = syl.map((x) => `<span>${x}</span>`).join('');
+    const spans = el.querySelectorAll('span');
+    const light = s === '#w2' || s === '#w4';
+    tl.set(s, { opacity: 1 }, w(a) - .05).set(s, { opacity: 0 }, w(b) - .02)
+      .set('#flip', { opacity: light ? 1 : 0 }, w(a) - .05)
+      .fromTo(spans, { x: (j) => (j % 2 ? 700 : -700), y: -380, rotation: (j) => (j % 2 ? 140 : -140), scale: .3 },
+        { x: 0, y: 0, rotation: 0, scale: 1, duration: .6, stagger: .12, ease: 'expo.out' }, w(a) - .05)
+      .fromTo(`${s} .rom`, { opacity: 0 }, { opacity: 1, duration: .3, ease: 'none' }, w(a) + .35)
+      .fromTo(`${s} .uz`, { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: .4 }, w(mean))
+      .fromTo(`${s} .em`, { opacity: 0, scale: .3 }, { opacity: 1, scale: 1, duration: .4 }, w(mean) + .1)
+      .fromTo(`${s} .kw`, { scale: 1 }, { scale: 1.08, duration: .35, yoyo: true, repeat: 1, ease: 'sine.inOut', immediateRender: false }, w(mean) + .2);
+    fx(i % 2 ? 'swish' : 'whoosh', w(a) - .05, .5); fx('success', w(mean), .5);
+  });
+  tl.set('#flip', { opacity: 0 }, w(13.2));
+
+  // 3 — savol + izoh maydoni
+  const typed = document.getElementById('typed'); const tp = { n: 0 }; const TXT = 'Mening so\'zim: 봄 🌸';
+  tl.set(typed, { textContent: 'Izohda yozing' }, w(13.2))
+    .fromTo('#s3 .q', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .45 }, w(13.32))
+    .fromTo('#inp', { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: .45 }, w(14.0))
+    .fromTo(tp, { n: 0 }, { n: TXT.length, duration: 1.0, ease: 'none', onUpdate: () => { typed.textContent = TXT.slice(0, Math.round(tp.n)) || 'Izohda yozing'; } }, w(14.7))
+    .fromTo('#hori', { scale: .4, opacity: 0 }, { scale: 1, opacity: 1, duration: .5 }, w(15.68))
+    .fromTo('#hori', { rotation: -8 }, { rotation: 8, duration: .4, yoyo: true, repeat: 2, ease: 'sine.inOut', immediateRender: false }, w(16.0));
+  fx('typing', w(14.7), .5); fx('ping', w(15.68), .5);
+
+  // 4 — obuna + layk
+  const hp = document.getElementById('hp'); const HL = hp.getTotalLength(); hp.style.strokeDasharray = HL;
+  tl.fromTo('#sub', { scale: .6, opacity: 0 }, { scale: 1, opacity: 1, duration: .45 }, w(17.12))
+    .fromTo('#hand', { x: 200, y: 200, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: .4 }, w(17.3))
+    .fromTo('#sub', { scale: 1 }, { scale: .94, duration: .1, yoyo: true, repeat: 1, ease: 'power1.inOut', immediateRender: false }, w(17.96))
+    .set('#sub', { textContent: '✓ Obuna bo\'ldingiz', background: 'rgba(255,255,255,.12)', color: '#EEF0FF' }, w(18.06))
+    .to('#hand', { x: -120, y: 260, duration: .45, ease: 'power3.inOut' }, w(18.2))
+    .fromTo(hp, { strokeDashoffset: HL }, { strokeDashoffset: 0, duration: .45, ease: 'power2.out' }, w(18.54))
+    .to(hp, { fill: '#FF8FD0', duration: .2, ease: 'none' }, w(18.92))
+    .fromTo('#heart', { scale: 1 }, { scale: 1.3, duration: .18, yoyo: true, repeat: 1, ease: 'power2.out', immediateRender: false }, w(18.92))
+    .fromTo('#lk', { opacity: 0 }, { opacity: 1, duration: .3, ease: 'none' }, w(18.54));
+  fx('click', w(17.96), .8); fx('pop', w(18.92), .8);
+
+  // 5 — Telegram
+  tl.fromTo('#tg', { y: 300, opacity: 0, rotation: 4 }, { y: 0, opacity: 1, rotation: 0, duration: .5 }, w(19.94))
+    .fromTo('#tg .msg', { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: .4 }, w(20.5))
+    .fromTo('#tg .btn', { opacity: 0, scale: .8 }, { opacity: 1, scale: 1, duration: .4 }, w(21.72))
+    .fromTo('#tg', { y: 0 }, { y: -24, duration: .7, yoyo: true, repeat: 2, ease: 'sine.inOut', immediateRender: false }, w(20.6))
+    .fromTo('#tg .top img', { rotation: -10 }, { rotation: 10, duration: .5, yoyo: true, repeat: 4, ease: 'sine.inOut', immediateRender: false }, w(20.3));
+  fx('ping', w(19.94), .6); fx('pop', w(21.72), .5);
+
+  // 6 — yakun
+  tl.fromTo('#s6 .icon', { scale: .3, rotation: -15 }, { scale: 1, rotation: 0, duration: .55 }, w(23.3))
+    .fromTo('#s6 .name', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .45 }, w(23.4))
+    .fromTo('#s6 .line', { opacity: 0 }, { opacity: 1, duration: .4, ease: 'none' }, w(23.6))
+    .fromTo('#s6 .cta', { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: .45 }, w(23.7))
+    .fromTo('#s6 .links', { opacity: 0 }, { opacity: 1, duration: .4, ease: 'none' }, w(24.0))
+    .fromTo('#s6 .icon', { y: 0 }, { y: -26, duration: .9, yoyo: true, repeat: 1, ease: 'sine.inOut', immediateRender: false }, w(23.9))
+    .to({}, { duration: .01 }, END);
+  fx('shine', w(23.3), .8);
+
+  window.__timelines['film'] = tl;
+</script>
+</body>
+</html>
