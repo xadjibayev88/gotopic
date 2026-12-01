@@ -1,0 +1,255 @@
+{
+ "source": "recording:voice.mp3",
+ "precision": "silence",
+ "offset": 0,
+ "duration": 21.12,
+ "sentences": [
+  {
+   "text": "Koreys tilini qayerdan boshlashni bilmayapsizmi?",
+   "start": 0,
+   "end": 2.467
+  },
+  {
+   "text": "Hamma shuni qidiradi: koreys tilini qanday o'rganaman?",
+   "start": 2.952,
+   "end": 7.241
+  },
+  {
+   "text": "Buning siri nimada?",
+   "start": 7.673,
+   "end": 8.781
+  },
+  {
+   "text": "Javob bitta — Go Topic.",
+   "start": 9.122,
+   "end": 9.846
+  },
+  {
+   "text": "Hangul darslari, Ho'ri AI ustoz, o'ttiz ming so'zlik lug'at va TOPIK mashqlari — hammasi bitta ilovada, o'zbek tilida.",
+   "start": 10.258,
+   "end": 17.816
+  },
+  {
+   "text": "Go Topic.",
+   "start": 18.198,
+   "end": 18.898
+  },
+  {
+   "text": "Foydali bo'lsa, saqlab qo'ying.",
+   "start": 19.359,
+   "end": 20.882
+  }
+ ],
+ "words": [
+  {
+   "word": "Koreys",
+   "start": 0,
+   "end": 0.352
+  },
+  {
+   "word": "tilini",
+   "start": 0.352,
+   "end": 0.881
+  },
+  {
+   "word": "qayerdan",
+   "start": 0.881,
+   "end": 1.234
+  },
+  {
+   "word": "boshlashni",
+   "start": 1.234,
+   "end": 1.762
+  },
+  {
+   "word": "bilmayapsizmi",
+   "start": 1.762,
+   "end": 2.467
+  },
+  {
+   "word": "Hamma",
+   "start": 2.952,
+   "end": 3.225
+  },
+  {
+   "word": "shuni",
+   "start": 3.225,
+   "end": 3.497
+  },
+  {
+   "word": "qidiradi",
+   "start": 3.497,
+   "end": 4.042
+  },
+  {
+   "word": "koreys",
+   "start": 4.371,
+   "end": 4.841
+  },
+  {
+   "word": "tilini",
+   "start": 4.841,
+   "end": 5.546
+  },
+  {
+   "word": "qanday",
+   "start": 5.546,
+   "end": 6.301
+  },
+  {
+   "word": "o'rganaman",
+   "start": 6.301,
+   "end": 7.241
+  },
+  {
+   "word": "Buning",
+   "start": 7.673,
+   "end": 7.921
+  },
+  {
+   "word": "siri",
+   "start": 7.921,
+   "end": 8.409
+  },
+  {
+   "word": "nimada",
+   "start": 8.409,
+   "end": 8.781
+  },
+  {
+   "word": "Javob",
+   "start": 9.122,
+   "end": 9.326
+  },
+  {
+   "word": "bitta",
+   "start": 9.326,
+   "end": 9.53
+  },
+  {
+   "word": "Go",
+   "start": 9.54,
+   "end": 9.642
+  },
+  {
+   "word": "Topic",
+   "start": 9.642,
+   "end": 9.846
+  },
+  {
+   "word": "Hangul",
+   "start": 10.258,
+   "end": 10.641
+  },
+  {
+   "word": "darslari",
+   "start": 10.641,
+   "end": 11.216
+  },
+  {
+   "word": "Ho'ri",
+   "start": 11.216,
+   "end": 11.6
+  },
+  {
+   "word": "AI",
+   "start": 11.6,
+   "end": 11.791
+  },
+  {
+   "word": "ustoz",
+   "start": 11.791,
+   "end": 12.175
+  },
+  {
+   "word": "o'ttiz",
+   "start": 12.175,
+   "end": 12.553
+  },
+  {
+   "word": "ming",
+   "start": 12.553,
+   "end": 12.743
+  },
+  {
+   "word": "so'zlik",
+   "start": 12.743,
+   "end": 13.121
+  },
+  {
+   "word": "lug'at",
+   "start": 13.121,
+   "end": 13.5
+  },
+  {
+   "word": "va",
+   "start": 13.5,
+   "end": 13.689
+  },
+  {
+   "word": "TOPIK",
+   "start": 13.689,
+   "end": 14.068
+  },
+  {
+   "word": "mashqlari",
+   "start": 14.068,
+   "end": 14.636
+  },
+  {
+   "word": "hammasi",
+   "start": 14.636,
+   "end": 15.463
+  },
+  {
+   "word": "bitta",
+   "start": 15.463,
+   "end": 15.843
+  },
+  {
+   "word": "ilovada",
+   "start": 15.843,
+   "end": 16.603
+  },
+  {
+   "word": "o'zbek",
+   "start": 16.603,
+   "end": 17.241
+  },
+  {
+   "word": "tilida",
+   "start": 17.241,
+   "end": 17.816
+  },
+  {
+   "word": "Go",
+   "start": 18.198,
+   "end": 18.431
+  },
+  {
+   "word": "Topic",
+   "start": 18.431,
+   "end": 18.898
+  },
+  {
+   "word": "Foydali",
+   "start": 19.359,
+   "end": 19.861
+  },
+  {
+   "word": "bo'lsa",
+   "start": 19.861,
+   "end": 20.196
+  },
+  {
+   "word": "saqlab",
+   "start": 20.213,
+   "end": 20.547
+  },
+  {
+   "word": "qo'ying",
+   "start": 20.547,
+   "end": 20.882
+  }
+ ]
+}
