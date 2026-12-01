@@ -1,0 +1,51 @@
+1
+00:00:00,000 --> 00:00:01,643
+Agar koreyscha gapirishga
+
+2
+00:00:01,643 --> 00:00:02,757
+qo'rqsangiz to'xtating
+
+3
+00:00:03,245 --> 00:00:04,340
+Ho'ri qo'ng'iroq qilyapti
+
+4
+00:00:04,588 --> 00:00:05,150
+Javob bering
+
+5
+00:00:05,657 --> 00:00:06,333
+Qo'rqasizmi?
+
+6
+00:00:06,604 --> 00:00:07,221
+Gapirishga?
+
+7
+00:00:07,540 --> 00:00:08,261
+Xato qilishga?
+
+8
+00:00:08,862 --> 00:00:10,362
+Ho'ri bilan koreyscha jonli
+
+9
+00:00:10,362 --> 00:00:11,029
+gaplashasiz
+
+10
+00:00:11,231 --> 00:00:13,478
+u xatolaringizni o'zbekcha
+
+11
+00:00:13,478 --> 00:00:15,068
+tushuntiradi
+
+12
+00:00:15,266 --> 00:00:16,670
+Ho'ri AI — Go Topic ilovasida
+
+13
+00:00:17,041 --> 00:00:18,565
+Foydali bo'lsa saqlab qo'ying
