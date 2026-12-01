@@ -1,0 +1,215 @@
+{
+ "source": "recording:voice.mp3",
+ "precision": "silence",
+ "offset": 0,
+ "duration": 18.8,
+ "sentences": [
+  {
+   "text": "Agar koreyscha gapirishga qo'rqsangiz, to'xtating.",
+   "start": 0,
+   "end": 2.757
+  },
+  {
+   "text": "Ho'ri qo'ng'iroq qilyapti.",
+   "start": 3.245,
+   "end": 4.34
+  },
+  {
+   "text": "Javob bering.",
+   "start": 4.588,
+   "end": 5.15
+  },
+  {
+   "text": "Qo'rqasizmi?",
+   "start": 5.657,
+   "end": 6.333
+  },
+  {
+   "text": "Gapirishga?",
+   "start": 6.604,
+   "end": 7.221
+  },
+  {
+   "text": "Xato qilishga?",
+   "start": 7.54,
+   "end": 8.261
+  },
+  {
+   "text": "Ho'ri bilan koreyscha jonli gaplashasiz, u xatolaringizni o'zbekcha tushuntiradi.",
+   "start": 8.862,
+   "end": 15.068
+  },
+  {
+   "text": "Ho'ri AI — Go Topic ilovasida.",
+   "start": 15.266,
+   "end": 16.67
+  },
+  {
+   "text": "Foydali bo'lsa, saqlab qo'ying.",
+   "start": 17.041,
+   "end": 18.565
+  }
+ ],
+ "words": [
+  {
+   "word": "Agar",
+   "start": 0,
+   "end": 0.365
+  },
+  {
+   "word": "koreyscha",
+   "start": 0.365,
+   "end": 0.913
+  },
+  {
+   "word": "gapirishga",
+   "start": 0.913,
+   "end": 1.643
+  },
+  {
+   "word": "qo'rqsangiz",
+   "start": 1.643,
+   "end": 2.191
+  },
+  {
+   "word": "to'xtating",
+   "start": 2.209,
+   "end": 2.757
+  },
+  {
+   "word": "Ho'ri",
+   "start": 3.245,
+   "end": 3.488
+  },
+  {
+   "word": "qo'ng'iroq",
+   "start": 3.488,
+   "end": 3.975
+  },
+  {
+   "word": "qilyapti",
+   "start": 3.975,
+   "end": 4.34
+  },
+  {
+   "word": "Javob",
+   "start": 4.588,
+   "end": 4.869
+  },
+  {
+   "word": "bering",
+   "start": 4.869,
+   "end": 5.15
+  },
+  {
+   "word": "Qo'rqasizmi",
+   "start": 5.657,
+   "end": 6.333
+  },
+  {
+   "word": "Gapirishga",
+   "start": 6.604,
+   "end": 7.221
+  },
+  {
+   "word": "Xato",
+   "start": 7.54,
+   "end": 7.828
+  },
+  {
+   "word": "qilishga",
+   "start": 7.828,
+   "end": 8.261
+  },
+  {
+   "word": "Ho'ri",
+   "start": 8.862,
+   "end": 9.195
+  },
+  {
+   "word": "bilan",
+   "start": 9.195,
+   "end": 9.529
+  },
+  {
+   "word": "koreyscha",
+   "start": 9.529,
+   "end": 10.029
+  },
+  {
+   "word": "jonli",
+   "start": 10.029,
+   "end": 10.362
+  },
+  {
+   "word": "gaplashasiz",
+   "start": 10.362,
+   "end": 11.029
+  },
+  {
+   "word": "u",
+   "start": 11.231,
+   "end": 11.456
+  },
+  {
+   "word": "xatolaringizni",
+   "start": 11.456,
+   "end": 12.804
+  },
+  {
+   "word": "o'zbekcha",
+   "start": 12.804,
+   "end": 13.478
+  },
+  {
+   "word": "tushuntiradi",
+   "start": 13.478,
+   "end": 15.068
+  },
+  {
+   "word": "Ho'ri",
+   "start": 15.266,
+   "end": 15.519
+  },
+  {
+   "word": "AI",
+   "start": 15.519,
+   "end": 15.645
+  },
+  {
+   "word": "Go",
+   "start": 15.658,
+   "end": 15.785
+  },
+  {
+   "word": "Topic",
+   "start": 15.785,
+   "end": 16.038
+  },
+  {
+   "word": "ilovasida",
+   "start": 16.038,
+   "end": 16.67
+  },
+  {
+   "word": "Foydali",
+   "start": 17.041,
+   "end": 17.543
+  },
+  {
+   "word": "bo'lsa",
+   "start": 17.543,
+   "end": 17.878
+  },
+  {
+   "word": "saqlab",
+   "start": 17.895,
+   "end": 18.23
+  },
+  {
+   "word": "qo'ying",
+   "start": 18.23,
+   "end": 18.565
+  }
+ ]
+}

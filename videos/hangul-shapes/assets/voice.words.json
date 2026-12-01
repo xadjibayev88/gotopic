@@ -1,0 +1,290 @@
+{
+ "source": "recording:voice.mp3",
+ "precision": "silence",
+ "offset": 0,
+ "duration": 26.32,
+ "sentences": [
+  {
+   "text": "Koreys harflari aslida — og'iz rasmlari.",
+   "start": 0,
+   "end": 2.631
+  },
+  {
+   "text": "Ishonmaysizmi?",
+   "start": 3.051,
+   "end": 3.769
+  },
+  {
+   "text": "Qarang.",
+   "start": 4.072,
+   "end": 4.347
+  },
+  {
+   "text": "Mana bu — lab.",
+   "start": 4.771,
+   "end": 5.788
+  },
+  {
+   "text": "Lablaringizni yuming: m.",
+   "start": 6.23,
+   "end": 8.015
+  },
+  {
+   "text": "Bu — til uchi tishlar ortiga tegadi: n.",
+   "start": 8.524,
+   "end": 11.52
+  },
+  {
+   "text": "Bu — tish: s.",
+   "start": 12.02,
+   "end": 13.023
+  },
+  {
+   "text": "Bu — tomoq: bo'g'in boshida jim turadi.",
+   "start": 13.361,
+   "end": 16.739
+  },
+  {
+   "text": "Endi o'qing: namu — daraxt.",
+   "start": 17.186,
+   "end": 18.594
+  },
+  {
+   "text": "Tabriklayman!",
+   "start": 18.966,
+   "end": 19.467
+  },
+  {
+   "text": "Siz Hangulda birinchi so'zingizni o'qidingiz.",
+   "start": 19.929,
+   "end": 23.274
+  },
+  {
+   "text": "Hangulni to'liq — Go Topic'da, bepul.",
+   "start": 23.51,
+   "end": 26.059
+  }
+ ],
+ "words": [
+  {
+   "word": "Koreys",
+   "start": 0,
+   "end": 0.402
+  },
+  {
+   "word": "harflari",
+   "start": 0.402,
+   "end": 1.004
+  },
+  {
+   "word": "aslida",
+   "start": 1.004,
+   "end": 1.607
+  },
+  {
+   "word": "og'iz",
+   "start": 1.627,
+   "end": 2.028
+  },
+  {
+   "word": "rasmlari",
+   "start": 2.028,
+   "end": 2.631
+  },
+  {
+   "word": "Ishonmaysizmi",
+   "start": 3.051,
+   "end": 3.769
+  },
+  {
+   "word": "Qarang",
+   "start": 4.072,
+   "end": 4.347
+  },
+  {
+   "word": "Mana",
+   "start": 4.771,
+   "end": 5.267
+  },
+  {
+   "word": "bu",
+   "start": 5.267,
+   "end": 5.515
+  },
+  {
+   "word": "lab",
+   "start": 5.54,
+   "end": 5.788
+  },
+  {
+   "word": "Lablaringizni",
+   "start": 6.23,
+   "end": 6.954
+  },
+  {
+   "word": "yuming",
+   "start": 6.954,
+   "end": 7.243
+  },
+  {
+   "word": "m",
+   "start": 7.622,
+   "end": 8.015
+  },
+  {
+   "word": "Bu",
+   "start": 8.524,
+   "end": 8.739
+  },
+  {
+   "word": "til",
+   "start": 8.739,
+   "end": 8.936
+  },
+  {
+   "word": "uchi",
+   "start": 8.936,
+   "end": 9.329
+  },
+  {
+   "word": "tishlar",
+   "start": 9.329,
+   "end": 9.723
+  },
+  {
+   "word": "ortiga",
+   "start": 9.723,
+   "end": 10.314
+  },
+  {
+   "word": "tegadi",
+   "start": 10.314,
+   "end": 11.305
+  },
+  {
+   "word": "n",
+   "start": 11.305,
+   "end": 11.52
+  },
+  {
+   "word": "Bu",
+   "start": 12.02,
+   "end": 12.284
+  },
+  {
+   "word": "tish",
+   "start": 12.284,
+   "end": 12.759
+  },
+  {
+   "word": "s",
+   "start": 12.759,
+   "end": 13.023
+  },
+  {
+   "word": "Bu",
+   "start": 13.361,
+   "end": 13.75
+  },
+  {
+   "word": "tomoq",
+   "start": 14.214,
+   "end": 15.109
+  },
+  {
+   "word": "bo'g'in",
+   "start": 15.382,
+   "end": 15.789
+  },
+  {
+   "word": "boshida",
+   "start": 15.789,
+   "end": 16.196
+  },
+  {
+   "word": "jim",
+   "start": 16.196,
+   "end": 16.332
+  },
+  {
+   "word": "turadi",
+   "start": 16.332,
+   "end": 16.739
+  },
+  {
+   "word": "Endi",
+   "start": 17.186,
+   "end": 17.434
+  },
+  {
+   "word": "o'qing",
+   "start": 17.434,
+   "end": 17.682
+  },
+  {
+   "word": "namu",
+   "start": 17.682,
+   "end": 18.34
+  },
+  {
+   "word": "daraxt",
+   "start": 18.34,
+   "end": 18.594
+  },
+  {
+   "word": "Tabriklayman",
+   "start": 18.966,
+   "end": 19.467
+  },
+  {
+   "word": "Siz",
+   "start": 19.929,
+   "end": 20.152
+  },
+  {
+   "word": "Hangulda",
+   "start": 20.152,
+   "end": 20.821
+  },
+  {
+   "word": "birinchi",
+   "start": 20.821,
+   "end": 21.49
+  },
+  {
+   "word": "so'zingizni",
+   "start": 21.49,
+   "end": 22.382
+  },
+  {
+   "word": "o'qidingiz",
+   "start": 22.382,
+   "end": 23.274
+  },
+  {
+   "word": "Hangulni",
+   "start": 23.51,
+   "end": 24.131
+  },
+  {
+   "word": "to'liq",
+   "start": 24.131,
+   "end": 24.544
+  },
+  {
+   "word": "Go",
+   "start": 24.544,
+   "end": 24.752
+  },
+  {
+   "word": "Topic'da",
+   "start": 24.752,
+   "end": 25.633
+  },
+  {
+   "word": "bepul",
+   "start": 25.633,
+   "end": 26.059
+  }
+ ]
+}

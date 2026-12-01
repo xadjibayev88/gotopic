@@ -1,0 +1,505 @@
+{
+ "source": "recording:voice.mp3",
+ "precision": "silence",
+ "offset": 0.3,
+ "duration": 42.88,
+ "sentences": [
+  {
+   "text": "Annyonghaseyo!",
+   "start": 0,
+   "end": 0.768
+  },
+  {
+   "text": "Koreys tilini o'rganmoqchimisiz?",
+   "start": 1.155,
+   "end": 2.757
+  },
+  {
+   "text": "Go Topic — koreys tilini o'zbek tilida o'rgatadigan ilova.",
+   "start": 3.176,
+   "end": 6.839
+  },
+  {
+   "text": "Hangul harflaridan boshlab, TOPIK oltinchi darajagacha — bosqichma-bosqich.",
+   "start": 7.143,
+   "end": 11.402
+  },
+  {
+   "text": "Darslar bepul.",
+   "start": 11.665,
+   "end": 12.764
+  },
+  {
+   "text": "Har kuni bitta qadam — seriya va XP bilan.",
+   "start": 13.048,
+   "end": 15.915
+  },
+  {
+   "text": "Lug'atda o'ttiz ming koreyscha so'z, o'zbekcha izohlari bilan.",
+   "start": 16.206,
+   "end": 19.548
+  },
+  {
+   "text": "TOPIK mashqlari: grammatika, o'qish va tinglash.",
+   "start": 19.86,
+   "end": 22.888
+  },
+  {
+   "text": "Haftalik turnirda XP yig'ib, ligama-liga yuqoriga ko'tariling.",
+   "start": 23.153,
+   "end": 26.637
+  },
+  {
+   "text": "Ho'ri esa — sizning AI ustozingiz.",
+   "start": 26.978,
+   "end": 29.41
+  },
+  {
+   "text": "U bilan koreyscha jonli ovozda gaplashing, xatolaringizni esa o'zbek tilida tushuntiradi.",
+   "start": 29.648,
+   "end": 34.33
+  },
+  {
+   "text": "Ho'ri AI — Super obunada, oyiga oltmish to'qqiz ming so'mdan.",
+   "start": 34.655,
+   "end": 38.631
+  },
+  {
+   "text": "Go Topic.",
+   "start": 38.97,
+   "end": 39.675
+  },
+  {
+   "text": "Koreys tili — o'yin kabi.",
+   "start": 39.948,
+   "end": 41.433
+  },
+  {
+   "text": "Hoziroq yuklab oling!",
+   "start": 41.676,
+   "end": 42.88
+  }
+ ],
+ "words": [
+  {
+   "word": "Annyonghaseyo",
+   "start": 0,
+   "end": 0.768
+  },
+  {
+   "word": "Koreys",
+   "start": 1.155,
+   "end": 1.446
+  },
+  {
+   "word": "tilini",
+   "start": 1.446,
+   "end": 1.883
+  },
+  {
+   "word": "o'rganmoqchimisiz",
+   "start": 1.883,
+   "end": 2.757
+  },
+  {
+   "word": "Go",
+   "start": 3.176,
+   "end": 3.414
+  },
+  {
+   "word": "Topic",
+   "start": 3.414,
+   "end": 3.89
+  },
+  {
+   "word": "koreys",
+   "start": 4.171,
+   "end": 4.467
+  },
+  {
+   "word": "tilini",
+   "start": 4.467,
+   "end": 4.912
+  },
+  {
+   "word": "o'zbek",
+   "start": 4.912,
+   "end": 5.209
+  },
+  {
+   "word": "tilida",
+   "start": 5.209,
+   "end": 5.653
+  },
+  {
+   "word": "o'rgatadigan",
+   "start": 5.653,
+   "end": 6.394
+  },
+  {
+   "word": "ilova",
+   "start": 6.394,
+   "end": 6.839
+  },
+  {
+   "word": "Hangul",
+   "start": 7.143,
+   "end": 7.51
+  },
+  {
+   "word": "harflaridan",
+   "start": 7.51,
+   "end": 8.244
+  },
+  {
+   "word": "boshlab",
+   "start": 8.244,
+   "end": 8.612
+  },
+  {
+   "word": "TOPIK",
+   "start": 8.63,
+   "end": 8.997
+  },
+  {
+   "word": "oltinchi",
+   "start": 8.997,
+   "end": 9.548
+  },
+  {
+   "word": "darajagacha",
+   "start": 9.548,
+   "end": 10.466
+  },
+  {
+   "word": "bosqichma-bosqich",
+   "start": 10.484,
+   "end": 11.402
+  },
+  {
+   "word": "Darslar",
+   "start": 11.665,
+   "end": 12.215
+  },
+  {
+   "word": "bepul",
+   "start": 12.215,
+   "end": 12.764
+  },
+  {
+   "word": "Har",
+   "start": 13.048,
+   "end": 13.209
+  },
+  {
+   "word": "kuni",
+   "start": 13.209,
+   "end": 13.531
+  },
+  {
+   "word": "bitta",
+   "start": 13.531,
+   "end": 13.852
+  },
+  {
+   "word": "qadam",
+   "start": 13.852,
+   "end": 14.174
+  },
+  {
+   "word": "seriya",
+   "start": 14.361,
+   "end": 14.879
+  },
+  {
+   "word": "va",
+   "start": 14.879,
+   "end": 15.138
+  },
+  {
+   "word": "XP",
+   "start": 15.138,
+   "end": 15.397
+  },
+  {
+   "word": "bilan",
+   "start": 15.397,
+   "end": 15.915
+  },
+  {
+   "word": "Lug'atda",
+   "start": 16.206,
+   "end": 16.705
+  },
+  {
+   "word": "o'ttiz",
+   "start": 16.705,
+   "end": 17.037
+  },
+  {
+   "word": "ming",
+   "start": 17.037,
+   "end": 17.204
+  },
+  {
+   "word": "koreyscha",
+   "start": 17.204,
+   "end": 17.702
+  },
+  {
+   "word": "so'z",
+   "start": 17.702,
+   "end": 18.035
+  },
+  {
+   "word": "o'zbekcha",
+   "start": 18.052,
+   "end": 18.55
+  },
+  {
+   "word": "izohlari",
+   "start": 18.55,
+   "end": 19.215
+  },
+  {
+   "word": "bilan",
+   "start": 19.215,
+   "end": 19.548
+  },
+  {
+   "word": "TOPIK",
+   "start": 19.86,
+   "end": 20.265
+  },
+  {
+   "word": "mashqlari",
+   "start": 20.265,
+   "end": 21.063
+  },
+  {
+   "word": "grammatika",
+   "start": 21.063,
+   "end": 21.876
+  },
+  {
+   "word": "o'qish",
+   "start": 21.876,
+   "end": 22.281
+  },
+  {
+   "word": "va",
+   "start": 22.281,
+   "end": 22.483
+  },
+  {
+   "word": "tinglash",
+   "start": 22.483,
+   "end": 22.888
+  },
+  {
+   "word": "Haftalik",
+   "start": 23.153,
+   "end": 23.626
+  },
+  {
+   "word": "turnirda",
+   "start": 23.626,
+   "end": 24.099
+  },
+  {
+   "word": "XP",
+   "start": 24.099,
+   "end": 24.257
+  },
+  {
+   "word": "yig'ib",
+   "start": 24.257,
+   "end": 24.572
+  },
+  {
+   "word": "ligama-liga",
+   "start": 24.588,
+   "end": 25.376
+  },
+  {
+   "word": "yuqoriga",
+   "start": 25.376,
+   "end": 26.006
+  },
+  {
+   "word": "ko'tariling",
+   "start": 26.006,
+   "end": 26.637
+  },
+  {
+   "word": "Ho'ri",
+   "start": 26.978,
+   "end": 27.416
+  },
+  {
+   "word": "esa",
+   "start": 27.416,
+   "end": 27.854
+  },
+  {
+   "word": "sizning",
+   "start": 27.876,
+   "end": 28.315
+  },
+  {
+   "word": "AI",
+   "start": 28.315,
+   "end": 28.534
+  },
+  {
+   "word": "ustozingiz",
+   "start": 28.534,
+   "end": 29.41
+  },
+  {
+   "word": "U",
+   "start": 29.648,
+   "end": 29.794
+  },
+  {
+   "word": "bilan",
+   "start": 29.794,
+   "end": 30.086
+  },
+  {
+   "word": "koreyscha",
+   "start": 30.086,
+   "end": 30.523
+  },
+  {
+   "word": "jonli",
+   "start": 30.523,
+   "end": 30.815
+  },
+  {
+   "word": "ovozda",
+   "start": 30.815,
+   "end": 31.252
+  },
+  {
+   "word": "gaplashing",
+   "start": 31.252,
+   "end": 31.69
+  },
+  {
+   "word": "xatolaringizni",
+   "start": 31.705,
+   "end": 32.58
+  },
+  {
+   "word": "esa",
+   "start": 32.58,
+   "end": 32.871
+  },
+  {
+   "word": "o'zbek",
+   "start": 32.871,
+   "end": 33.163
+  },
+  {
+   "word": "tilida",
+   "start": 33.163,
+   "end": 33.601
+  },
+  {
+   "word": "tushuntiradi",
+   "start": 33.601,
+   "end": 34.33
+  },
+  {
+   "word": "Ho'ri",
+   "start": 34.655,
+   "end": 35.083
+  },
+  {
+   "word": "AI",
+   "start": 35.083,
+   "end": 35.297
+  },
+  {
+   "word": "Super",
+   "start": 35.297,
+   "end": 35.717
+  },
+  {
+   "word": "obunada",
+   "start": 35.717,
+   "end": 36.559
+  },
+  {
+   "word": "oyiga",
+   "start": 36.559,
+   "end": 37.166
+  },
+  {
+   "word": "oltmish",
+   "start": 37.166,
+   "end": 37.585
+  },
+  {
+   "word": "to'qqiz",
+   "start": 37.585,
+   "end": 38.003
+  },
+  {
+   "word": "ming",
+   "start": 38.003,
+   "end": 38.213
+  },
+  {
+   "word": "so'mdan",
+   "start": 38.213,
+   "end": 38.631
+  },
+  {
+   "word": "Go",
+   "start": 38.97,
+   "end": 39.205
+  },
+  {
+   "word": "Topic",
+   "start": 39.205,
+   "end": 39.675
+  },
+  {
+   "word": "Koreys",
+   "start": 39.948,
+   "end": 40.287
+  },
+  {
+   "word": "tili",
+   "start": 40.287,
+   "end": 40.625
+  },
+  {
+   "word": "o'yin",
+   "start": 40.808,
+   "end": 41.121
+  },
+  {
+   "word": "kabi",
+   "start": 41.121,
+   "end": 41.433
+  },
+  {
+   "word": "Hoziroq",
+   "start": 41.676,
+   "end": 42.192
+  },
+  {
+   "word": "yuklab",
+   "start": 42.192,
+   "end": 42.536
+  },
+  {
+   "word": "oling",
+   "start": 42.536,
+   "end": 42.88
+  }
+ ]
+}
