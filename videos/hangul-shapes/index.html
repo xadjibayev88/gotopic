@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="uz" data-composition-variables='[
+  {"id":"link","type":"string","label":"Havola","default":"gotopic.up.railway.app"},
+  {"id":"endHold","type":"number","label":"Yakun (s)","default":1.5,"min":0.5,"max":6,"step":0.1,"group":"Ritm"}
+]'>
+<head>
+<meta charset="utf-8">
+<title>Go Topic — Hangul og'iz rasmlari</title>
+<script type="application/json" id="om-beats">{"version":1,"src":"assets/calm-tech.mp3","name":"calm-tech","start":12.3,"bpm":100,"confidence":0.749,"usable":true,"looped":false,"duration":29,"beats":[0.597,1.197,1.797,2.397,2.997,3.597,4.197,4.797,5.397,5.997,6.597,7.197,7.797,8.397,8.997,9.597,10.197,10.797,11.397,11.997,12.597,13.197,13.797,14.397,14.997,15.597,16.197,16.797,17.397,17.997,18.597,19.197,19.797,20.397,20.997,21.597,22.197,22.797,23.397,23.997,24.597,25.197,25.797,26.397,26.997,27.597,28.197,28.797,29.397,29.997,30.597,31.197,31.797,32.397,32.997,33.597,34.197,34.797,35.397,35.997,36.597,37.197,37.797,38.397,38.997],"downbeats":[2.397,4.797,7.197,9.597,11.997,14.397,16.797,19.197,21.597,23.997,26.397,28.797,31.197,33.597,35.997,38.397],"sections":[{"start":0,"end":43.197,"energy":1}],"drops":[]}</script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/om.js"></script>
+<script src="assets/kit.js"></script>
+<link rel="stylesheet" href="assets/kit.css">
+<style>
+  #s0 .head { position:absolute; left:70px; top:220px; font-size:88px; }
+  #j0 { position:absolute; left:0; right:0; top:900px; display:flex; justify-content:center; gap:40px; }
+  #j0 .t { width:200px; height:200px; border-radius:48px; display:grid; place-items:center; font-size:130px; color:#fff; }
+  #s0 .q { position:absolute; left:0; right:0; top:1300px; text-align:center; font-size:80px; }
+
+  .L .lab { position:absolute; left:80px; top:220px; font-size:96px; }
+  .L .jamo { position:absolute; left:80px; top:560px; width:440px; height:520px; display:grid; place-items:center; font-size:420px; line-height:1; color:#fff; }
+  .L .eq { position:absolute; left:500px; top:760px; font-size:110px; color:var(--muted); font-family:"Unbounded"; font-weight:900; }
+  .L svg.dia { position:absolute; left:600px; top:600px; width:420px; height:420px; }
+  .L .snd { position:absolute; left:50%; top:1240px; transform:translateX(-50%); font-family:"Unbounded"; font-weight:900; font-size:110px; padding:20px 70px; background:var(--grad); color:#1b1240; }
+  .L .note { position:absolute; left:0; right:0; top:1460px; text-align:center; font-size:52px; font-weight:800; color:#D9D5FA; }
+
+  #s5 .head { position:absolute; left:0; right:0; top:220px; text-align:center; font-size:96px; }
+  #blocks { position:absolute; left:0; right:0; top:640px; display:flex; justify-content:center; gap:60px; }
+  .blk { width:400px; height:400px; border-radius:60px; position:relative; }
+  .blk span { position:absolute; font-size:230px; color:#fff; line-height:1; }
+  #word { position:absolute; left:0; right:0; top:620px; text-align:center; font-size:380px; color:#fff; opacity:0; }
+  #rom5 { position:absolute; left:50%; top:1130px; transform:translateX(-50%); font-family:"Unbounded"; font-weight:900; font-size:90px; padding:18px 60px; background:var(--grad); color:#1b1240; }
+  #mean5 { position:absolute; left:0; right:0; top:1340px; text-align:center; font-size:90px; }
+
+  #s6 .big { position:absolute; left:80px; top:500px; width:920px; font-size:104px; }
+  #badge { position:absolute; left:340px; top:1100px; width:400px; height:400px; border-radius:50%; background:radial-gradient(circle at 35% 30%,#FFF1B8,#FFD23F 55%,#E0A100); display:grid; place-items:center; box-shadow:0 40px 120px rgba(255,210,63,.35); }
+  #badge span { font-family:"Unbounded"; font-weight:900; font-size:64px; color:#2b1d00; text-align:center; line-height:1.1; }
+  #orb7 { left:340px; top:470px; width:400px; height:400px; }
+</style>
+<script type="application/json" id="om-cues">{"source":"recording:voice.mp3","precision":"silence","offset":0,"duration":26.32,"words":[
+{"word":"Koreys","start":0,"end":0.402},
+{"word":"harflari","start":0.402,"end":1.004},
+{"word":"aslida","start":1.004,"end":1.607},
+{"word":"og'iz","start":1.627,"end":2.028},
+{"word":"rasmlari","start":2.028,"end":2.631},
+{"word":"Ishonmaysizmi","start":3.051,"end":3.769},
+{"word":"Qarang","start":4.072,"end":4.347},
+{"word":"Mana","start":4.771,"end":5.267},
+{"word":"bu","start":5.267,"end":5.515},
+{"word":"lab","start":5.54,"end":5.788},
+{"word":"Lablaringizni","start":6.23,"end":6.954},
+{"word":"yuming","start":6.954,"end":7.243},
+{"word":"m","start":7.622,"end":8.015},
+{"word":"Bu","start":8.524,"end":8.739},
+{"word":"til","start":8.739,"end":8.936},
+{"word":"uchi","start":8.936,"end":9.329},
+{"word":"tishlar","start":9.329,"end":9.723},
+{"word":"ortiga","start":9.723,"end":10.314},
+{"word":"tegadi","start":10.314,"end":11.305},
+{"word":"n","start":11.305,"end":11.52},
+{"word":"Bu","start":12.02,"end":12.284},
+{"word":"tish","start":12.284,"end":12.759},
+{"word":"s","start":12.759,"end":13.023},
+{"word":"Bu","start":13.361,"end":13.75},
+{"word":"tomoq","start":14.214,"end":15.109},
+{"word":"bo'g'in","start":15.382,"end":15.789},
+{"word":"boshida","start":15.789,"end":16.196},
+{"word":"jim","start":16.196,"end":16.332},
+{"word":"turadi","start":16.332,"end":16.739},
+{"word":"Endi","start":17.186,"end":17.434},
+{"word":"o'qing","start":17.434,"end":17.682},
+{"word":"namu","start":17.682,"end":18.34},
+{"word":"daraxt","start":18.34,"end":18.594},
+{"word":"Tabriklayman","start":18.966,"end":19.467},
+{"word":"Siz","start":19.929,"end":20.152},
+{"word":"Hangulda","start":20.152,"end":20.821},
+{"word":"birinchi","start":20.821,"end":21.49},
+{"word":"so'zingizni","start":21.49,"end":22.382},
+{"word":"o'qidingiz","start":22.382,"end":23.274},
+{"word":"Hangulni","start":23.51,"end":24.131},
+{"word":"to'liq","start":24.131,"end":24.544},
+{"word":"Go","start":24.544,"end":24.752},
+{"word":"Topic'da","start":24.752,"end":25.633},
+{"word":"bepul","start":25.633,"end":26.059}
+]}</script>
+</head>
+<body>
+<div id="film" data-composition-id="film" data-width="1080" data-height="1920">
+  <audio id="om-sound" src="assets/sound.wav" data-start="0" data-duration="29" data-track-index="8" data-volume="1"></audio>
+  <audio id="om-voice" src="assets/voice.wav" data-start="0.3" data-duration="26.32" data-track-index="9" data-volume="1"></audio>
+  <div class="glow" id="g1"></div><div class="glow" id="g2"></div><div class="glow" id="g3"></div>
+
+  <section class="scene first" id="s0" data-om-id="hook">
+    <div class="head disp"><span class="mask"><span>Koreys harflari —</span></span><br><span class="mask"><span class="grad">og'iz rasmlari</span></span></div>
+    <div id="j0"><div class="t glass kr">ㅁ</div><div class="t glass kr">ㄴ</div><div class="t glass kr">ㅅ</div><div class="t glass kr">ㅇ</div></div>
+    <div class="q disp">Ishonmaysizmi?</div>
+  </section>
+
+  <section class="scene L" id="s1" data-om-id="m">
+    <div class="lab disp">1 · <span class="grad">lab</span></div>
+    <div class="jamo kr glass" style="border-radius:60px">ㅁ</div><div class="eq">=</div>
+    <svg class="dia" viewBox="0 0 200 200"><path class="d" d="M30 100 C60 70 140 70 170 100 C140 130 60 130 30 100 Z" fill="rgba(255,143,208,.15)" stroke="#FF8FD0" stroke-width="8"/><path class="d" d="M38 100 H162" stroke="#B49CFF" stroke-width="8" stroke-linecap="round"/></svg>
+    <div class="snd pill">m</div><div class="note">lablar yopiladi</div>
+  </section>
+
+  <section class="scene L" id="s2" data-om-id="n">
+    <div class="lab disp">2 · <span class="grad">til uchi</span></div>
+    <div class="jamo kr glass" style="border-radius:60px">ㄴ</div><div class="eq">=</div>
+    <svg class="dia" viewBox="0 0 200 200"><path class="d" d="M40 40 C40 20 120 20 150 40" fill="none" stroke="#B49CFF" stroke-width="8" stroke-linecap="round"/><path class="d" d="M50 50 V150 H170" fill="none" stroke="#FF8FD0" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><circle class="d" cx="50" cy="50" r="12" fill="#FF8FD0"/></svg>
+    <div class="snd pill">n</div><div class="note">til tishlar ortiga tegadi</div>
+  </section>
+
+  <section class="scene L" id="s3" data-om-id="s">
+    <div class="lab disp">3 · <span class="grad">tish</span></div>
+    <div class="jamo kr glass" style="border-radius:60px">ㅅ</div><div class="eq">=</div>
+    <svg class="dia" viewBox="0 0 200 200"><path class="d" d="M50 160 L100 40 L150 160" fill="rgba(255,143,208,.15)" stroke="#FF8FD0" stroke-width="10" stroke-linejoin="round"/><path class="d" d="M30 170 H170" stroke="#B49CFF" stroke-width="8" stroke-linecap="round"/></svg>
+    <div class="snd pill">s</div><div class="note">tish shakli</div>
+  </section>
+
+  <section class="scene L" id="s4" data-om-id="ng">
+    <div class="lab disp">4 · <span class="grad">tomoq</span></div>
+    <div class="jamo kr glass" style="border-radius:60px">ㅇ</div><div class="eq">=</div>
+    <svg class="dia" viewBox="0 0 200 200"><circle class="d" cx="100" cy="100" r="62" fill="rgba(180,156,255,.15)" stroke="#B49CFF" stroke-width="10"/><circle class="d" cx="100" cy="100" r="22" fill="#FF8FD0"/></svg>
+    <div class="snd pill">—</div><div class="note">bo'g'in boshida jim turadi</div>
+  </section>
+
+  <section class="scene" id="s5" data-om-id="namu">
+    <div class="head disp"><span class="mask"><span>Endi</span></span> <span class="mask"><span class="grad">o'qing:</span></span></div>
+    <div id="blocks"><div class="blk glass" id="bk1"><span class="kr" style="left:40px;top:80px">ㄴ</span><span class="kr" style="left:200px;top:80px">ㅏ</span></div><div class="blk glass" id="bk2"><span class="kr" style="left:85px;top:10px">ㅁ</span><span class="kr" style="left:85px;top:160px">ㅜ</span></div></div>
+    <div id="word" class="kr">나무</div>
+    <div class="pill" id="rom5">namu</div>
+    <div id="mean5" class="disp grad">= daraxt</div>
+  </section>
+
+  <section class="scene" id="s6" data-om-id="congrats">
+    <div class="big disp"><span class="mask"><span>Tabriklayman!</span></span><br><span class="mask"><span class="grad">Birinchi so'zingiz</span></span></div>
+    <div id="badge"><span>1-so'z<br>o'qildi ✓</span></div>
+  </section>
+
+  <section class="scene endcard" id="s7" data-om-id="end">
+    <div class="orb" id="orb7"></div>
+    <div class="icon"><img src="assets/gotopic-icon.svg" alt=""></div>
+    <div class="name disp grad">Go Topic</div>
+    <div class="line">Hangul — <span class="fr">bepul</span></div>
+    <div class="links"><span data-var-text="link">gotopic.up.railway.app</span></div>
+  </section>
+</div>
+
+<script>
+  const V = OM.vars();
+  const tl = gsap.timeline({ paused: true, defaults: { ease: 'expo.out' } });
+  const K = KIT(tl, 0.3), w = K.w, fx = K.fx;
+  OM.music({ src: 'assets/calm-tech.mp3', start: 12.3 });
+  K.glows(29);
+  const C = [0, 4.2, 7.8, 12.0, 14.4, 17.4, 19.8, 23.4];
+
+  // 0 — ilmoq
+  tl.addLabel('scene:hook', 0); K.show('#s0', 0, C[1]);
+  tl.fromTo('#s0 .head .mask > span', { yPercent: 60 }, { yPercent: 0, duration: .5, stagger: .2 }, 0);
+  tl.fromTo('#j0 .t', { y: 160, opacity: .5, scale: 1.25, rotation: (i) => (i % 2 ? 12 : -12) }, { y: 0, opacity: 1, scale: 1, rotation: 0, duration: .7, stagger: .1 }, 0)
+    .fromTo('#j0 .t', { y: 0 }, { y: -20, duration: .6, yoyo: true, repeat: 5, ease: 'sine.inOut', stagger: .15, immediateRender: false }, 1.0)
+    .fromTo('#s0 .q', { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: .45 }, w(2.92));
+  [0, .12, .24, .36].forEach((d) => fx('pop', .25 + d, .4)); fx('whoosh', C[1] - .3, .6);
+  K.out('#s0', C[1]);
+
+  // 1..4 — har harf: diagramma ↔ harf
+  const L = [['#s1', C[1], C[2], 5.18, 7.56], ['#s2', C[2], C[3], 8.76, 11.02], ['#s3', C[3], C[4], 12.28, 13.38], ['#s4', C[4], C[5], 14.46, 15.32]];
+  L.forEach(([id, a, b, td, ts], i) => {
+    tl.addLabel(`scene:l${i + 1}`, a); K.show(id, a, b); K.inn(id, a);
+    tl.fromTo(`${id} .lab`, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: .45 }, a)
+      .fromTo(`${id} .dia`, { scale: .4, opacity: 0, rotation: -15 }, { scale: 1, opacity: 1, rotation: 0, duration: .55 }, w(td) - .1)
+      .fromTo(`${id} .jamo`, { scale: .3, opacity: 0 }, { scale: 1, opacity: 1, duration: .55 }, w(td) + .35)
+      .fromTo(`${id} .eq`, { opacity: 0 }, { opacity: 1, duration: .3, ease: 'none' }, w(td) + .6)
+      .fromTo(`${id} .snd`, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .45 }, w(ts))
+      .fromTo(`${id} .note`, { opacity: 0 }, { opacity: 1, duration: .4, ease: 'none' }, w(ts) + .2)
+      .fromTo(`${id} .dia`, { y: 0 }, { y: -30, duration: b - a, ease: 'sine.inOut', immediateRender: false }, a + .6)
+      .fromTo(`${id} .jamo`, { rotation: 0 }, { rotation: i % 2 ? 3 : -3, duration: b - a, ease: 'sine.inOut', immediateRender: false }, a + .6);
+    const paths = document.querySelectorAll(`${id} .dia .d`);
+    paths.forEach((p) => { if (p.getTotalLength) { const len = p.getTotalLength(); p.style.strokeDasharray = len; tl.fromTo(p, { strokeDashoffset: len }, { strokeDashoffset: 0, duration: .7, ease: 'power2.inOut' }, w(td)); } });
+    fx('swish', a, .5); fx('draw', w(td), .4); fx('pop', w(td) + .35, .5); fx('bloop', w(ts), .5);
+    K.out(id, b);
+  });
+
+  // 5 — 나무
+  tl.addLabel('scene:namu', C[5]); K.show('#s5', C[5], C[6]); K.inn('#s5', C[5]);
+  K.rise('#s5 .head .mask > span', C[5], .2);
+  tl.fromTo('#bk1 span, #bk2 span', { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: .4, stagger: .15 }, C[5] + .15)
+    .fromTo('#blocks', { opacity: 1, scale: 1 }, { opacity: 0, scale: .5, duration: .3, ease: 'power3.in', immediateRender: false }, w(17.9))
+    .fromTo('#word', { opacity: 0, scale: 1.6, filter: 'blur(18px)' }, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: .5 }, w(18.04))
+    .fromTo('#rom5', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .4 }, w(18.2))
+    .fromTo('#mean5', { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: .45 }, w(19.02))
+    .fromTo('#word', { y: 0 }, { y: -30, duration: 1.6, ease: 'none', immediateRender: false }, w(18.6));
+  [0, .15, .3, .45].forEach((d) => fx('pop', C[5] + .15 + d, .35)); fx('shine', w(18.04), .8); fx('bloop', w(19.02), .5);
+  K.out('#s5', C[6]);
+
+  // 6 — tabrik (oltin = mukofot)
+  tl.addLabel('scene:congrats', C[6]); K.show('#s6', C[6], C[7]); K.inn('#s6', C[6]);
+  K.rise('#s6 .big .mask > span', w(19.88), .35);
+  tl.fromTo('#badge', { scale: 0, rotation: -30 }, { scale: 1, rotation: 0, duration: .6 }, w(20.84))
+    .fromTo('#badge', { rotation: 0, y: 0 }, { rotation: 8, y: -30, duration: 2.2, ease: 'sine.inOut', immediateRender: false }, w(21.5));
+  fx('success', w(20.84), .9);
+  K.out('#s6', C[7], { scale: .6, filter: 'blur(14px)', yPercent: 0 });
+
+  // 7 — logo
+  tl.addLabel('scene:end', C[7]); K.show('#s7', C[7]); K.inn('#s7', C[7]);
+  tl.fromTo('#orb7', { scale: 1.6, opacity: 1 }, { scale: .2, opacity: 0, duration: .7, ease: 'expo.inOut' }, C[7])
+    .fromTo('#s7 .icon', { scale: 0, rotation: -25 }, { scale: 1, rotation: 0, duration: .7 }, C[7] + .15)
+    .fromTo('#s7 .icon', { y: 0 }, { y: -40, duration: 3.5, ease: 'sine.inOut', immediateRender: false }, C[7] + .9)
+    .fromTo('#s7 .name', { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: .55 }, w(24.44) - .1)
+    .fromTo('#s7 .line', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .5 }, w(25.62) - .1)
+    .fromTo('#s7 .links', { opacity: 0 }, { opacity: 1, duration: .5, ease: 'none' }, w(25.9))
+    .to({}, { duration: V.endHold }, w(26.2));
+  fx('shine', C[7] + .15, .8);
+
+  window.__timelines['film'] = tl;
+</script>
+</body>
+</html>

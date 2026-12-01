@@ -1,0 +1,275 @@
+{
+ "source": "recording:voice.mp3",
+ "precision": "silence",
+ "offset": 0,
+ "duration": 27.92,
+ "sentences": [
+  {
+   "text": "POV: K-dramani subtitrsiz tushuna boshladingiz.",
+   "start": 0,
+   "end": 3.628
+  },
+  {
+   "text": "Buning uchun eng ko'p eshitiladigan beshta so'zdan boshlang.",
+   "start": 3.864,
+   "end": 6.907
+  },
+  {
+   "text": "Birinchi: jinjja — rostdanmi?",
+   "start": 7.337,
+   "end": 9.774
+  },
+  {
+   "text": "Ikkinchi: gvenchana — hammasi joyida.",
+   "start": 10.241,
+   "end": 13.052
+  },
+  {
+   "text": "Uchinchi: debak — zo'r!",
+   "start": 13.511,
+   "end": 15.822
+  },
+  {
+   "text": "To'rtinchi: saranghe — seni sevaman.",
+   "start": 16.223,
+   "end": 18.911
+  },
+  {
+   "text": "Beshinchisi esa deyarli har bir seriyada bor: ottokhe — endi nima qilaman?!",
+   "start": 19.319,
+   "end": 24.455
+  },
+  {
+   "text": "Qolgan o'ttiz ming so'z — Go Topic ilovasida.",
+   "start": 24.934,
+   "end": 27.724
+  }
+ ],
+ "words": [
+  {
+   "word": "POV",
+   "start": 0,
+   "end": 0.88
+  },
+  {
+   "word": "K-dramani",
+   "start": 1.296,
+   "end": 1.962
+  },
+  {
+   "word": "subtitrsiz",
+   "start": 1.962,
+   "end": 2.462
+  },
+  {
+   "word": "tushuna",
+   "start": 2.462,
+   "end": 2.962
+  },
+  {
+   "word": "boshladingiz",
+   "start": 2.962,
+   "end": 3.628
+  },
+  {
+   "word": "Buning",
+   "start": 3.864,
+   "end": 4.184
+  },
+  {
+   "word": "uchun",
+   "start": 4.184,
+   "end": 4.505
+  },
+  {
+   "word": "eng",
+   "start": 4.505,
+   "end": 4.665
+  },
+  {
+   "word": "ko'p",
+   "start": 4.665,
+   "end": 4.985
+  },
+  {
+   "word": "eshitiladigan",
+   "start": 4.985,
+   "end": 5.946
+  },
+  {
+   "word": "beshta",
+   "start": 5.946,
+   "end": 6.266
+  },
+  {
+   "word": "so'zdan",
+   "start": 6.266,
+   "end": 6.587
+  },
+  {
+   "word": "boshlang",
+   "start": 6.587,
+   "end": 6.907
+  },
+  {
+   "word": "Birinchi",
+   "start": 7.337,
+   "end": 7.801
+  },
+  {
+   "word": "jinjja",
+   "start": 8.188,
+   "end": 8.726
+  },
+  {
+   "word": "rostdanmi",
+   "start": 9.151,
+   "end": 9.774
+  },
+  {
+   "word": "Ikkinchi",
+   "start": 10.241,
+   "end": 10.756
+  },
+  {
+   "word": "gvenchana",
+   "start": 11.061,
+   "end": 11.724
+  },
+  {
+   "word": "hammasi",
+   "start": 12.124,
+   "end": 12.681
+  },
+  {
+   "word": "joyida",
+   "start": 12.681,
+   "end": 13.052
+  },
+  {
+   "word": "Uchinchi",
+   "start": 13.511,
+   "end": 13.961
+  },
+  {
+   "word": "debak",
+   "start": 14.275,
+   "end": 14.874
+  },
+  {
+   "word": "zo'r",
+   "start": 15.204,
+   "end": 15.822
+  },
+  {
+   "word": "To'rtinchi",
+   "start": 16.223,
+   "end": 16.75
+  },
+  {
+   "word": "saranghe",
+   "start": 17.09,
+   "end": 17.716
+  },
+  {
+   "word": "seni",
+   "start": 18.109,
+   "end": 18.43
+  },
+  {
+   "word": "sevaman",
+   "start": 18.43,
+   "end": 18.911
+  },
+  {
+   "word": "Beshinchisi",
+   "start": 19.319,
+   "end": 20.032
+  },
+  {
+   "word": "esa",
+   "start": 20.032,
+   "end": 20.389
+  },
+  {
+   "word": "deyarli",
+   "start": 20.389,
+   "end": 20.745
+  },
+  {
+   "word": "har",
+   "start": 20.745,
+   "end": 20.924
+  },
+  {
+   "word": "bir",
+   "start": 20.924,
+   "end": 21.102
+  },
+  {
+   "word": "seriyada",
+   "start": 21.102,
+   "end": 21.637
+  },
+  {
+   "word": "bor",
+   "start": 21.637,
+   "end": 21.815
+  },
+  {
+   "word": "ottokhe",
+   "start": 22.176,
+   "end": 22.958
+  },
+  {
+   "word": "endi",
+   "start": 23.319,
+   "end": 23.644
+  },
+  {
+   "word": "nima",
+   "start": 23.644,
+   "end": 23.968
+  },
+  {
+   "word": "qilaman",
+   "start": 23.968,
+   "end": 24.455
+  },
+  {
+   "word": "Qolgan",
+   "start": 24.934,
+   "end": 25.304
+  },
+  {
+   "word": "o'ttiz",
+   "start": 25.304,
+   "end": 25.673
+  },
+  {
+   "word": "ming",
+   "start": 25.673,
+   "end": 25.858
+  },
+  {
+   "word": "so'z",
+   "start": 25.858,
+   "end": 26.227
+  },
+  {
+   "word": "Go",
+   "start": 26.246,
+   "end": 26.431
+  },
+  {
+   "word": "Topic",
+   "start": 26.431,
+   "end": 26.8
+  },
+  {
+   "word": "ilovasida",
+   "start": 26.8,
+   "end": 27.724
+  }
+ ]
+}
