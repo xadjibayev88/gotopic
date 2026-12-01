@@ -1,10 +1,10 @@
 // TOPIK mashqlari: grammatika (96 ta, kategoriyalar bo'yicha), o'qish va tinglash (matn + savollar).
 // To'g'ri javob — +2 XP (turnir, seriya va kunlik maqsadga qo'shiladi). Rasmiy TOPIK savollari emas.
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { GRAM_CATS, GRAMMAR, LISTENING, READING, type GramItem, type TopikText } from '../data/topik';
 import { useStore } from '../state/store';
 import { grantXp } from '../engine/game';
-import { playSfx, speakQueue, ttsSupported } from '../engine/audio';
+import { playSfx, speakQueue, stopSpeaking, ttsSupported } from '../engine/audio';
 import { Ic } from '../components/Icons';
 import { Mascot } from '../components/Mascot';
 
@@ -46,7 +46,7 @@ export function Topik() {
             ['listen', 'Tinglash'],
           ] as const
         ).map(([id, label]) => (
-          <button key={id} type="button" role="tab" aria-selected={tab === id} className={tab === id ? 'on' : ''} onClick={() => setTab(id)}>
+          <button key={id} type="button" role="tab" aria-selected={tab === id} className={tab === id ? 'on' : ''} onClick={() => (stopSpeaking(), setTab(id))}>
             {label}
           </button>
         ))}
@@ -148,6 +148,10 @@ function Grammar() {
   const g = set[i];
   const [before, after] = g.q.split('___');
   return (
+    <>
+    <button type="button" className="page-back tp-back" onClick={() => setCat(null)}>
+      <span aria-hidden="true">←</span> Ro'yxatga qaytish
+    </button>
     <Question
       key={`${cat}-${i}`}
       index={i}
@@ -170,6 +174,7 @@ function Grammar() {
         setI((x) => x + 1);
       }}
     />
+    </>
   );
 }
 
@@ -181,25 +186,15 @@ function Texts({ items, listen }: { items: TopikText[]; listen: boolean }) {
   const [showText, setShowText] = useState(!listen);
   const [showUz, setShowUz] = useState(false);
 
+  // Server ovozi (har qurilmada chiqadi); qurilma ovozi — faqat zaxira. Ekrandan chiqilganda to'xtaydi.
   const play = (t: TopikText) => {
     if (!ttsSupported()) return;
-    // Dialogda ikki ovoz — tezlik bilan farqlaymiz (brauzerda bitta koreyscha ovoz bo'lishi mumkin).
-    const lines = t.lines.map((l) => l.ko);
-    // Android ilovada (WebView) speechSynthesis yo'q — telefon TTS ko'prigi orqali ketma-ket o'qiymiz.
-    if (!('speechSynthesis' in window)) return speakQueue(lines, 0.9 * state.settings.ttsRate);
-    let k = 0;
-    const next = () => {
-      if (k >= lines.length) return;
-      const u = new SpeechSynthesisUtterance(lines[k]);
-      u.lang = 'ko-KR';
-      u.rate = (t.lines[k].who ? 1.0 : 0.88) * state.settings.ttsRate;
-      u.pitch = t.lines[k].who ? 1.15 : 0.95;
-      k++;
-      u.onend = next;
-      speechSynthesis.speak(u);
-    };
-    speechSynthesis.cancel();
-    next();
+    speakQueue(t.lines.map((l) => l.ko), 0.9 * state.settings.ttsRate);
+  };
+  useEffect(() => () => stopSpeaking(), []);
+  const close = () => {
+    stopSpeaking();
+    setOpen(null);
   };
 
   if (open === null) {
@@ -227,9 +222,12 @@ function Texts({ items, listen }: { items: TopikText[]; listen: boolean }) {
     );
   }
   const t = items[open];
-  if (qi >= t.qs.length) return <Summary right={right} total={t.qs.length} onAgain={() => (setQi(-1), setRight(0))} onBack={() => setOpen(null)} />;
+  if (qi >= t.qs.length) return <Summary right={right} total={t.qs.length} onAgain={() => (setQi(-1), setRight(0))} onBack={close} />;
   return (
     <div className="tp-text">
+      <button type="button" className="page-back tp-back" onClick={close}>
+        <span aria-hidden="true">←</span> Ro'yxatga qaytish
+      </button>
       <div className="tp-card">
         <div className="tp-card-head">
           <h3>{t.title}</h3>
@@ -281,7 +279,7 @@ function Texts({ items, listen }: { items: TopikText[]; listen: boolean }) {
           }}
         />
       )}
-      <button type="button" className="btn btn-text" onClick={() => setOpen(null)}>
+      <button type="button" className="btn btn-text" onClick={close}>
         Ro'yxatga qaytish
       </button>
     </div>
