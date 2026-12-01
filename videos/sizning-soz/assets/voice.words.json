@@ -1,0 +1,290 @@
+{
+ "source": "recording:voice.mp3",
+ "precision": "silence",
+ "offset": 0,
+ "duration": 25.28,
+ "sentences": [
+  {
+   "text": "Siz izohlarda o'z so'zingizni yozdingiz.",
+   "start": 0,
+   "end": 2.565
+  },
+  {
+   "text": "Mana ular.",
+   "start": 2.857,
+   "end": 4.256
+  },
+  {
+   "text": "봄 bahor.",
+   "start": 4.726,
+   "end": 5.14
+  },
+  {
+   "text": "바람 shamol.",
+   "start": 5.771,
+   "end": 7.088
+  },
+  {
+   "text": "바다 dengiz.",
+   "start": 7.682,
+   "end": 8.152
+  },
+  {
+   "text": "사랑 sevgi.",
+   "start": 8.548,
+   "end": 9.123
+  },
+  {
+   "text": "꽃 gul.",
+   "start": 9.659,
+   "end": 10.186
+  },
+  {
+   "text": "Sizniki qaysi chiqdi?",
+   "start": 10.537,
+   "end": 12.745
+  },
+  {
+   "text": "Izohda yozing, ma'nosini aytib beraman.",
+   "start": 13.31,
+   "end": 16.787
+  },
+  {
+   "text": "Kanalga obuna bo'ling, videoga layk bosing.",
+   "start": 17.248,
+   "end": 19.64
+  },
+  {
+   "text": "Go Topic Telegramda ham bor: Go Topic Uz bot.",
+   "start": 19.964,
+   "end": 23.036
+  },
+  {
+   "text": "Foydali bo'lsa, saqlab qo'ying.",
+   "start": 23.489,
+   "end": 25.28
+  }
+ ],
+ "words": [
+  {
+   "word": "Siz",
+   "start": 0,
+   "end": 0.183
+  },
+  {
+   "word": "izohlarda",
+   "start": 0.183,
+   "end": 0.916
+  },
+  {
+   "word": "o'z",
+   "start": 0.916,
+   "end": 1.283
+  },
+  {
+   "word": "so'zingizni",
+   "start": 1.283,
+   "end": 2.015
+  },
+  {
+   "word": "yozdingiz",
+   "start": 2.015,
+   "end": 2.565
+  },
+  {
+   "word": "Mana",
+   "start": 2.857,
+   "end": 3.27
+  },
+  {
+   "word": "ular",
+   "start": 3.27,
+   "end": 4.256
+  },
+  {
+   "word": "봄",
+   "start": 4.726,
+   "end": 4.864
+  },
+  {
+   "word": "bahor",
+   "start": 4.864,
+   "end": 5.14
+  },
+  {
+   "word": "바람",
+   "start": 5.771,
+   "end": 6.608
+  },
+  {
+   "word": "shamol",
+   "start": 6.608,
+   "end": 7.088
+  },
+  {
+   "word": "바다",
+   "start": 7.682,
+   "end": 7.917
+  },
+  {
+   "word": "dengiz",
+   "start": 7.917,
+   "end": 8.152
+  },
+  {
+   "word": "사랑",
+   "start": 8.548,
+   "end": 8.836
+  },
+  {
+   "word": "sevgi",
+   "start": 8.836,
+   "end": 9.123
+  },
+  {
+   "word": "꽃",
+   "start": 9.659,
+   "end": 9.923
+  },
+  {
+   "word": "gul",
+   "start": 9.923,
+   "end": 10.186
+  },
+  {
+   "word": "Sizniki",
+   "start": 10.537,
+   "end": 11.013
+  },
+  {
+   "word": "qaysi",
+   "start": 11.013,
+   "end": 12.428
+  },
+  {
+   "word": "chiqdi",
+   "start": 12.428,
+   "end": 12.745
+  },
+  {
+   "word": "Izohda",
+   "start": 13.31,
+   "end": 13.939
+  },
+  {
+   "word": "yozing",
+   "start": 13.939,
+   "end": 14.358
+  },
+  {
+   "word": "ma'nosini",
+   "start": 14.766,
+   "end": 15.798
+  },
+  {
+   "word": "aytib",
+   "start": 15.798,
+   "end": 16.193
+  },
+  {
+   "word": "beraman",
+   "start": 16.193,
+   "end": 16.787
+  },
+  {
+   "word": "Kanalga",
+   "start": 17.248,
+   "end": 17.757
+  },
+  {
+   "word": "obuna",
+   "start": 17.757,
+   "end": 18.266
+  },
+  {
+   "word": "bo'ling",
+   "start": 18.266,
+   "end": 18.605
+  },
+  {
+   "word": "videoga",
+   "start": 18.622,
+   "end": 19.131
+  },
+  {
+   "word": "layk",
+   "start": 19.131,
+   "end": 19.301
+  },
+  {
+   "word": "bosing",
+   "start": 19.301,
+   "end": 19.64
+  },
+  {
+   "word": "Go",
+   "start": 19.964,
+   "end": 20.136
+  },
+  {
+   "word": "Topic",
+   "start": 20.136,
+   "end": 20.479
+  },
+  {
+   "word": "Telegramda",
+   "start": 20.479,
+   "end": 21.166
+  },
+  {
+   "word": "ham",
+   "start": 21.166,
+   "end": 21.337
+  },
+  {
+   "word": "bor",
+   "start": 21.337,
+   "end": 21.509
+  },
+  {
+   "word": "Go",
+   "start": 21.765,
+   "end": 22.019
+  },
+  {
+   "word": "Topic",
+   "start": 22.019,
+   "end": 22.528
+  },
+  {
+   "word": "Uz",
+   "start": 22.528,
+   "end": 22.782
+  },
+  {
+   "word": "bot",
+   "start": 22.782,
+   "end": 23.036
+  },
+  {
+   "word": "Foydali",
+   "start": 23.489,
+   "end": 24.079
+  },
+  {
+   "word": "bo'lsa",
+   "start": 24.079,
+   "end": 24.473
+  },
+  {
+   "word": "saqlab",
+   "start": 24.493,
+   "end": 24.886
+  },
+  {
+   "word": "qo'ying",
+   "start": 24.886,
+   "end": 25.28
+  }
+ ]
+}
