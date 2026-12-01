@@ -1,0 +1,350 @@
+{
+ "source": "recording:voice.mp3",
+ "precision": "silence",
+ "offset": 0,
+ "duration": 38.72,
+ "sentences": [
+  {
+   "text": "Tug'ilgan oyingizni toping — bu sizning koreyscha so'zingiz!",
+   "start": 0,
+   "end": 5.992
+  },
+  {
+   "text": "Yanvar — nun, qor.",
+   "start": 6.489,
+   "end": 7.78
+  },
+  {
+   "text": "Fevral — byol, yulduz.",
+   "start": 8.13,
+   "end": 10.439
+  },
+  {
+   "text": "Mart — bom, bahor.",
+   "start": 10.741,
+   "end": 12.164
+  },
+  {
+   "text": "Aprel — kkot, gul.",
+   "start": 12.58,
+   "end": 14.382
+  },
+  {
+   "text": "May — xanil, osmon.",
+   "start": 14.782,
+   "end": 16.13
+  },
+  {
+   "text": "Iyun — he, quyosh.",
+   "start": 16.573,
+   "end": 17.718
+  },
+  {
+   "text": "Iyul — bada, dengiz.",
+   "start": 18.025,
+   "end": 20.326
+  },
+  {
+   "text": "Avgust — bit, nur.",
+   "start": 20.546,
+   "end": 22.162
+  },
+  {
+   "text": "Sentabr — param, shamol.",
+   "start": 22.484,
+   "end": 24.54
+  },
+  {
+   "text": "Oktabr — tal, oy.",
+   "start": 24.894,
+   "end": 26.016
+  },
+  {
+   "text": "Noyabr — kkum, orzu.",
+   "start": 26.486,
+   "end": 28.303
+  },
+  {
+   "text": "Dekabr — sarang, sevgi.",
+   "start": 28.777,
+   "end": 30.797
+  },
+  {
+   "text": "Sizniki qaysi?",
+   "start": 31.204,
+   "end": 33.323
+  },
+  {
+   "text": "Izohda koreyscha yozing!",
+   "start": 33.824,
+   "end": 36.299
+  },
+  {
+   "text": "Ko'proq so'zlar — Go Topic'da.",
+   "start": 36.715,
+   "end": 38.486
+  }
+ ],
+ "words": [
+  {
+   "word": "Tug'ilgan",
+   "start": 0,
+   "end": 0.534
+  },
+  {
+   "word": "oyingizni",
+   "start": 0.534,
+   "end": 1.068
+  },
+  {
+   "word": "toping",
+   "start": 1.068,
+   "end": 1.424
+  },
+  {
+   "word": "bu",
+   "start": 1.705,
+   "end": 2.035
+  },
+  {
+   "word": "sizning",
+   "start": 2.035,
+   "end": 2.695
+  },
+  {
+   "word": "koreyscha",
+   "start": 2.695,
+   "end": 4.189
+  },
+  {
+   "word": "so'zingiz",
+   "start": 4.189,
+   "end": 5.992
+  },
+  {
+   "word": "Yanvar",
+   "start": 6.489,
+   "end": 6.928
+  },
+  {
+   "word": "nun",
+   "start": 6.928,
+   "end": 7.55
+  },
+  {
+   "word": "qor",
+   "start": 7.55,
+   "end": 7.78
+  },
+  {
+   "word": "Fevral",
+   "start": 8.13,
+   "end": 8.732
+  },
+  {
+   "word": "byol",
+   "start": 9.183,
+   "end": 9.617
+  },
+  {
+   "word": "yulduz",
+   "start": 9.973,
+   "end": 10.439
+  },
+  {
+   "word": "Mart",
+   "start": 10.741,
+   "end": 10.981
+  },
+  {
+   "word": "bom",
+   "start": 10.981,
+   "end": 11.705
+  },
+  {
+   "word": "bahor",
+   "start": 11.705,
+   "end": 12.164
+  },
+  {
+   "word": "Aprel",
+   "start": 12.58,
+   "end": 12.945
+  },
+  {
+   "word": "kkot",
+   "start": 13.196,
+   "end": 13.547
+  },
+  {
+   "word": "gul",
+   "start": 14.011,
+   "end": 14.382
+  },
+  {
+   "word": "May",
+   "start": 14.782,
+   "end": 14.984
+  },
+  {
+   "word": "xanil",
+   "start": 14.984,
+   "end": 15.744
+  },
+  {
+   "word": "osmon",
+   "start": 15.744,
+   "end": 16.13
+  },
+  {
+   "word": "Iyun",
+   "start": 16.573,
+   "end": 16.832
+  },
+  {
+   "word": "he",
+   "start": 16.832,
+   "end": 17.459
+  },
+  {
+   "word": "quyosh",
+   "start": 17.459,
+   "end": 17.718
+  },
+  {
+   "word": "Iyul",
+   "start": 18.025,
+   "end": 18.564
+  },
+  {
+   "word": "bada",
+   "start": 18.974,
+   "end": 19.434
+  },
+  {
+   "word": "dengiz",
+   "start": 19.807,
+   "end": 20.326
+  },
+  {
+   "word": "Avgust",
+   "start": 20.546,
+   "end": 21.134
+  },
+  {
+   "word": "bit",
+   "start": 21.134,
+   "end": 21.854
+  },
+  {
+   "word": "nur",
+   "start": 21.854,
+   "end": 22.162
+  },
+  {
+   "word": "Sentabr",
+   "start": 22.484,
+   "end": 22.905
+  },
+  {
+   "word": "param",
+   "start": 23.131,
+   "end": 23.437
+  },
+  {
+   "word": "shamol",
+   "start": 23.915,
+   "end": 24.54
+  },
+  {
+   "word": "Oktabr",
+   "start": 24.894,
+   "end": 25.552
+  },
+  {
+   "word": "tal",
+   "start": 25.552,
+   "end": 25.784
+  },
+  {
+   "word": "oy",
+   "start": 25.784,
+   "end": 26.016
+  },
+  {
+   "word": "Noyabr",
+   "start": 26.486,
+   "end": 27.035
+  },
+  {
+   "word": "kkum",
+   "start": 27.395,
+   "end": 27.727
+  },
+  {
+   "word": "orzu",
+   "start": 28.057,
+   "end": 28.303
+  },
+  {
+   "word": "Dekabr",
+   "start": 28.777,
+   "end": 29.304
+  },
+  {
+   "word": "sarang",
+   "start": 29.663,
+   "end": 30.05
+  },
+  {
+   "word": "sevgi",
+   "start": 30.326,
+   "end": 30.797
+  },
+  {
+   "word": "Sizniki",
+   "start": 31.204,
+   "end": 32.494
+  },
+  {
+   "word": "qaysi",
+   "start": 32.494,
+   "end": 33.323
+  },
+  {
+   "word": "Izohda",
+   "start": 33.824,
+   "end": 34.638
+  },
+  {
+   "word": "koreyscha",
+   "start": 34.638,
+   "end": 35.756
+  },
+  {
+   "word": "yozing",
+   "start": 35.756,
+   "end": 36.299
+  },
+  {
+   "word": "Ko'proq",
+   "start": 36.715,
+   "end": 37.152
+  },
+  {
+   "word": "so'zlar",
+   "start": 37.152,
+   "end": 37.59
+  },
+  {
+   "word": "Go",
+   "start": 37.611,
+   "end": 37.83
+  },
+  {
+   "word": "Topic'da",
+   "start": 37.83,
+   "end": 38.486
+  }
+ ]
+}
