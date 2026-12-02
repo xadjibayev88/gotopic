@@ -3572,3 +3572,5 @@ html.lite .vivi-cue-motion * { animation: none !important; transition: none !imp
 .sc-bank { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 18px 0; }
 .sc-chip { padding: 12px 18px; border-radius: 14px; border: 1px solid var(--glass-edge); background: var(--surface); color: var(--text); font: 700 19px 'Noto Sans KR', sans-serif; box-shadow: 0 3px 0 color-mix(in srgb, var(--text) 14%, transparent); }
 .sc-chip.right { border-color: #1FBF8F; background: color-mix(in srgb, #1FBF8F 20%, var(--surface)); } .sc-chip.wrong { border-color: #FF5A7A; } .sc-chip.dim { opacity: .45; }
+/* Karaoke: hozir o'qilayotgan so'z */
+.gl-now { color: #0b0d24 !important; background: linear-gradient(135deg, #7FE3FF, #B49CFF) !important; border-radius: 8px; box-shadow: 0 0 0 3px color-mix(in srgb, #7FE3FF 35%, transparent); transition: background .12s; }

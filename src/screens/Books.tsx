@@ -2,7 +2,7 @@
 // Kontent public/content/stories.json dan faqat shu ekran ochilganda yuklanadi — asosiy ilova tezligiga ta'sir qilmaydi.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Glossed } from '../components/Glossed';
-import { speak, speakQueue, stopSpeaking, ttsSupported } from '../engine/audio';
+import { onSpeechProgress, speak, speakQueue, stopSpeaking, ttsSupported } from '../engine/audio';
 import { grantXp } from '../engine/game';
 import { useStore } from '../state/store';
 
@@ -116,7 +116,10 @@ function Reader({ story, onClose }: { story: Story; onClose: () => void }) {
   const { state, update } = useStore();
   const [at, setAt] = useState(() => readProg()[story.id]?.at ?? 0);
   const [shown, setShown] = useState<Record<number, boolean>>({});
-  const [playing, setPlaying] = useState<number | null>(null);
+  const [playing, setPlaying] = useState<number | null>(null); // -1 — hammasi, i — bitta gap
+  const [now, setNow] = useState<{ s: number; w: number } | null>(null); // karaoke: o'qilayotgan gap va so'z
+  const playingRef = useRef<number | null>(null);
+  playingRef.current = playing;
   const [big, setBig] = useState(false);
   const refs = useRef<(HTMLDivElement | null)[]>([]);
   const n = story.sentences.length;
@@ -142,13 +145,29 @@ function Reader({ story, onClose }: { story: Story; onClose: () => void }) {
   }, [story.id]);
   useEffect(() => () => stopSpeaking(), []);
 
+  // Karaoke: ovoz qancha o'qilganidan (frac) gapdagi so'z topiladi — so'zlar uzunligiga mutanosib.
+  useEffect(() => onSpeechProgress((p) => {
+    if (!p) { setNow(null); setPlaying(null); return; }
+    const si = playingRef.current === -1 ? p.part : playingRef.current;
+    if (si === null || si < 0 || !story.sentences[si]) return;
+    const ws = story.sentences[si].ko.split(/\s+/).filter(Boolean);
+    const total = ws.reduce((a, x) => a + x.length, 0) || 1;
+    let acc = 0, w = ws.length - 1;
+    for (let k = 0; k < ws.length; k++) { acc += ws[k].length; if (acc / total >= p.frac) { w = k; break; } }
+    setNow((cur) => (cur && cur.s === si && cur.w === w ? cur : { s: si, w }));
+  }), [story.sentences]);
+  useEffect(() => {
+    if (now && playingRef.current === -1) refs.current[now.s]?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }, [now?.s]); // eslint-disable-line react-hooks/exhaustive-deps
+
   const playOne = (i: number) => {
+    stopSpeaking();
     setPlaying(i);
     speak(story.sentences[i].ko, rate);
-    window.setTimeout(() => setPlaying((p) => (p === i ? null : p)), 600 + story.sentences[i].ko.length * 140);
   };
   const playAll = () => {
     if (playing !== null) return stopSpeaking(), setPlaying(null);
+    stopSpeaking();
     setPlaying(-1);
     speakQueue(story.sentences.map((s) => s.ko), rate);
   };
@@ -167,7 +186,7 @@ function Reader({ story, onClose }: { story: Story; onClose: () => void }) {
       <h2 className="bk-title"><span lang="ko">{story.title}</span><small>{story.titleUz} · {story.level}</small></h2>
       <div className="bk-text">
         {story.sentences.map((s, i) => (
-          <div key={i} data-i={i} ref={(el) => { refs.current[i] = el; }} className={`bk-line ${playing === i ? 'on' : ''}`}>
+          <div key={i} data-i={i} ref={(el) => { refs.current[i] = el; }} className={`bk-line ${now?.s === i ? 'on' : ''}`}>
             {ttsSupported() && (
               <button type="button" className="bk-play" onClick={() => playOne(i)} aria-label="Tinglash">
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M7 5v14l12-7z" /></svg>
@@ -175,7 +194,7 @@ function Reader({ story, onClose }: { story: Story; onClose: () => void }) {
             )}
             <p lang="ko">
               {s.who && <b className="bk-who">{s.who}: </b>}
-              <Glossed text={s.ko} words={story.words} />
+              <Glossed text={s.ko} words={story.words} active={now?.s === i ? now.w : undefined} />
               {shown[i] && <span className="bk-uz">{s.uz}</span>}
             </p>
             <button type="button" className={`bk-tr ${shown[i] ? 'on' : ''}`} onClick={() => setShown((m) => ({ ...m, [i]: !m[i] }))} aria-label="Tarjima">
