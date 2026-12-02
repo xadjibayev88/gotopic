@@ -14,6 +14,8 @@ export interface Story {
   shelf: string;
   cover: string;
   colors: [string, string];
+  /** Muqova rasmi (haqiqiy foto, Mixkit Free License) — bo'lmasa rangli emoji muqova. */
+  image?: string;
   sentences: { ko: string; uz: string; who?: string }[];
   words: Record<string, string>;
 }
@@ -46,8 +48,8 @@ export function loadStories(): Promise<Story[]> {
 
 function Cover({ s, size = 'lg', pct }: { s: Story; size?: 'lg' | 'sm'; pct?: number }) {
   return (
-    <span className={`bk-cover ${size}`} style={{ background: `linear-gradient(150deg, ${s.colors[0]}, ${s.colors[1]})` }}>
-      <span className="bk-cover-emoji" aria-hidden="true">{s.cover}</span>
+    <span className={`bk-cover ${size} ${s.image ? 'photo' : ''}`} style={{ background: `linear-gradient(150deg, ${s.colors[0]}, ${s.colors[1]})` }}>
+      {s.image ? <img src={s.image} alt="" loading="lazy" decoding="async" /> : <span className="bk-cover-emoji" aria-hidden="true">{s.cover}</span>}
       <span className="bk-cover-title" lang="ko">{s.title}</span>
       {pct !== undefined && pct > 0 && pct < 100 && (
         <svg className="bk-ring" viewBox="0 0 36 36" aria-label={`${pct}%`}>

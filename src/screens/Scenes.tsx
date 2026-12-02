@@ -65,7 +65,7 @@ export function Scenes() {
   useEffect(() => {
     void loadScenes().then((s) => {
       setAll(s);
-      setOrder(shuffle(s).slice(0, 8));
+      setOrder(shuffle(s).slice(0, 10));
     });
     return () => stopSpeaking();
   }, []);
@@ -88,7 +88,7 @@ export function Scenes() {
           <Mascot mood={right >= order.length * 0.7 ? 'cheer' : 'happy'} size={120} />
           <h2>{`${right} / ${order.length} to'g'ri`}</h2>
           <b className="tp-xp">{`+${right * XP} XP`}</b>
-          <button type="button" className="btn btn-primary btn-lg" onClick={() => (setOrder(shuffle(all).slice(0, 8)), setI(0), setRight(0))}>
+          <button type="button" className="btn btn-primary btn-lg" onClick={() => (setOrder(shuffle(all).slice(0, 10)), setI(0), setRight(0))}>
             Yana lavhalar
           </button>
         </div>
@@ -142,6 +142,11 @@ export function Scenes() {
           </button>
         ))}
       </div>
+      {!picked && (
+        <button type="button" className="sc-skip" onClick={() => (stopSpeaking(), setI((x) => x + 1))}>
+          Keyingisi <span aria-hidden="true">→</span>
+        </button>
+      )}
       {picked && (
         <div className={`tp-feedback ${ok ? 'ok' : 'bad'}`}>
           <b>{ok ? `To'g'ri! +${XP} XP` : `To'g'ri javob: ${sc.blank}`}</b>

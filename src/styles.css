@@ -3580,3 +3580,13 @@ html.lite .vivi-cue-motion * { animation: none !important; transition: none !imp
 .sc-place, .sc-bubble, .sc-ctrl, .sc-credit { z-index: 2; }
 .sc-credit { position: absolute; right: 10px; bottom: 6px; color: rgba(255,255,255,.6); font-size: 9px; }
 .sc-tok.say, .sc-slot.say { background: linear-gradient(135deg, #7FE3FF, #B49CFF); color: #0b0d24; box-shadow: 0 0 0 3px color-mix(in srgb, #7FE3FF 35%, transparent); }
+/* Lavhalar: keyingisi tugmasi */
+.sc-skip { display: block; margin: 4px auto 16px; padding: 12px 22px; border-radius: 999px; border: 1px solid var(--glass-edge); background: var(--surface); color: var(--text); font: 800 16px 'Onest', sans-serif; }
+.sc-skip:active { transform: scale(.96); }
+/* Kitoblar: foto muqova (EWA uslubi — kitob qalinligi, pastda sarlavha) */
+.bk-cover.photo { background: #12153A !important; }
+.bk-cover.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.bk-cover.photo::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, transparent 45%, rgba(8,8,24,.85)); }
+.bk-cover.photo::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 10px; z-index: 2; background: repeating-linear-gradient(180deg, #e9e6f8 0 2px, #c9c4e6 2px 3px); border-radius: 0 0 6px 6px; }
+.bk-cover.photo .bk-cover-title, .bk-cover.photo .bk-ring, .bk-cover.photo .bk-done { z-index: 3; }
+.bk-cover.photo .bk-cover-title { bottom: 16px; font-size: 16px; }
