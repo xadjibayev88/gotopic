@@ -3502,3 +3502,12 @@ html.lite .vivi-cue-motion * { animation: none !important; transition: none !imp
 .back-pill-ic { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; color: var(--on-primary, #0b0d24);
   background: linear-gradient(135deg, var(--primary), var(--accent)); }
 .tp-back { width: auto; }
+/* TOPIK: bosiladigan koreyscha so'zlar va tarjima pufakchasi */
+.gl-word { position: relative; cursor: pointer; border-bottom: 2px dotted color-mix(in srgb, var(--primary) 60%, transparent); border-radius: 4px; transition: background .15s; }
+.gl-word.on, .gl-word:active { background: color-mix(in srgb, var(--primary) 22%, transparent); }
+.gl-tip { position: absolute; left: 50%; bottom: calc(100% + 10px); transform: translateX(-50%); z-index: 20; min-width: 90px; max-width: 240px; width: max-content;
+  padding: 8px 12px; border-radius: 12px; background: linear-gradient(135deg, #7B5CF0, #E0479E); color: #fff; font: 700 15px/1.3 'Onest', sans-serif;
+  text-align: center; white-space: normal; box-shadow: 0 10px 26px rgba(0,0,0,.35); animation: gl-in .18s cubic-bezier(.22,1,.36,1); pointer-events: none; }
+.gl-tip::after { content: ''; position: absolute; left: 50%; top: 100%; transform: translateX(-50%); border: 7px solid transparent; border-top-color: #B04FC4; }
+@keyframes gl-in { from { opacity: 0; transform: translate(-50%, 6px) scale(.9); } to { opacity: 1; transform: translateX(-50%); } }
+.tp-hint { display: block; margin-top: 8px; color: var(--muted); font-size: 13px; }

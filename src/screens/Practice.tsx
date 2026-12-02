@@ -120,7 +120,7 @@ export function Practice({ onStart }: { onStart: (c: SessionConfig) => void }) {
         <a href="#/topik?tab=gram" className="pr-tp" style={{ ['--c' as string]: '#9B5CFF', ['--c2' as string]: '#FF8FD0' }}>
           <span className="pr-tp-ico"><Ic name="letters" size={24} /></span>
           <b>Grammatika</b>
-          <small>96 ta savol</small>
+          <small>186 ta savol</small>
         </a>
         <a href="#/topik?tab=read" className="pr-tp" style={{ ['--c' as string]: '#7FE3FF', ['--c2' as string]: '#9B5CFF' }}>
           <span className="pr-tp-ico"><Ic name="book" size={24} /></span>

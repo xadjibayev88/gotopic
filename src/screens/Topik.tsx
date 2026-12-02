@@ -1,7 +1,8 @@
-// TOPIK mashqlari: grammatika (96 ta, kategoriyalar bo'yicha), o'qish va tinglash (matn + savollar).
+// TOPIK mashqlari: grammatika (186 ta, kategoriyalar bo'yicha), o'qish va tinglash (matn + savollar).
 // To'g'ri javob — +2 XP (turnir, seriya va kunlik maqsadga qo'shiladi). Rasmiy TOPIK savollari emas.
 import { useEffect, useMemo, useState } from 'react';
-import { GRAM_CATS, GRAMMAR, LISTENING, READING, type GramItem, type TopikText } from '../data/topik';
+import { GRAM_CATS, GRAMMAR, LISTENING, READING, type GramItemX as GramItem, type TopikTextX as TopikText } from '../data/topikAll';
+import { Glossed } from '../components/Glossed';
 import { useStore } from '../state/store';
 import { grantXp } from '../engine/game';
 import { playSfx, speakQueue, stopSpeaking, ttsSupported } from '../engine/audio';
@@ -162,15 +163,18 @@ function Grammar() {
       index={i}
       total={set.length}
       prompt={
-        <p className="tp-sentence" lang="ko">
-          {before}
-          <span className="tp-blank">{'＿＿'}</span>
-          {after}
-        </p>
+        <>
+          <p className="tp-sentence" lang="ko">
+            <Glossed text={before} words={g.words} />
+            <span className="tp-blank">{'＿＿'}</span>
+            <Glossed text={after ?? ''} words={g.words} />
+          </p>
+          {g.words && <small className="tp-hint">👆 So'zni bosing — tarjimasi chiqadi</small>}
+        </>
       }
       options={g.options}
       answer={g.a}
-      why={g.why}
+      why={g.uz ? `${g.why} Tarjima: «${g.uz}»` : g.why}
       onDone={(ok) => {
         if (ok) {
           setRight((r) => r + 1);
@@ -247,7 +251,7 @@ function Texts({ items, listen }: { items: TopikText[]; listen: boolean }) {
             {t.lines.map((l, k) => (
               <p key={k} className={t.lines.length > 1 ? `who-${l.who}` : ''}>
                 {t.lines.length > 1 && <span className="tp-who">{l.who ? 'B' : 'A'}</span>}
-                {l.ko}
+                <Glossed text={l.ko} words={t.words} />
               </p>
             ))}
           </div>
