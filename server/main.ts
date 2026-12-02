@@ -397,6 +397,16 @@ const routeHandlers: RouteTable = Object.freeze(registerClientLogRoute({
     json(res, 200, { ok: recordVisit(String(b.d ?? ''), currentUserId(req), src) });
   },
 
+  // Mijozdagi xato sababi (masalan, Android Google kirish) — faqat logga, shaxsiy ma'lumotsiz.
+  'POST /api/client-error': async (req, res) => {
+    if (!originOk(req)) return json(res, 403, { ok: false });
+    if (take('visit', clientIp(req))) return json(res, 429, { ok: false });
+    const b = (await readBody(req, 2048).catch(() => ({}))) as { where?: unknown; message?: unknown };
+    const clean = (v: unknown, n: number) => String(v ?? '').replace(/[^\w\s.,:;()\[\]'"\/-]/g, '').slice(0, n);
+    console.warn('client-error', JSON.stringify({ where: clean(b.where, 40), message: clean(b.message, 300) }));
+    json(res, 200, { ok: true });
+  },
+
   // Ikkinchi ilovaning boti shu raqamlarni oladi (umumiy STATS_TOKEN bilan).
   'GET /api/stats/peer': (req, res) => {
     if (!statsTokenOk(req.headers.authorization) && !dashSigOk(req.headers['x-apex-dash'], '/api/stats/peer')) return json(res, 403, { message: "Ruxsat yo'q" });

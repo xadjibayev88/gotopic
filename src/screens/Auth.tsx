@@ -159,7 +159,12 @@ export function AuthScreen({ initial = 'register', onDone, onSkip, title }: { in
       if (err) setError(err);
       else finish();
     } catch (e) {
-      if (!/cancel/i.test(String((e as Error).message))) setError('Google bilan kirib bo\'lmadi — email orqali urinib ko\'ring');
+      const why = String((e as Error).message || '');
+      if (!/cancel/i.test(why)) {
+        setError('Google bilan kirib bo\'lmadi — email orqali urinib ko\'ring');
+        // Sababi (masalan, «[10] Developer console is not set up correctly») — tuzatish uchun serverga yoziladi.
+        void fetch('./api/client-error', { method: 'POST', credentials: 'include', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ where: 'android-google', message: why.slice(0, 300) }) }).catch(() => undefined);
+      }
     } finally {
       setBusy(false);
     }
