@@ -524,5 +524,1158 @@
   "video": "./content/scenes/street-umbrella.mp4",
   "poster": "./content/scenes/street-umbrella.jpg",
   "credit": "Mixkit #35909 (Mixkit Free License)"
+ },
+ {
+  "id": "cafe-alone-coffee",
+  "title": "Kafedagi issiq qahva",
+  "place": "kafe",
+  "emoji": "👩☕🌧️",
+  "colors": [
+   "#C79081",
+   "#DFA579"
+  ],
+  "context": "Sora kafeda yolg'iz o'tirib, issiq qahvasidan zavqlanmoqda.",
+  "line": "커피가 정말 따뜻하고 맛있어.",
+  "speaker": "소라",
+  "uz": "Qahva rostdan iliq va mazali.",
+  "blank": "맛있어",
+  "options": [
+   "맛있어",
+   "맛없어",
+   "배고파",
+   "피곤해",
+   "재밌어",
+   "무서워"
+  ],
+  "words": {
+   "커피가": "qahva",
+   "정말": "rostdan",
+   "따뜻하고": "iliq va",
+   "맛있어": "mazali"
+  },
+  "clip": "223",
+  "video": "./content/scenes/cafe-alone-coffee.mp4",
+  "poster": "./content/scenes/cafe-alone-coffee.jpg",
+  "credit": "Mixkit #223 (Mixkit Free License)"
+ },
+ {
+  "id": "cafe-waiter-order",
+  "title": "Buyurtma tayyor",
+  "place": "kafe",
+  "emoji": "🧑‍🍳☕🙂",
+  "colors": [
+   "#A18CD1",
+   "#FBC2EB"
+  ],
+  "context": "Ofitsiant mijozning stoliga qahva olib kelmoqda.",
+  "line": "손님, 주문하신 아메리카노 나왔습니다.",
+  "speaker": "직원",
+  "uz": "Hurmatli mijoz, buyurtma qilgan amerikanoingiz tayyor.",
+  "blank": "아메리카노",
+  "options": [
+   "아메리카노",
+   "라떼",
+   "녹차",
+   "주스",
+   "케이크",
+   "우유"
+  ],
+  "words": {
+   "손님": "mijoz (hurmatli murojaat)",
+   "주문하신": "buyurtma qilgan(ingiz)",
+   "아메리카노": "amerikano (qahva)",
+   "나왔습니다": "tayyor bo'ldi, keldi"
+  },
+  "clip": "219",
+  "video": "./content/scenes/cafe-waiter-order.mp4",
+  "poster": "./content/scenes/cafe-waiter-order.jpg",
+  "credit": "Mixkit #219 (Mixkit Free License)"
+ },
+ {
+  "id": "cafe-girlfriends-jinjja",
+  "title": "Kafedagi sir",
+  "place": "kafe",
+  "emoji": "👭☕😲",
+  "colors": [
+   "#FF9A9E",
+   "#FAD0C4"
+  ],
+  "context": "Ikki dugona kafeda suhbatlashmoqda. Mina kutilmagan yangilikni eshitdi.",
+  "line": "진짜? 너 남자친구 생겼어?",
+  "speaker": "미나",
+  "uz": "Rostdanmi? Senda yigit paydo bo'ldimi?",
+  "blank": "진짜",
+  "options": [
+   "진짜",
+   "혹시",
+   "벌써",
+   "아직",
+   "그냥",
+   "언제"
+  ],
+  "words": {
+   "진짜": "rostdanmi",
+   "너": "sen",
+   "남자친구": "yigit (sevgili)",
+   "생겼어": "paydo bo'ldi"
+  },
+  "clip": "41813",
+  "video": "./content/scenes/cafe-girlfriends-jinjja.mp4",
+  "poster": "./content/scenes/cafe-girlfriends-jinjja.jpg",
+  "credit": "Mixkit #41813 (Mixkit Free License)"
+ },
+ {
+  "id": "cafe-friends-gachi",
+  "title": "Dam olish rejasi",
+  "place": "kafe",
+  "emoji": "🧑‍🤝‍🧑☕🎉",
+  "colors": [
+   "#43E97B",
+   "#38F9D7"
+  ],
+  "context": "Do'stlar kafeda yig'ilib, dam olish kunlarini rejalashtirmoqda.",
+  "line": "우리 주말에 같이 놀자!",
+  "speaker": "태민",
+  "uz": "Dam olish kuni birga o'ynaylik!",
+  "blank": "같이",
+  "options": [
+   "같이",
+   "혼자",
+   "빨리",
+   "많이",
+   "천천히",
+   "다시"
+  ],
+  "words": {
+   "우리": "biz",
+   "주말에": "dam olish kuni",
+   "같이": "birga",
+   "놀자": "o'ynaylik, vaqt o'tkazaylik"
+  },
+  "clip": "6621",
+  "video": "./content/scenes/cafe-friends-gachi.mp4",
+  "poster": "./content/scenes/cafe-friends-gachi.jpg",
+  "credit": "Mixkit #6621 (Mixkit Free License)"
+ },
+ {
+  "id": "phone-eotteokae",
+  "title": "Yo'qolgan hamyon",
+  "place": "uy",
+  "emoji": "👩📱😟",
+  "colors": [
+   "#8E9EAB",
+   "#EEF2F3"
+  ],
+  "context": "Qiz xavotir bilan onasiga qo'ng'iroq qilib, yomon xabarni aytmoqda.",
+  "line": "어떡해, 나 지갑을 잃어버렸어.",
+  "speaker": "서연",
+  "uz": "Nima qilaman, hamyonimni yo'qotib qo'ydim.",
+  "blank": "어떡해",
+  "options": [
+   "어떡해",
+   "축하해",
+   "잘했어",
+   "맛있어",
+   "재밌어",
+   "대박이야"
+  ],
+  "words": {
+   "어떡해": "nima qilaman? (xavotir)",
+   "나": "men",
+   "지갑을": "hamyonni",
+   "잃어버렸어": "yo'qotib qo'ydim"
+  },
+  "clip": "39790",
+  "video": "./content/scenes/phone-eotteokae.mp4",
+  "poster": "./content/scenes/phone-eotteokae.jpg",
+  "credit": "Mixkit #39790 (Mixkit Free License)"
+ },
+ {
+  "id": "street-late-call",
+  "title": "Kechikish",
+  "place": "ko'cha",
+  "emoji": "🧑‍💼⌚📞",
+  "colors": [
+   "#4B6CB7",
+   "#182848"
+  ],
+  "context": "Kostyumli yigit soatiga qarab, uchrashuvga kechikayotganini aytmoqda.",
+  "line": "미안해, 십 분 늦을 것 같아.",
+  "speaker": "도윤",
+  "uz": "Kechirasan, o'n daqiqa kechikadiganga o'xshayman.",
+  "blank": "늦을",
+  "options": [
+   "늦을",
+   "먹을",
+   "갈",
+   "올",
+   "잘",
+   "볼"
+  ],
+  "words": {
+   "미안해": "kechirasan",
+   "십": "o'n",
+   "분": "daqiqa",
+   "늦을": "kechikadigan",
+   "것": "narsa (grammatik)",
+   "같아": "o'xshaydi"
+  },
+  "clip": "16109",
+  "video": "./content/scenes/street-late-call.mp4",
+  "poster": "./content/scenes/street-late-call.jpg",
+  "credit": "Mixkit #16109 (Mixkit Free License)"
+ },
+ {
+  "id": "phone-call-later",
+  "title": "Keyinroq qo'ng'iroq",
+  "place": "uy",
+  "emoji": "👩📱👋",
+  "colors": [
+   "#F6D365",
+   "#FDA085"
+  ],
+  "context": "Qiz telefon suhbatini tugatib, do'stiga keyin qo'ng'iroq qilishini aytmoqda.",
+  "line": "응, 이따가 다시 전화할게.",
+  "speaker": "예린",
+  "uz": "Ha, keyinroq yana qo'ng'iroq qilaman.",
+  "blank": "전화할게",
+  "options": [
+   "전화할게",
+   "기다릴게",
+   "먹을게",
+   "잘게",
+   "갈게",
+   "말할게"
+  ],
+  "words": {
+   "응": "ha",
+   "이따가": "keyinroq",
+   "다시": "yana",
+   "전화할게": "qo'ng'iroq qilaman"
+  },
+  "clip": "39815",
+  "video": "./content/scenes/phone-call-later.mp4",
+  "poster": "./content/scenes/phone-call-later.jpg",
+  "credit": "Mixkit #39815 (Mixkit Free License)"
+ },
+ {
+  "id": "terrace-phone-come",
+  "title": "Terrasada kutish",
+  "place": "ko'cha",
+  "emoji": "👧📱🏙️",
+  "colors": [
+   "#89F7FE",
+   "#66A6FF"
+  ],
+  "context": "Qiz shahar terrasasida turib, do'stini tezroq kelishga chaqirmoqda.",
+  "line": "나 지금 테라스에 있어. 빨리 와!",
+  "speaker": "수아",
+  "uz": "Men hozir terrasadaman. Tez kel!",
+  "blank": "빨리",
+  "options": [
+   "빨리",
+   "천천히",
+   "같이",
+   "내일",
+   "다시",
+   "혼자"
+  ],
+  "words": {
+   "나": "men",
+   "지금": "hozir",
+   "테라스에": "terrasada",
+   "있어": "turibman, bor",
+   "빨리": "tez",
+   "와": "kel"
+  },
+  "clip": "39776",
+  "video": "./content/scenes/terrace-phone-come.mp4",
+  "poster": "./content/scenes/terrace-phone-come.jpg",
+  "credit": "Mixkit #39776 (Mixkit Free License)"
+ },
+ {
+  "id": "office-meeting-time",
+  "title": "Majlis vaqti",
+  "place": "ofis",
+  "emoji": "👨‍💻📞🗓️",
+  "colors": [
+   "#2C3E50",
+   "#4CA1AF"
+  ],
+  "context": "Ofisda yigit bir vaqtning o'zida kompyuterda ishlab, telefonda gaplashmoqda.",
+  "line": "네, 회의는 세 시에 시작해요.",
+  "speaker": "현우",
+  "uz": "Ha, majlis soat uchda boshlanadi.",
+  "blank": "회의는",
+  "options": [
+   "회의는",
+   "점심은",
+   "수업은",
+   "영화는",
+   "파티는",
+   "운동은"
+  ],
+  "words": {
+   "네": "ha",
+   "회의는": "majlis",
+   "세": "uch",
+   "시에": "soatda",
+   "시작해요": "boshlanadi"
+  },
+  "clip": "100314",
+  "video": "./content/scenes/office-meeting-time.mp4",
+  "poster": "./content/scenes/office-meeting-time.jpg",
+  "credit": "Mixkit #100314 (Mixkit Free License)"
+ },
+ {
+  "id": "office-good-news",
+  "title": "Yaxshi xabar",
+  "place": "ofis",
+  "emoji": "👩‍💼📱🎉",
+  "colors": [
+   "#11998E",
+   "#38EF7D"
+  ],
+  "context": "Yosh tadbirkorlar telefonda kutgan xabarini eshitib, quvonmoqda.",
+  "line": "정말요? 우리 계약 성공이에요!",
+  "speaker": "지민",
+  "uz": "Rostdanmi? Shartnomamiz muvaffaqiyatli!",
+  "blank": "성공이에요",
+  "options": [
+   "성공이에요",
+   "실패예요",
+   "취소예요",
+   "비밀이에요",
+   "처음이에요",
+   "내일이에요"
+  ],
+  "words": {
+   "정말요": "rostdanmi",
+   "우리": "bizning",
+   "계약": "shartnoma",
+   "성공이에요": "muvaffaqiyat"
+  },
+  "clip": "42637",
+  "video": "./content/scenes/office-good-news.mp4",
+  "poster": "./content/scenes/office-good-news.jpg",
+  "credit": "Mixkit #42637 (Mixkit Free License)"
+ },
+ {
+  "id": "bed-phone-goodnight",
+  "title": "Tungi suhbat",
+  "place": "uy",
+  "emoji": "👩🛏️🌙",
+  "colors": [
+   "#355C7D",
+   "#6C5B7B"
+  ],
+  "context": "Qiz yotog'ida telefonda gaplashib o'tirib, vaqt o'tganini sezdi.",
+  "line": "벌써 열두 시야. 잘 자!",
+  "speaker": "하린",
+  "uz": "Allaqachon soat o'n ikki. Yaxshi uxla!",
+  "blank": "벌써",
+  "options": [
+   "벌써",
+   "아직",
+   "이제",
+   "다시",
+   "가끔",
+   "항상"
+  ],
+  "words": {
+   "벌써": "allaqachon",
+   "열두": "o'n ikki",
+   "시야": "soat",
+   "잘": "yaxshi",
+   "자": "uxla"
+  },
+  "clip": "39785",
+  "video": "./content/scenes/bed-phone-goodnight.mp4",
+  "poster": "./content/scenes/bed-phone-goodnight.jpg",
+  "credit": "Mixkit #39785 (Mixkit Free License)"
+ },
+ {
+  "id": "bank-call-center",
+  "title": "Bank operatori",
+  "place": "bank",
+  "emoji": "👩‍💼🎧🏦",
+  "colors": [
+   "#1E3C72",
+   "#2A5298"
+  ],
+  "context": "Bank qo'ng'iroq markazida operator mijozning qo'ng'irog'iga javob bermoqda.",
+  "line": "안녕하세요, 고객님. 무엇을 도와드릴까요?",
+  "speaker": "상담원",
+  "uz": "Assalomu alaykum, hurmatli mijoz. Sizga qanday yordam bera olaman?",
+  "blank": "도와드릴까요",
+  "options": [
+   "도와드릴까요",
+   "드릴까요",
+   "보여드릴까요",
+   "기다릴까요",
+   "주문할까요",
+   "앉을까요"
+  ],
+  "words": {
+   "안녕하세요": "assalomu alaykum",
+   "고객님": "hurmatli mijoz",
+   "무엇을": "nimani",
+   "도와드릴까요": "yordam beraymi"
+  },
+  "clip": "24060",
+  "video": "./content/scenes/bank-call-center.mp4",
+  "poster": "./content/scenes/bank-call-center.jpg",
+  "credit": "Mixkit #24060 (Mixkit Free License)"
+ },
+ {
+  "id": "office-tired",
+  "title": "Charchagan kun",
+  "place": "ofis",
+  "emoji": "👩‍💻😩☕",
+  "colors": [
+   "#BDC3C7",
+   "#2C3E50"
+  ],
+  "context": "Ofisda qiz uzoq vaqt kompyuterga tikilib, juda charchadi.",
+  "line": "아, 피곤해. 커피 마시고 싶어.",
+  "speaker": "다은",
+  "uz": "Voy, charchadim. Qahva ichgim keldi.",
+  "blank": "피곤해",
+  "options": [
+   "피곤해",
+   "배고파",
+   "행복해",
+   "심심해",
+   "아파",
+   "추워"
+  ],
+  "words": {
+   "아": "voy",
+   "피곤해": "charchadim",
+   "커피": "qahva",
+   "마시고": "ichish(ni)",
+   "싶어": "xohlayman"
+  },
+  "clip": "48692",
+  "video": "./content/scenes/office-tired.mp4",
+  "poster": "./content/scenes/office-tired.jpg",
+  "credit": "Mixkit #48692 (Mixkit Free License)"
+ },
+ {
+  "id": "clinic-child",
+  "title": "Shifokor qabulida",
+  "place": "kasalxona",
+  "emoji": "👩‍⚕️👦🩺",
+  "colors": [
+   "#E0EAFC",
+   "#CFDEF3"
+  ],
+  "context": "Mehribon shifokor kichkina bolani ko'rikdan o'tkazmoqda.",
+  "line": "어디가 아파? 입 벌려 볼까?",
+  "speaker": "의사",
+  "uz": "Qayering og'riyapti? Og'zingni ochib ko'raylikmi?",
+  "blank": "아파",
+  "options": [
+   "아파",
+   "추워",
+   "배고파",
+   "졸려",
+   "무서워",
+   "더워"
+  ],
+  "words": {
+   "어디가": "qayer(ing)",
+   "아파": "og'riyapti",
+   "입": "og'iz",
+   "벌려": "och",
+   "볼까": "ko'raylikmi"
+  },
+  "clip": "6574",
+  "video": "./content/scenes/clinic-child.mp4",
+  "poster": "./content/scenes/clinic-child.jpg",
+  "credit": "Mixkit #6574 (Mixkit Free License)"
+ },
+ {
+  "id": "clinic-rest",
+  "title": "Isitma",
+  "place": "kasalxona",
+  "emoji": "👩‍⚕️👧🤒",
+  "colors": [
+   "#A1C4FD",
+   "#C2E9FB"
+  ],
+  "context": "Shifokor betob qizchani tekshirib, unga maslahat bermoqda.",
+  "line": "열이 조금 있네. 푹 쉬어.",
+  "speaker": "의사",
+  "uz": "Biroz isitmang bor ekan. Yaxshilab dam ol.",
+  "blank": "쉬어",
+  "options": [
+   "쉬어",
+   "뛰어",
+   "먹어",
+   "놀아",
+   "일해",
+   "가"
+  ],
+  "words": {
+   "열이": "isitma",
+   "조금": "biroz",
+   "있네": "bor ekan",
+   "푹": "to'yib, yaxshilab",
+   "쉬어": "dam ol"
+  },
+  "clip": "6581",
+  "video": "./content/scenes/clinic-rest.mp4",
+  "poster": "./content/scenes/clinic-rest.jpg",
+  "credit": "Mixkit #6581 (Mixkit Free License)"
+ },
+ {
+  "id": "restaurant-stew",
+  "title": "Issiq taom",
+  "place": "restoran",
+  "emoji": "🧑‍🍳🍲😋",
+  "colors": [
+   "#F12711",
+   "#F5AF19"
+  ],
+  "context": "Ofitsiant issiq go'shtli taomni olib keldi. Mijoz ovqatni boshlamoqchi.",
+  "line": "와, 냄새 진짜 좋다! 잘 먹겠습니다.",
+  "speaker": "준서",
+  "uz": "Voy, hidi juda yaxshi! Yoqimli ishtaha (rahmat, yeyman).",
+  "blank": "먹겠습니다",
+  "options": [
+   "먹겠습니다",
+   "먹었습니다",
+   "마시겠습니다",
+   "가겠습니다",
+   "하겠습니다",
+   "보겠습니다"
+  ],
+  "words": {
+   "와": "voy",
+   "냄새": "hid",
+   "진짜": "rostdan, juda",
+   "좋다": "yaxshi",
+   "잘": "yaxshi",
+   "먹겠습니다": "yeyman (ovqat oldidan aytiladi)"
+  },
+  "clip": "4672",
+  "video": "./content/scenes/restaurant-stew.mp4",
+  "poster": "./content/scenes/restaurant-stew.jpg",
+  "credit": "Mixkit #4672 (Mixkit Free License)"
+ },
+ {
+  "id": "restaurant-try-this",
+  "title": "Tatib ko'r",
+  "place": "restoran",
+  "emoji": "👫🍽️😄",
+  "colors": [
+   "#FFB75E",
+   "#ED8F03"
+  ],
+  "context": "Do'stlar restoranda ovqatlanib, suhbatlashmoqda. Biri taomni maqtamoqda.",
+  "line": "이거 한번 먹어 봐. 진짜 맛있어.",
+  "speaker": "나연",
+  "uz": "Buni bir yeb ko'r. Rostdan mazali.",
+  "blank": "먹어",
+  "options": [
+   "먹어",
+   "마셔",
+   "입어",
+   "읽어",
+   "들어",
+   "써"
+  ],
+  "words": {
+   "이거": "bu",
+   "한번": "bir marta",
+   "먹어": "ye(b)",
+   "봐": "ko'r",
+   "진짜": "rostdan",
+   "맛있어": "mazali"
+  },
+  "clip": "17113",
+  "video": "./content/scenes/restaurant-try-this.mp4",
+  "poster": "./content/scenes/restaurant-try-this.jpg",
+  "credit": "Mixkit #17113 (Mixkit Free License)"
+ },
+ {
+  "id": "ramen-one-more",
+  "title": "Yana bitta ramen",
+  "place": "restoran",
+  "emoji": "👩🍜💬",
+  "colors": [
+   "#FF512F",
+   "#F09819"
+  ],
+  "context": "Qiz restoranda ramen yeb, sherigi bilan gaplashmoqda. U juda och edi.",
+  "line": "배고팠어. 라면 하나 더 시킬까?",
+  "speaker": "지유",
+  "uz": "Och edim. Yana bitta ramen buyurtma qilaylikmi?",
+  "blank": "라면",
+  "options": [
+   "라면",
+   "김밥",
+   "커피",
+   "피자",
+   "냉면",
+   "우동"
+  ],
+  "words": {
+   "배고팠어": "och edim",
+   "라면": "ramen",
+   "하나": "bitta",
+   "더": "yana, ko'proq",
+   "시킬까": "buyurtma qilaylikmi"
+  },
+  "clip": "51257",
+  "video": "./content/scenes/ramen-one-more.mp4",
+  "poster": "./content/scenes/ramen-one-more.jpg",
+  "credit": "Mixkit #51257 (Mixkit Free License)"
+ },
+ {
+  "id": "ramen-my-treat",
+  "title": "Bugun men to'layman",
+  "place": "restoran",
+  "emoji": "👭🍜💳",
+  "colors": [
+   "#F857A6",
+   "#FF5858"
+  ],
+  "context": "Ikki dugona ramen yemoqda. Biri yordami uchun rahmat aytib, ovqatni o'zi to'lamoqchi.",
+  "line": "고마워, 오늘 밥은 내가 살게.",
+  "speaker": "채원",
+  "uz": "Rahmat, bugungi ovqatni men olib beraman.",
+  "blank": "살게",
+  "options": [
+   "살게",
+   "갈게",
+   "먹을게",
+   "할게",
+   "볼게",
+   "잘게"
+  ],
+  "words": {
+   "고마워": "rahmat",
+   "오늘": "bugun",
+   "밥은": "ovqat(ni)",
+   "내가": "men",
+   "살게": "olib beraman (to'layman)"
+  },
+  "clip": "51238",
+  "video": "./content/scenes/ramen-my-treat.mp4",
+  "poster": "./content/scenes/ramen-my-treat.jpg",
+  "credit": "Mixkit #51238 (Mixkit Free License)"
+ },
+ {
+  "id": "kitchen-new-order",
+  "title": "Oshxonada shoshilinch",
+  "place": "oshxona",
+  "emoji": "👨‍🍳🔥🍳",
+  "colors": [
+   "#CB2D3E",
+   "#EF473A"
+  ],
+  "context": "Restoran oshxonasida oshpazlar ishlamoqda. Yordamchi yangi buyurtmalarni aytmoqda.",
+  "line": "셰프님, 주문 두 개 들어왔어요!",
+  "speaker": "보조",
+  "uz": "Oshpaz, ikkita buyurtma keldi!",
+  "blank": "주문",
+  "options": [
+   "주문",
+   "손님",
+   "접시",
+   "메뉴",
+   "음식",
+   "계산"
+  ],
+  "words": {
+   "셰프님": "oshpaz (hurmat bilan)",
+   "주문": "buyurtma",
+   "두": "ikki",
+   "개": "dona",
+   "들어왔어요": "kirib keldi"
+  },
+  "clip": "15875",
+  "video": "./content/scenes/kitchen-new-order.mp4",
+  "poster": "./content/scenes/kitchen-new-order.jpg",
+  "credit": "Mixkit #15875 (Mixkit Free License)"
+ },
+ {
+  "id": "shop-cheap-apples",
+  "title": "Arzon olmalar",
+  "place": "do'kon",
+  "emoji": "🧑‍🌾🍎🛒",
+  "colors": [
+   "#56AB2F",
+   "#A8E063"
+  ],
+  "context": "Oziq-ovqat do'konida sotuvchi tabassum bilan xaridorlarni kutib olmoqda.",
+  "line": "어서 오세요! 오늘 사과가 싸요.",
+  "speaker": "점원",
+  "uz": "Xush kelibsiz! Bugun olma arzon.",
+  "blank": "싸요",
+  "options": [
+   "싸요",
+   "비싸요",
+   "커요",
+   "작아요",
+   "많아요",
+   "없어요"
+  ],
+  "words": {
+   "어서": "marhamat",
+   "오세요": "keling",
+   "오늘": "bugun",
+   "사과가": "olma",
+   "싸요": "arzon"
+  },
+  "clip": "5903",
+  "video": "./content/scenes/shop-cheap-apples.mp4",
+  "poster": "./content/scenes/shop-cheap-apples.jpg",
+  "credit": "Mixkit #5903 (Mixkit Free License)"
+ },
+ {
+  "id": "shop-card-pay",
+  "title": "Karta bilan to'lov",
+  "place": "do'kon",
+  "emoji": "👗💳🛍️",
+  "colors": [
+   "#DA22FF",
+   "#9733EE"
+  ],
+  "context": "Kiyim do'konida xaridor yoqqan ko'ylakni sotib olmoqda.",
+  "line": "이 원피스 카드로 계산할게요.",
+  "speaker": "유진",
+  "uz": "Bu ko'ylakni karta bilan to'layman.",
+  "blank": "카드로",
+  "options": [
+   "카드로",
+   "현금으로",
+   "버스로",
+   "전화로",
+   "한국어로",
+   "손으로"
+  ],
+  "words": {
+   "이": "bu",
+   "원피스": "ko'ylak (bir butun)",
+   "카드로": "karta bilan",
+   "계산할게요": "to'layman"
+  },
+  "clip": "24139",
+  "video": "./content/scenes/shop-card-pay.mp4",
+  "poster": "./content/scenes/shop-card-pay.jpg",
+  "credit": "Mixkit #24139 (Mixkit Free License)"
+ },
+ {
+  "id": "shop-which-prettier",
+  "title": "Qaysi biri chiroyli?",
+  "place": "do'kon",
+  "emoji": "👚🤔👕",
+  "colors": [
+   "#FC5C7D",
+   "#6A82FB"
+  ],
+  "context": "Qiz kiyim do'konida ikki kiyimni solishtirib, dugonasidan maslahat so'ramoqda.",
+  "line": "이거랑 저거 중에 뭐가 더 예뻐?",
+  "speaker": "소희",
+  "uz": "Bunisi bilan unisidan qaysi biri chiroyliroq?",
+  "blank": "예뻐",
+  "options": [
+   "예뻐",
+   "싸",
+   "커",
+   "좋아",
+   "길어",
+   "작아"
+  ],
+  "words": {
+   "이거랑": "bu bilan",
+   "저거": "anavi",
+   "중에": "orasida",
+   "뭐가": "qaysi(si)",
+   "더": "ko'proq, -roq",
+   "예뻐": "chiroyli"
+  },
+  "clip": "49384",
+  "video": "./content/scenes/shop-which-prettier.mp4",
+  "poster": "./content/scenes/shop-which-prettier.jpg",
+  "credit": "Mixkit #49384 (Mixkit Free License)"
+ },
+ {
+  "id": "shop-teddy-bear",
+  "title": "O'yinchoq ayiqcha",
+  "place": "do'kon",
+  "emoji": "🧸🛍️😍",
+  "colors": [
+   "#FFDEE9",
+   "#B5FFFC"
+  ],
+  "context": "Univermagda qiz yumshoq o'yinchoq tanlayapti va bittasini juda yoqtirib qoldi.",
+  "line": "이 곰 인형 너무 귀여워!",
+  "speaker": "아린",
+  "uz": "Bu ayiqcha juda yoqimtoy!",
+  "blank": "귀여워",
+  "options": [
+   "귀여워",
+   "무서워",
+   "비싸",
+   "커",
+   "작아",
+   "멋있어"
+  ],
+  "words": {
+   "이": "bu",
+   "곰": "ayiq",
+   "인형": "qo'g'irchoq, o'yinchoq",
+   "너무": "juda",
+   "귀여워": "yoqimtoy"
+  },
+  "clip": "45054",
+  "video": "./content/scenes/shop-teddy-bear.mp4",
+  "poster": "./content/scenes/shop-teddy-bear.jpg",
+  "credit": "Mixkit #45054 (Mixkit Free License)"
+ },
+ {
+  "id": "park-old-couple",
+  "title": "Keksa juftlik",
+  "place": "park",
+  "emoji": "👴❤️👵",
+  "colors": [
+   "#F7971E",
+   "#FFD200"
+  ],
+  "context": "Parkda keksa er-xotin birga o'tiribdi. Bobo xavotirlangan rafiqasini tinchlantirmoqda.",
+  "line": "여보, 걱정하지 마. 내가 있잖아.",
+  "speaker": "할아버지",
+  "uz": "Azizam, xavotir olma. Men bor-ku.",
+  "blank": "걱정하지",
+  "options": [
+   "걱정하지",
+   "울지",
+   "가지",
+   "먹지",
+   "웃지",
+   "자지"
+  ],
+  "words": {
+   "여보": "azizim (er-xotin orasida)",
+   "걱정하지": "xavotir olishni",
+   "마": "qilma",
+   "내가": "men",
+   "있잖아": "bor-ku"
+  },
+  "clip": "4764",
+  "video": "./content/scenes/park-old-couple.mp4",
+  "poster": "./content/scenes/park-old-couple.jpg",
+  "credit": "Mixkit #4764 (Mixkit Free License)"
+ },
+ {
+  "id": "park-bike-couple",
+  "title": "Velosipedda sayr",
+  "place": "park",
+  "emoji": "🚴‍♀️🚴❤️",
+  "colors": [
+   "#00B09B",
+   "#96C93D"
+  ],
+  "context": "Juftlik shahar parkida velosiped haydamoqda. Qiz oldinda ketayotgan yigitni chaqirmoqda.",
+  "line": "천천히 가! 같이 가자!",
+  "speaker": "보라",
+  "uz": "Sekinroq yur! Birga boraylik!",
+  "blank": "가자",
+  "options": [
+   "가자",
+   "먹자",
+   "놀자",
+   "자자",
+   "보자",
+   "하자"
+  ],
+  "words": {
+   "천천히": "sekin",
+   "가": "bor, yur",
+   "같이": "birga",
+   "가자": "boraylik"
+  },
+  "clip": "41875",
+  "video": "./content/scenes/park-bike-couple.mp4",
+  "poster": "./content/scenes/park-bike-couple.jpg",
+  "credit": "Mixkit #41875 (Mixkit Free License)"
+ },
+ {
+  "id": "travel-hiking-selfie",
+  "title": "Tog'dagi selfi",
+  "place": "sayohat",
+  "emoji": "🧗📸🏞️",
+  "colors": [
+   "#134E5E",
+   "#71B280"
+  ],
+  "context": "Juftlik tog' sayohatida chiroyli manzara oldida selfi tushmoqda.",
+  "line": "여기 경치 정말 최고야! 하나, 둘, 셋!",
+  "speaker": "민호",
+  "uz": "Bu yerning manzarasi zo'r! Bir, ikki, uch!",
+  "blank": "경치",
+  "options": [
+   "경치",
+   "날씨",
+   "음식",
+   "사람",
+   "노래",
+   "사진"
+  ],
+  "words": {
+   "여기": "bu yer",
+   "경치": "manzara",
+   "정말": "rostdan",
+   "최고야": "eng zo'r",
+   "하나": "bir",
+   "둘": "ikki",
+   "셋": "uch"
+  },
+  "clip": "43150",
+  "video": "./content/scenes/travel-hiking-selfie.mp4",
+  "poster": "./content/scenes/travel-hiking-selfie.jpg",
+  "credit": "Mixkit #43150 (Mixkit Free License)"
+ },
+ {
+  "id": "home-family-drama",
+  "title": "Oilaviy serial",
+  "place": "uy",
+  "emoji": "👨‍👩‍👧📺🍿",
+  "colors": [
+   "#614385",
+   "#516395"
+  ],
+  "context": "Oila kechqurun birga televizorda serial ko'rmoqda.",
+  "line": "이 드라마 진짜 재밌다! 다음 편 보자.",
+  "speaker": "엄마",
+  "uz": "Bu serial rostdan qiziq! Keyingi qismini ko'raylik.",
+  "blank": "재밌다",
+  "options": [
+   "재밌다",
+   "슬프다",
+   "무섭다",
+   "맛있다",
+   "비싸다",
+   "귀엽다"
+  ],
+  "words": {
+   "이": "bu",
+   "드라마": "serial (drama)",
+   "진짜": "rostdan",
+   "재밌다": "qiziq",
+   "다음": "keyingi",
+   "편": "qism",
+   "보자": "ko'raylik"
+  },
+  "clip": "6077",
+  "video": "./content/scenes/home-family-drama.mp4",
+  "poster": "./content/scenes/home-family-drama.jpg",
+  "credit": "Mixkit #6077 (Mixkit Free License)"
+ },
+ {
+  "id": "home-homework-praise",
+  "title": "Uy vazifasi",
+  "place": "uy",
+  "emoji": "👩‍👧💻📚",
+  "colors": [
+   "#FDC830",
+   "#F37335"
+  ],
+  "context": "Ona qiziga onlayn uy vazifasida yordam berdi. Qizi topshiriqni to'g'ri bajardi.",
+  "line": "잘했어! 우리 딸 최고야.",
+  "speaker": "엄마",
+  "uz": "Barakalla! Qizim eng zo'ri.",
+  "blank": "잘했어",
+  "options": [
+   "잘했어",
+   "미안해",
+   "배고파",
+   "어떡해",
+   "잠깐만",
+   "괜찮아"
+  ],
+  "words": {
+   "잘했어": "barakalla, yaxshi qilding",
+   "우리": "bizning",
+   "딸": "qiz (farzand)",
+   "최고야": "eng zo'r"
+  },
+  "clip": "48690",
+  "video": "./content/scenes/home-homework-praise.mp4",
+  "poster": "./content/scenes/home-homework-praise.jpg",
+  "credit": "Mixkit #48690 (Mixkit Free License)"
+ },
+ {
+  "id": "gym-coach",
+  "title": "Murabbiy maslahati",
+  "place": "sport zali",
+  "emoji": "🏋️‍♀️💪🧑‍🏫",
+  "colors": [
+   "#F00000",
+   "#DC281E"
+  ],
+  "context": "Sport zalida murabbiy qizga mashq qilishda dalda bermoqda.",
+  "line": "조금만 더! 할 수 있어요.",
+  "speaker": "코치",
+  "uz": "Yana ozgina! Qila olasiz.",
+  "blank": "있어요",
+  "options": [
+   "있어요",
+   "없어요",
+   "좋아요",
+   "싫어요",
+   "몰라요",
+   "알아요"
+  ],
+  "words": {
+   "조금만": "ozgina",
+   "더": "yana",
+   "할": "qilish",
+   "수": "imkon",
+   "있어요": "bor (qila olasiz)"
+  },
+  "clip": "48564",
+  "video": "./content/scenes/gym-coach.mp4",
+  "poster": "./content/scenes/gym-coach.jpg",
+  "credit": "Mixkit #48564 (Mixkit Free License)"
+ },
+ {
+  "id": "stadium-soccer",
+  "title": "Futbolga!",
+  "place": "stadion",
+  "emoji": "⚽🏃‍♂️🏃",
+  "colors": [
+   "#1D976C",
+   "#93F9B9"
+  ],
+  "context": "Yigitlar futbol o'ynash uchun maydonga kelishmoqda.",
+  "line": "얘들아, 축구 하자! 빨리 와!",
+  "speaker": "준기",
+  "uz": "Bolalar, futbol o'ynaylik! Tez kelinglar!",
+  "blank": "축구",
+  "options": [
+   "축구",
+   "농구",
+   "야구",
+   "수영",
+   "테니스",
+   "배구"
+  ],
+  "words": {
+   "얘들아": "bolalar! (chaqiruv)",
+   "축구": "futbol",
+   "하자": "o'ynaylik, qilaylik",
+   "빨리": "tez",
+   "와": "kel"
+  },
+  "clip": "4567",
+  "video": "./content/scenes/stadium-soccer.mp4",
+  "poster": "./content/scenes/stadium-soccer.jpg",
+  "credit": "Mixkit #4567 (Mixkit Free License)"
+ },
+ {
+  "id": "beach-see-again",
+  "title": "Dengiz bo'yida xayrlashuv",
+  "place": "sayohat",
+  "emoji": "🌅👫🌊",
+  "colors": [
+   "#FF7E5F",
+   "#FEB47B"
+  ],
+  "context": "Do'stlar dengiz bo'yida quyosh botishini tomosha qilmoqda. Sayohat oxirlab qoldi.",
+  "line": "오늘 고마웠어. 우리 꼭 다시 만나자.",
+  "speaker": "하늘",
+  "uz": "Bugun uchun rahmat. Albatta yana ko'rishaylik.",
+  "blank": "만나자",
+  "options": [
+   "만나자",
+   "헤어지자",
+   "싸우자",
+   "기다리자",
+   "일어나자",
+   "시작하자"
+  ],
+  "words": {
+   "오늘": "bugun",
+   "고마웠어": "rahmat (minnatdor edim)",
+   "우리": "biz",
+   "꼭": "albatta",
+   "다시": "yana",
+   "만나자": "ko'rishaylik"
+  },
+  "clip": "37008",
+  "video": "./content/scenes/beach-see-again.mp4",
+  "poster": "./content/scenes/beach-see-again.jpg",
+  "credit": "Mixkit #37008 (Mixkit Free License)"
+ },
+ {
+  "id": "party-chukahae",
+  "title": "Tug'ilgan kun",
+  "place": "ziyofat",
+  "emoji": "🎂🥳👯",
+  "colors": [
+   "#F953C6",
+   "#B91D73"
+  ],
+  "context": "Do'stlar tug'ilgan kun ziyofatida kameraga qarab tabassum qilmoqda.",
+  "line": "민지야, 생일 축하해! 사랑해!",
+  "speaker": "친구들",
+  "uz": "Minji, tug'ilgan kuning bilan! Seni yaxshi ko'ramiz!",
+  "blank": "축하해",
+  "options": [
+   "축하해",
+   "미안해",
+   "고마워",
+   "조심해",
+   "걱정해",
+   "배고파"
+  ],
+  "words": {
+   "민지야": "Minji! (chaqiruv)",
+   "생일": "tug'ilgan kun",
+   "축하해": "tabriklayman",
+   "사랑해": "yaxshi ko'raman"
+  },
+  "clip": "5891",
+  "video": "./content/scenes/party-chukahae.mp4",
+  "poster": "./content/scenes/party-chukahae.jpg",
+  "credit": "Mixkit #5891 (Mixkit Free License)"
+ },
+ {
+  "id": "cafe-thank-you",
+  "title": "Rahmat, ofitsiant",
+  "place": "kafe",
+  "emoji": "🙇☕😊",
+  "colors": [
+   "#E6DADA",
+   "#274046"
+  ],
+  "context": "Ofitsiant mijozga qahva olib keldi. Mijoz xushmuomalalik bilan rahmat aytmoqda.",
+  "line": "감사합니다. 커피 잘 마실게요.",
+  "speaker": "민수",
+  "uz": "Rahmat. Qahvani maza qilib ichaman.",
+  "blank": "감사합니다",
+  "options": [
+   "감사합니다",
+   "미안합니다",
+   "안녕하세요",
+   "괜찮습니다",
+   "축하합니다",
+   "실례합니다"
+  ],
+  "words": {
+   "감사합니다": "rahmat",
+   "커피": "qahva",
+   "잘": "yaxshi, maza qilib",
+   "마실게요": "ichaman"
+  },
+  "clip": "205",
+  "video": "./content/scenes/cafe-thank-you.mp4",
+  "poster": "./content/scenes/cafe-thank-you.jpg",
+  "credit": "Mixkit #205 (Mixkit Free License)"
  }
 ]
