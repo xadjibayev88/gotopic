@@ -1,5 +1,6 @@
 // Statistika uchun anonim «kirish» belgisi: tasodifiy qurilma ID (shaxsiy ma'lumot emas).
-// Ilova ochilganda va ko'rinib turgan paytda har 5 daqiqada yuboriladi — admin «hozir ilovada» sonini ko'radi.
+// Ilova ochilganda, ko'rinib turgan paytda har 2 daqiqada va yopilayotganda yuboriladi — admin «hozir ilovada» sonini
+// va ilovada o'tkazilgan vaqtni ko'radi.
 
 function deviceId(): string {
   try {
@@ -25,8 +26,8 @@ function source(): 'web' | 'app' | 'tg' {
 
 export function installVisitPing(): void {
   if (typeof window === 'undefined' || navigator.webdriver) return;
-  const ping = () => {
-    if (document.hidden) return;
+  const ping = (closing = false) => {
+    if (document.hidden && !closing) return;
     const d = deviceId();
     if (!d) return;
     void fetch('./api/visit', {
@@ -38,9 +39,8 @@ export function installVisitPing(): void {
     }).catch(() => undefined);
   };
   // Telegram WebApp skripti yuklanishi uchun biroz kutamiz.
-  window.setTimeout(ping, 1500);
-  window.setInterval(ping, 5 * 60_000);
-  document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) ping();
-  });
+  window.setTimeout(() => ping(), 1500);
+  window.setInterval(() => ping(), 2 * 60_000);
+  // Ilova yopilayotganda (fon yoki boshqa ilovaga o'tilganda) oxirgi daqiqalar ham hisobga tushsin.
+  document.addEventListener('visibilitychange', () => ping(document.hidden));
 }

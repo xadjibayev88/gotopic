@@ -19,6 +19,7 @@ function ensure() {
       src TEXT NOT NULL DEFAULT 'web',
       first_at INTEGER NOT NULL,
       last_at INTEGER NOT NULL,
+      secs INTEGER NOT NULL DEFAULT 0,
       PRIMARY KEY (day, device)
     );
     CREATE INDEX IF NOT EXISTS visits_last ON visits(last_at);
@@ -29,23 +30,33 @@ function ensure() {
       report_day TEXT
     );
   `);
+  // Eski bazalarda «secs» ustuni yo'q — qo'shib qo'yamiz (ilovada o'tkazilgan vaqt, soniya).
+  const cols = db().prepare('PRAGMA table_info(visits)').all() as { name: string }[];
+  if (!cols.some((c) => c.name === 'secs')) db().exec('ALTER TABLE visits ADD COLUMN secs INTEGER NOT NULL DEFAULT 0');
   readyFor = db();
 }
+
+/** Ikki signal orasidagi tanaffus shundan oshsa, ilova yopilgan deb hisoblanadi va vaqt qo'shilmaydi. */
+export const VISIT_GAP_MS = 5 * 60_000;
 
 /** Toshkent bo'yicha kun (YYYY-MM-DD). */
 export const dayOf = (t: number) => new Date(t + TZ_MS).toISOString().slice(0, 10);
 const dayStart = (t: number) => Date.parse(`${dayOf(t)}T00:00:00Z`) - TZ_MS;
 
-/** Ilova ochilganda va har 5 daqiqada (ko'rinib turganda) chaqiriladi. Qurilma ID — tasodifiy, shaxsiy ma'lumot emas. */
+/** Ilova ochilganda, ko'rinib turganda har 2 daqiqada va yopilayotganda chaqiriladi. Qurilma ID — tasodifiy, shaxsiy ma'lumot emas.
+ *  Ketma-ket signallar orasidagi vaqt (VISIT_GAP_MS dan oshmasa) «ilovada o'tkazilgan vaqt»ga qo'shiladi. */
 export function recordVisit(device: string, userId: string | null, src: VisitSource, now = Date.now()): boolean {
   if (!/^[A-Za-z0-9_-]{12,64}$/.test(device)) return false;
   ensure();
   db()
     .prepare(
       `INSERT INTO visits (day, device, user_id, src, first_at, last_at) VALUES (?, ?, ?, ?, ?, ?)
-       ON CONFLICT(day, device) DO UPDATE SET last_at = excluded.last_at, user_id = COALESCE(excluded.user_id, visits.user_id), src = excluded.src`,
+       ON CONFLICT(day, device) DO UPDATE SET
+         secs = visits.secs + CASE WHEN excluded.last_at > visits.last_at AND excluded.last_at - visits.last_at <= ?
+                                   THEN (excluded.last_at - visits.last_at) / 1000 ELSE 0 END,
+         last_at = MAX(visits.last_at, excluded.last_at), user_id = COALESCE(excluded.user_id, visits.user_id), src = excluded.src`,
     )
-    .run(dayOf(now), device, userId, src, now, now);
+    .run(dayOf(now), device, userId, src, now, now, VISIT_GAP_MS);
   // 60 kundan eski yozuvlar kerak emas.
   if (Math.random() < 0.01) db().prepare('DELETE FROM visits WHERE last_at < ?').run(now - 60 * 86_400_000);
   return true;
@@ -80,8 +91,12 @@ export interface AppStats {
   /** Kamida bir marta dars qilganlar (progress saqlangan) va 7 kunda dars qilganlar. */
   learners: number;
   active7d: number;
-  /** Oxirgi ro'yxatdan o'tganlar (faqat ism, usul, vaqt — email yo'q). */
-  recent: { name: string; provider: string; at: number }[];
+  /** Ilovada o'tkazilgan vaqt (daqiqa): bugun jami, bugun bir qurilmaga o'rtacha, 7 kunda jami. */
+  minutesToday: number;
+  avgMinutesToday: number;
+  minutes7d: number;
+  /** Oxirgi ro'yxatdan o'tganlar (faqat ism, usul, vaqt — email yo'q). mins — shu odamning ilovada jami daqiqasi (60 kun). */
+  recent: { name: string; provider: string; at: number; mins: number }[];
 }
 
 const one = (sql: string, ...args: (string | number)[]) => Number((db().prepare(sql).get(...args) as { n: number | null } | undefined)?.n ?? 0);
@@ -116,10 +131,21 @@ export function collectStats(now = Date.now()): AppStats {
     paidTodayUzs: one("SELECT COALESCE(SUM(amount_uzs), 0) AS n FROM orders WHERE status = 'paid' AND paid_at >= ?", start),
     paidMonthUzs: one("SELECT COALESCE(SUM(amount_uzs), 0) AS n FROM orders WHERE status = 'paid' AND paid_at >= ?", month),
     pending: one("SELECT COUNT(*) AS n FROM orders WHERE status = 'review'"),
+    ...timeStats(today, week),
     aiUsersToday: one("SELECT COUNT(*) AS n FROM ai_quota_usage WHERE day = ? AND scope_type = 'subject'", aiDay),
     aiRequestsToday: aiGlobal?.requests ?? 0,
     ttsCharsToday: aiGlobal?.tts_characters ?? 0,
     ...dashExtras(start),
+  };
+}
+
+function timeStats(today: string, week: string) {
+  const secsToday = one('SELECT COALESCE(SUM(secs), 0) AS n FROM visits WHERE day = ?', today);
+  const devToday = one('SELECT COUNT(*) AS n FROM visits WHERE day = ?', today);
+  return {
+    minutesToday: Math.round(secsToday / 60),
+    avgMinutesToday: devToday ? Math.round((secsToday / 60 / devToday) * 10) / 10 : 0,
+    minutes7d: Math.round(one('SELECT COALESCE(SUM(secs), 0) AS n FROM visits WHERE day >= ?', week) / 60),
   };
 }
 
@@ -141,8 +167,9 @@ function dashExtras(start: number) {
     signups14.push(one('SELECT COUNT(*) AS n FROM users WHERE created_at >= ? AND created_at < ?', a, a + 86_400_000));
     visitors14.push(one('SELECT COUNT(*) AS n FROM visits WHERE day = ?', dayOf(a)));
   }
-  const recent = (db().prepare(`SELECT u.name AS name, ${PROVIDER_SQL} AS provider, u.created_at AS at FROM users u ORDER BY u.created_at DESC LIMIT 12`).all() as { name: string; provider: string; at: number }[])
-    .map((r) => ({ name: (r.name || 'Foydalanuvchi').split(/\s+/)[0].slice(0, 24), provider: r.provider, at: r.at }));
+  const recent = (db().prepare(`SELECT u.name AS name, ${PROVIDER_SQL} AS provider, u.created_at AS at,
+      (SELECT COALESCE(SUM(v.secs), 0) FROM visits v WHERE v.user_id = u.id) AS secs FROM users u ORDER BY u.created_at DESC LIMIT 12`).all() as { name: string; provider: string; at: number; secs: number }[])
+    .map((r) => ({ name: (r.name || 'Foydalanuvchi').split(/\s+/)[0].slice(0, 24), provider: r.provider, at: r.at, mins: Math.round(Number(r.secs) / 60) }));
   return {
     providers: byProvider(0),
     providers7d: byProvider(start - 6 * 86_400_000),
@@ -167,6 +194,7 @@ function block(s: AppStats, emoji: string): string {
     `📆 7 kunda: <b>${n(s.visitors7d)}</b> qurilma`,
     `👤 Ro'yxatdan o'tganlar: <b>${n(s.users)}</b> (bugun +${n(s.newToday)}, 7 kunda +${n(s.new7d)})`,
     `📚 Bugun dars qilganlar: <b>${n(s.activeToday)}</b>`,
+    `⏱ Ilovada vaqt bugun: <b>${n(s.minutesToday ?? 0)} daq</b> (o'rtacha ${s.avgMinutesToday ?? 0} daq) · 7 kunda ${n(s.minutes7d ?? 0)} daq`,
     `💎 Super: <b>${n(s.supers)}</b> · bugun to'lov: <b>${n(s.paidToday)}</b> (${n(s.paidTodayUzs)} so'm)`,
     `💰 30 kunlik tushum: <b>${n(s.paidMonthUzs)} so'm</b>${s.pending ? ` · ⏳ kutilayotgan chek: <b>${s.pending}</b>` : ''}`,
     `🤖 AI bugun: <b>${n(s.aiUsersToday)}</b> kishi · ${n(s.aiRequestsToday)} so'rov · ovoz ${n(s.ttsCharsToday)} belgi`,

@@ -243,6 +243,13 @@
     return `<div class="donut-wrap">${svg}<div class="leg">${leg}</div></div>`;
   }
 
+  function fmtMin(m) {
+    m = Number(m || 0);
+    if (m < 60) return `${m % 1 ? m.toFixed(1) : m} daq`;
+    const h = Math.floor(m / 60), r = Math.round(m % 60);
+    return r ? `${fmt(h)} soat ${r} daq` : `${fmt(h)} soat`;
+  }
+
   function chart(sign, vis, a) {
     const W = 560, H = 190, pad = 24, n = 14, bw = (W - pad * 2) / n;
     const ms = Math.max(1, ...sign), mv = Math.max(1, ...vis);
@@ -278,7 +285,7 @@
     const pm = provMode[a.id] || 'all';
     const src = s.bySrc || { web: 0, app: 0, tg: 0 }, st = (src.web || 0) + (src.app || 0) + (src.tg || 0);
     const money = a.money === 'usd' ? `$${fmt(s.paidMonthUsd)}` : `${fmt(s.paidMonthUzs)} so'm`;
-    const recent = (s.recent || []).map((r) => { const p = PROV[r.provider] || PROV.other; return `<div class="rec"><div class="av">${esc((r.name || '?')[0].toUpperCase())}</div><div style="min-width:0"><div class="nm">${esc(r.name)}</div><div class="tm">${ago(r.at)}</div></div><span class="badge" style="background:${p.c}">${p.name}</span></div>`; }).join('') || '<div style="color:#9A9CC2">Hali yo\'q</div>';
+    const recent = (s.recent || []).map((r) => { const p = PROV[r.provider] || PROV.other; return `<div class="rec"><div class="av">${esc((r.name || '?')[0].toUpperCase())}</div><div style="min-width:0"><div class="nm">${esc(r.name)}</div><div class="tm">${ago(r.at)}${r.mins != null ? ` · ⏱ ${fmtMin(r.mins)}` : ''}</div></div><span class="badge" style="background:${p.c}">${p.name}</span></div>`; }).join('') || '<div style="color:#9A9CC2">Hali yo\'q</div>';
     return `<section class="app" style="--a1:${a.a1};--a2:${a.a2}"><div class="app-in">
       <div class="app-head"><div class="logo">${a.short}</div><div><h2>${a.name}</h2><div class="meta">${a.tag} · yangilandi ${new Date(s.at).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })}</div></div>
         <div class="on-now"><span class="dot"></span>${fmt(s.online)} onlayn</div></div>
@@ -289,6 +296,7 @@
         <div class="card"><h3>Bugun qayerdan kirdi</h3>
           <div class="src"><b style="width:${st ? (src.web / st) * 100 : 0}%;background:#B49CFF"></b><b style="width:${st ? (src.app / st) * 100 : 0}%;background:${a.a1}"></b><b style="width:${st ? (src.tg / st) * 100 : 0}%;background:#2AABEE"></b></div>
           <div class="srcl"><div><strong>${fmt(src.web)}</strong>🌐 Sayt</div><div><strong>${fmt(src.app)}</strong>📱 Ilova</div><div><strong>${fmt(src.tg)}</strong>✈️ Telegram</div></div>
+          ${s.minutesToday != null ? `<div class="money" style="margin-bottom:10px"><div class="k">⏱ Ilovada o'tkazilgan vaqt (bugun)</div><div class="v">${fmtMin(s.minutesToday)}</div><div class="k" style="margin-top:6px">O'rtacha: <b style="color:#fff">${fmtMin(s.avgMinutesToday)}</b> · 7 kunda ${fmtMin(s.minutes7d)}</div></div>` : ''}
           <div class="money"><div class="k">30 kunlik tushum</div><div class="v">${money}</div><div class="k" style="margin-top:6px">${s.pending ? `⏳ Kutilayotgan chek: <b style="color:#fff">${fmt(s.pending)}</b>` : '✓ Kutilayotgan chek yo\'q'}</div></div>
         </div>
       </div>

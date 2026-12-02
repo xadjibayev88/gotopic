@@ -66,7 +66,7 @@ const BUCKETS: Record<string, Bucket> = {
   reward: { perMinute: 6, perDay: 40 },
   auth: { perMinute: 10, perDay: 200 },
   tgcheck: { perMinute: 60, perDay: 3000 },
-  visit: { perMinute: 6, perDay: 600 },
+  visit: { perMinute: 6, perDay: 2000 },
   billing: { perMinute: 10, perDay: 100 },
   live: { perMinute: 4, perDay: num('LIVE_TOKENS_PER_DAY', 40) },
 };

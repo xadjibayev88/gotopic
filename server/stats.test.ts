@@ -32,6 +32,21 @@ describe('admin statistics', () => {
     expect(statsText(s, null)).toContain('Bugun kirganlar');
   });
 
+  it('adds time spent between pings, skips long gaps, shows per user', () => {
+    const t = Date.parse('2026-12-02T06:00:00Z');
+    recordVisit('deviceTTTTTTTTTT', null, 'app', t);
+    recordVisit('deviceTTTTTTTTTT', null, 'app', t + 120_000); // +2 daq
+    recordVisit('deviceTTTTTTTTTT', null, 'app', t + 240_000); // +2 daq
+    recordVisit('deviceTTTTTTTTTT', null, 'app', t + 3_600_000); // 1 soat tanaffus — qo'shilmaydi
+    recordVisit('deviceTTTTTTTTTT', null, 'app', t + 3_660_000); // +1 daq
+    recordVisit('deviceUUUUUUUUUU', null, 'web', t); // bitta signal — 0 daq
+    const s = collectStats(t + 3_700_000);
+    expect(s.minutesToday).toBe(5);
+    expect(s.avgMinutesToday).toBe(2.5);
+    expect(s.minutes7d).toBe(5);
+    expect(statsText(s, null)).toContain('Ilovada vaqt bugun');
+  });
+
   it('peer token must match exactly', () => {
     process.env.STATS_TOKEN = 'y'.repeat(32);
     expect(statsTokenOk(`Bearer ${'y'.repeat(32)}`)).toBe(true);
