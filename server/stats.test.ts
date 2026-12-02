@@ -47,6 +47,19 @@ describe('admin statistics', () => {
     expect(statsText(s, null)).toContain('Ilovada vaqt bugun');
   });
 
+  it("guest time before sign-up is not credited to the user", () => {
+    const t = Date.now();
+    const u = register('t@b.uz', '12345678', 'Tom');
+    const uid = (u as { user?: { id: string } }).user?.id ?? (u as { id?: string }).id ?? null;
+    recordVisit('deviceGGGGGGGGGG', null, 'web', t);
+    recordVisit('deviceGGGGGGGGGG', null, 'web', t + 120_000); // mehmon: +2 daq (umumiy vaqtga)
+    recordVisit('deviceGGGGGGGGGG', uid, 'web', t + 240_000);  // kirdi: bu oraliq hali mehmonniki
+    recordVisit('deviceGGGGGGGGGG', uid, 'web', t + 360_000);  // +2 daq odamga
+    const s = collectStats(t + 400_000);
+    expect(s.minutesToday).toBe(6);
+    expect(s.recent.find((r) => r.name === 'Tom')?.mins).toBe(2);
+  });
+
   it('peer token must match exactly', () => {
     process.env.STATS_TOKEN = 'y'.repeat(32);
     expect(statsTokenOk(`Bearer ${'y'.repeat(32)}`)).toBe(true);

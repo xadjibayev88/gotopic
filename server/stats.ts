@@ -20,6 +20,7 @@ function ensure() {
       first_at INTEGER NOT NULL,
       last_at INTEGER NOT NULL,
       secs INTEGER NOT NULL DEFAULT 0,
+      user_secs INTEGER NOT NULL DEFAULT 0,
       PRIMARY KEY (day, device)
     );
     CREATE INDEX IF NOT EXISTS visits_last ON visits(last_at);
@@ -33,6 +34,8 @@ function ensure() {
   // Eski bazalarda «secs» ustuni yo'q — qo'shib qo'yamiz (ilovada o'tkazilgan vaqt, soniya).
   const cols = db().prepare('PRAGMA table_info(visits)').all() as { name: string }[];
   if (!cols.some((c) => c.name === 'secs')) db().exec('ALTER TABLE visits ADD COLUMN secs INTEGER NOT NULL DEFAULT 0');
+  // user_secs — faqat hisobga kirgan holda o'tkazilgan vaqt (ro'yxatdan oldingi mehmon vaqti odamga yozilmaydi).
+  if (!cols.some((c) => c.name === 'user_secs')) db().exec('ALTER TABLE visits ADD COLUMN user_secs INTEGER NOT NULL DEFAULT 0');
   readyFor = db();
 }
 
@@ -54,9 +57,12 @@ export function recordVisit(device: string, userId: string | null, src: VisitSou
        ON CONFLICT(day, device) DO UPDATE SET
          secs = visits.secs + CASE WHEN excluded.last_at > visits.last_at AND excluded.last_at - visits.last_at <= ?
                                    THEN (excluded.last_at - visits.last_at) / 1000 ELSE 0 END,
+         user_secs = visits.user_secs + CASE WHEN excluded.user_id IS NOT NULL AND visits.user_id IS NOT NULL
+                                              AND excluded.last_at > visits.last_at AND excluded.last_at - visits.last_at <= ?
+                                         THEN (excluded.last_at - visits.last_at) / 1000 ELSE 0 END,
          last_at = MAX(visits.last_at, excluded.last_at), user_id = COALESCE(excluded.user_id, visits.user_id), src = excluded.src`,
     )
-    .run(dayOf(now), device, userId, src, now, now, VISIT_GAP_MS);
+    .run(dayOf(now), device, userId, src, now, now, VISIT_GAP_MS, VISIT_GAP_MS);
   // 60 kundan eski yozuvlar kerak emas.
   if (Math.random() < 0.01) db().prepare('DELETE FROM visits WHERE last_at < ?').run(now - 60 * 86_400_000);
   return true;
@@ -95,7 +101,7 @@ export interface AppStats {
   minutesToday: number;
   avgMinutesToday: number;
   minutes7d: number;
-  /** Oxirgi ro'yxatdan o'tganlar (faqat ism, usul, vaqt — email yo'q). mins — shu odamning ilovada jami daqiqasi (60 kun). */
+  /** Oxirgi ro'yxatdan o'tganlar (faqat ism, usul, vaqt — email yo'q). mins — ro'yxatdan o'tgandan keyin ilovada o'tkazgan daqiqasi (60 kun). */
   recent: { name: string; provider: string; at: number; mins: number }[];
 }
 
@@ -135,7 +141,7 @@ export function collectStats(now = Date.now()): AppStats {
     aiUsersToday: one("SELECT COUNT(*) AS n FROM ai_quota_usage WHERE day = ? AND scope_type = 'subject'", aiDay),
     aiRequestsToday: aiGlobal?.requests ?? 0,
     ttsCharsToday: aiGlobal?.tts_characters ?? 0,
-    ...dashExtras(start),
+    ...dashExtras(start, now),
   };
 }
 
@@ -154,7 +160,7 @@ const PROVIDER_SQL = `COALESCE(CASE WHEN u.google_sub IS NOT NULL THEN 'google' 
   (SELECT i.provider FROM identities i WHERE i.user_id = u.id ORDER BY i.provider LIMIT 1),
   CASE WHEN u.password_hash IS NOT NULL THEN 'email' END, 'other')`;
 
-function dashExtras(start: number) {
+function dashExtras(start: number, now = Date.now()) {
   const byProvider = (since: number) => {
     const out: Record<string, number> = {};
     for (const r of db().prepare(`SELECT ${PROVIDER_SQL} AS p, COUNT(*) AS n FROM users u WHERE u.created_at >= ? GROUP BY p`).all(since) as { p: string; n: number }[]) out[r.p] = r.n;
@@ -168,8 +174,8 @@ function dashExtras(start: number) {
     visitors14.push(one('SELECT COUNT(*) AS n FROM visits WHERE day = ?', dayOf(a)));
   }
   const recent = (db().prepare(`SELECT u.name AS name, ${PROVIDER_SQL} AS provider, u.created_at AS at,
-      (SELECT COALESCE(SUM(v.secs), 0) FROM visits v WHERE v.user_id = u.id) AS secs FROM users u ORDER BY u.created_at DESC LIMIT 12`).all() as { name: string; provider: string; at: number; secs: number }[])
-    .map((r) => ({ name: (r.name || 'Foydalanuvchi').split(/\s+/)[0].slice(0, 24), provider: r.provider, at: r.at, mins: Math.round(Number(r.secs) / 60) }));
+      (SELECT COALESCE(SUM(v.user_secs), 0) FROM visits v WHERE v.user_id = u.id) AS secs FROM users u ORDER BY u.created_at DESC LIMIT 12`).all() as { name: string; provider: string; at: number; secs: number }[])
+    .map((r) => ({ name: (r.name || 'Foydalanuvchi').split(/\s+/)[0].slice(0, 24), provider: r.provider, at: r.at, mins: Math.min(Math.round(Number(r.secs) / 60), Math.max(0, Math.floor((now - r.at) / 60_000))) }));
   return {
     providers: byProvider(0),
     providers7d: byProvider(start - 6 * 86_400_000),
