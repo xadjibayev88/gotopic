@@ -3,6 +3,7 @@
 // Hisob bog'lash: ilovadagi «Telegram orqali to'lash» → t.me/<bot>?start=pay_<kod> (kod 30 daqiqa amal qiladi).
 // Kodsiz kirgan foydalanuvchi uchun Telegram hisobi ochiladi (ilovaga «Telegram bilan kirish» orqali shu hisob bilan kiradi).
 import { randomBytes } from 'node:crypto';
+import { dueReminders, markBlocked, markSent, setReminderOptOut } from './retention.ts';
 import { db } from './db.ts';
 import { decideReview } from './social.ts';
 import { collectStats, dashOf, dayOf, fetchPeerStats, saveDash, statsText } from './stats.ts';
@@ -390,6 +391,8 @@ export function createBot(tg: Tg, download: (fileId: string) => Promise<{ mime: 
     }
     if (text === '/me' || text === MENU.me) return send(chat, meText(userOf(from)), { reply_markup: mainKb() });
     if (text === MENU.plans) return send(chat, plansText(), { reply_markup: plansKb() });
+    if (text === '/eslatma_off') return send(chat, setReminderOptOut(chat, true) ? "🔕 Eslatmalar o'chirildi. Qayta yoqish: /eslatma_on" : "Avval ilovaga Telegram orqali kiring.", { reply_markup: mainKb() });
+    if (text === '/eslatma_on') return send(chat, setReminderOptOut(chat, false) ? '🔔 Eslatmalar yoqildi.' : "Avval ilovaga Telegram orqali kiring.", { reply_markup: mainKb() });
     if (text === '/menu') return send(chat, '⌨️ Menyu pastda 👇', { reply_markup: menuKb(adminChats().includes(chat)) });
     if (text === '/help' || text === '/yordam' || text === MENU.help) return send(chat, helpText(), { reply_markup: mainKb() });
     if (/^\/(lugat|dict)\b/.test(text) || text === MENU.dict) return send(chat, dictText(text === MENU.dict ? '' : text.replace(/^\/\S+\s*/, '')), { reply_markup: dictKb() });
@@ -431,6 +434,7 @@ export function createBot(tg: Tg, download: (fileId: string) => Promise<{ mime: 
     const data: string = q.data ?? '';
     const ack = (text = '', alert = false) => tg('answerCallbackQuery', { callback_query_id: q.id, text, show_alert: alert }).catch(() => {});
 
+    if (data === 'rem_off') return ack("🔕 Eslatmalar o'chirildi"), void setReminderOptOut(chat, true);
     if (data === 'plans') return ack(), send(chat, plansText(), { reply_markup: plansKb() });
     if (data === 'home') return ack(), send(chat, 'Asosiy menyu 👇', { reply_markup: mainKb() });
     if (data === 'me') return ack(), send(chat, meText(userOf(q.from)), { reply_markup: mainKb() });
@@ -649,6 +653,21 @@ export function startBot(token = env('TELEGRAM_BOT_TOKEN')): Bot | null {
   // Admin statistikasi: ishga tushgandan 20 s keyin, so'ng har 5 daqiqada.
   setTimeout(() => void b.refreshDashboard().catch(() => {}), 20_000);
   setInterval(() => void b.refreshDashboard().catch(() => {}), 5 * 60_000).unref?.();
+  // Saqlab qolish eslatmalari: har 30 daqiqada (faqat 10:00–21:00, har odamga kuniga ≤1).
+  const remind = async () => {
+    if ((process.env.RETENTION_REMINDERS ?? '1') === '0') return;
+    for (const r of dueReminders()) {
+      try {
+        await tg('sendMessage', { chat_id: r.chat, text: r.text, parse_mode: 'HTML', reply_markup: { inline_keyboard: [[{ text: r.kind === 'streak' ? '🔥 Seriyani saqlash' : "🚀 Darsni boshlash", web_app: { url: appUrl() } }], [{ text: '🔕 Eslatmasin', callback_data: 'rem_off' }]] } });
+        markSent(r.userId);
+      } catch (e) {
+        if ((e as { code?: number }).code === 403) markBlocked(r.userId);
+      }
+      await new Promise((ok) => setTimeout(ok, 60));
+    }
+  };
+  setTimeout(() => void remind().catch(() => {}), 90_000);
+  setInterval(() => void remind().catch(() => {}), 30 * 60_000).unref?.();
   console.log('Telegram bot ishga tushdi');
   return b;
 }
