@@ -89,7 +89,7 @@ export function Scenes() {
   return (
     <div className="page sc-page">
       <div className="tp-progress" aria-label={`${i + 1} / ${order.length}`}><span style={{ width: `${((i + (picked ? 1 : 0)) / order.length) * 100}%` }} /></div>
-      <p className="sc-ask">❓ Videoda eshitganingizni tanlang</p>
+      <p className="sc-ask">{sc.video ? '❓ Videoda eshitganingizni tanlang' : '❓ Eshitganingizni tanlang'}</p>
       <div className="sc-stage" style={{ background: `linear-gradient(160deg, ${sc.colors[0]}, ${sc.colors[1]})` }}>
         {sc.video ? (
           <video src={sc.video} playsInline controls preload="none" className="sc-video" />

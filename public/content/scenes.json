@@ -1,0 +1,480 @@
+[
+  {
+    "id": "park-confession",
+    "title": "Parkdagi e'tirof",
+    "place": "park",
+    "emoji": "👦💐👧",
+    "colors": [
+      "#FF9A9E",
+      "#FECFEF"
+    ],
+    "context": "Kechki parkda Junho Jisuga yuragidagi gapni aytmoqda.",
+    "line": "지수야, 나 너 정말 좋아해.",
+    "speaker": "준호",
+    "uz": "Jisu, men seni rostdan yaxshi ko'raman.",
+    "blank": "좋아해",
+    "options": [
+      "좋아해",
+      "싫어해",
+      "미안해",
+      "고마워",
+      "배고파",
+      "기다려"
+    ],
+    "words": {
+      "지수야": "Jisu! (chaqiruv)",
+      "나": "men",
+      "너": "seni",
+      "정말": "rostdan",
+      "좋아해": "yoqtiraman, yaxshi ko'raman"
+    }
+  },
+  {
+    "id": "phone-saranghae",
+    "title": "Telefonda xayrlashuv",
+    "place": "uy",
+    "emoji": "👩📱💕",
+    "colors": [
+      "#F093FB",
+      "#F5576C"
+    ],
+    "context": "Qiz kechqurun telefonda yigiti bilan xayrlashmoqda.",
+    "line": "오빠, 사랑해. 내일 또 만나.",
+    "speaker": "하은",
+    "uz": "Oppa, seni sevaman. Ertaga yana ko'rishamiz.",
+    "blank": "사랑해",
+    "options": [
+      "사랑해",
+      "미안해",
+      "축하해",
+      "조심해",
+      "괜찮아",
+      "배고파"
+    ],
+    "words": {
+      "오빠": "oppa (qizning akasi yoki yigiti)",
+      "사랑해": "sevaman",
+      "내일": "ertaga",
+      "또": "yana",
+      "만나": "ko'rishamiz"
+    }
+  },
+  {
+    "id": "street-gwaenchana",
+    "title": "Yiqilgan do'st",
+    "place": "ko'cha",
+    "emoji": "🧑‍🦱🤕👩",
+    "colors": [
+      "#89F7FE",
+      "#66A6FF"
+    ],
+    "context": "Do'sti ko'chada sirpanib yiqilib tushdi.",
+    "line": "괜찮아? 많이 아프지 않아?",
+    "speaker": "하나",
+    "uz": "Yaxshimisan? Qattiq og'rimayaptimi?",
+    "blank": "괜찮아",
+    "options": [
+      "괜찮아",
+      "맛있어",
+      "재미있어",
+      "비싸",
+      "피곤해",
+      "시원해"
+    ],
+    "words": {
+      "괜찮아": "yaxshimisan, hechqisi yo'qmi",
+      "많이": "ko'p, qattiq",
+      "아프지": "og'ri- (않아 bilan)",
+      "않아": "-mayaptimi"
+    }
+  },
+  {
+    "id": "home-bogo-sipeo",
+    "title": "Sog'inch",
+    "place": "uy",
+    "emoji": "🧑📞💭",
+    "colors": [
+      "#A1C4FD",
+      "#C2E9FB"
+    ],
+    "context": "Uzoq shaharda yashaydigan yigit qiz do'stiga qo'ng'iroq qildi.",
+    "line": "너무 보고 싶어. 빨리 와.",
+    "speaker": "태오",
+    "uz": "Seni juda sog'indim. Tezroq kel.",
+    "blank": "보고",
+    "options": [
+      "보고",
+      "먹고",
+      "자고",
+      "놀고",
+      "가고",
+      "듣고"
+    ],
+    "words": {
+      "너무": "juda",
+      "보고": "ko'rib (보고 싶어: sog'indim)",
+      "싶어": "xohlayman (-고 싶어)",
+      "빨리": "tez",
+      "와": "kel"
+    }
+  },
+  {
+    "id": "school-daebak",
+    "title": "Imtihon natijasi",
+    "place": "maktab",
+    "emoji": "🧑‍🎓📄🎉",
+    "colors": [
+      "#F6D365",
+      "#FDA085"
+    ],
+    "context": "Talaba telefonidan imtihon natijasini ko'rib, sakrab ketdi.",
+    "line": "대박! 나 시험에 합격했어!",
+    "speaker": "유나",
+    "uz": "Zo'r! Men imtihondan o'tdim!",
+    "blank": "대박",
+    "options": [
+      "대박",
+      "안녕",
+      "잠깐",
+      "어머",
+      "글쎄",
+      "제발"
+    ],
+    "words": {
+      "대박": "zo'r! ajoyib!",
+      "나": "men",
+      "시험에": "imtihonda (imtihondan)",
+      "합격했어": "o'tdim"
+    }
+  },
+  {
+    "id": "school-hwaiting",
+    "title": "Ertangi imtihon",
+    "place": "maktab",
+    "emoji": "👧✊👦",
+    "colors": [
+      "#FAD961",
+      "#F76B1C"
+    ],
+    "context": "Do'stlar ertangi imtihon oldidan bir-biriga dalda bermoqda.",
+    "line": "내일 시험 잘 봐! 화이팅!",
+    "speaker": "서준",
+    "uz": "Ertangi imtihonni yaxshi topshir! Omad!",
+    "blank": "화이팅",
+    "options": [
+      "화이팅",
+      "미안해",
+      "안녕히",
+      "천만에",
+      "실례해",
+      "수고해"
+    ],
+    "words": {
+      "내일": "ertaga",
+      "시험": "imtihon",
+      "잘": "yaxshi",
+      "봐": "topshir (시험을 보다)",
+      "화이팅": "omad! olg'a!"
+    }
+  },
+  {
+    "id": "cafe-latte",
+    "title": "Qahva buyurtmasi",
+    "place": "kafe",
+    "emoji": "👩☕🧑‍🍳",
+    "colors": [
+      "#D7A86E",
+      "#F3E0C7"
+    ],
+    "context": "Minji kafe peshtaxtasi oldida buyurtma bermoqda.",
+    "line": "따뜻한 라떼 한 잔 주세요.",
+    "speaker": "민지",
+    "uz": "Bitta issiq latte bering.",
+    "blank": "라떼",
+    "options": [
+      "라떼",
+      "녹차",
+      "주스",
+      "우유",
+      "콜라",
+      "케이크"
+    ],
+    "words": {
+      "따뜻한": "issiq, iliq",
+      "라떼": "latte",
+      "한": "bir",
+      "잔": "stakan",
+      "주세요": "bering"
+    }
+  },
+  {
+    "id": "metro-gangnam",
+    "title": "Metroda yo'l so'rash",
+    "place": "metro",
+    "emoji": "🧑‍🦰🚇👵",
+    "colors": [
+      "#43E97B",
+      "#38F9D7"
+    ],
+    "context": "Sayyoh metro vagonida yonidagi buvidan so'rayapti.",
+    "line": "실례지만 이 지하철 강남역에 가요?",
+    "speaker": "알리",
+    "uz": "Kechirasiz, bu metro Gangnam bekatiga boradimi?",
+    "blank": "강남역에",
+    "options": [
+      "강남역에",
+      "서울역에",
+      "홍대에",
+      "명동에",
+      "공항에",
+      "학교에"
+    ],
+    "words": {
+      "실례지만": "kechirasiz, lekin",
+      "이": "bu",
+      "지하철": "metro",
+      "강남역에": "Gangnam bekatiga",
+      "가요": "boradimi"
+    }
+  },
+  {
+    "id": "street-reunion",
+    "title": "Eski do'stlar uchrashuvi",
+    "place": "ko'cha",
+    "emoji": "👩🤗👩",
+    "colors": [
+      "#FFECD2",
+      "#FCB69F"
+    ],
+    "context": "Ikki maktabdosh ko'chada tasodifan uchrashib qoldi.",
+    "line": "와, 오랜만이야! 그동안 잘 지냈어?",
+    "speaker": "소연",
+    "uz": "Voy, ko'rishmaganimizga ancha bo'ldi! Shu vaqtgacha yaxshi yurdingmi?",
+    "blank": "오랜만이야",
+    "options": [
+      "오랜만이야",
+      "처음이야",
+      "괜찮아",
+      "미안해",
+      "생일이야",
+      "늦었어"
+    ],
+    "words": {
+      "와": "voy",
+      "오랜만이야": "ko'rishmaganimizga ancha bo'ldi",
+      "그동안": "shu vaqt ichida",
+      "잘": "yaxshi",
+      "지냈어": "yurding, yashading"
+    }
+  },
+  {
+    "id": "shop-oppa",
+    "title": "Kiyim tanlash",
+    "place": "do'kon",
+    "emoji": "👗👧👦",
+    "colors": [
+      "#FBC2EB",
+      "#A6C1EE"
+    ],
+    "context": "Qiz do'konda ko'ylak kiyib ko'rib, yigitidan fikr so'rayapti.",
+    "line": "오빠, 이거 나한테 잘 어울려?",
+    "speaker": "예린",
+    "uz": "Oppa, bu menga yarashadimi?",
+    "blank": "어울려",
+    "options": [
+      "어울려",
+      "비싸",
+      "커",
+      "예뻐",
+      "작아",
+      "싸"
+    ],
+    "words": {
+      "오빠": "oppa (qizning akasi yoki yigiti)",
+      "이거": "bu",
+      "나한테": "menga",
+      "잘": "yaxshi",
+      "어울려": "yarashadimi"
+    }
+  },
+  {
+    "id": "restaurant-tteokbokki",
+    "title": "Ko'cha taomi",
+    "place": "restoran",
+    "emoji": "🧑‍🤝‍🧑🍢🔥",
+    "colors": [
+      "#FF512F",
+      "#F09819"
+    ],
+    "context": "Ikki do'st kichik oshxonada ofitsiantni chaqirmoqda.",
+    "line": "여기 떡볶이 2인분 주세요.",
+    "speaker": "도윤",
+    "uz": "Bu yerga ikki kishilik tteokpokki bering.",
+    "blank": "떡볶이",
+    "options": [
+      "떡볶이",
+      "김밥",
+      "라면",
+      "비빔밥",
+      "냉면",
+      "불고기"
+    ],
+    "words": {
+      "여기": "bu yerga (ofitsiantni chaqirish)",
+      "떡볶이": "tteokpokki (achchiq guruch taomi)",
+      "2인분": "ikki kishilik",
+      "주세요": "bering"
+    }
+  },
+  {
+    "id": "restaurant-spicy",
+    "title": "Juda achchiq!",
+    "place": "restoran",
+    "emoji": "🥵🌶️💧",
+    "colors": [
+      "#F83600",
+      "#F9D423"
+    ],
+    "context": "Birinchi marta koreyscha achchiq taom tatib ko'rgan sayyoh.",
+    "line": "이거 너무 매워요! 물 좀 주세요.",
+    "speaker": "자밀",
+    "uz": "Bu juda achchiq! Biroz suv bering.",
+    "blank": "매워요",
+    "options": [
+      "매워요",
+      "짜요",
+      "달아요",
+      "셔요",
+      "써요",
+      "싱거워요"
+    ],
+    "words": {
+      "이거": "bu",
+      "너무": "juda",
+      "매워요": "achchiq",
+      "물": "suv",
+      "좀": "biroz, iltimos",
+      "주세요": "bering"
+    }
+  },
+  {
+    "id": "shop-price",
+    "title": "Savdolashish",
+    "place": "do'kon",
+    "emoji": "🧑👕💸",
+    "colors": [
+      "#11998E",
+      "#38EF7D"
+    ],
+    "context": "Bozordagi do'konda futbolka narxini so'rayapti.",
+    "line": "이 티셔츠 얼마예요? 좀 깎아 주세요.",
+    "speaker": "지민",
+    "uz": "Bu futbolka qancha? Biroz arzonlashtirib bering.",
+    "blank": "얼마예요",
+    "options": [
+      "얼마예요",
+      "어디예요",
+      "뭐예요",
+      "누구예요",
+      "언제예요",
+      "어때요"
+    ],
+    "words": {
+      "이": "bu",
+      "티셔츠": "futbolka",
+      "얼마예요": "qancha turadi",
+      "좀": "biroz, iltimos",
+      "깎아": "arzonlashtirib",
+      "주세요": "bering"
+    }
+  },
+  {
+    "id": "school-late",
+    "title": "Darsga kechikish",
+    "place": "maktab",
+    "emoji": "🏃‍♂️⏰🧑‍🏫",
+    "colors": [
+      "#667EEA",
+      "#764BA2"
+    ],
+    "context": "Talaba nafasi qaytib auditoriyaga kirib keldi.",
+    "line": "미안해, 늦었어. 버스를 놓쳤어.",
+    "speaker": "현우",
+    "uz": "Kechir, kechikdim. Avtobusdan qolib ketdim.",
+    "blank": "버스를",
+    "options": [
+      "버스를",
+      "지하철을",
+      "기차를",
+      "택시를",
+      "비행기를",
+      "자전거를"
+    ],
+    "words": {
+      "미안해": "kechir",
+      "늦었어": "kechikdim",
+      "버스를": "avtobusni",
+      "놓쳤어": "qochirib yubordim"
+    }
+  },
+  {
+    "id": "home-birthday",
+    "title": "Tug'ilgan kun sovg'asi",
+    "place": "uy",
+    "emoji": "🎂🎁👩",
+    "colors": [
+      "#FF9A8B",
+      "#FF6A88"
+    ],
+    "context": "Do'sti tug'ilgan kun egasiga sovg'a qutisini uzatmoqda.",
+    "line": "생일 축하해! 이건 내 선물이야.",
+    "speaker": "채원",
+    "uz": "Tug'ilgan kuning bilan! Bu mening sovg'am.",
+    "blank": "축하해",
+    "options": [
+      "축하해",
+      "사랑해",
+      "미안해",
+      "고마워",
+      "조심해",
+      "기억해"
+    ],
+    "words": {
+      "생일": "tug'ilgan kun",
+      "축하해": "tabriklayman",
+      "이건": "bu (esa)",
+      "내": "mening",
+      "선물이야": "sovg'a"
+    }
+  },
+  {
+    "id": "street-umbrella",
+    "title": "Yomg'irdagi soyabon",
+    "place": "ko'cha",
+    "emoji": "👦☂️👧",
+    "colors": [
+      "#757F9A",
+      "#D7DDE8"
+    ],
+    "context": "To'satdan yomg'ir yog'di, yigit qizga soyabonini tutdi.",
+    "line": "비가 와요. 같이 우산 써요.",
+    "speaker": "민재",
+    "uz": "Yomg'ir yog'yapti. Birga soyabon ostida yuraylik.",
+    "blank": "우산",
+    "options": [
+      "우산",
+      "모자",
+      "가방",
+      "신발",
+      "안경",
+      "장갑"
+    ],
+    "words": {
+      "비가": "yomg'ir (ega)",
+      "와요": "yog'yapti (keladi)",
+      "같이": "birga",
+      "우산": "soyabon",
+      "써요": "tutaylik, ochaylik"
+    }
+  }
+]
