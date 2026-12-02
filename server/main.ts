@@ -8,6 +8,7 @@ import { extname, join, normalize, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { telegramBotId } from './accounts.ts';
 import { collectStats, dashSigOk, recordVisit, statsTokenOk, type VisitSource } from './stats.ts';
+import { db } from './db.ts';
 import { sayAudio } from './say.ts';
 import { startTgLogin, takeTgLogin, tgLoginStatus } from './tglogin.ts';
 import { clearCookie, createSessionToken, currentAiSubject, currentUserId, deleteUser, getProgress, getUser, login, putProgress, register, sessionCookie, upsertGoogleUser, verifyGoogleIdToken, upsertSocialUser, verifyAppleIdToken, verifyFacebookToken, verifyTelegramLogin, verifyTelegramWebApp } from './accounts.ts';
@@ -571,6 +572,26 @@ const routeHandlers: RouteTable = Object.freeze(registerClientLogRoute({
     deleteUser(uid);
     res.setHeader('set-cookie', clearCookie(isSecure(req)));
     json(res, 200, { ok: true });
+  },
+
+  // Turnir reytingi: shu hafta va shu ligadagi haqiqiy foydalanuvchilar (soxta botlarsiz). Faqat ism va avatar — email/ID yo'q.
+  'GET /api/leaderboard': (req, res) => {
+    const limited = take('tgcheck', clientIp(req));
+    if (limited) return json(res, 429, { message: limited });
+    const q = new URL(req.url ?? '/', 'http://x').searchParams;
+    const week = (q.get('week') ?? '').slice(0, 10);
+    const tier = Math.max(0, Math.min(20, Number(q.get('tier')) || 0));
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(week)) return json(res, 400, { message: "Hafta noto'g'ri" });
+    const me = currentUserId(req);
+    const rows = db().prepare(`SELECT p.user_id AS uid, u.name AS name, json_extract(p.state, '$.avatar') AS avatar,
+        CAST(json_extract(p.state, '$.league.weeklyXp') AS INTEGER) AS xp
+      FROM progress p JOIN users u ON u.id = p.user_id
+      WHERE json_extract(p.state, '$.league.weekId') = ? AND CAST(json_extract(p.state, '$.league.tier') AS INTEGER) = ?
+        AND CAST(json_extract(p.state, '$.league.weeklyXp') AS INTEGER) > 0
+      ORDER BY xp DESC LIMIT 50`).all(week, tier) as { uid: string; name: string | null; avatar: string | null; xp: number }[];
+    json(res, 200, {
+      rows: rows.map((r, i) => ({ id: `u${i}`, name: (r.name || 'Foydalanuvchi').split(/\s+/)[0].slice(0, 24), avatar: typeof r.avatar === 'string' ? r.avatar.slice(0, 8) : '🐯', xp: Number(r.xp) || 0, isMe: r.uid === me })),
+    });
   },
 
   'GET /api/progress': (req, res) => {

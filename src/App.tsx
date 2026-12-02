@@ -75,13 +75,14 @@ const PaneBody = memo(function PaneBody({ id, onStart, onManageAiConsent }: { id
       {backTo && (
         <button
           type="button"
-          className="page-back"
+          className="back-pill"
           onClick={() => {
             stopSpeaking();
             location.hash = `#/${backTo}`;
           }}
         >
-          <span aria-hidden="true">←</span> {BACK_LABEL[backTo] ?? 'Orqaga'}
+          <span className="back-pill-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M15 5l-7 7 7 7" /></svg></span>
+          {BACK_LABEL[backTo] ?? 'Orqaga'}
         </button>
       )}
       {id === 'learn' && <Learn onStart={onStart} />}

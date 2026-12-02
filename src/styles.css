@@ -3491,3 +3491,14 @@ html.lite .vivi-cue-motion * { animation: none !important; transition: none !imp
 .vmodal { position: fixed; inset: 0; z-index: 200; background: rgba(8, 6, 20, .92); display: grid; place-items: center; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
 .vmodal video { width: min(100vw, calc(100dvh * 9 / 16)); max-height: 100dvh; background: #000; }
 .vclose { position: absolute; top: calc(14px + env(safe-area-inset-top)); right: 14px; width: 44px; height: 44px; border-radius: 50%; border: none; background: rgba(255, 255, 255, .2); color: #fff; font-size: 20px; }
+
+/* Orqaga tugmasi: shisha pill, chapda dumaloq strelka (TOPIK, Lug'at, Ilova haqida) */
+.back-pill { display: inline-flex; align-items: center; gap: 10px; margin: 2px 0 14px; padding: 6px 18px 6px 6px; border-radius: 999px;
+  background: var(--surface); border: 1px solid var(--glass-edge); color: var(--text); font: 700 15px/1 'Onest', sans-serif;
+  box-shadow: var(--shadow-1); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); cursor: pointer;
+  transition: transform .18s cubic-bezier(.22, 1, .36, 1), background .2s; }
+.back-pill:active { transform: scale(.95); }
+.back-pill:hover { background: color-mix(in srgb, var(--primary) 14%, var(--surface)); }
+.back-pill-ic { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; color: var(--on-primary, #0b0d24);
+  background: linear-gradient(135deg, var(--primary), var(--accent)); }
+.tp-back { width: auto; }

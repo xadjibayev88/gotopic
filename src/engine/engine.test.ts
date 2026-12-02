@@ -11,7 +11,6 @@ import {
   HEART_REGEN_MS,
   initialState,
   leagueStandings,
-  LEAGUE_SIZE,
   loseHeart,
   MAX_HEARTS,
   nodeState,
@@ -192,7 +191,7 @@ describe('game', () => {
     expect(next.league.tier).toBe(1);
     expect(next.league.lastResult?.rank).toBe(1);
     expect(next.league.weeklyXp).toBe(0);
-    expect(leagueStandings(next.league, new Date(2026, 10, 10, 12))).toHaveLength(LEAGUE_SIZE);
+    expect(leagueStandings(next.league, new Date(2026, 10, 10, 12), 'Siz', '🐯', [{ id: 'u1', name: 'Ali', avatar: '🦊', xp: 5, isMe: false }]).map((r) => r.name)).toEqual(['Ali', 'Siz']);
   });
 
   it('shop purchases spend gems', () => {

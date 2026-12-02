@@ -9,6 +9,11 @@ import { Ic } from '../components/Icons';
 import { Mascot } from '../components/Mascot';
 
 type Tab = 'gram' | 'read' | 'listen';
+const BackIc = () => (
+  <span className="back-pill-ic" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M15 5l-7 7 7 7" /></svg>
+  </span>
+);
 const XP_PER = 2;
 
 function shuffle<T>(a: readonly T[]): T[] {
@@ -149,8 +154,8 @@ function Grammar() {
   const [before, after] = g.q.split('___');
   return (
     <>
-    <button type="button" className="page-back tp-back" onClick={() => setCat(null)}>
-      <span aria-hidden="true">←</span> Ro'yxatga qaytish
+    <button type="button" className="back-pill tp-back" onClick={() => setCat(null)}>
+      <BackIc /> Ro'yxatga qaytish
     </button>
     <Question
       key={`${cat}-${i}`}
@@ -225,8 +230,8 @@ function Texts({ items, listen }: { items: TopikText[]; listen: boolean }) {
   if (qi >= t.qs.length) return <Summary right={right} total={t.qs.length} onAgain={() => (setQi(-1), setRight(0))} onBack={close} />;
   return (
     <div className="tp-text">
-      <button type="button" className="page-back tp-back" onClick={close}>
-        <span aria-hidden="true">←</span> Ro'yxatga qaytish
+      <button type="button" className="back-pill tp-back" onClick={close}>
+        <BackIc /> Ro'yxatga qaytish
       </button>
       <div className="tp-card">
         <div className="tp-card-head">

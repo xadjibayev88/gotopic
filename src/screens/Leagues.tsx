@@ -7,7 +7,7 @@ import { Avatar } from '../components/Avatar';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { GroupBubbles } from '../components/GroupBubbles';
 import { uiMotionAllowed as motionAllowed } from '../engine/motion';
-import { DEMOTE, LEAGUE_PRIZE_XP, LEAGUE_SIZE, LEAGUES, leagueStandings, PROMOTE } from '../engine/game';
+import { DEMOTE, LEAGUE_PRIZE_XP, LEAGUE_SIZE, LEAGUES, leagueStandings, PROMOTE, setLeagueBoard, type LeagueRow } from '../engine/game';
 import { weekStart } from '../engine/time';
 import { useStore } from '../state/store';
 import { Folder } from '../components/Folder';
@@ -62,7 +62,28 @@ export function Leagues() {
     void maybeInterstitial();
   }, []);
   const lg = state.league;
-  const rows = leagueStandings(lg, new Date(), state.name, state.avatar);
+  // Haqiqiy ishtirokchilar serverdan (shu hafta, shu liga); har daqiqada yangilanadi.
+  const [others, setOthers] = useState<LeagueRow[] | undefined>(undefined);
+  useEffect(() => {
+    let alive = true;
+    const load = () =>
+      fetch(`./api/leaderboard?week=${encodeURIComponent(lg.weekId)}&tier=${lg.tier}`, { credentials: 'include' })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d: { rows?: LeagueRow[] } | null) => {
+          if (!alive || !d?.rows) return;
+          const list = d.rows.filter((r) => !r.isMe);
+          setLeagueBoard(lg, list);
+          setOthers(list);
+        })
+        .catch(() => undefined);
+    void load();
+    const id = setInterval(load, 60_000);
+    return () => {
+      alive = false;
+      clearInterval(id);
+    };
+  }, [lg.weekId, lg.tier]);
+  const rows = leagueStandings(lg, new Date(), state.name, state.avatar, others);
   // «Ro'yxat ↔ Kartalar»: FLIP — eski joylar eslab qolinadi, yangi joyga transform bilan silliq ko'chadi.
   const [view, setView] = useState<'list' | 'cards'>(() => {
     try {
@@ -158,7 +179,7 @@ export function Leagues() {
       <details className="league-how">
         <summary><Ic name="help" size={18} /> Turnir qanday ishlaydi?</summary>
         <ul>
-          <li>Har hafta siz {LEAGUE_SIZE} kishilik guruhda bellashasiz. Hafta dushanbadan yakshanbagacha.</li>
+          <li>Har hafta shu ligadagi haqiqiy o'quvchilar bilan bellashasiz. Hafta dushanbadan yakshanbagacha.</li>
           <li>
             <b>XP</b> — darslar, mashqlar va Hori bilan suhbatda to'playdigan ochkolaringiz. Qancha ko'p o'qisangiz, shuncha ko'p XP.
           </li>
@@ -186,13 +207,13 @@ export function Leagues() {
       <ol className={`board lg-board v-${view}`} ref={board}>
         {rows.map((r, i) => {
           const rank = i + 1;
-          const zone = rank <= PROMOTE ? 'up' : rank > LEAGUE_SIZE - DEMOTE ? 'down' : 'stay';
+          const zone = rank <= PROMOTE ? 'up' : rows.length >= 10 && rank > rows.length - DEMOTE ? 'down' : 'stay';
           return (
             <li key={r.id} data-id={r.id} className={`brow ${r.isMe ? 'me' : ''} ${zone}`}>
               {rank === 1 && <div className="zone-line up">▲ KO'TARILISH ZONASI · 1–{PROMOTE}</div>}
-              {rank === PROMOTE + 1 && <div className="zone-line stay">■ QOLISH ZONASI · {PROMOTE + 1}–{LEAGUE_SIZE - DEMOTE}</div>}
-              {rank === LEAGUE_SIZE - DEMOTE + 1 && (
-                <div className="zone-line down">▼ TUSHISH ZONASI · {LEAGUE_SIZE - DEMOTE + 1}–{LEAGUE_SIZE}{lg.tier === 0 ? ' (bu ligada tushish yo\'q)' : ''}</div>
+              {rank === PROMOTE + 1 && <div className="zone-line stay">■ QOLISH ZONASI · {PROMOTE + 1}–{Math.max(PROMOTE + 1, rows.length >= 10 ? rows.length - DEMOTE : rows.length)}</div>}
+              {rows.length >= 10 && rank === rows.length - DEMOTE + 1 && (
+                <div className="zone-line down">▼ TUSHISH ZONASI · {rows.length - DEMOTE + 1}–{rows.length}{lg.tier === 0 ? ' (bu ligada tushish yo\'q)' : ''}</div>
               )}
               <span className={`brank r${rank}`}>{rank <= 3 ? <Ic name="medal" size={24} className={`medal-${rank}`} /> : rank}</span>
               <span className="bavatar"><Avatar value={r.avatar} size={30} /></span>
