@@ -64,6 +64,7 @@ export function Leagues() {
   const lg = state.league;
   // Haqiqiy ishtirokchilar serverdan (shu hafta, shu liga); har daqiqada yangilanadi.
   const [others, setOthers] = useState<LeagueRow[] | undefined>(undefined);
+  const [serverMe, setServerMe] = useState(0);
   useEffect(() => {
     let alive = true;
     const load = () =>
@@ -74,16 +75,20 @@ export function Leagues() {
           const list = d.rows.filter((r) => !r.isMe);
           setLeagueBoard(lg, list);
           setOthers(list);
+          setServerMe(d.rows.find((r) => r.isMe)?.xp ?? 0);
         })
         .catch(() => undefined);
     void load();
-    const id = setInterval(load, 60_000);
+    const id = setInterval(load, 20_000);
+    const onShow = () => { if (!document.hidden) void load(); };
+    document.addEventListener('visibilitychange', onShow);
     return () => {
       alive = false;
       clearInterval(id);
+      document.removeEventListener('visibilitychange', onShow);
     };
   }, [lg.weekId, lg.tier]);
-  const rows = leagueStandings(lg, new Date(), state.name, state.avatar, others);
+  const rows = leagueStandings({ ...lg, weeklyXp: Math.max(lg.weeklyXp, serverMe) }, new Date(), state.name, state.avatar, others);
   // «Ro'yxat ↔ Kartalar»: FLIP — eski joylar eslab qolinadi, yangi joyga transform bilan silliq ko'chadi.
   const [view, setView] = useState<'list' | 'cards'>(() => {
     try {
