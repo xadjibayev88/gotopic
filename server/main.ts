@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { telegramBotId } from './accounts.ts';
 import { collectStats, dashSigOk, recordVisit, statsTokenOk, type VisitSource } from './stats.ts';
 import { db } from './db.ts';
+const lbAvatars = new Map<string, string>();
 import { sayAudio } from './say.ts';
 import { startTgLogin, takeTgLogin, tgLoginStatus } from './tglogin.ts';
 import { clearCookie, createSessionToken, currentAiSubject, currentUserId, deleteUser, getProgress, getUser, login, putProgress, register, sessionCookie, upsertGoogleUser, verifyGoogleIdToken, upsertSocialUser, verifyAppleIdToken, verifyFacebookToken, verifyTelegramLogin, verifyTelegramWebApp } from './accounts.ts';
@@ -589,9 +590,31 @@ const routeHandlers: RouteTable = Object.freeze(registerClientLogRoute({
       WHERE json_extract(p.state, '$.league.weekId') = ? AND CAST(json_extract(p.state, '$.league.tier') AS INTEGER) = ?
         AND CAST(json_extract(p.state, '$.league.weeklyXp') AS INTEGER) > 0
       ORDER BY xp DESC LIMIT 50`).all(week, tier) as { uid: string; name: string | null; avatar: string | null; xp: number }[];
+    // Avatar: emoji — o'zi; https rasm — havolasi; yuklangan rasm (data:) — ro'yxatni og'irlashtirmaslik uchun alohida manzil orqali.
+    const avatarOf = (r: { uid: string; avatar: string | null }) => {
+      const a = typeof r.avatar === 'string' ? r.avatar : '';
+      if (/^https:\/\//.test(a) && a.length <= 800) return a;
+      if (/^data:image\/(jpeg|png|webp);base64,/.test(a) && a.length <= 120_000) {
+        const key = createHash('sha256').update(`${r.uid}:${a.length}:${a.slice(-32)}`).digest('base64url').slice(0, 22);
+        lbAvatars.set(key, a);
+        if (lbAvatars.size > 2000) lbAvatars.delete(lbAvatars.keys().next().value as string);
+        return `/api/lb-avatar/${key}`;
+      }
+      return a && a.length <= 16 && !/[<>"']/.test(a) ? a : '🐯';
+    };
     json(res, 200, {
-      rows: rows.map((r, i) => ({ id: `u${i}`, name: (r.name || 'Foydalanuvchi').split(/\s+/)[0].slice(0, 24), avatar: typeof r.avatar === 'string' ? r.avatar.slice(0, 8) : '🐯', xp: Number(r.xp) || 0, isMe: r.uid === me })),
+      rows: rows.map((r, i) => ({ id: `u${i}`, name: (r.name || 'Foydalanuvchi').split(/\s+/)[0].slice(0, 24), avatar: avatarOf(r), xp: Number(r.xp) || 0, isMe: r.uid === me })),
     });
+  },
+
+  'GET /api/lb-avatar/*': (req, res) => {
+    const key = (req.url ?? '').split('/').pop()?.split('?')[0] ?? '';
+    const a = lbAvatars.get(key);
+    const m = a ? /^data:(image\/(?:jpeg|png|webp));base64,(.+)$/.exec(a) : null;
+    if (!m) return json(res, 404, { message: 'Topilmadi' });
+    const body = Buffer.from(m[2], 'base64');
+    res.writeHead(200, { 'content-type': m[1], 'content-length': body.length, 'cache-control': 'public, max-age=86400, immutable', 'x-content-type-options': 'nosniff' });
+    res.end(body);
   },
 
   'GET /api/progress': (req, res) => {
@@ -909,7 +932,7 @@ const server = createServer((req, res) => {
       if (!res.headersSent) json(res, 500, { message: 'Server xatosi' });
     });
   }
-  const route = routes[routeKey];
+  const route = routes[routeKey] ?? (routeKey.startsWith('GET /api/lb-avatar/') ? routes['GET /api/lb-avatar/*'] : undefined);
   if (route) {
     return void Promise.resolve(route(req, res)).catch(() => {
       if (!res.headersSent) json(res, 500, { message: 'Server xatosi' });
