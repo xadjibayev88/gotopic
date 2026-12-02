@@ -3574,3 +3574,9 @@ html.lite .vivi-cue-motion * { animation: none !important; transition: none !imp
 .sc-chip.right { border-color: #1FBF8F; background: color-mix(in srgb, #1FBF8F 20%, var(--surface)); } .sc-chip.wrong { border-color: #FF5A7A; } .sc-chip.dim { opacity: .45; }
 /* Karaoke: hozir o'qilayotgan so'z */
 .gl-now { color: #0b0d24 !important; background: linear-gradient(135deg, #7FE3FF, #B49CFF) !important; border-radius: 8px; box-shadow: 0 0 0 3px color-mix(in srgb, #7FE3FF 35%, transparent); transition: background .12s; }
+/* Lavhalar: haqiqiy video sahna */
+.sc-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sc-stage::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.25), transparent 35%, transparent 60%, rgba(0,0,0,.45)); pointer-events: none; }
+.sc-place, .sc-bubble, .sc-ctrl, .sc-credit { z-index: 2; }
+.sc-credit { position: absolute; right: 10px; bottom: 6px; color: rgba(255,255,255,.6); font-size: 9px; }
+.sc-tok.say, .sc-slot.say { background: linear-gradient(135deg, #7FE3FF, #B49CFF); color: #0b0d24; box-shadow: 0 0 0 3px color-mix(in srgb, #7FE3FF 35%, transparent); }

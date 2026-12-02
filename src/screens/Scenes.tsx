@@ -2,7 +2,7 @@
 // Kontent public/content/scenes.json dan faqat shu ekran ochilganda yuklanadi. Sahnada "video" maydoni bo'lsa — o'zimizning video ko'rsatiladi.
 import { useEffect, useMemo, useState } from 'react';
 import { Glossed } from '../components/Glossed';
-import { playSfx, speak, stopSpeaking, ttsSupported } from '../engine/audio';
+import { onSpeechProgress, playSfx, speak, stopSpeaking, ttsSupported } from '../engine/audio';
 import { grantXp } from '../engine/game';
 import { useStore } from '../state/store';
 import { Mascot } from '../components/Mascot';
@@ -21,6 +21,8 @@ export interface Scene {
   options: string[];
   words: Record<string, string>;
   video?: string;
+  poster?: string;
+  credit?: string;
 }
 
 const XP = 3;
@@ -51,6 +53,15 @@ export function Scenes() {
   const [picked, setPicked] = useState<string | null>(null);
   const [right, setRight] = useState(0);
   const [slow, setSlow] = useState(false);
+  const [say, setSay] = useState(-1); // karaoke: o'qilayotgan so'z
+  useEffect(() => onSpeechProgress((p) => {
+    if (!p) return setSay(-1);
+    const toks = (order[i]?.line ?? '').split(/\s+/);
+    const total = toks.reduce((a, t) => a + t.length, 0) || 1;
+    let acc = 0, w = toks.length - 1;
+    for (let k = 0; k < toks.length; k++) { acc += toks[k].length; if (acc / total >= p.frac) { w = k; break; } }
+    setSay(w);
+  }), [order, i]);
   useEffect(() => {
     void loadScenes().then((s) => {
       setAll(s);
@@ -92,14 +103,13 @@ export function Scenes() {
       <p className="sc-ask">{sc.video ? '❓ Videoda eshitganingizni tanlang' : '❓ Eshitganingizni tanlang'}</p>
       <div className="sc-stage" style={{ background: `linear-gradient(160deg, ${sc.colors[0]}, ${sc.colors[1]})` }}>
         {sc.video ? (
-          <video src={sc.video} playsInline controls preload="none" className="sc-video" />
+          <video key={sc.id} src={sc.video} poster={sc.poster} className="sc-video" autoPlay muted loop playsInline preload="auto" />
         ) : (
-          <>
-            <span className="sc-place">📍 {sc.place}</span>
-            <span className="sc-emoji" aria-hidden="true">{sc.emoji}</span>
-            <span className="sc-bubble"><b>{sc.speaker}</b> 💬</span>
-          </>
+          <span className="sc-emoji" aria-hidden="true">{sc.emoji}</span>
         )}
+        <span className="sc-place">📍 {sc.place}</span>
+        <span className="sc-bubble"><b>{sc.speaker}</b> 💬</span>
+        {sc.credit && <span className="sc-credit">{sc.credit}</span>}
         <div className="sc-ctrl">
           <button type="button" className={`sc-btn ${slow ? 'on' : ''}`} onClick={() => setSlow((v) => !v)} aria-label="Sekin">🐢</button>
           <button type="button" className="sc-btn big" onClick={play} aria-label="Tinglash">▶</button>
@@ -110,9 +120,9 @@ export function Scenes() {
         <span className="sc-dash">–</span>
         {tokens.map((tk, k) =>
           clean(tk) === sc.blank ? (
-            <span key={k} className={`sc-slot ${picked ? (ok ? 'ok' : 'bad') : ''}`}>{picked ? sc.blank + tk.slice(clean(tk).length) : ''}</span>
+            <span key={k} className={`sc-slot ${picked ? (ok ? 'ok' : 'bad') : ''} ${say === k ? 'say' : ''}`}>{picked ? sc.blank + tk.slice(clean(tk).length) : ''}</span>
           ) : (
-            <span key={k} className="sc-tok"><Glossed text={tk} words={sc.words} /></span>
+            <span key={k} className={`sc-tok ${say === k ? 'say' : ''}`}><Glossed text={tk} words={sc.words} /></span>
           ),
         )}
       </div>

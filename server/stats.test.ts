@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 process.env.SALUT_DB = ':memory:';
 process.env.SESSION_SECRET = 'x'.repeat(40);
-import { resetDbForTests } from './db.ts';
+import { db, resetDbForTests } from './db.ts';
 import { register } from './accounts.ts';
 import { collectStats, dashOf, recordVisit, statsText, statsTokenOk } from './stats.ts';
 import { createBot } from './bot.ts';
@@ -48,9 +48,10 @@ describe('admin statistics', () => {
   });
 
   it("guest time before sign-up is not credited to the user", () => {
-    const t = Date.now();
+    const t = Date.parse('2026-12-02T06:00:00Z'); // Toshkent bo'yicha kun o'rtasi — kun chegarasidan o'tmaydi
     const u = register('t@b.uz', '12345678', 'Tom');
     const uid = (u as { user?: { id: string } }).user?.id ?? (u as { id?: string }).id ?? null;
+    db().prepare('UPDATE users SET created_at = ? WHERE id = ?').run(t - 1000, uid);
     recordVisit('deviceGGGGGGGGGG', null, 'web', t);
     recordVisit('deviceGGGGGGGGGG', null, 'web', t + 120_000); // mehmon: +2 daq (umumiy vaqtga)
     recordVisit('deviceGGGGGGGGGG', uid, 'web', t + 240_000);  // kirdi: bu oraliq hali mehmonniki
