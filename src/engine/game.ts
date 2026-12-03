@@ -58,8 +58,6 @@ export interface GameState {
   lostStreak: { value: number; day: string } | null;
   /** Super: bepul soyabon oxirgi marta berilgan oy (YYYY-MM). */
   superFreezeMonth: string | null;
-  /** Kunlik kirish sovg'asi: oxirgi olingan kun va zinapoyadagi o'rni (0..6). */
-  login?: { day: string; idx: number } | null;
   lessonsDone: Record<string, number>;
   lessonsCompleted: number;
   perfectLessons: number;
@@ -681,45 +679,4 @@ export function grantAdXp(s: GameState, xp = AD_XP, now = new Date()): GameState
     league: { ...next.league, weeklyXp: next.league.weeklyXp + xp },
   };
   return bumpDaily(next, now, { xp });
-}
-
-// ---------- Kunlik kirish sovg'asi (7 kunlik zinapoya) ----------
-// Egasi buyrug'i (2026-12-03): foydalanuvchilarni ushlab qolish. Har kuni ilovaga kirib sovg'ani olish; ketma-ket kunlar
-// sovg'ani kattalashtiradi, bir kun o'tkazib yuborilsa 1-kunga qaytadi. 7-kun — eng katta sovg'a, keyin zinapoya qaytadan.
-export type LoginGift = { gems: number; freeze?: number; boostMin?: number; label: string; icon: string };
-export const LOGIN_GIFTS: LoginGift[] = [
-  { gems: 20, label: '20 Hori', icon: '🐯' },
-  { gems: 30, label: '30 Hori', icon: '🐯' },
-  { gems: 0, freeze: 1, label: 'Seriya himoyasi', icon: '🛡️' },
-  { gems: 50, label: '50 Hori', icon: '🐯' },
-  { gems: 0, boostMin: 15, label: '2x XP · 15 daq', icon: '⚡' },
-  { gems: 80, label: '80 Hori', icon: '🐯' },
-  { gems: 150, freeze: 1, label: 'Katta sandiq', icon: '🎁' },
-];
-
-export type LoginState = { day: string; idx: number };
-
-/** Bugungi sovg'a holati: olinganmi, zinapoyadagi o'rni (0..6) va ertangi sovg'a. */
-export function loginGiftStatus(s: GameState, now = new Date()) {
-  const today = dayKey(now);
-  const last = s.login ?? null;
-  const claimed = last?.day === today;
-  const idx = claimed ? last!.idx : last && daysBetween(last.day, today) === 1 ? (last.idx + 1) % LOGIN_GIFTS.length : 0;
-  const broken = !claimed && !!last && daysBetween(last.day, today) > 1 && last.idx > 0;
-  return { today, claimed, idx, gift: LOGIN_GIFTS[idx], next: LOGIN_GIFTS[(idx + 1) % LOGIN_GIFTS.length], broken };
-}
-
-export function claimLoginGift(s: GameState, now = new Date()): { state: GameState; gift: LoginGift | null } {
-  const st = loginGiftStatus(s, now);
-  if (st.claimed) return { state: s, gift: null };
-  const g = st.gift;
-  const t = now.getTime();
-  const next: GameState = {
-    ...s,
-    gems: s.gems + g.gems,
-    streakFreezes: s.streakFreezes + (g.freeze ?? 0),
-    xpBoostUntil: g.boostMin ? Math.max(t, s.xpBoostUntil) + g.boostMin * 60_000 : s.xpBoostUntil,
-    login: { day: st.today, idx: st.idx },
-  };
-  return { state: next, gift: g };
 }

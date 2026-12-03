@@ -14,8 +14,7 @@ import { sayAudio } from './say.ts';
 import { startTgLogin, takeTgLogin, tgLoginStatus } from './tglogin.ts';
 import { clearCookie, createSessionToken, currentAiSubject, currentUserId, deleteUser, getProgress, getUser, login, putProgress, register, sessionCookie, upsertGoogleUser, verifyGoogleIdToken, upsertSocialUser, verifyAppleIdToken, verifyFacebookToken, verifyTelegramLogin, verifyTelegramWebApp } from './accounts.ts';
 import { activePlan, click, createCardOrder, createOrder, decideOrder, isAdmin, orderStatus, receiptOf, receiptOwner, reviewOrders, payme, paymeAuthError, paymeAuthorized, paymeInternalError, plansPayload } from './billing.ts';
-import { setReminderOptOut } from './retention.ts';
-import { adminChats, bot, botUsername, chatOfUser, createLinkCode, startBot } from './bot.ts';
+import { adminChats, bot, botUsername, createLinkCode, startBot } from './bot.ts';
 import { decideReview, myReview, pendingReviews, publicReviews, recentPurchases, stats, submitReview } from './social.ts';
 import { aiConfigProblems, loadAiRuntimeConfig } from './ai-config.ts';
 import { AI_CONSENT_POLICY_VERSION, AI_PROVIDER_MODE, aiConsentRequirements, deleteAiMemory, getAiConsent, grantAiConsent, hasAiConsent, revokeAiConsent, sanitizeTutorBodyForMemoryConsent } from './ai-consent.ts';
@@ -724,18 +723,6 @@ const routeHandlers: RouteTable = Object.freeze(registerClientLogRoute({
     const name = botUsername();
     if (!name) return json(res, 503, { message: "Telegram bot hali sozlanmagan" });
     json(res, 200, { url: `https://t.me/${name}?start=pay_${createLinkCode(uid)}` });
-  },
-
-  // Kunlik eslatmalar (ushlab qolish): Telegram botga hisobni bog'laydigan havola; bog'langan bo'lsa linked: true.
-  'POST /api/reminders/telegram': (req, res) => {
-    const uid = currentUserId(req);
-    if (!uid) return json(res, 401, { message: "Avval hisobga kiring" });
-    if (!originOk(req)) return json(res, 403, { message: 'Ruxsat etilmagan manba' });
-    const name = botUsername();
-    if (!name) return json(res, 503, { message: "Telegram bot hali sozlanmagan" });
-    const chat = chatOfUser(uid);
-    if (chat) setReminderOptOut(chat, false);
-    json(res, 200, { linked: !!chat, url: `https://t.me/${name}?start=rem_${createLinkCode(uid)}` });
   },
 
   'GET /api/billing/order': (req, res) => {

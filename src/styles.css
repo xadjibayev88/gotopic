@@ -3591,18 +3591,3 @@ html.lite .vivi-cue-motion * { animation: none !important; transition: none !imp
 .bk-cover.photo .bk-cover-title, .bk-cover.photo .bk-ring, .bk-cover.photo .bk-done { z-index: 3; }
 .bk-cover.photo .bk-cover-title { bottom: 16px; font-size: 16px; }
 .bk-end.soft { background: var(--surface); font-weight: 700; } .bk-end small { display: block; margin-top: 4px; color: var(--muted); font-weight: 600; }
-
-/* Kunlik kirish sovg'asi */
-.gift-sheet h3 { font-size: 24px; }
-.gift-warn { color: var(--danger, #e5484d); font-weight: 600; font-size: 14px; }
-.gift-row { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; width: 100%; margin: 6px 0 2px; }
-.gift-day { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 2px; border-radius: 14px; background: var(--card, rgba(127,127,127,.1)); border: 2px solid transparent; font-size: 12px; min-width: 0; }
-.gift-day small { font-size: 10px; opacity: .7; white-space: nowrap; }
-.gift-day b { display: inline-flex; align-items: center; gap: 2px; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-.gift-ic { font-size: 22px; line-height: 1.2; }
-.gift-day.now { border-color: var(--primary, #7B5CF0); background: color-mix(in srgb, var(--primary, #7B5CF0) 16%, transparent); transform: translateY(-3px); }
-.gift-day.done { opacity: .55; }
-.gift-day.done .gift-ic { color: var(--success, #2fb36d); font-weight: 900; }
-.gift-day.big { background: linear-gradient(150deg, color-mix(in srgb, #FFD23F 30%, transparent), color-mix(in srgb, #FF8FD0 22%, transparent)); }
-.gift-next { font-size: 14px; }
-.gift-coin .tbi { width: 13px; height: 13px; }
