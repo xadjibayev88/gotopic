@@ -61,7 +61,7 @@ describe('admin statistics', () => {
     expect(s.recent.find((r) => r.name === 'Tom')?.mins).toBe(2);
   });
 
-  it('exact client seconds: counted immediately for user, capped, closing ping is not online', () => {
+  it('exact client seconds: counted immediately for user, capped, online = used in the last 10 minutes', () => {
     const t = Date.parse('2026-12-02T06:00:00Z');
     const u = register('m@b.uz', '12345678', 'Maruf');
     const uid = (u as { user?: { id: string } }).user?.id ?? (u as { id?: string }).id ?? null;
@@ -73,10 +73,11 @@ describe('admin statistics', () => {
     const s = collectStats(t + 140_000);
     expect(s.minutesToday).toBe(Math.round((45 + 60 + 75 + 15) / 60));
     expect(s.recent.find((r) => r.name === 'Maruf')?.mins).toBe(2); // ro'yxatdan o'tganiga 2 daqiqa — undan oshmaydi
-    expect(s.online).toBe(0);
+    expect(s.online).toBe(1); // yopib chiqdi, lekin so'nggi 10 daqiqada ishlatgan
     recordVisit('deviceMMMMMMMMMM', uid, 'tg', t + 150_000, { secs: 5 }); // qaytib keldi
     expect(collectStats(t + 160_000).online).toBe(1);
-    expect(collectStats(t + 150_000 + 4 * 60_000).online).toBe(0); // 3 daqiqadan beri signal yo'q
+    expect(collectStats(t + 150_000 + 9 * 60_000).online).toBe(1);
+    expect(collectStats(t + 150_000 + 11 * 60_000).online).toBe(0); // 10 daqiqadan beri signal yo'q
   });
 
   it('time never runs ahead of the clock (ilova ochiq qolib ketsa ham)', () => {
