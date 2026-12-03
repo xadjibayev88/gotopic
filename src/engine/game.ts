@@ -182,9 +182,9 @@ export const LEAGUES = [
 /** Hafta yakunidagi mukofot (XP): 1-, 2-, 3-o'rin. */
 export const LEAGUE_PRIZE_XP = [0, 100, 60, 40];
 
-/** Guruh: 20 kishi — 1–5 ko'tarilish zonasi, 6–15 qolish zonasi, 16–20 tushish zonasi. */
+/** Guruh: 20 kishi — 1–10 ko'tarilish zonasi (egasi qarori 2026-12-03), 11–15 qolish zonasi, 16–20 tushish zonasi. */
 export const LEAGUE_SIZE = 20;
-export const PROMOTE = 5;
+export const PROMOTE = 10;
 export const DEMOTE = 5;
 
 
