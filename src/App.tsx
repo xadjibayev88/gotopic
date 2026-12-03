@@ -17,6 +17,7 @@ import { Mascot } from './components/Mascot';
 import { TabIcon } from './components/TabIcons';
 import { RewardedButton } from './components/RewardedButton';
 import { QuestsCard } from './components/Quests';
+import { DailyGift } from './components/DailyGift';
 import { AiConsentDialog } from './components/AiConsentDialog';
 import { CountUp } from './components/CountUp';
 import { TabBar, type TabItem } from './components/TabBar';
@@ -357,6 +358,7 @@ export function App() {
         onSelect={go}
       />
       <PullToRefresh onRefresh={sync} disabled={tab === 'tutor' || !!blocked || aiConsentOpen} />
+      <DailyGift hidden={!!blocked || aiConsentOpen} />
 
       {blocked && (
         <div className="modal-back" onClick={() => setBlocked(false)}>

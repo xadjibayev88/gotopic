@@ -45,7 +45,7 @@ function userOf(from: From): string {
   return upsertSocialUser('telegram', String(from.id), null, name, null).id;
 }
 
-function chatOfUser(userId: string): string | null {
+export function chatOfUser(userId: string): string | null {
   const r = db().prepare("SELECT subject FROM identities WHERE provider = 'telegram' AND user_id = ?").get(userId) as { subject: string } | undefined;
   return r?.subject ?? null;
 }
@@ -362,6 +362,14 @@ export function createBot(tg: Tg, download: (fileId: string) => Promise<{ mime: 
         ].join('\n'), { reply_markup: { inline_keyboard: [[{ text: '✅ Tasdiqlash va kirish', callback_data: `tgl:${code}` }]] } });
       }
       let uid: string | null = null;
+      if (arg.startsWith('rem_')) {
+        // Ilovadagi «Telegram'da eslatsin» (kunlik sovg'a oynasi): hisobni bog'lab, eslatmalarni yoqadi
+        const ok = !!linkByCode(arg.slice(4), String(from.id));
+        if (ok) setReminderOptOut(chat, false);
+        return send(chat, ok
+          ? "🔔 Eslatmalar yoqildi! Seriyangiz xavfda bo'lsa yoki bir necha kun kirmasangiz, shu yerga qisqa xabar yozaman (kuniga ko'pi bilan 1 ta).\n\nO'chirish: /eslatma_off"
+          : "Havola eskirgan. Ilovada «Telegram'da eslatsin» tugmasini qayta bosing.", { reply_markup: mainKb() });
+      }
       if (arg.startsWith('pay_')) uid = linkByCode(arg.slice(4), String(from.id));
       const linked = !!uid;
       uid ??= userOf(from);
