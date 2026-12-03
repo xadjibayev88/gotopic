@@ -52,6 +52,8 @@ const dayStart = (t: number) => Date.parse(`${dayOf(t)}T00:00:00Z`) - TZ_MS;
 
 /** Bitta signalda qabul qilinadigan eng ko'p faol vaqt (mijoz yuborolmagan signallar to'planib kelishi mumkin). */
 export const MAX_SECS_PER_PING = 600;
+/** Mijoz soati va tarmoq kechikishi uchun ruxsat etilgan farq (soniya). */
+const WALL_SLACK_S = 15;
 
 export interface VisitOpts {
   /** Mijoz o'zi sanagan faol soniyalar (oxirgi qabul qilingan signaldan beri). Yo'q bo'lsa — eski mijoz: signallar orasidagi vaqt. */
@@ -70,7 +72,9 @@ export function recordVisit(device: string, userId: string | null, src: VisitSou
   // Eski mijoz (secs yo'q): ketma-ket signallar orasidagi vaqt, faqat oldingi signal «live» bo'lsa (fonda turgan vaqt sanalmaydi).
   const gap = `CASE WHEN visits.live = 1 AND excluded.last_at > visits.last_at AND excluded.last_at - visits.last_at <= ${VISIT_GAP_MS}
                     THEN (excluded.last_at - visits.last_at) / 1000 ELSE 0 END`;
-  const delta = exact ? String(add) : gap;
+  // Faol vaqt devor soatidan oshib ketmasin: oxirgi qabul qilingan signaldan beri o'tgan vaqt (+15 s farq) — undan ko'p sanalmaydi.
+  const wall = `MIN(${add}, MAX(0, (excluded.last_at - visits.last_at) / 1000) + ${WALL_SLACK_S})`;
+  const delta = exact ? wall : gap;
   db()
     .prepare(
       `INSERT INTO visits (day, device, user_id, src, first_at, last_at, secs, user_secs, live) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)

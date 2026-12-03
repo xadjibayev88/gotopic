@@ -46,8 +46,13 @@ function tick() {
 export function installVisitPing(): void {
   if (typeof window === 'undefined' || navigator.webdriver) return;
   for (const ev of ['pointerdown', 'keydown', 'wheel', 'touchstart', 'scroll', 'input']) window.addEventListener(ev, touch, { passive: true, capture: true });
-  // Ovoz/video eshitilayotgan payt ham faollik (masalan, darsdagi talaffuz).
-  for (const ev of ['play', 'timeupdate']) document.addEventListener(ev, touch, { passive: true, capture: true });
+  // Ovoz/video eshitilayotgan payt ham faollik (masalan, darsdagi talaffuz). Ovozsiz yoki takrorlanuvchi fon videolari
+  // (sahnalardagi autoplay muted loop) hisobga olinmaydi — aks holda ekran ochiq qolsa vaqt to'xtovsiz o'saveradi.
+  const onMedia = (e: Event) => {
+    const m = e.target as HTMLMediaElement | null;
+    if (m && !m.muted && !m.loop && !m.paused && m.volume > 0) touch();
+  };
+  for (const ev of ['play', 'timeupdate']) document.addEventListener(ev, onMedia, { passive: true, capture: true });
   let sending = false;
   const ping = (closing = false) => {
     tick();

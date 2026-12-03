@@ -68,15 +68,25 @@ describe('admin statistics', () => {
     db().prepare('UPDATE users SET created_at = ? WHERE id = ?').run(t - 1000, uid);
     recordVisit('deviceMMMMMMMMMM', uid, 'tg', t, { secs: 45 });          // birinchi signaldayoq odamga yoziladi
     recordVisit('deviceMMMMMMMMMM', uid, 'tg', t + 60_000, { secs: 60 });
-    recordVisit('deviceMMMMMMMMMM', uid, 'tg', t + 120_000, { secs: 99_999 }); // soxta katta qiymat — 10 daqiqagacha
+    recordVisit('deviceMMMMMMMMMM', uid, 'tg', t + 120_000, { secs: 99_999 }); // soxta katta qiymat — o'tgan vaqtdan (60 s + 15 s) oshmaydi
     recordVisit('deviceMMMMMMMMMM', uid, 'tg', t + 130_000, { secs: 15, live: false }); // yopildi
     const s = collectStats(t + 140_000);
-    expect(s.minutesToday).toBe(Math.round((45 + 60 + 600 + 15) / 60));
+    expect(s.minutesToday).toBe(Math.round((45 + 60 + 75 + 15) / 60));
     expect(s.recent.find((r) => r.name === 'Maruf')?.mins).toBe(2); // ro'yxatdan o'tganiga 2 daqiqa — undan oshmaydi
     expect(s.online).toBe(0);
     recordVisit('deviceMMMMMMMMMM', uid, 'tg', t + 150_000, { secs: 5 }); // qaytib keldi
     expect(collectStats(t + 160_000).online).toBe(1);
     expect(collectStats(t + 150_000 + 4 * 60_000).online).toBe(0); // 3 daqiqadan beri signal yo'q
+  });
+
+  it('time never runs ahead of the clock (ilova ochiq qolib ketsa ham)', () => {
+    const t = Date.parse('2026-12-02T08:00:00Z');
+    recordVisit('deviceWWWWWWWWWW', null, 'app', t, { secs: 60 });
+    // bir daqiqada 10 marta «60 soniya» kelsa ham — jami o'tgan vaqtdan oshmaydi
+    for (let i = 1; i <= 10; i++) recordVisit('deviceWWWWWWWWWW', null, 'app', t + i * 6_000, { secs: 60 });
+    const secs = (db().prepare("SELECT secs FROM visits WHERE device = 'deviceWWWWWWWWWW'").get() as { secs: number }).secs;
+    expect(secs).toBeLessThanOrEqual(60 + 10 * (6 + 15));
+    expect(secs).toBeGreaterThan(60);
   });
 
   it('old clients: time while app was in background is not counted', () => {
