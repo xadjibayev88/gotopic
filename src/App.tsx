@@ -18,6 +18,7 @@ import { TabIcon } from './components/TabIcons';
 import { RewardedButton } from './components/RewardedButton';
 import { QuestsCard } from './components/Quests';
 import { DailyGift } from './components/DailyGift';
+import { syncReminders } from './engine/reminders';
 import { AiConsentDialog } from './components/AiConsentDialog';
 import { CountUp } from './components/CountUp';
 import { TabBar, type TabItem } from './components/TabBar';
@@ -299,6 +300,11 @@ export function App() {
     }
     if (lvl === 'A2' || lvl === 'B1' || lvl === 'B2') setSession({ kind: 'jump', level: lvl });
   }, [state.onboarded]);
+
+  // Android ilovasida mahalliy eslatmalar jadvali (faollik o'zgarganda qayta yoziladi)
+  useEffect(() => {
+    syncReminders(state);
+  }, [state.onboarded, state.lastActiveDay, state.streak, state.login?.day, state.name]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!state.onboarded) return <Onboarding />;
   if (session)

@@ -5,6 +5,7 @@ import { claimLoginGift, LOGIN_GIFTS, loginGiftStatus } from '../engine/game';
 import { playSfx } from '../engine/audio';
 import { useStore } from '../state/store';
 import { accountApi, useAccount } from '../state/account';
+import { notifyBridge } from '../engine/reminders';
 import { CoinIcon } from './TopBarIcons';
 
 const SEEN_KEY = 'gotopic.gift.seen';
@@ -24,7 +25,8 @@ export function DailyGift({ hidden = false }: { hidden?: boolean }) {
   });
   const [got, setGot] = useState<string | null>(null);
   const { me } = useAccount();
-  const [remOn, setRemOn] = useState(() => lsGet(REM_KEY) === '1');
+  const native = notifyBridge();
+  const [remOn, setRemOn] = useState(() => (native ? native.granted() : lsGet(REM_KEY) === '1'));
   if (hidden || (st.claimed && !got) || closedDay === st.today) return null;
 
   const close = () => {
@@ -45,6 +47,11 @@ export function DailyGift({ hidden = false }: { hidden?: boolean }) {
 
   // Telegram'da eslatma: seriya xavfda yoki bir necha kun kirilmasa bot yozadi (server/retention.ts)
   const remind = async () => {
+    if (native) {
+      native.ask(); // Android: telefon bildirishnomalari (mahalliy, internetsiz ham ishlaydi)
+      setRemOn(true);
+      return;
+    }
     const w = window.open('', '_blank');
     const r = await accountApi<{ url?: string; linked?: boolean }>('reminders/telegram', { method: 'POST', body: '{}' });
     lsSet(REM_KEY, '1');
@@ -77,9 +84,9 @@ export function DailyGift({ hidden = false }: { hidden?: boolean }) {
         </p>
         {got ? (
           <>
-            {me.user && !remOn && (
+            {(native || me.user) && !remOn && (
               <button type="button" className="btn btn-ghost btn-lg gift-rem" onClick={() => void remind()}>
-                🔔 Ertaga Telegram'da eslatsin
+                {native ? '🔔 Ertaga eslatib qo\'ysin' : "🔔 Ertaga Telegram'da eslatsin"}
               </button>
             )}
             <button type="button" className="btn btn-primary btn-lg" onClick={close}>Darsni boshlash</button>

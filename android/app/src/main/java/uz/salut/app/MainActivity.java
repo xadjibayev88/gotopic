@@ -63,6 +63,7 @@ public final class MainActivity extends Activity {
     private static final String TEST_REWARDED = "ca-app-pub-3940256099942544/5224354917";
     private static final String TEST_INTERSTITIAL = "ca-app-pub-3940256099942544/1033173712";
     private static final int AUDIO_PERMISSION = 4101;
+    private static final int NOTIFY_PERMISSION = 4102;
     private static final int NIGHT = Color.rgb(11, 13, 36);
 
     private FrameLayout root;
@@ -173,6 +174,8 @@ public final class MainActivity extends Activity {
         webView.addJavascriptInterface(new AdMobBridge(), "AndroidAdMob");
         webView.addJavascriptInterface(new AuthBridge(), "AndroidAuth");
         webView.addJavascriptInterface(new TtsBridge(), "AndroidTts");
+        webView.addJavascriptInterface(new NotifyBridge(), "AndroidNotify");
+        Reminders.ensureChannel(this);
         tts = new TextToSpeech(this, status -> ttsReady = status == TextToSpeech.SUCCESS);
         root.addView(webView, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         webView.loadUrl(BuildConfig.START_URL);
@@ -184,6 +187,22 @@ public final class MainActivity extends Activity {
     private void reject(String id, String message) { js("window.__gtAdReject&&window.__gtAdReject(" + quote(id) + "," + quote(message) + ")"); }
     private boolean isDebugBuild() { return (getApplicationInfo().flags & android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0; }
     private String adId(String requested, boolean testing, String testId) { return testing || (isDebugBuild() && !BuildConfig.REAL_ADS) || requested == null || requested.trim().isEmpty() ? testId : requested; }
+
+    // ------------------------------------------------------------------ Eslatmalar
+    private final class NotifyBridge {
+        @JavascriptInterface public boolean available() { return true; }
+        @JavascriptInterface public boolean granted() {
+            return Build.VERSION.SDK_INT < 33 || checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED;
+        }
+        @JavascriptInterface public void ask() {
+            if (!pageTrusted || granted()) return;
+            runOnUiThread(() -> requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, NOTIFY_PERMISSION));
+        }
+        @JavascriptInterface public void schedule(String json) {
+            if (!pageTrusted) return;
+            Reminders.replace(getApplicationContext(), json);
+        }
+    }
 
     // ------------------------------------------------------------------ AdMob
     private final class TtsBridge {
@@ -328,6 +347,7 @@ public final class MainActivity extends Activity {
             else pendingPermission.deny();
             pendingPermission = null;
         }
+        if (requestCode == NOTIFY_PERMISSION) js("window.dispatchEvent(new Event('gt:notify'))");
     }
 
     // Ilova yig'ilganda sahifa ham to'xtaydi (document.hidden = true, taymerlar pauza) — statistika fonda o'smaydi, batareya tejaladi.
