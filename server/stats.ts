@@ -90,6 +90,8 @@ export interface AppStats {
   app: string;
   at: number;
   online: number;
+  /** So'nggi 1 soatda ilovani ishlatgan qurilmalar. */
+  activeHour: number;
   visitorsToday: number;
   visitorsYesterday: number;
   visitors7d: number;
@@ -142,6 +144,7 @@ export function collectStats(now = Date.now()): AppStats {
     app: APP_NAME,
     at: now,
     online: one('SELECT COUNT(DISTINCT device) AS n FROM visits WHERE live = 1 AND last_at > ?', now - ONLINE_MS),
+    activeHour: one('SELECT COUNT(DISTINCT device) AS n FROM visits WHERE last_at > ?', now - 3_600_000),
     visitorsToday: one('SELECT COUNT(*) AS n FROM visits WHERE day = ?', today),
     visitorsYesterday: one('SELECT COUNT(*) AS n FROM visits WHERE day = ?', yesterday),
     visitors7d: one('SELECT COUNT(DISTINCT device) AS n FROM visits WHERE day >= ?', week),
@@ -212,7 +215,7 @@ const trend = (a: number, b: number) => (b ? ` (${a >= b ? '▲' : '▼'} kecha 
 function block(s: AppStats, emoji: string): string {
   return [
     `${emoji} <b>${esc(s.app)}</b>`,
-    `🟢 Hozir ilovada: <b>${n(s.online)}</b>`,
+    `🟢 Hozir ilovada: <b>${n(s.online)}</b> · so'nggi 1 soatda: ${n(s.activeHour ?? 0)}`,
     `👥 Bugun kirganlar: <b>${n(s.visitorsToday)}</b>${trend(s.visitorsToday, s.visitorsYesterday)}`,
     `     🌐 sayt ${n(s.bySrc.web)} · 📱 ilova ${n(s.bySrc.app)} · ✈️ Telegram ${n(s.bySrc.tg)}`,
     `📆 7 kunda: <b>${n(s.visitors7d)}</b> qurilma`,
