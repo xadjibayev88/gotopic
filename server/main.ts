@@ -68,7 +68,10 @@ const BUCKETS: Record<string, Bucket> = {
   reward: { perMinute: 6, perDay: 40 },
   auth: { perMinute: 10, perDay: 200 },
   tgcheck: { perMinute: 60, perDay: 3000 },
-  visit: { perMinute: 6, perDay: 2000 },
+  // Mobil operatorlarda yuzlab odam bitta IP'dan chiqadi — IP limiti keng, asosiy cheklov qurilma bo'yicha.
+  visit: { perMinute: 600, perDay: 200_000 },
+  visitDevice: { perMinute: 6, perDay: 3000 },
+  clientError: { perMinute: 30, perDay: 5000 },
   billing: { perMinute: 10, perDay: 100 },
   live: { perMinute: 4, perDay: num('LIVE_TOKENS_PER_DAY', 40) },
 };
@@ -394,18 +397,21 @@ const routeHandlers: RouteTable = Object.freeze(registerClientLogRoute({
   'POST /api/visit': async (req, res) => {
     if (!originOk(req)) return json(res, 403, { message: 'Ruxsat etilmagan manba' });
     if (take('visit', clientIp(req))) return json(res, 429, { ok: false });
-    const b = (await readBody(req, 1024).catch(() => ({}))) as { d?: unknown; s?: unknown; a?: unknown };
+    const b = (await readBody(req, 1024).catch(() => ({}))) as { d?: unknown; s?: unknown; a?: unknown; t?: unknown; c?: unknown };
+    const device = String(b.d ?? '').slice(0, 64);
+    if (take('visitDevice', device)) return json(res, 429, { ok: false });
     const src: VisitSource = b.s === 'app' || b.s === 'tg' ? b.s : 'web';
     const uid = currentUserId(req);
-    // Admin (egasi) statistikaga qo'shilmaydi; faol bo'lmagan signal (a: 0) vaqt va «onlayn»ga sanalmaydi.
-    if ((uid && isAdmin(uid)) || b.a === 0) return json(res, 200, { ok: true });
-    json(res, 200, { ok: recordVisit(String(b.d ?? ''), uid, src) });
+    // Admin (egasi) statistikaga qo'shilmaydi; eski mijozning faol bo'lmagan signali (a: 0) sanalmaydi.
+    if ((uid && isAdmin(uid)) || (b.a === 0 && typeof b.t !== 'number')) return json(res, 200, { ok: true });
+    const secs = typeof b.t === 'number' && Number.isFinite(b.t) ? b.t : undefined;
+    json(res, 200, { ok: recordVisit(device, uid, src, Date.now(), { secs, live: b.c !== 1 }) });
   },
 
   // Mijozdagi xato sababi (masalan, Android Google kirish) — faqat logga, shaxsiy ma'lumotsiz.
   'POST /api/client-error': async (req, res) => {
     if (!originOk(req)) return json(res, 403, { ok: false });
-    if (take('visit', clientIp(req))) return json(res, 429, { ok: false });
+    if (take('clientError', clientIp(req))) return json(res, 429, { ok: false });
     const b = (await readBody(req, 2048).catch(() => ({}))) as { where?: unknown; message?: unknown };
     const clean = (v: unknown, n: number) => String(v ?? '').replace(/[^\w\s.,:;()\[\]'"\/-]/g, '').slice(0, n);
     console.warn('client-error', JSON.stringify({ where: clean(b.where, 40), message: clean(b.message, 300) }));

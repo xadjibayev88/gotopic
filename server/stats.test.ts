@@ -61,6 +61,33 @@ describe('admin statistics', () => {
     expect(s.recent.find((r) => r.name === 'Tom')?.mins).toBe(2);
   });
 
+  it('exact client seconds: counted immediately for user, capped, closing ping is not online', () => {
+    const t = Date.parse('2026-12-02T06:00:00Z');
+    const u = register('m@b.uz', '12345678', 'Maruf');
+    const uid = (u as { user?: { id: string } }).user?.id ?? (u as { id?: string }).id ?? null;
+    db().prepare('UPDATE users SET created_at = ? WHERE id = ?').run(t - 1000, uid);
+    recordVisit('deviceMMMMMMMMMM', uid, 'tg', t, { secs: 45 });          // birinchi signaldayoq odamga yoziladi
+    recordVisit('deviceMMMMMMMMMM', uid, 'tg', t + 60_000, { secs: 60 });
+    recordVisit('deviceMMMMMMMMMM', uid, 'tg', t + 120_000, { secs: 99_999 }); // soxta katta qiymat — 10 daqiqagacha
+    recordVisit('deviceMMMMMMMMMM', uid, 'tg', t + 130_000, { secs: 15, live: false }); // yopildi
+    const s = collectStats(t + 140_000);
+    expect(s.minutesToday).toBe(Math.round((45 + 60 + 600 + 15) / 60));
+    expect(s.recent.find((r) => r.name === 'Maruf')?.mins).toBe(2); // ro'yxatdan o'tganiga 2 daqiqa — undan oshmaydi
+    expect(s.online).toBe(0);
+    recordVisit('deviceMMMMMMMMMM', uid, 'tg', t + 150_000, { secs: 5 }); // qaytib keldi
+    expect(collectStats(t + 160_000).online).toBe(1);
+    expect(collectStats(t + 150_000 + 4 * 60_000).online).toBe(0); // 3 daqiqadan beri signal yo'q
+  });
+
+  it('old clients: time while app was in background is not counted', () => {
+    const t = Date.parse('2026-12-02T06:00:00Z');
+    recordVisit('deviceOOOOOOOOOO', null, 'web', t);
+    recordVisit('deviceOOOOOOOOOO', null, 'web', t + 60_000);                      // +1 daq
+    recordVisit('deviceOOOOOOOOOO', null, 'web', t + 120_000, { live: false });    // +1 daq, fonga o'tdi
+    recordVisit('deviceOOOOOOOOOO', null, 'web', t + 360_000);                     // fondagi 4 daq sanalmaydi
+    expect(collectStats(t + 400_000).minutesToday).toBe(2);
+  });
+
   it('peer token must match exactly', () => {
     process.env.STATS_TOKEN = 'y'.repeat(32);
     expect(statsTokenOk(`Bearer ${'y'.repeat(32)}`)).toBe(true);

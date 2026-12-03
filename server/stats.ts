@@ -36,33 +36,51 @@ function ensure() {
   if (!cols.some((c) => c.name === 'secs')) db().exec('ALTER TABLE visits ADD COLUMN secs INTEGER NOT NULL DEFAULT 0');
   // user_secs — faqat hisobga kirgan holda o'tkazilgan vaqt (ro'yxatdan oldingi mehmon vaqti odamga yozilmaydi).
   if (!cols.some((c) => c.name === 'user_secs')) db().exec('ALTER TABLE visits ADD COLUMN user_secs INTEGER NOT NULL DEFAULT 0');
+  // live — oxirgi signal «ilova ochiq va ishlatilyapti» edimi (0 — yopilish signali: «onlayn»ga sanalmaydi).
+  if (!cols.some((c) => c.name === 'live')) db().exec('ALTER TABLE visits ADD COLUMN live INTEGER NOT NULL DEFAULT 1');
   readyFor = db();
 }
 
 /** Ikki signal orasidagi tanaffus shundan oshsa, ilova yopilgan deb hisoblanadi va vaqt qo'shilmaydi. */
 export const VISIT_GAP_MS = 5 * 60_000;
+/** «Hozir onlayn»: shu vaqt ichida faol signal yuborgan qurilmalar (mijoz har 1 daqiqada yuboradi). */
+export const ONLINE_MS = 3 * 60_000;
 
 /** Toshkent bo'yicha kun (YYYY-MM-DD). */
 export const dayOf = (t: number) => new Date(t + TZ_MS).toISOString().slice(0, 10);
 const dayStart = (t: number) => Date.parse(`${dayOf(t)}T00:00:00Z`) - TZ_MS;
 
-/** Ilova ochilganda, ko'rinib turganda har 2 daqiqada va yopilayotganda chaqiriladi. Qurilma ID — tasodifiy, shaxsiy ma'lumot emas.
- *  Ketma-ket signallar orasidagi vaqt (VISIT_GAP_MS dan oshmasa) «ilovada o'tkazilgan vaqt»ga qo'shiladi. */
-export function recordVisit(device: string, userId: string | null, src: VisitSource, now = Date.now()): boolean {
+/** Bitta signalda qabul qilinadigan eng ko'p faol vaqt (mijoz yuborolmagan signallar to'planib kelishi mumkin). */
+export const MAX_SECS_PER_PING = 600;
+
+export interface VisitOpts {
+  /** Mijoz o'zi sanagan faol soniyalar (oxirgi qabul qilingan signaldan beri). Yo'q bo'lsa — eski mijoz: signallar orasidagi vaqt. */
+  secs?: number;
+  /** false — ilova yopilyapti/fonga o'tdi: vaqt qo'shiladi, lekin qurilma «onlayn» sanalmaydi. */
+  live?: boolean;
+}
+
+/** Ilova ochilganda, ishlatilayotganda har 1 daqiqada va yopilayotganda chaqiriladi. Qurilma ID — tasodifiy, shaxsiy ma'lumot emas. */
+export function recordVisit(device: string, userId: string | null, src: VisitSource, now = Date.now(), opts: VisitOpts = {}): boolean {
   if (!/^[A-Za-z0-9_-]{12,64}$/.test(device)) return false;
   ensure();
+  const live = opts.live === false ? 0 : 1;
+  const exact = typeof opts.secs === 'number' && Number.isFinite(opts.secs);
+  const add = exact ? Math.max(0, Math.min(MAX_SECS_PER_PING, Math.round(opts.secs as number))) : 0;
+  // Eski mijoz (secs yo'q): ketma-ket signallar orasidagi vaqt, faqat oldingi signal «live» bo'lsa (fonda turgan vaqt sanalmaydi).
+  const gap = `CASE WHEN visits.live = 1 AND excluded.last_at > visits.last_at AND excluded.last_at - visits.last_at <= ${VISIT_GAP_MS}
+                    THEN (excluded.last_at - visits.last_at) / 1000 ELSE 0 END`;
+  const delta = exact ? String(add) : gap;
   db()
     .prepare(
-      `INSERT INTO visits (day, device, user_id, src, first_at, last_at) VALUES (?, ?, ?, ?, ?, ?)
+      `INSERT INTO visits (day, device, user_id, src, first_at, last_at, secs, user_secs, live) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
        ON CONFLICT(day, device) DO UPDATE SET
-         secs = visits.secs + CASE WHEN excluded.last_at > visits.last_at AND excluded.last_at - visits.last_at <= ?
-                                   THEN (excluded.last_at - visits.last_at) / 1000 ELSE 0 END,
-         user_secs = visits.user_secs + CASE WHEN excluded.user_id IS NOT NULL AND visits.user_id IS NOT NULL
-                                              AND excluded.last_at > visits.last_at AND excluded.last_at - visits.last_at <= ?
-                                         THEN (excluded.last_at - visits.last_at) / 1000 ELSE 0 END,
-         last_at = MAX(visits.last_at, excluded.last_at), user_id = COALESCE(excluded.user_id, visits.user_id), src = excluded.src`,
+         secs = visits.secs + ${delta},
+         user_secs = visits.user_secs + CASE WHEN excluded.user_id IS NOT NULL ${exact ? '' : 'AND visits.user_id IS NOT NULL'} THEN ${delta} ELSE 0 END,
+         last_at = MAX(visits.last_at, excluded.last_at), user_id = COALESCE(excluded.user_id, visits.user_id), src = excluded.src,
+         live = excluded.live`,
     )
-    .run(dayOf(now), device, userId, src, now, now, VISIT_GAP_MS, VISIT_GAP_MS);
+    .run(dayOf(now), device, userId, src, now, now, add, userId ? add : 0, live);
   // 60 kundan eski yozuvlar kerak emas.
   if (Math.random() < 0.01) db().prepare('DELETE FROM visits WHERE last_at < ?').run(now - 60 * 86_400_000);
   return true;
@@ -123,7 +141,7 @@ export function collectStats(now = Date.now()): AppStats {
   return {
     app: APP_NAME,
     at: now,
-    online: one('SELECT COUNT(DISTINCT device) AS n FROM visits WHERE last_at > ?', now - 5 * 60_000),
+    online: one('SELECT COUNT(DISTINCT device) AS n FROM visits WHERE live = 1 AND last_at > ?', now - ONLINE_MS),
     visitorsToday: one('SELECT COUNT(*) AS n FROM visits WHERE day = ?', today),
     visitorsYesterday: one('SELECT COUNT(*) AS n FROM visits WHERE day = ?', yesterday),
     visitors7d: one('SELECT COUNT(DISTINCT device) AS n FROM visits WHERE day >= ?', week),
