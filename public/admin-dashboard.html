@@ -131,7 +131,7 @@
   <section class="totals" id="totals"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></section>
   <nav class="tabs" id="tabs"></nav>
   <div id="apps"></div>
-  <footer>Har 30 soniyada yangilanadi · «Onlayn» — so'nggi 5 daqiqada ilovani ochganlar · email va telefon raqamlar ko'rsatilmaydi</footer>
+  <footer>Har 30 soniyada yangilanadi · «Onlayn» — so'nggi 3 daqiqada ilovani faol ishlatayotganlar · email va telefon raqamlar ko'rsatilmaydi</footer>
 </main>
 <script>
 (() => {
@@ -263,7 +263,7 @@
   function kpis(s, a) {
     const tr = (x, y) => (y ? `<span class="${x >= y ? 'up' : 'down'}">${x >= y ? '▲' : '▼'} kecha ${fmt(y)}</span>` : '<span>kecha —</span>');
     const base = [
-      { i: '🟢', k: 'Hozir onlayn', v: s.online, h: 'so\'nggi 5 daqiqa' },
+      { i: '🟢', k: 'Hozir onlayn', v: s.online, h: 'so\'nggi 3 daqiqa, faol' },
       { i: '👥', k: 'Bugun kirgan', v: s.visitorsToday, h: tr(s.visitorsToday, s.visitorsYesterday) },
       { i: '✍️', k: "Ro'yxatdan o'tgan", v: s.users, h: `bugun <span class="up">+${fmt(s.newToday)}</span> · 7 kun +${fmt(s.new7d)}` },
       { i: '💎', k: `${a.sub} obunachilar`, v: s.supers, h: `bugun to'lov: ${fmt(s.paidToday)}` },
