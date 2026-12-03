@@ -21,7 +21,7 @@ export interface Story {
 }
 
 const PROG_KEY = 'gotopic.books.v1';
-type Prog = Record<string, { at: number; done?: boolean; t: number }>;
+type Prog = Record<string, { at: number; done?: boolean; t: number; heard?: number[] }>;
 function readProg(): Prog {
   try {
     return JSON.parse(localStorage.getItem(PROG_KEY) || '{}') as Prog;
@@ -127,15 +127,17 @@ function Reader({ story, onClose }: { story: Story; onClose: () => void }) {
   const n = story.sentences.length;
   const rate = 0.9 * state.settings.ttsRate;
 
-  // O'qilgan joy (eng uzoq ko'rilgan gap) saqlanadi; oxiriga yetganda +10 XP bir marta.
+  // Eshitilgan gaplar: har gap ovozi oxirigacha (≥95%) eshitilsa belgilanadi. Hamma gap eshitilganda +10 XP bir marta
+  // (egasi talabi 2026-12-03: shunchaki aylantirib tushish emas, oxirigacha tinglash kerak).
+  const [heard, setHeard] = useState<Set<number>>(() => new Set(readProg()[story.id]?.heard ?? []));
+  const done = heard.size >= n;
   useEffect(() => {
     const p = readProg();
     const prev = p[story.id];
-    const done = prev?.done || at >= n;
-    p[story.id] = { at: Math.max(prev?.at ?? 0, Math.min(at, n)), done, t: Date.now() };
+    p[story.id] = { at: Math.max(prev?.at ?? 0, Math.min(at, n)), done: prev?.done || done, t: Date.now(), heard: [...heard] };
     saveProg(p);
     if (done && !prev?.done) update((s) => grantXp(s, 10));
-  }, [at, n, story.id, update]);
+  }, [at, n, story.id, update, heard, done]);
 
   useEffect(() => {
     const io = new IntersectionObserver((es) => es.forEach((e) => {
@@ -152,6 +154,7 @@ function Reader({ story, onClose }: { story: Story; onClose: () => void }) {
     if (!p) { setNow(null); setPlaying(null); return; }
     const si = playingRef.current === -1 ? p.part : playingRef.current;
     if (si === null || si < 0 || !story.sentences[si]) return;
+    if (p.frac >= 0.95) setHeard((h) => (h.has(si) ? h : new Set(h).add(si)));
     const ws = story.sentences[si].ko.split(/\s+/).filter(Boolean);
     const total = ws.reduce((a, x) => a + x.length, 0) || 1;
     let acc = 0, w = ws.length - 1;
@@ -204,7 +207,9 @@ function Reader({ story, onClose }: { story: Story; onClose: () => void }) {
             </button>
           </div>
         ))}
-        {at >= n && <div className="bk-end">🎉 Hikoya tugadi · +10 XP</div>}
+        {at >= n && (done
+          ? <div className="bk-end">🎉 Hikoya tinglandi · +10 XP</div>
+          : <div className="bk-end soft">🎧 Hikoyani oxirigacha tinglang — +10 XP <small>{`${heard.size} / ${n} gap eshitildi`}</small></div>)}
       </div>
       {ttsSupported() && (
         <div className="bk-player">

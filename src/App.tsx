@@ -353,7 +353,7 @@ export function App() {
 
       <TabBar
         tabs={TAB_ITEMS}
-        active={tab}
+        active={BACK_TO[tab] ?? tab}
         onSelect={go}
       />
       <PullToRefresh onRefresh={sync} disabled={tab === 'tutor' || !!blocked || aiConsentOpen} />

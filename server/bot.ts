@@ -286,9 +286,10 @@ function menuKb(admin: boolean) {
   const rows: { text: string; web_app?: { url: string } }[][] = [
     [{ text: MENU.app, web_app: { url: appUrl() } }],
     [{ text: MENU.plans }, { text: MENU.me }],
-    HAS_DICT ? [{ text: MENU.dict }, { text: MENU.help }] : [{ text: MENU.help }],
+    ...(HAS_DICT ? [[{ text: MENU.dict }]] : []),
   ];
-  if (admin) rows.push([{ text: ADMIN_STATS_BUTTON }, { text: ADMIN_DASH_BUTTON }]);
+  // Statistika paneli faqat adminga (egasiga) ko'rinadi; «Yordam» va «Statistika» tugmalari olib tashlandi (egasi, 2026-12-03).
+  if (admin) rows.push([{ text: ADMIN_DASH_BUTTON }]);
   return { keyboard: rows, resize_keyboard: true, is_persistent: true, input_field_placeholder: HAS_DICT ? "So'z yozing yoki menyudan tanlang" : 'Menyudan tanlang' };
 }
 
@@ -373,7 +374,7 @@ export function createBot(tg: Tg, download: (fileId: string) => Promise<{ mime: 
         link_preview_options: { url: `${appUrl()}/bot-banner.jpg`, prefer_large_media: true, show_above_text: true },
       }).catch(() => send(chat, welcomeText(name), { reply_markup: mainKb() }));
       const isAdmin = adminChats().includes(chat);
-      await send(chat, isAdmin ? '⌨️ Menyu pastda. 🔐 Admin: «📊 Statistika» — faqat sizga ko\'rinadi.' : '⌨️ Tezkor menyu pastda 👇', { reply_markup: menuKb(isAdmin) });
+      await send(chat, isAdmin ? '⌨️ Menyu pastda. 🔐 Admin: «📈 Dashboard» — faqat sizga ko\'rinadi.' : '⌨️ Tezkor menyu pastda 👇', { reply_markup: menuKb(isAdmin) });
       return;
     }
     if (text === '/plans' || text === '/tariflar') return send(chat, plansText(), { reply_markup: plansKb() });
@@ -634,7 +635,7 @@ export function startBot(token = env('TELEGRAM_BOT_TOKEN')): Bot | null {
     // Admin chatida qo'shimcha /stats buyrug'i va doimiy «📊 Statistika» tugmasi (boshqalar ko'rmaydi).
     for (const chat of adminChats()) {
       await tg('setMyCommands', { commands: [...[{ command: 'start', description: '🚀 Boshlash va ilovaga kirish' }, { command: 'lugat', description: "📖 Lug'at: so'z qidirish" }, { command: 'plans', description: '💎 Super tariflari' }, { command: 'me', description: '👤 Mening obunam' }, { command: 'menu', description: '⌨️ Menyu' }, { command: 'help', description: '❓ Yordam' }], { command: 'stats', description: '📊 Statistika (admin)' }, { command: 'dashboard', description: '📈 Dashboard (admin)' }], scope: { type: 'chat', chat_id: chat } }).catch(() => {});
-      if (!dashOf(chat)?.message_id) await tg('sendMessage', { chat_id: chat, text: '🔐 Admin paneli: «📊 Statistika» tugmasini bosing — hozirgi statistika keladi.', reply_markup: menuKb(true) }).catch(() => {});
+      if (!dashOf(chat)?.message_id) await tg('sendMessage', { chat_id: chat, text: '🔐 Admin paneli: «📈 Dashboard» tugmasi — faqat sizga ko\'rinadi.', reply_markup: menuKb(true) }).catch(() => {});
     }
     let offset = 0;
     for (;;) {
