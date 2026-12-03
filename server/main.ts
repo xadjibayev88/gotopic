@@ -394,9 +394,12 @@ const routeHandlers: RouteTable = Object.freeze(registerClientLogRoute({
   'POST /api/visit': async (req, res) => {
     if (!originOk(req)) return json(res, 403, { message: 'Ruxsat etilmagan manba' });
     if (take('visit', clientIp(req))) return json(res, 429, { ok: false });
-    const b = (await readBody(req, 1024).catch(() => ({}))) as { d?: unknown; s?: unknown };
+    const b = (await readBody(req, 1024).catch(() => ({}))) as { d?: unknown; s?: unknown; a?: unknown };
     const src: VisitSource = b.s === 'app' || b.s === 'tg' ? b.s : 'web';
-    json(res, 200, { ok: recordVisit(String(b.d ?? ''), currentUserId(req), src) });
+    const uid = currentUserId(req);
+    // Admin (egasi) statistikaga qo'shilmaydi; faol bo'lmagan signal (a: 0) vaqt va «onlayn»ga sanalmaydi.
+    if ((uid && isAdmin(uid)) || b.a === 0) return json(res, 200, { ok: true });
+    json(res, 200, { ok: recordVisit(String(b.d ?? ''), uid, src) });
   },
 
   // Mijozdagi xato sababi (masalan, Android Google kirish) — faqat logga, shaxsiy ma'lumotsiz.

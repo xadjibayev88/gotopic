@@ -24,17 +24,26 @@ function source(): 'web' | 'app' | 'tg' {
   return 'web';
 }
 
+// Faollik: oxirgi bosish/yozish/aylantirish yoki ovoz. Android WebView ilova yig'ilganda ham sahifani to'xtatmaydi
+// (document.hidden o'zgarmaydi) — shu sabab vaqt va «onlayn» faqat foydalanuvchi haqiqatan ishlatayotganda sanaladi.
+const ACTIVE_MS = 150_000;
+let lastAct = Date.now();
+const touch = () => { lastAct = Date.now(); };
+const isActive = () => Date.now() - lastAct < ACTIVE_MS;
+
 export function installVisitPing(): void {
   if (typeof window === 'undefined' || navigator.webdriver) return;
+  for (const ev of ['pointerdown', 'keydown', 'wheel', 'touchstart', 'scroll']) window.addEventListener(ev, touch, { passive: true, capture: true });
   const ping = (closing = false) => {
     if (document.hidden && !closing) return;
+    if (!closing && !isActive()) return; // ekran ochiq, lekin hech kim ishlatmayapti (yoki ilova fonda)
     const d = deviceId();
     if (!d) return;
     void fetch('./api/visit', {
       method: 'POST',
       credentials: 'include',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ d, s: source() }),
+      body: JSON.stringify({ d, s: source(), a: closing || isActive() ? 1 : 0 }),
       keepalive: true,
     }).catch(() => undefined);
   };
@@ -42,5 +51,8 @@ export function installVisitPing(): void {
   window.setTimeout(() => ping(), 1500);
   window.setInterval(() => ping(), 2 * 60_000);
   // Ilova yopilayotganda (fon yoki boshqa ilovaga o'tilganda) oxirgi daqiqalar ham hisobga tushsin.
-  document.addEventListener('visibilitychange', () => ping(document.hidden));
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) touch();
+    ping(document.hidden);
+  });
 }
