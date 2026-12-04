@@ -120,7 +120,7 @@ export function Practice({ onStart }: { onStart: (c: SessionConfig) => void }) {
         <span className="pr-games-ico" aria-hidden="true">🎮</span>
         <span className="pr-main-text">
           <b>O'yinlar</b>
-          <small>Josus kim?, Yolg'onchini top, Shahar-daryo, Butilka</small>
+          <small>Geo-sayohat, jonli duel, Josus kim?, Yolg'onchini top</small>
         </span>
         <em className="pr-games-new">2x XP</em>
       </a>

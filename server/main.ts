@@ -419,10 +419,10 @@ const routeHandlers: RouteTable = Object.freeze(registerClientLogRoute({
     if (!originOk(req)) return json(res, 403, { message: 'origin' });
     const limited = take('duel', clientIp(req));
     if (limited) return json(res, 429, { message: limited });
-    const b = (await readBody(req, 1024).catch(() => ({}))) as { name?: unknown; av?: unknown; code?: unknown };
+    const b = (await readBody(req, 1024).catch(() => ({}))) as { name?: unknown; av?: unknown; code?: unknown; mode?: unknown };
     const uid = currentUserId(req);
     const user = uid ? getUser(uid) : null;
-    const r = duel.join({ name: (user as { name?: string } | null)?.name || b.name, av: b.av, code: b.code });
+    const r = duel.join({ name: user?.name || b.name, av: b.av, code: b.code, mode: b.mode });
     if ('error' in r) return json(res, 404, { message: r.error });
     json(res, 200, r);
   },
@@ -432,8 +432,8 @@ const routeHandlers: RouteTable = Object.freeze(registerClientLogRoute({
   },
   'POST /api/duel/answer': async (req, res) => {
     if (!originOk(req)) return json(res, 403, { ok: false });
-    const b = (await readBody(req, 512).catch(() => ({}))) as { pid?: unknown; token?: unknown; q?: unknown; choice?: unknown };
-    json(res, 200, { ok: duel.answer(b.pid, b.token, b.q, b.choice) });
+    const b = (await readBody(req, 512).catch(() => ({}))) as { pid?: unknown; token?: unknown; q?: unknown; choice?: unknown; guess?: unknown };
+    json(res, 200, { ok: duel.answer(b.pid, b.token, b.q, b.choice, b.guess) });
   },
   'POST /api/duel/leave': async (req, res) => {
     if (!originOk(req)) return json(res, 403, { ok: false });

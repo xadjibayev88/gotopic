@@ -1,16 +1,17 @@
-// O'yinlar: Josus kim?, Yolg'onchini top, Shahar-daryo (mavzu poygasi), Butilka.
+// O'yinlar: Geo-sayohat (dunyo xaritasi), Tezkor duel, Josus kim?, Yolg'onchini top.
 // Botlar bilan, qurilmaning o'zida: server so'rovi va og'ir grafika yo'q. Har g'alaba XP beradi (kuniga ko'pi 40).
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { playSfx, speak, stopSpeaking, vibrate } from '../engine/audio';
 import {
-  applyGameXp, botAnswer, bottleQuestion, bottleTarget, catRound, CATS, gameXpLeft, GAME_XP_DAILY_CAP, GAME_XP_MULT, gameXpFor, liarRound, spyRound,
-  type BottleQ, type CatRound, type LiarRound, type SpyRound,
+  applyGameXp, CATS, gameXpLeft, GAME_XP_DAILY_CAP, GAME_XP_MULT, gameXpFor, liarRound, spyRound,
+  type LiarRound, type SpyRound,
 } from '../engine/minigames';
 import { useStore } from '../state/store';
 import { Confetti } from '../components/Confetti';
 import { Duel } from './Duel';
+import { Geo } from './Geo';
 
-type GameId = 'spy' | 'liar' | 'cat' | 'bottle';
+type GameId = 'spy' | 'liar';
 const ROUNDS = 8;
 const BOTS = [
   { name: 'Aziz', av: '🦊' }, { name: 'Malika', av: '🐰' }, { name: 'Jasur', av: '🐻' },
@@ -19,8 +20,6 @@ const BOTS = [
 const GAMES: { id: GameId; name: string; sub: string; icon: string; c: string; c2: string }[] = [
   { id: 'spy', name: 'Josus kim?', sub: "4 kishi bir mavzuda gapiryapti, biri begona. Uni toping!", icon: '🕵️', c: '#5B6CFF', c2: '#9B5CFF' },
   { id: 'liar', name: "Yolg'onchini top", sub: "Uch do'stdan biri tarjimani noto'g'ri aytyapti", icon: '🤥', c: '#FF6B9A', c2: '#FFB23F' },
-  { id: 'cat', name: 'Shahar-daryo', sub: "Mavzu e'lon qilinadi — shu mavzudagi so'zlarni tez toping", icon: '⏱️', c: '#22C55E', c2: '#7FE3FF' },
-  { id: 'bottle', name: 'Butilka', sub: 'Butilka sizga tushsa — javob bering, botga tushsa — hakam bo\'ling', icon: '🍾', c: '#9B5CFF', c2: '#FF8FD0' },
 ];
 
 const rnd = Math.random;
@@ -28,10 +27,12 @@ const rnd = Math.random;
 export function Games() {
   const [game, setGame] = useState<GameId | null>(null);
   const [duel, setDuel] = useState(false);
+  const [geo, setGeo] = useState(false);
   const { state } = useStore();
   const left = gameXpLeft(state);
   useEffect(() => () => stopSpeaking(), []);
   if (duel) return <Duel onExit={() => setDuel(false)} />;
+  if (geo) return <Geo onExit={() => setGeo(false)} />;
   if (game) return <Play key={game} id={game} onExit={() => setGame(null)} />;
   return (
     <div className="gm">
@@ -40,6 +41,11 @@ export function Games() {
         <p>Do'stona botlar bilan o'ynang, koreyscha so'zlarni o'yin orqali eslab qoling. Har to'g'ri javob — {GAME_XP_MULT}x ball, turnirga ham qo'shiladi!</p>
         <span className="gm-cap">Bugungi o'yin XP'si: {GAME_XP_DAILY_CAP - left}/{GAME_XP_DAILY_CAP}</span>
       </header>
+      <button type="button" className="gm-card duel-feature geo-feature" style={{ ['--c' as string]: '#0EA5A4', ['--c2' as string]: '#3B82F6' }} onClick={() => { playSfx('tap', state.settings.sound); setGeo(true); }}>
+        <span className="gm-card-ico" aria-hidden="true">🌍</span>
+        <span className="gm-card-txt"><b>Geo-sayohat <em className="duel-live">YANGI</em></b><small>Dunyo xaritasi: davlatlar, poytaxtlar, bayroqlar va jonli geo-duel</small></span>
+        <span className="gm-card-go" aria-hidden="true">▶</span>
+      </button>
       <button type="button" className="gm-card duel-feature" style={{ ['--c' as string]: '#7B5CF0', ['--c2' as string]: '#E0479E' }} onClick={() => { playSfx('tap', state.settings.sound); setDuel(true); }}>
         <span className="gm-card-ico" aria-hidden="true">⚔️</span>
         <span className="gm-card-txt"><b>Tezkor duel <em className="duel-live">JONLI</em></b><small>Haqiqiy raqib yoki do'stingiz bilan 1v1: 10 so'z, kim tezroq?</small></span>
@@ -107,8 +113,6 @@ function Play({ id, onExit }: { id: GameId; onExit: () => void }) {
       <div className="gm-bar"><i style={{ width: `${(round / ROUNDS) * 100}%` }} /></div>
       {id === 'spy' && <Spy key={round} sound={sound} rate={rate} onDone={next} />}
       {id === 'liar' && <Liar key={round} sound={sound} rate={rate} onDone={next} />}
-      {id === 'cat' && <Cat key={round} sound={sound} onDone={next} />}
-      {id === 'bottle' && <Bottle key={round} sound={sound} rate={rate} onDone={next} />}
     </div>
   );
 }
@@ -172,112 +176,6 @@ function Liar({ sound, rate = 0.9, onDone }: RoundProps) {
         ))}
       </div>
       {chosen !== null && <Reveal ok={ok} text={`Yolg'onchi — ${BOTS[r.liar + 1].name}.`} onNext={() => onDone(ok ? 1 : 0)} />}
-    </div>
-  );
-}
-
-const CAT_SECONDS = 15;
-function Cat({ sound, onDone }: RoundProps) {
-  const r = useMemo<CatRound>(() => catRound(rnd), []);
-  const [tapped, setTapped] = useState<Record<number, boolean>>({});
-  const [left, setLeft] = useState(CAT_SECONDS);
-  const [over, setOver] = useState(false);
-  const bot = useMemo(() => Math.max(1, r.hits - (rnd() < 0.5 ? 1 : 0)), [r]);
-  const found = Object.keys(tapped).filter((k) => tapped[+k]).length;
-  const misses = Object.keys(tapped).filter((k) => !tapped[+k]).length;
-  useEffect(() => {
-    if (over) return;
-    const t = setInterval(() => setLeft((s) => s - 1), 1000);
-    return () => clearInterval(t);
-  }, [over]);
-  useEffect(() => { if (left <= 0 || found === r.hits) setOver(true); }, [left, found, r.hits]);
-  const mine = Math.max(0, found - misses);
-  const ok = mine >= bot;
-  return (
-    <div className="gm-round">
-      <span hidden {...demo(r.cells.map((w, i) => (w.cat === r.cat ? i : -1)).filter((i) => i >= 0))} />
-      <div className="gm-cat-head">
-        <span className="gm-cat">{CATS[r.cat].icon} {CATS[r.cat].name}</span>
-        <span className={`gm-timer ${left <= 5 ? 'hot' : ''}`}>⏱ {Math.max(0, left)}</span>
-      </div>
-      <p className="gm-q">Shu mavzudagi {r.hits} ta so'zni toping. Xato bosish ochkoni kamaytiradi.</p>
-      <div className="gm-grid">
-        {r.cells.map((w, i) => {
-          const st = tapped[i];
-          return (
-            <button key={i} type="button" disabled={over || st !== undefined}
-              className={`gm-cell ${st === true ? 'good' : st === false ? 'bad' : ''} ${over && w.cat === r.cat && st === undefined ? 'missed' : ''}`}
-              onClick={() => { const good = w.cat === r.cat; setTapped((t) => ({ ...t, [i]: good })); feedback(good, sound); }}>
-              <b>{w.ko}</b>{(over || st !== undefined) && <small>{w.uz}</small>}
-            </button>
-          );
-        })}
-      </div>
-      {over && <Reveal ok={ok} text={`Siz: ${mine} · ${BOTS[2].av} ${BOTS[2].name}: ${bot}`} onNext={() => onDone(ok ? 1 : 0)} />}
-    </div>
-  );
-}
-
-const SEATS = 6;
-function Bottle({ sound, rate = 0.9, onDone }: RoundProps) {
-  const q = useMemo<BottleQ>(() => bottleQuestion(rnd), []);
-  const [angle, setAngle] = useState(0);
-  const [target, setTarget] = useState<number | null>(null);
-  const [answer, setAnswer] = useState<number | null>(null);
-  const [judge, setJudge] = useState<boolean | null>(null);
-  const botPick = useMemo(() => botAnswer(q, rnd), [q]);
-  const timer = useRef<ReturnType<typeof setTimeout>>();
-  useEffect(() => () => clearTimeout(timer.current), []);
-  const spin = () => {
-    const a = 720 + Math.floor(rnd() * 360);
-    setAngle(a);
-    playSfx('tap', sound);
-    timer.current = setTimeout(() => { const t = bottleTarget(a, SEATS); setTarget(t); speak(q.word.ko, rate); }, 2300);
-  };
-  const you = target === 0;
-  const botRight = botPick === q.answer;
-  const ok = you ? answer === q.answer : judge === botRight;
-  const finished = you ? answer !== null : judge !== null;
-  return (
-    <div className="gm-round">
-      <span hidden {...demo({ a: q.answer, bot: botPick === q.answer })} />
-      <div className="gm-ring">
-        {Array.from({ length: SEATS }, (_, i) => {
-          const a = (i * 360) / SEATS;
-          return (
-            <span key={i} className={`gm-seat ${target === i ? 'hit' : ''}`} style={{ transform: `rotate(${a}deg) translateY(-118px) rotate(${-a}deg)` }}>
-              {i === 0 ? '🙋' : BOTS[i - 1].av}<small>{i === 0 ? 'Siz' : BOTS[i - 1].name}</small>
-            </span>
-          );
-        })}
-        <button type="button" className="gm-bottle" disabled={angle !== 0} onClick={spin} style={{ transform: `rotate(${angle}deg)` }} aria-label="Butilkani aylantirish">🍾</button>
-      </div>
-      {angle === 0 && <p className="gm-q">Butilkani bosing — aylanadi!</p>}
-      {target !== null && (
-        <div className="gm-bq">
-          <p className="gm-q"><b className="gm-ko" onClick={() => speak(q.word.ko, rate)}>{q.word.ko}</b> — bu nima degani?</p>
-          {you ? (
-            <div className="gm-opts">
-              {q.options.map((o, i) => (
-                <button key={i} type="button" disabled={answer !== null}
-                  className={`gm-opt ${answer !== null && i === q.answer ? 'good' : ''} ${answer === i && i !== q.answer ? 'bad' : ''}`}
-                  onClick={() => { setAnswer(i); feedback(i === q.answer, sound); }}>{o}</button>
-              ))}
-            </div>
-          ) : (
-            <>
-              <p className="gm-botsays">{BOTS[target - 1].av} {BOTS[target - 1].name}: «{q.options[botPick]}»</p>
-              <div className="gm-opts two">
-                {[true, false].map((v) => (
-                  <button key={String(v)} type="button" disabled={judge !== null} className={`gm-opt ${judge !== null && v === botRight ? 'good' : ''}`}
-                    onClick={() => { setJudge(v); feedback(v === botRight, sound); }}>{v ? "✅ To'g'ri" : '❌ Xato'}</button>
-                ))}
-              </div>
-            </>
-          )}
-        </div>
-      )}
-      {finished && <Reveal ok={ok} text={`«${q.word.ko}» — ${q.word.uz}`} onNext={() => onDone(ok ? 1 : 0)} />}
     </div>
   );
 }
