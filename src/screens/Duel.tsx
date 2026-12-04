@@ -10,7 +10,7 @@ import { GeoPrompt } from './Geo';
 import { km } from '../shared/geo';
 
 interface Side { name: string; av: string; bot: boolean; score: number; answered: boolean; choice: number | null; guess: LatLon | null }
-interface PubQ { type: 'mc' | 'pin'; kind: 'word' | 'flag' | 'capital' | 'country' | 'pin'; prompt: string; sub?: string; country?: string; options?: string[] }
+interface PubQ { type: 'mc' | 'pin'; kind: 'word' | 'flag' | 'capital' | 'country' | 'pin' | 'flagpick' | 'shape'; prompt: string; sub?: string; country?: string; options?: string[] }
 interface Snap {
   phase: 'waiting' | 'countdown' | 'question' | 'reveal' | 'done';
   q: number; total: number; code: string | null; now: number; endsAt: number;
@@ -235,7 +235,7 @@ export function Duel({ onExit, mode: kind = 'words' }: { onExit: () => void; mod
               ) : (
                 <GeoPrompt key={s.q} q={s.question} />
               )}
-              <div className="gm-opts">
+              <div className={`gm-opts ${s.question.kind === 'flagpick' ? 'flag-opts' : ''}`}>
                 {(s.question.options ?? []).map((o, i) => {
                   const rev = s.phase === 'reveal';
                   const cls = rev ? (i === s.answer ? 'good' : s.me.choice === i ? 'bad' : '') : s.me.choice === i ? 'picked' : '';

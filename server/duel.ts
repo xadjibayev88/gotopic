@@ -23,7 +23,7 @@ export type Mode = 'words' | 'geo';
 export interface WordQ { type: 'mc'; kind: 'word'; prompt: string; options: string[]; answer: number }
 export type Question = WordQ | GeoQ;
 /** Geo-duel: bayroq, xaritadagi davlat, poytaxt va xaritaga pin qo'yish aralash. */
-export const GEO_PLAN: GeoKind[] = ['flag', 'country', 'pin', 'capital', 'flag', 'pin', 'country', 'capital', 'flag', 'pin'];
+export const GEO_PLAN: GeoKind[] = ['flag', 'country', 'pin', 'flagpick', 'shape', 'pin', 'country', 'capital', 'flagpick', 'pin'];
 type Rng = (n: number) => number;
 const cryptoRng: Rng = (n) => randomInt(n);
 

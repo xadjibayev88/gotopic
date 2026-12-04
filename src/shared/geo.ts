@@ -22,9 +22,9 @@ export function km(a: { lat: number; lon: number }, b: { lat: number; lon: numbe
 /** Masofa → ochko: 0 km = max, har ~2000 km da e ga kamayadi. */
 export const pinPoints = (dist: number, max = 1000, scale = 2000) => Math.round(max * Math.exp(-Math.max(0, dist) / scale));
 
-export type GeoKind = 'flag' | 'capital' | 'country' | 'pin';
+export type GeoKind = 'flag' | 'capital' | 'country' | 'pin' | 'flagpick' | 'shape';
 export type GeoQ =
-  | { type: 'mc'; kind: 'flag' | 'capital' | 'country'; prompt: string; sub?: string; country?: string; options: string[]; answer: number }
+  | { type: 'mc'; kind: 'flag' | 'capital' | 'country' | 'flagpick' | 'shape'; prompt: string; sub?: string; country?: string; options: string[]; answer: number }
   | { type: 'pin'; kind: 'pin'; prompt: string; sub?: string; lat: number; lon: number };
 
 export function shuffle<T>(a: T[], r: Rng): T[] {
@@ -45,20 +45,23 @@ function near(c: Country, all: Country[], r: Rng, n = 3): Country[] {
 
 /** Bu davlatdan shu turdagi savol berish mumkinmi (masalan, Singapur → Singapur poytaxt savoli juda oson). */
 export function askable(kind: GeoKind, c: Country): boolean {
-  if (kind === 'country') return !NO_MAP.has(c[1]);
+  if (kind === 'country' || kind === 'shape') return !NO_MAP.has(c[1]);
   if (kind === 'capital') { const a = c[2].toLowerCase(), b = c[4].toLowerCase(); return !b.includes(a) && !a.includes(b); }
   return true;
 }
 
 export function geoQuestion(kind: GeoKind, c: Country, all: Country[], r: Rng): GeoQ {
   if (kind === 'pin') return { type: 'pin', kind, prompt: c[4], sub: `${c[2]} poytaxti · ${c[3]}`, lat: c[5], lon: c[6] };
-  const pool = kind === 'country' ? all.filter((x) => !NO_MAP.has(x[1])) : all;
+  const pool = kind === 'country' || kind === 'shape' ? all.filter((x) => !NO_MAP.has(x[1])) : all;
   const wrong = near(c, pool, r);
-  const pickText = (x: Country) => (kind === 'capital' ? x[4] : x[2]);
+  const pickText = (x: Country) => (kind === 'capital' ? x[4] : kind === 'flagpick' ? flagOf(x[0]) : x[2]);
   const options = shuffle([c, ...wrong], r).map(pickText);
   const answer = options.indexOf(pickText(c));
   if (kind === 'flag') return { type: 'mc', kind, prompt: flagOf(c[0]), options, answer };
   if (kind === 'capital') return { type: 'mc', kind, prompt: c[2], sub: c[3], options, answer };
+  // Qo'shni davlatlar bayroqlari ko'pincha o'xshash — shuning uchun qiyinroq
+  if (kind === 'flagpick') return { type: 'mc', kind, prompt: c[2], sub: c[3], options, answer };
+  if (kind === 'shape') return { type: 'mc', kind, prompt: 'Bu kontur qaysi davlat?', country: c[1], options, answer };
   return { type: 'mc', kind, prompt: 'Bu qaysi davlat?', country: c[1], options, answer };
 }
 

@@ -3711,24 +3711,29 @@ html.lite .vivi-cue-motion * { animation: none !important; transition: none !imp
 .duel-final { display: flex; align-items: center; gap: 14px; font-size: 22px; }
 .duel-final b { font-size: 40px; font-weight: 900; font-variant-numeric: tabular-nums; }
 /* ---------- Geo-sayohat (dunyo xaritasi) ---------- */
-.wmap { position: relative; width: 100%; border-radius: 18px; overflow: hidden; border: 1px solid var(--glass-edge); background: #0b2a4a; touch-action: none; }
+.wmap { position: relative; width: 100%; border-radius: 18px; overflow: hidden; border: 2px solid rgba(255, 255, 255, 0.7); background: #6fbcec; touch-action: none; box-shadow: 0 10px 28px -14px rgba(20, 60, 120, 0.6); }
 .wmap svg { display: block; width: 100%; aspect-ratio: 1000 / 394; user-select: none; -webkit-user-select: none; }
-.wmap.pick svg { cursor: crosshair; }
-.wmap-sea { fill: #0d3358; }
-.wmap-grid { stroke: rgba(255, 255, 255, 0.06); }
-.wmap-land { fill: #2f6f5a; stroke: #1d4b3d; }
-.wmap-hl { fill: #ffd34d; stroke: #fff; filter: drop-shadow(0 0 3px rgba(255, 211, 77, 0.9)); }
-.wmap-loading { fill: rgba(255, 255, 255, 0.7); font-size: 22px; }
-.wmap-line { stroke: #fff; opacity: 0.85; }
-.wmap-pin path { fill: #3b82f6; stroke: #fff; stroke-width: 1.6; }
-.wmap-pin.opp path { fill: #e0479e; }
-.wmap-pin.target circle { fill: #22c55e; stroke: #fff; stroke-width: 1.5; }
-.wmap-pin.target .wmap-pulse { fill: rgba(34, 197, 94, 0.35); stroke: none; }
+.wmap.pick svg { cursor: pointer; }
+.wmap-grid { stroke: rgba(255, 255, 255, 0.35); stroke-width: 0.6; stroke-dasharray: 3 4; }
+.wmap-countries path { stroke: #ffffff; stroke-width: 0.9; stroke-linejoin: round; }
+.wmap-other { fill: #e9e2cf; }
+.wmap-c { transition: fill 0.2s; }
+.wmap-c.m-good { fill: #22c55e; }
+.wmap-c.m-bad { fill: #ef4444; }
+.wmap-c.m-hl { fill: #ff7a1a; }
+.wmap-hl { fill: #ff5a1f; stroke: #fff; stroke-width: 2 !important; animation: wmap-blink 1.2s ease-in-out infinite; }
+@keyframes wmap-blink { 50% { fill: #ffb21f; } }
+.wmap-loading { fill: #0d3358; font-size: 22px; }
+.wmap-line { stroke: #0d2a4a; opacity: 0.8; }
+.wmap-pin path { fill: #2563eb; stroke: #fff; stroke-width: 1.6; }
+.wmap-pin.opp path { fill: #db2777; }
+.wmap-pin.target circle { fill: #16a34a; stroke: #fff; stroke-width: 1.5; }
+.wmap-pin.target .wmap-pulse { fill: rgba(22, 163, 74, 0.35); stroke: none; }
 .wmap-pin.target text { fill: #fff; }
 .wmap-zoom { position: absolute; right: 8px; bottom: 8px; display: flex; flex-direction: column; gap: 6px; }
 .wmap-zoom button { width: 34px; height: 34px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(10, 20, 45, 0.7); color: #fff; font-size: 18px; line-height: 1; }
-.geo-big svg { aspect-ratio: 4 / 3.4; }
-.geo-mid svg { aspect-ratio: 4 / 3; }
+.geo-big svg { aspect-ratio: 1 / 1.02; max-height: 58vh; }
+.geo-mid svg { aspect-ratio: 4 / 3.2; }
 .geo-hero { pointer-events: none; }
 .geo-hero .wmap-zoom { display: none; }
 .geo-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -3753,3 +3758,14 @@ html.lite .vivi-cue-motion * { animation: none !important; transition: none !imp
 .geo-sum li { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; padding: 8px 12px; border-radius: 12px; background: var(--surface); font-size: 14px; }
 .geo-sum b { min-width: 42px; text-align: right; }
 .duel-km { display: flex; justify-content: space-around; font-weight: 800; font-variant-numeric: tabular-nums; }
+.geo-sec h3 { margin: 6px 2px 8px; font-size: 16px; font-weight: 900; }
+.geo-tag { font-style: normal; font-size: 10px; font-weight: 900; padding: 2px 6px; border-radius: 99px; background: rgba(0, 0, 0, 0.28); letter-spacing: 0.04em; }
+.geo-hud { display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-variant-numeric: tabular-nums; }
+.geo-combo { color: #f97316; font-weight: 900; animation: geo-pop 0.35s ease-out; }
+@keyframes geo-pop { from { transform: scale(1.6); } to { transform: scale(1); } }
+.duel-timer.low i { background: linear-gradient(90deg, #ef4444, #f97316); }
+.geo-flag.sm { font-size: 84px; }
+.flag-opts .gm-opt { font-size: 52px; line-height: 1.1; padding: 6px; }
+.geo-shape { align-self: center; width: min(70%, 280px); display: block; border-radius: 20px; background: radial-gradient(circle at 50% 40%, rgba(95, 180, 234, 0.35), transparent 70%); }
+.geo-shape svg { display: block; width: 100%; aspect-ratio: 1; height: auto; overflow: hidden; }
+.geo-shape path { fill: #f4a58a; stroke: #fff; stroke-width: 2; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.3)); }
