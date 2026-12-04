@@ -11,6 +11,7 @@ import { confirmTgLogin, tgLoginStatus } from './tglogin.ts';
 import { getUser, upsertSocialUser } from './accounts.ts';
 import { loadDictionary, searchDictionary } from './dictionary.ts';
 import { cardBrand, groupCardNumber } from '../src/shared/card.ts';
+import { contestReportDue, contestText, markContestSent } from './contest.ts';
 import { PLANS, activePlan, toUsd, usdRate, createCardOrder, createOrder, decideOrder, oldPriceUzs, onGrant, plansPayload, priceUzs, providers, visiblePlans, type PlanId } from './billing.ts';
 
 type Tg = (method: string, body: Record<string, unknown>) => Promise<any>;
@@ -386,6 +387,10 @@ export function createBot(tg: Tg, download: (fileId: string) => Promise<{ mime: 
       await send(chat, stats, { reply_markup: menuKb(true) });
       return;
     }
+    if (text === '/turnir' || text === '/turnir50') {
+      if (!adminChats().includes(chat)) return;
+      return send(chat, contestText(Date.now(), text === '/turnir50' ? 50 : 10), { reply_markup: menuKb(true) });
+    }
     if (text === '/dashboard' || text === '/panel' || text === ADMIN_DASH_BUTTON) {
       if (!adminChats().includes(chat)) return;
       return send(chat, "📊 Boshqaruv paneli — onlayn, ro'yxatdan o'tganlar (Google/Telegram), obunalar, dars qilganlar.", { reply_markup: dashboardKb() });
@@ -667,6 +672,15 @@ export function startBot(token = env('TELEGRAM_BOT_TOKEN')): Bot | null {
       await new Promise((ok) => setTimeout(ok, 60));
     }
   };
+  // Turnir konkursi: har kuni 09:00 (Toshkent) dan keyin adminlarga Top 10 alohida xabar.
+  const contest = async () => {
+    const day = contestReportDue();
+    if (!day) return;
+    markContestSent(day);
+    await b.notifyAdmins(contestText());
+  };
+  setTimeout(() => void contest().catch(() => {}), 60_000);
+  setInterval(() => void contest().catch(() => {}), 10 * 60_000).unref?.();
   setTimeout(() => void remind().catch(() => {}), 90_000);
   setInterval(() => void remind().catch(() => {}), 30 * 60_000).unref?.();
   console.log('Telegram bot ishga tushdi');
