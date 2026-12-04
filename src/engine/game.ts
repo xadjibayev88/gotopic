@@ -47,6 +47,8 @@ export interface GameState {
   frozenDays: string[];
   xpByDay: Record<string, number>;
   chatXpByDay: Record<string, number>;
+  /** O'yinlar bo'limidan olingan XP (kunlik chegara uchun, faqat bugungi kun saqlanadi). */
+  gameXpByDay?: Record<string, number>;
   chatMessages: number;
   /** AI ustoz suhbatidan lug'atga qo'shilgan so'zlar. */
   customWords: { fr: string; uz: string; addedAt: number }[];

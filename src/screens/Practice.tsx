@@ -116,6 +116,14 @@ export function Practice({ onStart }: { onStart: (c: SessionConfig) => void }) {
         </span>
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
       </a>
+      <a className="pr-games" href="#/games">
+        <span className="pr-games-ico" aria-hidden="true">🎮</span>
+        <span className="pr-main-text">
+          <b>O'yinlar</b>
+          <small>Josus kim?, Yolg'onchini top, Shahar-daryo, Butilka</small>
+        </span>
+        <em className="pr-games-new">Yangi</em>
+      </a>
       <div className="pr-media">
         <a href="#/books" className="pr-med" style={{ ['--c' as string]: '#FF8FD0', ['--c2' as string]: '#9B5CFF' }}>
           <span className="pr-med-ico" aria-hidden="true">📚</span>
