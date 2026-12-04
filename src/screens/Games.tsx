@@ -106,6 +106,8 @@ function Play({ id, onExit }: { id: GameId; onExit: () => void }) {
 }
 
 type RoundProps = { sound: boolean; rate?: number; onDone: (gained: number) => void };
+/** Faqat dev rejimda: promo yozuvlari uchun to'g'ri javob belgisi (production buildda yo'q). */
+const demo = (v: unknown) => (import.meta.env.DEV ? { 'data-demo': JSON.stringify(v) } : {});
 
 function feedback(ok: boolean, sound: boolean) {
   playSfx(ok ? 'correct' : 'wrong', sound);
@@ -118,6 +120,7 @@ function Spy({ sound, rate = 0.9, onDone }: RoundProps) {
   const ok = chosen === r.spy;
   return (
     <div className="gm-round">
+      <span hidden {...demo(r.spy)} />
       <p className="gm-q">Kim boshqa mavzuda gapiryapti? So'zni bosib eshiting.</p>
       <div className="gm-players">
         {r.words.map((w, i) => (
@@ -146,6 +149,7 @@ function Liar({ sound, rate = 0.9, onDone }: RoundProps) {
   const ok = chosen === r.liar;
   return (
     <div className="gm-round">
+      <span hidden {...demo(r.liar)} />
       <p className="gm-q">Uchala do'st so'z tarjimasini aytdi. Kim yolg'on gapiryapti?</p>
       <div className="gm-claims">
         {r.claims.map((c, i) => (
@@ -183,6 +187,7 @@ function Cat({ sound, onDone }: RoundProps) {
   const ok = mine >= bot;
   return (
     <div className="gm-round">
+      <span hidden {...demo(r.cells.map((w, i) => (w.cat === r.cat ? i : -1)).filter((i) => i >= 0))} />
       <div className="gm-cat-head">
         <span className="gm-cat">{CATS[r.cat].icon} {CATS[r.cat].name}</span>
         <span className={`gm-timer ${left <= 5 ? 'hot' : ''}`}>⏱ {Math.max(0, left)}</span>
@@ -227,6 +232,7 @@ function Bottle({ sound, rate = 0.9, onDone }: RoundProps) {
   const finished = you ? answer !== null : judge !== null;
   return (
     <div className="gm-round">
+      <span hidden {...demo({ a: q.answer, bot: botPick === q.answer })} />
       <div className="gm-ring">
         {Array.from({ length: SEATS }, (_, i) => {
           const a = (i * 360) / SEATS;
