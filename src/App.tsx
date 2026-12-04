@@ -409,7 +409,7 @@ function TopBar({ onShop, onProfile }: { onShop: () => void; onProfile: () => vo
   const glass = useLiquidGlassOn();
   return (
     <header className={`topbar ${compact ? 'compact' : ''} ${glass ? 'lg-on' : ''}`}>
-      {glass && <GlassRefraction radius={30} />}
+      {glass && <GlassRefraction radius={30} blur={14} />}
       <button type="button" className="stat flag" title="Koreys tili" aria-label="Koreys tili" onClick={onProfile}>
         <FlagIcon />
       </button>
