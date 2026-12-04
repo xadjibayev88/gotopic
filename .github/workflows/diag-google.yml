@@ -5,29 +5,13 @@ on:
 jobs:
   d:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
-      - name: APK imzosi
-        run: |
-          curl -sL -m 120 -o g.apk https://gotopic.up.railway.app/download/GoTopic.apk; ls -la g.apk
-          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
-          $BT/apksigner verify --print-certs g.apk | grep -E "DN|SHA-1|SHA-256" || true
-          $BT/aapt2 dump badging g.apk 2>/dev/null | head -1 || true
-      - name: Sayt GSI
-        run: |
-          npm i -s playwright@1.49.1 >/dev/null 2>&1 && npx playwright install chromium >/dev/null 2>&1
-          cat > t.cjs <<'JS'
-          const { chromium } = require('playwright');
-          (async () => { const b = await chromium.launch(); const p = await b.newPage();
-            p.on('console', m => console.log('console:', m.type(), m.text().slice(0, 300)));
-            await p.goto('https://gotopic.up.railway.app/', { waitUntil: 'networkidle' });
-            await p.evaluate(() => new Promise(r => { const s = document.createElement('script'); s.src = 'https://accounts.google.com/gsi/client'; s.onload = r; document.head.appendChild(s); }));
-            const id = (await (await p.request.get('https://gotopic.up.railway.app/api/me')).json()).googleClientId;
-            await p.evaluate((cid) => { const d = document.createElement('div'); d.id = 'gb'; document.body.appendChild(d);
-              google.accounts.id.initialize({ client_id: cid, callback: () => {} }); google.accounts.id.renderButton(d, { theme: 'outline' }); }, id);
-            await p.waitForTimeout(6000);
-            const fr = p.frames().map(f => f.url()).filter(u => u.includes('google'));
-            console.log('frames:', fr.join(' | ').slice(0, 400));
-            for (const f of p.frames()) if (f.url().includes('gsi/button')) console.log('button text:', (await f.evaluate(() => document.body.innerText)).slice(0, 200));
-            await b.close(); })();
-          JS
-          node t.cjs
+      - run: |
+          for i in $(seq 1 60); do
+            id=$(curl -s -m 20 https://gotopic.up.railway.app/api/me | python3 -c "import json,sys; print(json.load(sys.stdin).get('googleClientId'))" 2>/dev/null)
+            echo "$(date -u +%H:%M:%S) googleClientId: $id"
+            case "$id" in 481171352427-*) echo YANGI_KALIT_ISHLAYAPTI; break;; esac
+            sleep 15
+          done
+          curl -s -m 30 -X POST -H 'content-type: application/json' -d '{"credential":"x"}' https://gotopic.up.railway.app/api/auth/google; echo
