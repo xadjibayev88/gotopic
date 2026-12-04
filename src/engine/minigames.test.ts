@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { initialState } from './game';
-import { applyGameXp, bottleQuestion, bottleTarget, catRound, CATS, GAME_XP_DAILY_CAP, liarRound, spyRound, wordPool } from './minigames';
+import { gameXpFor, applyGameXp, bottleQuestion, bottleTarget, catRound, CATS, GAME_XP_DAILY_CAP, liarRound, spyRound, wordPool } from './minigames';
 
 const seeded = (seed: number) => () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
 
@@ -40,13 +40,14 @@ describe("o'yinlar", () => {
     expect(bottleTarget(60, 6)).toBe(1);
     expect(bottleTarget(720 + 300, 6)).toBe(5);
   });
-  it("XP kuniga 40 dan oshmaydi va turnir XP'siga qo'shiladi", () => {
+  it('2x: har to\'g\'ri javob 4 XP', () => { expect(gameXpFor(8)).toBe(32); });
+  it("XP kunlik chegaradan oshmaydi va turnir XP'siga qo'shiladi", () => {
     const now = new Date('2026-12-05T10:00:00+05:00');
     let s = initialState(now.getTime());
-    const a = applyGameXp(s, 30, now); s = a.state;
-    expect(a.xp).toBe(30);
-    const b = applyGameXp(s, 30, now); s = b.state;
-    expect(b.xp).toBe(GAME_XP_DAILY_CAP - 30);
+    const a = applyGameXp(s, 50, now); s = a.state;
+    expect(a.xp).toBe(50);
+    const b = applyGameXp(s, 50, now); s = b.state;
+    expect(b.xp).toBe(GAME_XP_DAILY_CAP - 50);
     expect(applyGameXp(s, 10, now).xp).toBe(0);
     expect(s.xp).toBe(GAME_XP_DAILY_CAP);
     expect(s.league.weeklyXp).toBe(GAME_XP_DAILY_CAP);

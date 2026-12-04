@@ -125,8 +125,12 @@ export function bottleTarget(angleDeg: number, players: number): number {
 }
 
 // ---------- XP ----------
-/** Turnir adolatli qolishi uchun o'yinlardan kuniga ko'pi bilan 40 XP. */
-export const GAME_XP_DAILY_CAP = 40;
+/** Har to'g'ri javob uchun asosiy XP va o'yinlar bo'limidagi 2x aksiya (egasi buyrug'i, 2026-12-04). */
+export const GAME_XP_PER_WIN = 2;
+export const GAME_XP_MULT = 2;
+export const gameXpFor = (correct: number) => correct * GAME_XP_PER_WIN * GAME_XP_MULT;
+/** Turnir adolatli qolishi uchun o'yinlardan kuniga ko'pi bilan 80 XP (2x bilan). */
+export const GAME_XP_DAILY_CAP = 80;
 export function gameXpLeft(s: GameState, now = new Date()): number {
   return Math.max(0, GAME_XP_DAILY_CAP - (s.gameXpByDay?.[dayKey(now)] ?? 0));
 }

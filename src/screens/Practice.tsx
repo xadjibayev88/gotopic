@@ -122,7 +122,7 @@ export function Practice({ onStart }: { onStart: (c: SessionConfig) => void }) {
           <b>O'yinlar</b>
           <small>Josus kim?, Yolg'onchini top, Shahar-daryo, Butilka</small>
         </span>
-        <em className="pr-games-new">Yangi</em>
+        <em className="pr-games-new">2x XP</em>
       </a>
       <div className="pr-media">
         <a href="#/books" className="pr-med" style={{ ['--c' as string]: '#FF8FD0', ['--c2' as string]: '#9B5CFF' }}>

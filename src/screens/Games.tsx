@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { playSfx, speak, stopSpeaking, vibrate } from '../engine/audio';
 import {
-  applyGameXp, botAnswer, bottleQuestion, bottleTarget, catRound, CATS, gameXpLeft, GAME_XP_DAILY_CAP, liarRound, spyRound,
+  applyGameXp, botAnswer, bottleQuestion, bottleTarget, catRound, CATS, gameXpLeft, GAME_XP_DAILY_CAP, GAME_XP_MULT, gameXpFor, liarRound, spyRound,
   type BottleQ, type CatRound, type LiarRound, type SpyRound,
 } from '../engine/minigames';
 import { useStore } from '../state/store';
@@ -33,8 +33,8 @@ export function Games() {
   return (
     <div className="gm">
       <header className="gm-head">
-        <h1>O'yinlar</h1>
-        <p>Do'stona botlar bilan o'ynang, koreyscha so'zlarni o'yin orqali eslab qoling.</p>
+        <h1>O'yinlar <span className="gm-2x">{GAME_XP_MULT}x XP</span></h1>
+        <p>Do'stona botlar bilan o'ynang, koreyscha so'zlarni o'yin orqali eslab qoling. Har to'g'ri javob — {GAME_XP_MULT}x ball, turnirga ham qo'shiladi!</p>
         <span className="gm-cap">Bugungi o'yin XP'si: {GAME_XP_DAILY_CAP - left}/{GAME_XP_DAILY_CAP}</span>
       </header>
       <div className="gm-list">
@@ -42,6 +42,7 @@ export function Games() {
           <button key={g.id} type="button" className="gm-card" style={{ ['--c' as string]: g.c, ['--c2' as string]: g.c2 }} onClick={() => { playSfx('tap', state.settings.sound); setGame(g.id); }}>
             <span className="gm-card-ico" aria-hidden="true">{g.icon}</span>
             <span className="gm-card-txt"><b>{g.name}</b><small>{g.sub}</small></span>
+            <span className="gm-card-2x">{GAME_XP_MULT}x</span>
             <span className="gm-card-go" aria-hidden="true">▶</span>
           </button>
         ))}
@@ -63,8 +64,8 @@ function Play({ id, onExit }: { id: GameId; onExit: () => void }) {
     const total = score + gained;
     setScore(total);
     if (round + 1 >= ROUNDS) {
-      const got = applyGameXp(state, total * 2).xp;
-      update((s) => applyGameXp(s, total * 2).state);
+      const got = applyGameXp(state, gameXpFor(total)).xp;
+      update((s) => applyGameXp(s, gameXpFor(total)).state);
       playSfx('complete', sound);
       setDone({ xp: got });
     } else setRound(round + 1);
@@ -78,7 +79,7 @@ function Play({ id, onExit }: { id: GameId; onExit: () => void }) {
           <span className="gm-end-ico">{meta.icon}</span>
           <h2>{score >= ROUNDS * 0.75 ? "Zo'r o'yin!" : score >= ROUNDS / 2 ? 'Yaxshi!' : 'Yana urinib ko\'ring'}</h2>
           <p className="gm-end-score">{score} / {ROUNDS}</p>
-          <p className="gm-end-xp">{done.xp > 0 ? `+${done.xp} XP` : "Bugungi o'yin XP chegarasi to'ldi — ertaga yana!"}</p>
+          <p className="gm-end-xp">{done.xp > 0 ? `+${done.xp} XP (${GAME_XP_MULT}x)` : "Bugungi o'yin XP chegarasi to'ldi — ertaga yana!"}</p>
           <div className="gm-end-btns">
             <button type="button" className="gm-btn" onClick={() => { setRound(0); setScore(0); setDone(null); }}>Yana o'ynash</button>
             <button type="button" className="gm-btn ghost" onClick={onExit}>O'yinlar</button>
