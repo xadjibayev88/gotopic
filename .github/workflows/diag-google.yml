@@ -1,0 +1,13 @@
+name: diag google login
+on:
+  push:
+    branches: [ccr-diag-google]
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -s -m 30 https://gotopic.up.railway.app/api/me | python3 -c "import json,sys; d=json.load(sys.stdin); print('googleClientId:', d.get('googleClientId')); print('auth:', d.get('auth'))"
+          echo "--- POST /api/auth/google (soxta token)"; curl -s -m 30 -X POST -H 'content-type: application/json' -d '{"credential":"x"}' https://gotopic.up.railway.app/api/auth/google; echo
+          echo "--- certs"; curl -s -o /dev/null -w "%{http_code}\n" https://www.googleapis.com/oauth2/v3/certs
+          echo "--- index"; curl -s -o /dev/null -w "%{http_code}\n" https://gotopic.up.railway.app/
