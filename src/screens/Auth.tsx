@@ -81,6 +81,7 @@ export function AuthScreen({ initial = 'register', onDone, onSkip, title }: { in
   const [name, setName] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [errCode, setErrCode] = useState('');
   const [focus, setFocus] = useState<Field>(null);
   const [done, setDone] = useState(false);
   const [switching, setSwitching] = useState(false);
@@ -153,6 +154,7 @@ export function AuthScreen({ initial = 'register', onDone, onSkip, title }: { in
     if (!clientId) return;
     setBusy(true);
     setError(null);
+    setErrCode('');
     try {
       const token = await androidGoogle(clientId);
       const err = await signInGoogle(token);
@@ -161,7 +163,10 @@ export function AuthScreen({ initial = 'register', onDone, onSkip, title }: { in
     } catch (e) {
       const why = String((e as Error).message || '');
       if (!/cancel/i.test(why)) {
+        // Qisqa sabab kodi ham ko'rsatiladi (masalan «[28444]» yoki «NoCredential») — egasi skrinshotda yuborsa tuzatamiz.
+        const code = (/\[(\d+)\]/.exec(why)?.[0] ?? why.replace(/[^\w\s:.-]/g, '').slice(0, 60)).trim();
         setError('Google bilan kirib bo\'lmadi — email orqali urinib ko\'ring');
+        setErrCode(code);
         // Sababi (masalan, «[10] Developer console is not set up correctly») — tuzatish uchun serverga yoziladi.
         void fetch('./api/client-error', { method: 'POST', credentials: 'include', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ where: 'android-google', message: why.slice(0, 300) }) }).catch(() => undefined);
       }
@@ -281,7 +286,12 @@ export function AuthScreen({ initial = 'register', onDone, onSkip, title }: { in
                 <input type="checkbox" checked={agree} onChange={(e) => { setAgree(e.target.checked); setError(null); }} />
               </label>
             )}
-            {error && <p className="auth-error" role="alert">{error}</p>}
+            {error && (
+              <p className="auth-error" role="alert">
+                <span>{error}</span>
+                {errCode && <small translate="no" style={{ display: 'block', opacity: 0.7 }}>{errCode}</small>}
+              </p>
+            )}
             <button type="submit" className="authx-submit" disabled={busy || locked}>
               {busy ? 'Kuting…' : login ? 'Kirish' : 'Profil yaratish'} {!busy && Icon.arrow}
             </button>

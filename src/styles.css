@@ -215,7 +215,7 @@ p { margin: 0; }
 .type-input { width: 100%; min-height: 130px; resize: none; border: 1.5px solid var(--line); border-radius: var(--r-card); background: var(--surface); color: var(--text); padding: 14px; font: 500 18px var(--font); outline: none; box-shadow: var(--shadow-1); }
 .type-input:focus { border-color: var(--primary); }
 .accent-row { display: flex; flex-wrap: wrap; gap: 6px; }
-.accent-key { border-radius: 10px; width: 40px; height: 40px; font-size: 17px; font-weight: 600; }
+.accent-key { border-radius: 10px; min-width: 40px; width: auto; height: 40px; padding: 0 10px; font-size: 17px; font-weight: 600; white-space: nowrap; line-height: 1; }
 .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .match-col { display: flex; flex-direction: column; gap: 10px; }
 .match-card { border-radius: var(--r-item); padding: 16px 8px; font-size: 17px; font-weight: 600; min-height: 58px; }
@@ -3670,3 +3670,6 @@ html.lite .vivi-cue-motion * { animation: none !important; transition: none !imp
 .bk-cover.photo .bk-cover-title, .bk-cover.photo .bk-ring, .bk-cover.photo .bk-done { z-index: 3; }
 .bk-cover.photo .bk-cover-title { bottom: 16px; font-size: 16px; }
 .bk-end.soft { background: var(--surface); font-weight: 700; } .bk-end small { display: block; margin-top: 4px; color: var(--muted); font-weight: 600; }
+
+/* Auth oynasi oq fonda — Google tugmasi yozuvi ko'rinsin. */
+.authx .ga-social-btn { color: #1f1d3a !important; background: #fff !important; border-color: #dadce0 !important; font-weight: 600; }
