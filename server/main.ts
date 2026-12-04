@@ -253,7 +253,10 @@ async function notifyAdmin(text: string) {
 }
 
 // ---------- Yo'nalishlar ----------
-const googleClientIds = () => (env.GOOGLE_CLIENT_ID ?? '').split(',').map((v) => v.trim()).filter(Boolean);
+// Asosiy Web client (Google Cloud «Go Topic» loyihasi, Android client ham shu loyihada: uz.gotopic.app). Client ID maxfiy emas.
+// Birinchi turgani Android ilovaga serverClientId sifatida beriladi; env'dagilar (eski client) ham qabul qilinadi.
+const GOOGLE_WEB_CLIENT_ID = '481171352427-ch244de0ubkbvo2r56b658ip49t0up75.apps.googleusercontent.com';
+const googleClientIds = () => [...new Set([GOOGLE_WEB_CLIENT_ID, ...(env.GOOGLE_CLIENT_ID ?? '').split(',').map((v) => v.trim()).filter(Boolean)])];
 const isSecure = (req: IncomingMessage) =>
   (TRUST_PROXY && String(req.headers['x-forwarded-proto'] ?? '').startsWith('https')) || (env.PUBLIC_ORIGIN ?? '').startsWith('https://');
 const publicOrigin = (req: IncomingMessage) => env.PUBLIC_ORIGIN || `${isSecure(req) ? 'https' : 'http'}://${req.headers.host ?? 'localhost'}`;
