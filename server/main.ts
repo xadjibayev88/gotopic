@@ -32,6 +32,7 @@ import { liveInstruction, parseTutorRequest } from './tutor.ts';
 import { adsConfigScript, appAdsTxt, createKeyCache, verifySsv } from './admob-ssv.ts';
 import { registerClientLogRoute, type RouteTable } from './client-log.ts';
 import { loadDictionary, searchDictionary } from './dictionary.ts';
+import * as duel from './duel.ts';
 
 const ROOT = resolve(fileURLToPath(new URL('.', import.meta.url)), '..', 'dist');
 const env = process.env;
@@ -72,6 +73,7 @@ const BUCKETS: Record<string, Bucket> = {
   visit: { perMinute: 600, perDay: 200_000 },
   visitDevice: { perMinute: 6, perDay: 3000 },
   clientError: { perMinute: 30, perDay: 5000 },
+  duel: { perMinute: 12, perDay: 400 },
   billing: { perMinute: 10, perDay: 100 },
   live: { perMinute: 4, perDay: num('LIVE_TOKENS_PER_DAY', 40) },
 };
@@ -412,6 +414,33 @@ const routeHandlers: RouteTable = Object.freeze(registerClientLogRoute({
   },
 
   // Mijozdagi xato sababi (masalan, Android Google kirish) — faqat logga, shaxsiy ma'lumotsiz.
+  // Tezkor duel 1v1: qo'shilish → SSE oqim → javoblar. Holat server xotirasida (duel.ts).
+  'POST /api/duel/join': async (req, res) => {
+    if (!originOk(req)) return json(res, 403, { message: 'origin' });
+    const limited = take('duel', clientIp(req));
+    if (limited) return json(res, 429, { message: limited });
+    const b = (await readBody(req, 1024).catch(() => ({}))) as { name?: unknown; av?: unknown; code?: unknown };
+    const uid = currentUserId(req);
+    const user = uid ? getUser(uid) : null;
+    const r = duel.join({ name: (user as { name?: string } | null)?.name || b.name, av: b.av, code: b.code });
+    if ('error' in r) return json(res, 404, { message: r.error });
+    json(res, 200, r);
+  },
+  'GET /api/duel/events': (req, res) => {
+    const u = new URL(req.url ?? '/', 'http://x');
+    if (!duel.stream(u.searchParams.get('pid'), u.searchParams.get('token'), res, SECURITY)) json(res, 404, { message: "o'yin topilmadi" });
+  },
+  'POST /api/duel/answer': async (req, res) => {
+    if (!originOk(req)) return json(res, 403, { ok: false });
+    const b = (await readBody(req, 512).catch(() => ({}))) as { pid?: unknown; token?: unknown; q?: unknown; choice?: unknown };
+    json(res, 200, { ok: duel.answer(b.pid, b.token, b.q, b.choice) });
+  },
+  'POST /api/duel/leave': async (req, res) => {
+    if (!originOk(req)) return json(res, 403, { ok: false });
+    const b = (await readBody(req, 512).catch(() => ({}))) as { pid?: unknown; token?: unknown };
+    json(res, 200, { ok: duel.leave(b.pid, b.token) });
+  },
+
   'POST /api/client-error': async (req, res) => {
     if (!originOk(req)) return json(res, 403, { ok: false });
     if (take('clientError', clientIp(req))) return json(res, 429, { ok: false });

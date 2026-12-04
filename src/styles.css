@@ -3673,3 +3673,40 @@ html.lite .vivi-cue-motion * { animation: none !important; transition: none !imp
 
 /* Auth oynasi oq fonda — Google tugmasi yozuvi ko'rinsin. */
 .authx .ga-social-btn { color: #1f1d3a !important; background: #fff !important; border-color: #dadce0 !important; font-weight: 600; }
+
+/* ===== Tezkor duel 1v1 ===== */
+.duel-feature { width: 100%; margin: 0 0 12px; padding: 18px 16px; box-shadow: 0 12px 30px -10px rgba(224, 71, 158, .55); }
+.duel-feature .gm-card-ico { font-size: 34px; }
+.duel-live { font-style: normal; font-size: 10px; font-weight: 900; letter-spacing: .08em; margin-left: 6px; padding: 3px 7px; border-radius: 99px; background: #fff; color: #E0479E; vertical-align: 2px; animation: gmPulse .9s infinite alternate; }
+.duel-menu { display: flex; flex-direction: column; align-items: stretch; gap: 10px; padding: 18px 4px; }
+.duel-menu .gm-btn { width: 100%; }
+.duel-avs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 4px 0 8px; }
+.duel-av { width: 48px; height: 48px; border-radius: 50%; font-size: 26px; border: 2px solid transparent; background: var(--surface); }
+.duel-av.on { border-color: var(--c2); transform: scale(1.1); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c2) 25%, transparent); }
+.duel-code { display: grid; gap: 8px; }
+.duel-code input { text-align: center; font-size: 36px; font-weight: 900; letter-spacing: .3em; padding: 12px; border-radius: 16px; border: 1px solid var(--glass-edge); background: var(--surface); color: var(--text); }
+.duel-err { margin: 0; color: #E0479E; font-weight: 700; text-align: center; }
+.duel-note { display: block; text-align: center; color: var(--muted); }
+.duel-score { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; margin: 12px 0; }
+.duel-vs { font-weight: 900; font-size: 18px; color: var(--muted); }
+.duel-card { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 6px; border-radius: 18px; background: var(--surface); border: 1px solid var(--glass-edge); transition: border-color .2s, box-shadow .2s; min-width: 0; }
+.duel-card.ans { border-color: var(--c2); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c2) 22%, transparent); }
+.duel-card-av { font-size: 34px; line-height: 1.1; }
+.duel-card-name { font-size: 13px; font-weight: 700; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.duel-card-score { font-size: 24px; font-weight: 900; font-variant-numeric: tabular-nums; }
+.duel-bot { font-style: normal; font-size: 10px; font-weight: 900; margin-left: 4px; padding: 1px 6px; border-radius: 99px; background: var(--c); color: #fff; vertical-align: 1px; }
+.duel-wait { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 30px 0; }
+.duel-radar { width: 90px; height: 90px; border-radius: 50%; border: 3px solid var(--c2); animation: duelRadar 1.2s ease-out infinite; }
+@keyframes duelRadar { from { transform: scale(.4); opacity: 1; } to { transform: scale(1.4); opacity: 0; } }
+.duel-bigcode { font-size: 56px; font-weight: 900; letter-spacing: .25em; }
+.duel-count { text-align: center; font-size: 110px; font-weight: 900; padding: 40px 0; background: linear-gradient(135deg, var(--c), var(--c2)); -webkit-background-clip: text; background-clip: text; color: transparent; animation: duelPop .9s ease-out; }
+@keyframes duelPop { from { transform: scale(1.8); opacity: 0; } 30% { transform: scale(1); opacity: 1; } }
+.duel-q { display: flex; flex-direction: column; gap: 12px; }
+.duel-timer { height: 8px; border-radius: 8px; background: var(--surface); overflow: hidden; }
+.duel-timer i { display: block; height: 100%; background: linear-gradient(90deg, var(--c), var(--c2)); transition: width .1s linear; }
+.duel-ko { align-self: center; border: 0; background: none; color: var(--text); font-size: 54px; font-weight: 900; padding: 8px 16px; }
+.duel .gm-opt { position: relative; min-height: 56px; font-size: 16px; }
+.duel .gm-opt.picked { border-color: var(--c2); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c2) 25%, transparent); }
+.duel-opp-pick { position: absolute; top: -10px; right: -6px; font-size: 22px; }
+.duel-final { display: flex; align-items: center; gap: 14px; font-size: 22px; }
+.duel-final b { font-size: 40px; font-weight: 900; font-variant-numeric: tabular-nums; }

@@ -8,6 +8,7 @@ import {
 } from '../engine/minigames';
 import { useStore } from '../state/store';
 import { Confetti } from '../components/Confetti';
+import { Duel } from './Duel';
 
 type GameId = 'spy' | 'liar' | 'cat' | 'bottle';
 const ROUNDS = 8;
@@ -26,9 +27,11 @@ const rnd = Math.random;
 
 export function Games() {
   const [game, setGame] = useState<GameId | null>(null);
+  const [duel, setDuel] = useState(false);
   const { state } = useStore();
   const left = gameXpLeft(state);
   useEffect(() => () => stopSpeaking(), []);
+  if (duel) return <Duel onExit={() => setDuel(false)} />;
   if (game) return <Play key={game} id={game} onExit={() => setGame(null)} />;
   return (
     <div className="gm">
@@ -37,6 +40,11 @@ export function Games() {
         <p>Do'stona botlar bilan o'ynang, koreyscha so'zlarni o'yin orqali eslab qoling. Har to'g'ri javob — {GAME_XP_MULT}x ball, turnirga ham qo'shiladi!</p>
         <span className="gm-cap">Bugungi o'yin XP'si: {GAME_XP_DAILY_CAP - left}/{GAME_XP_DAILY_CAP}</span>
       </header>
+      <button type="button" className="gm-card duel-feature" style={{ ['--c' as string]: '#7B5CF0', ['--c2' as string]: '#E0479E' }} onClick={() => { playSfx('tap', state.settings.sound); setDuel(true); }}>
+        <span className="gm-card-ico" aria-hidden="true">⚔️</span>
+        <span className="gm-card-txt"><b>Tezkor duel <em className="duel-live">JONLI</em></b><small>Haqiqiy raqib yoki do'stingiz bilan 1v1: 10 so'z, kim tezroq?</small></span>
+        <span className="gm-card-go" aria-hidden="true">▶</span>
+      </button>
       <div className="gm-list">
         {GAMES.map((g) => (
           <button key={g.id} type="button" className="gm-card" style={{ ['--c' as string]: g.c, ['--c2' as string]: g.c2 }} onClick={() => { playSfx('tap', state.settings.sound); setGame(g.id); }}>
