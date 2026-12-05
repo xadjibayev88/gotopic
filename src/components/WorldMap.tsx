@@ -53,10 +53,11 @@ export function WorldMap({ highlight, pins = [], lines = [], onPick, onCountry, 
 
   useEffect(() => { if (!data) void load().then(setData); }, [data]);
   const [asp, setAsp] = useState(ASP);
+  const [pxW, setPxW] = useState(360);
   useLayoutEffect(() => {
     const el = svg.current;
     if (!el) return;
-    const measure = () => { const r = el.getBoundingClientRect(); if (r.width && r.height) setAsp(r.width / r.height); };
+    const measure = () => { const r = el.getBoundingClientRect(); if (r.width && r.height) { setAsp(r.width / r.height); setPxW(r.width); } };
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(el);
@@ -153,7 +154,7 @@ export function WorldMap({ highlight, pins = [], lines = [], onPick, onCountry, 
   };
 
   const h = view.w / ASP;
-  const k = view.w / W.VW; // pin o'lchami ekranda bir xil qolsin
+  const k = (view.w / pxW) * 1.5; // pin ekranda doim ~36 px (xarita kattalashtirilganda ham)
   return (
     <div className={`wmap ${onPick || onCountry ? 'pick' : ''} ${className}`}>
       <svg
