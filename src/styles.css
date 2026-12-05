@@ -3721,8 +3721,13 @@ html.lite .vivi-cue-motion * { animation: none !important; transition: none !imp
 .wmap-c.m-good { fill: #22c55e; }
 .wmap-c.m-bad { fill: #ef4444; }
 .wmap-c.m-hl { fill: #ff7a1a; }
-.wmap-hl { fill: #ff5a1f; stroke: #fff; stroke-width: 2 !important; animation: wmap-blink 1.2s ease-in-out infinite; }
-@keyframes wmap-blink { 50% { fill: #ffb21f; } }
+.wmap-hl { fill: #e11d48; stroke: #fff; stroke-width: 2.6 !important; filter: drop-shadow(0 0 3px rgba(225, 29, 72, 0.9)); animation: wmap-blink 1.1s ease-in-out infinite; }
+@keyframes wmap-blink { 50% { fill: #ff4d6d; } }
+/* Belgilangan davlat bor paytda qolganlari kulrang — faqat u ajralib turadi */
+.wmap.has-hl .wmap-c:not(.m-good):not(.m-bad):not(.m-hl) { fill: #d9dee6 !important; }
+.wmap.has-hl .wmap-other { fill: #d9dee6; }
+.wmap-ring { fill: none; stroke: #e11d48; animation: wmap-ring 1.1s ease-in-out infinite; }
+@keyframes wmap-ring { 50% { opacity: 0.35; } }
 .wmap-loading { fill: #0d3358; font-size: 22px; }
 .wmap-line { stroke: #0d2a4a; opacity: 0.8; }
 .wmap-pin path { fill: #2563eb; stroke: #fff; stroke-width: 1.6; }

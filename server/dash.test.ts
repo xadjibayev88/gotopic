@@ -44,7 +44,7 @@ describe('collectStats dashboard extras', () => {
     expect(s.visitors14).toHaveLength(14);
     expect(s.learners).toBe(1);
     expect(s.active7d).toBe(1);
-    expect(s.recent[0]).toEqual({ name: 'Ali', provider: 'google', at: now, mins: 0 });
+    expect(s.recent[0]).toEqual({ name: 'Ali', provider: 'google', at: now, mins: 0, mins3d: 0, days: 0 });
     expect(JSON.stringify(s.recent)).not.toContain('@');
   });
 });

@@ -102,6 +102,9 @@
   .av { width:34px; height:34px; border-radius:50%; display:grid; place-items:center; font-weight:800; font-size:14px; color:#120f2b; flex:none; background:linear-gradient(135deg,var(--a1),var(--a2)); }
   .rec .nm { font-weight:700; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .rec .tm { font-size:12px; color:var(--muted); font-weight:600; }
+  .tops { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:8px; }
+  .rec.top .rk { width:34px; text-align:center; font-family:Unbounded; font-weight:800; font-size:18px; flex:none; }
+  .rec.top .nm { display:flex; align-items:center; }
   .badge { margin-left:auto; padding:4px 10px; border-radius:999px; font-size:11px; font-weight:800; color:#0b0c1c; white-space:nowrap; }
   .off { padding:40px 24px; text-align:center; color:var(--muted); font-weight:600; line-height:1.6; }
   .off b { display:block; color:var(--text); font-size:18px; margin-bottom:6px; }
@@ -285,7 +288,8 @@
     const pm = provMode[a.id] || 'all';
     const src = s.bySrc || { web: 0, app: 0, tg: 0 }, st = (src.web || 0) + (src.app || 0) + (src.tg || 0);
     const money = a.money === 'usd' ? `$${fmt(s.paidMonthUsd)}` : `${fmt(s.paidMonthUzs)} so'm`;
-    const recent = (s.recent || []).map((r) => { const p = PROV[r.provider] || PROV.other; return `<div class="rec"><div class="av">${esc((r.name || '?')[0].toUpperCase())}</div><div style="min-width:0"><div class="nm">${esc(r.name)}</div><div class="tm">${ago(r.at)}${r.mins != null ? ` · ⏱ ${fmtMin(r.mins)}` : ''}</div></div><span class="badge" style="background:${p.c}">${p.name}</span></div>`; }).join('') || '<div style="color:#9A9CC2">Hali yo\'q</div>';
+    const top = (s.topUsers || []).map((r, i) => { const p = PROV[r.provider] || PROV.other; return `<div class="rec top"><div class="rk">${i < 3 ? ['🥇','🥈','🥉'][i] : i + 1}</div><div style="min-width:0;flex:1"><div class="nm">${esc(r.name)} <span class="badge" style="background:${p.c};margin-left:6px">${p.name}</span></div><div class="tm">bugun ${fmtMin(r.minsToday)} · 3 kunda ${fmtMin(r.mins3d)} · 7 kunda <b style="color:#fff">${fmtMin(r.mins7d)}</b></div><div class="tm">jami ${fmtMin(r.total)} · ${r.days} kun faol</div></div></div>`; }).join('');
+    const recent = (s.recent || []).map((r) => { const p = PROV[r.provider] || PROV.other; return `<div class="rec"><div class="av">${esc((r.name || '?')[0].toUpperCase())}</div><div style="min-width:0"><div class="nm">${esc(r.name)}</div><div class="tm">${ago(r.at)}${r.mins != null ? ` · ⏱ jami ${fmtMin(r.mins)}` : ''}${r.mins3d != null ? ` · 3 kunda ${fmtMin(r.mins3d)}` : ''}${r.days ? ` · ${r.days} kun faol` : ''}</div></div><span class="badge" style="background:${p.c}">${p.name}</span></div>`; }).join('') || '<div style="color:#9A9CC2">Hali yo\'q</div>';
     return `<section class="app" style="--a1:${a.a1};--a2:${a.a2}"><div class="app-in">
       <div class="app-head"><div class="logo">${a.short}</div><div><h2>${a.name}</h2><div class="meta">${a.tag} · yangilandi ${new Date(s.at).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })}</div></div>
         <div class="on-now"><span class="dot"></span>${fmt(s.online)} onlayn</div></div>
@@ -301,6 +305,7 @@
         </div>
       </div>
       <div class="card" style="margin-top:12px"><h3>Oxirgi ro'yxatdan o'tganlar</h3><div class="recent">${recent}</div></div>
+      ${top ? `<div class="card" style="margin-top:12px"><h3>🏆 Eng ko'p foydalanganlar (7 kun)</h3><div class="tops">${top}</div></div>` : ''}
     </div></section>`;
   }
 

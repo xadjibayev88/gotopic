@@ -126,7 +126,9 @@ export interface AppStats {
   avgMinutesToday: number;
   minutes7d: number;
   /** Oxirgi ro'yxatdan o'tganlar (faqat ism, usul, vaqt — email yo'q). mins — ro'yxatdan o'tgandan keyin ilovada o'tkazgan daqiqasi (60 kun). */
-  recent: { name: string; provider: string; at: number; mins: number }[];
+  recent: { name: string; provider: string; at: number; mins: number; mins3d: number; days: number }[];
+  /** Eng ko'p vaqt o'tkazganlar (7 kun bo'yicha): bugun, 3 kun, 7 kun, jami daqiqa va faol kunlar soni. */
+  topUsers: { name: string; provider: string; minsToday: number; mins3d: number; mins7d: number; total: number; days: number }[];
 }
 
 const one = (sql: string, ...args: (string | number)[]) => Number((db().prepare(sql).get(...args) as { n: number | null } | undefined)?.n ?? 0);
@@ -198,9 +200,26 @@ function dashExtras(start: number, now = Date.now()) {
     signups14.push(one('SELECT COUNT(*) AS n FROM users WHERE created_at >= ? AND created_at < ?', a, a + 86_400_000));
     visitors14.push(one('SELECT COUNT(*) AS n FROM visits WHERE day = ?', dayOf(a)));
   }
-  const recent = (db().prepare(`SELECT u.name AS name, ${PROVIDER_SQL} AS provider, u.created_at AS at,
-      (SELECT COALESCE(SUM(v.user_secs), 0) FROM visits v WHERE v.user_id = u.id) AS secs FROM users u ORDER BY u.created_at DESC LIMIT 12`).all() as { name: string; provider: string; at: number; secs: number }[])
-    .map((r) => ({ name: (r.name || 'Foydalanuvchi').split(/\s+/)[0].slice(0, 24), provider: r.provider, at: r.at, mins: Math.min(Math.round(Number(r.secs) / 60), Math.max(0, Math.floor((now - r.at) / 60_000))) }));
+  const today = dayOf(start), d3 = dayOf(start - 2 * 86_400_000), d7 = dayOf(start - 6 * 86_400_000);
+  const short = (name: string) => (name || 'Foydalanuvchi').split(/\s+/)[0].slice(0, 24);
+  const mins = (secs: unknown) => Math.round(Number(secs ?? 0) / 60);
+  const TIME_SQL = `(SELECT COALESCE(SUM(v.user_secs), 0) FROM visits v WHERE v.user_id = u.id) AS secs,
+      (SELECT COALESCE(SUM(v.user_secs), 0) FROM visits v WHERE v.user_id = u.id AND v.day >= ?) AS secs3,
+      (SELECT COUNT(*) FROM visits v WHERE v.user_id = u.id AND v.user_secs > 0) AS days`;
+  type Row = { name: string; provider: string; at: number; secs: number; secs3: number; days: number };
+  const recent = (db().prepare(`SELECT u.name AS name, ${PROVIDER_SQL} AS provider, u.created_at AS at, ${TIME_SQL}
+      FROM users u ORDER BY u.created_at DESC LIMIT 12`).all(d3) as Row[])
+    .map((r) => {
+      const cap = Math.max(0, Math.floor((now - r.at) / 60_000)); // ro'yxatdan o'tgandan beri o'tgan vaqtdan oshmaydi
+      return { name: short(r.name), provider: r.provider, at: r.at, mins: Math.min(mins(r.secs), cap), mins3d: Math.min(mins(r.secs3), cap), days: Number(r.days) };
+    });
+  const topUsers = (db().prepare(`SELECT u.name AS name, ${PROVIDER_SQL} AS provider, t.s7 AS s7, t.st AS st, t.s3 AS s3, t.days AS days,
+      (SELECT COALESCE(SUM(v.user_secs), 0) FROM visits v WHERE v.user_id = u.id) AS total
+      FROM (SELECT user_id, SUM(user_secs) AS s7, SUM(CASE WHEN day = ? THEN user_secs ELSE 0 END) AS st,
+              SUM(CASE WHEN day >= ? THEN user_secs ELSE 0 END) AS s3, SUM(CASE WHEN user_secs > 0 THEN 1 ELSE 0 END) AS days
+            FROM visits WHERE user_id IS NOT NULL AND day >= ? GROUP BY user_id HAVING s7 >= 60 ORDER BY s7 DESC LIMIT 10) t
+      JOIN users u ON u.id = t.user_id ORDER BY t.s7 DESC`).all(today, d3, d7) as { name: string; provider: string; s7: number; st: number; s3: number; days: number; total: number }[])
+    .map((r) => ({ name: short(r.name), provider: r.provider, minsToday: mins(r.st), mins3d: mins(r.s3), mins7d: mins(r.s7), total: mins(r.total), days: Number(r.days) }));
   return {
     providers: byProvider(0),
     providers7d: byProvider(start - 6 * 86_400_000),
@@ -209,6 +228,7 @@ function dashExtras(start: number, now = Date.now()) {
     learners: one('SELECT COUNT(*) AS n FROM progress'),
     active7d: one('SELECT COUNT(*) AS n FROM progress WHERE updated_at >= ?', start - 6 * 86_400_000),
     recent,
+    topUsers,
   };
 }
 

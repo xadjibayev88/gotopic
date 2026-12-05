@@ -63,6 +63,7 @@ export function WorldMap({ highlight, pins = [], lines = [], onPick, onCountry, 
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
+  const [hlBox, setHlBox] = useState<{ x: number; y: number; r: number } | null>(null);
   ASP = asp; // shu komponent chizilayotganda yordamchi funksiyalar shu nisbatni ishlatadi
   useLayoutEffect(() => { if (!highlight && !fitPins) setView(fullView()); }, [asp]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -70,6 +71,7 @@ export function WorldMap({ highlight, pins = [], lines = [], onPick, onCountry, 
   useLayoutEffect(() => {
     if (!highlight || !hl.current) { if (!fitPins) setView(fullView()); return; }
     const b = hl.current.getBBox();
+    setHlBox({ x: b.x + b.width / 2, y: b.y + b.height / 2, r: Math.max(b.width, b.height) / 2 });
     const w = Math.max(130, b.width * 3, b.height * 3 * ASP);
     setView(clampView({ w, x: b.x + b.width / 2 - w / 2, y: b.y + b.height / 2 - w / ASP / 2 }));
   }, [highlight, data]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -156,7 +158,7 @@ export function WorldMap({ highlight, pins = [], lines = [], onPick, onCountry, 
   const h = view.w / ASP;
   const k = (view.w / pxW) * 1.5; // pin ekranda doim ~36 px (xarita kattalashtirilganda ham)
   return (
-    <div className={`wmap ${onPick || onCountry ? 'pick' : ''} ${className}`}>
+    <div className={`wmap ${onPick || onCountry ? 'pick' : ''} ${highlight ? 'has-hl' : ''} ${className}`}>
       <svg
         ref={svg}
         viewBox={`${view.x} ${view.y} ${view.w} ${h}`}
@@ -187,6 +189,9 @@ export function WorldMap({ highlight, pins = [], lines = [], onPick, onCountry, 
           </g>
         ) : (
           <text x={W.VW / 2} y={W.VH / 2} textAnchor="middle" className="wmap-loading">Xarita yuklanmoqda…</text>
+        )}
+        {highlight && hlBox && hlBox.r < 6 * k && (
+          <circle cx={hlBox.x} cy={hlBox.y} r={Math.max(hlBox.r + 4 * k, 9 * k)} className="wmap-ring" strokeWidth={2.5 * k} />
         )}
         {lines.map(([a, b], i) => {
           const p = project(a), q = project(b);

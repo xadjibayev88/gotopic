@@ -61,6 +61,30 @@ describe('admin statistics', () => {
     expect(s.recent.find((r) => r.name === 'Tom')?.mins).toBe(2);
   });
 
+  it('top users: ranked by 7-day time with today / 3-day / active days', () => {
+    const t = Date.parse('2026-12-02T06:00:00Z');
+    const mk = (email: string, name: string) => {
+      const u = register(email, '12345678', name);
+      const uid = (u as { user?: { id: string } }).user?.id ?? (u as { id?: string }).id ?? null;
+      db().prepare('UPDATE users SET created_at = ? WHERE id = ?').run(t - 10 * 86_400_000, uid);
+      return uid;
+    };
+    const a = mk('a1@b.uz', 'Akhrorovna'), k = mk('k1@b.uz', 'Kim');
+    const sess = (dev: string, uid: string | null, at: number, n: number) => { for (let i = 0; i < n; i++) recordVisit(dev, uid, 'app', at + i * 60_000, { secs: 60 }); };
+    sess('deviceAAAAAAAAAA', a, t - 2 * 86_400_000, 11); // 2 kun oldin ~10–11 daq
+    sess('deviceAAAAAAAAAA', a, t, 6);                   // bugun ~5–6 daq
+    sess('deviceKKKKKKKKKK', k, t - 5 * 86_400_000, 4);  // 5 kun oldin — 3 kunlikka kirmaydi
+    const s = collectStats(t + 3_600_000);
+    expect(s.topUsers.map((r) => r.name)).toEqual(['Akhrorovna', 'Kim']);
+    const top = s.topUsers[0];
+    expect(top.days).toBe(2);
+    expect(top.mins7d).toBe(top.mins3d);
+    expect(top.minsToday).toBeGreaterThan(0);
+    expect(top.mins7d).toBeGreaterThan(top.minsToday);
+    expect(s.topUsers[1].mins3d).toBe(0);
+    expect(s.recent.find((r) => r.name === 'Akhrorovna')?.days).toBe(2);
+  });
+
   it('exact client seconds: counted immediately for user, capped, online = used in the last 10 minutes', () => {
     const t = Date.parse('2026-12-02T06:00:00Z');
     const u = register('m@b.uz', '12345678', 'Maruf');
