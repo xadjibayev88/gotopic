@@ -10,6 +10,7 @@ import { useStore } from '../state/store';
 import { Confetti } from '../components/Confetti';
 import { Duel } from './Duel';
 import { Geo } from './Geo';
+import { Ludo } from './Ludo';
 
 type GameId = 'spy' | 'liar';
 const ROUNDS = 8;
@@ -28,11 +29,13 @@ export function Games() {
   const [game, setGame] = useState<GameId | null>(null);
   const [duel, setDuel] = useState(false);
   const [geo, setGeo] = useState(false);
+  const [ludo, setLudo] = useState(false);
   const { state } = useStore();
   const left = gameXpLeft(state);
   useEffect(() => () => stopSpeaking(), []);
   if (duel) return <Duel onExit={() => setDuel(false)} />;
   if (geo) return <Geo onExit={() => setGeo(false)} />;
+  if (ludo) return <Ludo onExit={() => setLudo(false)} api="./api/ludo" name={state.name ?? ''} sound={state.settings.sound} appName="Go Topic" colors={['#7B5CF0', '#E0479E', '#E0A100', '#14B8A6']} bg="#0B0D24" />;
   if (game) return <Play key={game} id={game} onExit={() => setGame(null)} />;
   return (
     <div className="gm">
@@ -41,6 +44,11 @@ export function Games() {
         <p>Do'stona botlar bilan o'ynang, koreyscha so'zlarni o'yin orqali eslab qoling. Har to'g'ri javob — {GAME_XP_MULT}x ball, turnirga ham qo'shiladi!</p>
         <span className="gm-cap">Bugungi o'yin XP'si: {GAME_XP_DAILY_CAP - left}/{GAME_XP_DAILY_CAP}</span>
       </header>
+      <button type="button" className="gm-card duel-feature" style={{ ['--c' as string]: '#E0A100', ['--c2' as string]: '#E0479E' }} onClick={() => { playSfx('tap', state.settings.sound); setLudo(true); }}>
+        <span className="gm-card-ico" aria-hidden="true">🎲</span>
+        <span className="gm-card-txt"><b>Ludo <em className="duel-live">4 KISHI</em></b><small>Do'stlaringiz bilan jonli o'yin: xona kodi, tezkor o'yin yoki botlar</small></span>
+        <span className="gm-card-go" aria-hidden="true">▶</span>
+      </button>
       <button type="button" className="gm-card duel-feature geo-feature" style={{ ['--c' as string]: '#0EA5A4', ['--c2' as string]: '#3B82F6' }} onClick={() => { playSfx('tap', state.settings.sound); setGeo(true); }}>
         <span className="gm-card-ico" aria-hidden="true">🌍</span>
         <span className="gm-card-txt"><b>Geo-sayohat <em className="duel-live">YANGI</em></b><small>Dunyo xaritasi: davlatlar, poytaxtlar, bayroqlar va jonli geo-duel</small></span>

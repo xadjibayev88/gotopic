@@ -33,6 +33,7 @@ import { adsConfigScript, appAdsTxt, createKeyCache, verifySsv } from './admob-s
 import { registerClientLogRoute, type RouteTable } from './client-log.ts';
 import { loadDictionary, searchDictionary } from './dictionary.ts';
 import * as duel from './duel.ts';
+import * as ludo from './ludo.ts';
 
 const ROOT = resolve(fileURLToPath(new URL('.', import.meta.url)), '..', 'dist');
 const env = process.env;
@@ -74,6 +75,7 @@ const BUCKETS: Record<string, Bucket> = {
   visitDevice: { perMinute: 6, perDay: 3000 },
   clientError: { perMinute: 30, perDay: 5000 },
   duel: { perMinute: 12, perDay: 400 },
+  ludo: { perMinute: 12, perDay: 300 },
   billing: { perMinute: 10, perDay: 100 },
   live: { perMinute: 4, perDay: num('LIVE_TOKENS_PER_DAY', 40) },
 };
@@ -145,6 +147,20 @@ const aiTrustedOrigin = (req: IncomingMessage) => deriveTrustedExternalOrigin(re
 });
 const aiRequestOriginAllowed = (req: IncomingMessage) =>
   strictRequestOriginAllowed(req, AI_ALLOWED_ORIGINS, aiTrustedOrigin(req));
+
+function ludoAct(a: unknown, pid: unknown, token: unknown, v: unknown): boolean | string {
+  switch (a) {
+    case 'roll': return ludo.doRoll(pid, token);
+    case 'move': return ludo.doMove(pid, token, v);
+    case 'bot': return ludo.addBot(pid, token);
+    case 'kick': return ludo.kickBot(pid, token, v);
+    case 'start': return ludo.start(pid, token);
+    case 'rematch': return ludo.rematch(pid, token);
+    case 'react': return ludo.react(pid, token, v);
+    case 'leave': return ludo.leave(pid, token);
+    default: return false;
+  }
+}
 
 const SECURITY: Record<string, string> = {
   'x-content-type-options': 'nosniff',
@@ -439,6 +455,30 @@ const routeHandlers: RouteTable = Object.freeze(registerClientLogRoute({
     if (!originOk(req)) return json(res, 403, { ok: false });
     const b = (await readBody(req, 512).catch(() => ({}))) as { pid?: unknown; token?: unknown };
     json(res, 200, { ok: duel.leave(b.pid, b.token) });
+  },
+
+  // Ludo (4 kishilik jonli o'yin): xona → SSE oqim → zar/yurish. Holat server xotirasida (ludo.ts).
+  'POST /api/ludo/join': async (req, res) => {
+    if (!originOk(req)) return json(res, 403, { message: 'origin' });
+    const limited = take('ludo', clientIp(req));
+    if (limited) return json(res, 429, { message: limited });
+    const b = (await readBody(req, 1024).catch(() => ({}))) as { name?: unknown; av?: unknown; code?: unknown; mode?: unknown };
+    const uid = currentUserId(req);
+    const user = uid ? getUser(uid) : null;
+    const who = { name: user?.name || b.name, av: b.av };
+    const r = b.mode === 'quick' ? ludo.quick(who) : b.mode === 'bots' ? ludo.create({ ...who, bots: true }) : b.mode === 'create' ? ludo.create(who) : ludo.join({ ...who, code: b.code });
+    if ('error' in r) return json(res, 404, { message: r.error });
+    json(res, 200, r);
+  },
+  'GET /api/ludo/events': (req, res) => {
+    const u = new URL(req.url ?? '/', 'http://x');
+    if (!ludo.stream(u.searchParams.get('pid'), u.searchParams.get('token'), res, SECURITY)) json(res, 404, { message: "o'yin topilmadi" });
+  },
+  'POST /api/ludo/act': async (req, res) => {
+    if (!originOk(req)) return json(res, 403, { ok: false });
+    const b = (await readBody(req, 512).catch(() => ({}))) as { pid?: unknown; token?: unknown; a?: unknown; v?: unknown };
+    const r = ludoAct(b.a, b.pid, b.token, b.v);
+    json(res, 200, typeof r === 'string' ? { ok: false, message: r } : { ok: r });
   },
 
   'POST /api/client-error': async (req, res) => {
