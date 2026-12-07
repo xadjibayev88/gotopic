@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="uz" data-composition-variables='[
+  {"id":"link","type":"string","label":"Havola","default":"gotopic.up.railway.app"},
+  {"id":"endHold","type":"number","label":"Yakun (s)","default":1.5,"min":0.5,"max":6,"step":0.1,"group":"Ritm"}
+]'>
+<head>
+<meta charset="utf-8">
+<title>Go Topic — K-drama 5 so'z</title>
+<script type="application/json" id="om-beats">{"version":1,"src":"assets/forward-motion.mp3","name":"forward-motion","start":4.37,"bpm":120,"confidence":0.574,"usable":true,"looped":false,"duration":30.4,"beats":[0,0.5,1,1.5,2,2.5,3,3.5,4,4.5,5,5.5,5.999,6.499,6.999,7.499,7.999,8.499,8.999,9.499,9.999,10.499,10.999,11.499,11.999,12.499,12.999,13.499,13.999,14.499,14.999,15.499,15.999,16.499,16.999,17.499,17.999,18.499,18.999,19.499,19.999,20.499,20.999,21.499,21.999,22.499,22.999,23.499,23.999,24.499,24.999,25.499,25.999,26.499,26.999,27.499,27.999,28.499,28.999,29.499,29.999,30.499,30.999,31.499,31.999,32.499,32.999,33.499,33.999,34.499,34.999,35.499,35.999,36.499,36.999,37.499,37.999,38.499,38.999,39.499,39.999],"downbeats":[0,2,4,5.999,7.999,9.999,11.999,13.999,15.999,17.999,19.999,21.999,23.999,25.999,27.999,29.999,31.999,33.999,35.999,37.999,39.999],"sections":[{"start":0,"end":2,"energy":0.549},{"start":2,"end":7.999,"energy":0.873},{"start":7.999,"end":13.999,"energy":0.573},{"start":13.999,"end":33.999,"energy":0.892},{"start":33.999,"end":41.999,"energy":0.72}],"drops":[]}</script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/om.js"></script>
+<script src="assets/kit.js"></script>
+<link rel="stylesheet" href="assets/kit.css">
+<style>
+  #screen { position:absolute; left:70px; top:640px; width:940px; height:560px; border-radius:44px; overflow:hidden; }
+  #screen .play { position:absolute; left:50%; top:46%; width:150px; height:150px; margin:-75px 0 0 -75px; border-radius:50%; background:var(--grad); display:grid; place-items:center; }
+  #screen .sub { position:absolute; left:0; right:0; bottom:46px; text-align:center; font-size:42px; font-weight:800; }
+  #screen .sub s { text-decoration-thickness:8px; text-decoration-color:var(--pink); color:var(--muted); }
+  #screen .bar { position:absolute; left:50px; right:50px; bottom:20px; height:8px; border-radius:4px; background:rgba(255,255,255,.15); }
+  #screen .bar i { display:block; height:100%; width:100%; background:var(--grad); transform-origin:0 50%; }
+  #pov { position:absolute; left:80px; top:200px; font-size:100px; }
+  #s0 .five { position:absolute; left:0; right:0; top:1260px; text-align:center; font-size:64px; font-weight:800; }
+  #dots0 { position:absolute; left:0; right:0; top:1380px; display:flex; justify-content:center; gap:26px; }
+  #dots0 i { width:40px; height:40px; border-radius:50%; background:var(--grad); }
+
+  #prog { position:absolute; left:0; right:0; top:120px; display:flex; justify-content:center; gap:22px; opacity:0; z-index:5; }
+  #prog i { width:110px; height:12px; border-radius:6px; background:rgba(255,255,255,.16); overflow:hidden; }
+  #prog i b { display:block; height:100%; background:var(--grad); transform-origin:0 50%; transform:scaleX(0); }
+  .w .rank { position:absolute; left:40px; top:180px; font-family:"Unbounded"; font-weight:900; font-size:520px; line-height:1; color:transparent; -webkit-text-stroke:5px rgba(180,156,255,.45); }
+  .w .card { position:absolute; left:90px; right:90px; top:640px; height:520px; border-radius:56px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:24px; }
+  .w .k { font-size:220px; line-height:1.05; color:#fff; }
+  .w .rom { font-size:56px; font-weight:800; background:var(--grad); color:#1b1240; padding:14px 40px; border-radius:999px; }
+  .w .m { position:absolute; left:0; right:0; top:1250px; text-align:center; font-size:72px; white-space:nowrap; }
+  .w .subl { position:absolute; left:90px; right:90px; top:1480px; text-align:center; font-size:40px; color:var(--muted); font-weight:700; }
+  #hori5 { position:absolute; left:760px; top:1380px; width:260px; height:260px; }
+  #s5 .tag { position:absolute; left:0; right:0; top:1660px; text-align:center; font-size:44px; color:var(--pink); font-weight:800; }
+
+  #s6 .n { position:absolute; left:0; right:0; top:560px; text-align:center; font-size:210px; white-space:nowrap; }
+  #s6 .l { position:absolute; left:0; right:0; top:840px; text-align:center; font-size:64px; font-weight:800; }
+  #ring6 { position:absolute; left:540px; top:1320px; width:0; height:0; }
+  #ring6 .c { position:absolute; padding:0 30px; height:120px; margin:-60px 0 0 -95px; white-space:nowrap; border-radius:36px; display:grid; place-items:center; font-size:56px; color:#fff; }
+  #orb7 { left:340px; top:470px; width:400px; height:400px; }
+</style>
+<script type="application/json" id="om-cues">{"source":"recording:voice.mp3","precision":"silence","offset":0,"duration":27.92,"words":[
+{"word":"POV","start":0,"end":0.88},
+{"word":"K-dramani","start":1.296,"end":1.962},
+{"word":"subtitrsiz","start":1.962,"end":2.462},
+{"word":"tushuna","start":2.462,"end":2.962},
+{"word":"boshladingiz","start":2.962,"end":3.628},
+{"word":"Buning","start":3.864,"end":4.184},
+{"word":"uchun","start":4.184,"end":4.505},
+{"word":"eng","start":4.505,"end":4.665},
+{"word":"ko'p","start":4.665,"end":4.985},
+{"word":"eshitiladigan","start":4.985,"end":5.946},
+{"word":"beshta","start":5.946,"end":6.266},
+{"word":"so'zdan","start":6.266,"end":6.587},
+{"word":"boshlang","start":6.587,"end":6.907},
+{"word":"Birinchi","start":7.337,"end":7.801},
+{"word":"jinjja","start":8.188,"end":8.726},
+{"word":"rostdanmi","start":9.151,"end":9.774},
+{"word":"Ikkinchi","start":10.241,"end":10.756},
+{"word":"gvenchana","start":11.061,"end":11.724},
+{"word":"hammasi","start":12.124,"end":12.681},
+{"word":"joyida","start":12.681,"end":13.052},
+{"word":"Uchinchi","start":13.511,"end":13.961},
+{"word":"debak","start":14.275,"end":14.874},
+{"word":"zo'r","start":15.204,"end":15.822},
+{"word":"To'rtinchi","start":16.223,"end":16.75},
+{"word":"saranghe","start":17.09,"end":17.716},
+{"word":"seni","start":18.109,"end":18.43},
+{"word":"sevaman","start":18.43,"end":18.911},
+{"word":"Beshinchisi","start":19.319,"end":20.032},
+{"word":"esa","start":20.032,"end":20.389},
+{"word":"deyarli","start":20.389,"end":20.745},
+{"word":"har","start":20.745,"end":20.924},
+{"word":"bir","start":20.924,"end":21.102},
+{"word":"seriyada","start":21.102,"end":21.637},
+{"word":"bor","start":21.637,"end":21.815},
+{"word":"ottokhe","start":22.176,"end":22.958},
+{"word":"endi","start":23.319,"end":23.644},
+{"word":"nima","start":23.644,"end":23.968},
+{"word":"qilaman","start":23.968,"end":24.455},
+{"word":"Qolgan","start":24.934,"end":25.304},
+{"word":"o'ttiz","start":25.304,"end":25.673},
+{"word":"ming","start":25.673,"end":25.858},
+{"word":"so'z","start":25.858,"end":26.227},
+{"word":"Go","start":26.246,"end":26.431},
+{"word":"Topic","start":26.431,"end":26.8},
+{"word":"ilovasida","start":26.8,"end":27.724}
+]}</script>
+</head>
+<body>
+<div id="film" data-composition-id="film" data-width="1080" data-height="1920">
+  <audio id="om-sound" src="assets/sound.wav" data-start="0" data-duration="30.4" data-track-index="8" data-volume="1"></audio>
+  <audio id="om-voice" src="assets/voice.wav" data-start="0.3" data-duration="27.92" data-track-index="9" data-volume="1"></audio>
+  <div class="glow" id="g1"></div><div class="glow" id="g2"></div><div class="glow" id="g3"></div>
+  <div id="prog"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+
+  <section class="scene first" id="s0" data-om-id="hook">
+    <div id="pov" class="disp"><span class="mask"><span>POV:</span></span><br><span class="mask"><span class="grad">subtitrsiz</span></span><br><span class="mask"><span>tushunasiz</span></span></div>
+    <div id="screen" class="glass" data-om-id="drama">
+      <div class="play"><svg width="70" height="70" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#1b1240"/></svg></div>
+      <div class="sub"><s>Subtitrlar</s> — o'chirilgan</div>
+      <div class="bar"><i></i></div>
+    </div>
+    <div class="five">Shu <span class="fr">5 ta so'z</span>dan boshlang</div>
+    <div id="dots0"><i></i><i></i><i></i><i></i><i></i></div>
+  </section>
+
+  <section class="scene w" id="s1" data-om-id="w1"><div class="rank">1</div><div class="card glass"><div class="k kr">진짜</div><div class="rom">jinjja</div></div><div class="m disp grad">rostdanmi?</div><div class="subl">hayrat, shubha — har sahnada</div></section>
+  <section class="scene w" id="s2" data-om-id="w2"><div class="rank">2</div><div class="card glass"><div class="k kr">괜찮아</div><div class="rom">gwaenchana</div></div><div class="m disp grad">hammasi joyida</div><div class="subl">yupatish — eng iliq so'z</div></section>
+  <section class="scene w" id="s3" data-om-id="w3"><div class="rank">3</div><div class="card glass"><div class="k kr">대박</div><div class="rom">daebak</div></div><div class="m disp grad">zo'r!</div><div class="subl">ajablanish va maqtov</div></section>
+  <section class="scene w" id="s4" data-om-id="w4"><div class="rank">4</div><div class="card glass"><div class="k kr">사랑해</div><div class="rom">saranghae</div></div><div class="m disp grad">seni sevaman</div><div class="subl">eng muhim sahna shu yerda</div></section>
+  <section class="scene w" id="s5" data-om-id="w5"><div class="rank">5</div><div class="card glass"><div class="k kr">어떡해</div><div class="rom">eotteokhae</div></div><div class="m disp grad">endi nima qilaman?!</div>
+    <img id="hori5" src="assets/hori.svg" alt=""><div class="tag">deyarli har seriyada</div></section>
+
+  <section class="scene" id="s6" data-om-id="more">
+    <div class="n disp grad">30 000</div>
+    <div class="l">so'z — o'zbekcha izohlari bilan</div>
+    <div id="ring6"></div>
+  </section>
+
+  <section class="scene endcard" id="s7" data-om-id="end">
+    <div class="orb" id="orb7"></div>
+    <div class="icon"><img src="assets/gotopic-icon.svg" alt=""></div>
+    <div class="name disp grad">Go Topic</div>
+    <div class="line">Koreys tili — <span class="fr">o'yin kabi</span></div>
+    <div class="links"><span data-var-text="link">gotopic.up.railway.app</span></div>
+  </section>
+</div>
+
+<script>
+  const V = OM.vars();
+  const tl = gsap.timeline({ paused: true, defaults: { ease: 'expo.out' } });
+  const K = KIT(tl, 0.3), w = K.w, fx = K.fx;
+  OM.music({ src: 'assets/forward-motion.mp3', start: 4.37 });
+  K.glows(30);
+  const C = [0, 7.0, 10.0, 13.5, 16.0, 19.0, 24.5, 26.5];
+
+  // 0 — POV: drama ekrani, subtitr yo'q
+  tl.addLabel('scene:hook', 0); K.show('#s0', 0, C[1]);
+  K.rise('#pov .mask > span', 0, .25);
+  tl.fromTo('#screen', { scale: 1.15, rotationX: 18, transformPerspective: 2000 }, { scale: 1, rotationX: 0, transformPerspective: 2000, duration: 1.0 }, 0)
+    .fromTo('#screen .bar i', { scaleX: .05 }, { scaleX: .9, duration: 6.5, ease: 'none' }, 0)
+    .fromTo('#screen .sub s', { opacity: 0 }, { opacity: 1, duration: .3, ease: 'none' }, w(1.86))
+    .fromTo('#screen', { y: 0 }, { y: -40, duration: 6, ease: 'none', immediateRender: false }, 1)
+    .fromTo('#s0 .five', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .45 }, w(4.4))
+    .fromTo('#dots0 i', { scale: 0 }, { scale: 1, duration: .35, stagger: .15 }, w(5.66));
+  fx('click', .2, .6); fx('draw', w(1.86), .4); [0, .15, .3, .45, .6].forEach((d) => fx('pop', w(5.66) + d, .35));
+  K.out('#s0', C[1]);
+
+  // 1..5 — so'zlar
+  tl.fromTo('#prog', { opacity: 0 }, { opacity: 1, duration: .3, ease: 'none' }, C[1])
+    .fromTo('#prog', { opacity: 1 }, { opacity: 0, duration: .3, ease: 'none', immediateRender: false }, C[6] - .3);
+  const W = [[C[1], C[2], 8.18, 9.18], [C[2], C[3], 11.1, 12.08], [C[3], C[4], 14.34, 15.22], [C[4], C[5], 17.1, 18.08], [C[5], C[6], 22.14, 23.3]];
+  W.forEach(([a, b, tk, tm], i) => {
+    const id = `#s${i + 1}`;
+    tl.addLabel(`scene:w${i + 1}`, a); K.show(id, a, b);
+    tl.fromTo(`${id} .rank`, { x: -300, opacity: 0 }, { x: 0, opacity: 1, duration: .5 }, a)
+      .fromTo(`${id} .rank`, { y: 0 }, { y: -50, duration: b - a, ease: 'none', immediateRender: false }, a)
+      .fromTo(`${id} .card`, { y: 700, rotation: i % 2 ? 5 : -5 }, { y: 0, rotation: 0, duration: .6 }, a + .05)
+      .fromTo(`${id} .k`, { scale: .5, opacity: 0 }, { scale: 1, opacity: 1, duration: .5 }, w(tk) - .15)
+      .fromTo(`${id} .rom`, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .4 }, w(tk) + .1)
+      .fromTo(`${id} .m`, { opacity: 0, y: 60, filter: 'blur(10px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .5 }, w(tm))
+      .fromTo(`${id} .subl`, { opacity: 0 }, { opacity: 1, duration: .4, ease: 'none' }, w(tm) + .3)
+      .fromTo(`${id} .card`, { scale: 1 }, { scale: 1.05, duration: b - a - .6, ease: 'none', immediateRender: false }, a + .6)
+      .fromTo(`#prog i:nth-child(${i + 1}) b`, { scaleX: 0 }, { scaleX: 1, duration: b - a, ease: 'none' }, a);
+    fx(i === 4 ? 'shine' : 'swish', a, .6); fx('pop', w(tk), .6); fx('bloop', w(tm), .45);
+    K.out(id, b, i % 2 ? { xPercent: -30, filter: 'blur(16px)' } : { xPercent: 30, filter: 'blur(16px)' });
+    tl.set(id, { xPercent: 0 }, a);
+  });
+  // 5-so'z: kutish — Ho'ri hayratda
+  tl.fromTo('#s5 .tag', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .4 }, w(20.12))
+    .fromTo('#hori5', { y: 300, rotation: 15 }, { y: 0, rotation: 0, duration: .6 }, w(20.6))
+    .fromTo('#hori5', { rotation: 0 }, { rotation: -8, duration: .3, yoyo: true, repeat: 5, ease: 'sine.inOut', immediateRender: false }, w(22.2));
+
+  // 6 — qolgan 30 000 so'z
+  tl.addLabel('scene:more', C[6]); K.show('#s6', C[6], C[7]); K.inn('#s6', C[6]);
+  const RW = ['오빠', '안녕', '사랑', '대박', '진짜', '나무', '한글', '고마워요'];
+  document.getElementById('ring6').innerHTML = RW.map((c, i) => { const a = i / RW.length * Math.PI * 2; return `<div class="c glass kr" style="left:${Math.cos(a) * 390}px;top:${Math.sin(a) * 200}px">${c}</div>`; }).join('');
+  tl.fromTo('#s6 .n', { scale: 2, filter: 'blur(20px)', opacity: 0 }, { scale: 1, filter: 'blur(0px)', opacity: 1, duration: .55 }, w(25.24) - .1)
+    .fromTo('#s6 .l', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .45 }, w(25.7))
+    .fromTo('#ring6', { rotation: -30, scale: .3 }, { rotation: 20, scale: 1, duration: 2.2, ease: 'power2.out' }, C[6])
+    .fromTo('#ring6 .c', { rotation: 30, opacity: 0 }, { rotation: -20, opacity: 1, duration: 2.2, ease: 'power2.out', stagger: .04 }, C[6]);
+  fx('success', w(25.24), .7);
+  K.out('#s6', C[7], { scale: .6, filter: 'blur(14px)', yPercent: 0 });
+
+  // 7 — logo
+  tl.addLabel('scene:end', C[7]); K.show('#s7', C[7]); K.inn('#s7', C[7]);
+  tl.fromTo('#orb7', { scale: 1.6, opacity: 1 }, { scale: .2, opacity: 0, duration: .7, ease: 'expo.inOut' }, C[7])
+    .fromTo('#s7 .icon', { scale: 0, rotation: -25 }, { scale: 1, rotation: 0, duration: .7 }, C[7] + .15)
+    .fromTo('#s7 .icon', { y: 0 }, { y: -40, duration: 3, ease: 'sine.inOut', immediateRender: false }, C[7] + .9)
+    .fromTo('#s7 .name', { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: .55 }, w(26.26) - .1)
+    .fromTo('#s7 .line', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .5 }, w(26.9))
+    .fromTo('#s7 .links', { opacity: 0 }, { opacity: 1, duration: .5, ease: 'none' }, w(27.2))
+    .to({}, { duration: V.endHold }, w(27.7));
+  fx('shine', C[7] + .15, .8);
+
+  window.__timelines['film'] = tl;
+</script>
+</body>
+</html>

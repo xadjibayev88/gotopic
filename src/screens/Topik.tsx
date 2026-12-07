@@ -1,14 +1,20 @@
-// TOPIK mashqlari: grammatika (96 ta, kategoriyalar bo'yicha), o'qish va tinglash (matn + savollar).
+// TOPIK mashqlari: grammatika (186 ta, kategoriyalar bo'yicha), o'qish va tinglash (matn + savollar).
 // To'g'ri javob — +2 XP (turnir, seriya va kunlik maqsadga qo'shiladi). Rasmiy TOPIK savollari emas.
-import { useMemo, useState } from 'react';
-import { GRAM_CATS, GRAMMAR, LISTENING, READING, type GramItem, type TopikText } from '../data/topik';
+import { useEffect, useMemo, useState } from 'react';
+import { GRAM_CATS, GRAMMAR, LISTENING, READING, type GramItemX as GramItem, type TopikTextX as TopikText } from '../data/topikAll';
+import { Glossed } from '../components/Glossed';
 import { useStore } from '../state/store';
 import { grantXp } from '../engine/game';
-import { playSfx, speakQueue, ttsSupported } from '../engine/audio';
+import { playSfx, speakQueue, stopSpeaking, ttsSupported } from '../engine/audio';
 import { Ic } from '../components/Icons';
 import { Mascot } from '../components/Mascot';
 
 type Tab = 'gram' | 'read' | 'listen';
+const BackIc = () => (
+  <span className="back-pill-ic" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M15 5l-7 7 7 7" /></svg>
+  </span>
+);
 const XP_PER = 2;
 
 function shuffle<T>(a: readonly T[]): T[] {
@@ -46,7 +52,7 @@ export function Topik() {
             ['listen', 'Tinglash'],
           ] as const
         ).map(([id, label]) => (
-          <button key={id} type="button" role="tab" aria-selected={tab === id} className={tab === id ? 'on' : ''} onClick={() => setTab(id)}>
+          <button key={id} type="button" role="tab" aria-selected={tab === id} className={tab === id ? 'on' : ''} onClick={() => (stopSpeaking(), setTab(id))}>
             {label}
           </button>
         ))}
@@ -148,20 +154,27 @@ function Grammar() {
   const g = set[i];
   const [before, after] = g.q.split('___');
   return (
+    <>
+    <button type="button" className="back-pill tp-back" onClick={() => setCat(null)}>
+      <BackIc /> Ro'yxatga qaytish
+    </button>
     <Question
       key={`${cat}-${i}`}
       index={i}
       total={set.length}
       prompt={
-        <p className="tp-sentence" lang="ko">
-          {before}
-          <span className="tp-blank">{'＿＿'}</span>
-          {after}
-        </p>
+        <>
+          <p className="tp-sentence" lang="ko">
+            <Glossed text={before} words={g.words} />
+            <span className="tp-blank">{'＿＿'}</span>
+            <Glossed text={after ?? ''} words={g.words} />
+          </p>
+          {g.words && <small className="tp-hint">👆 So'zni bosing — tarjimasi chiqadi</small>}
+        </>
       }
       options={g.options}
       answer={g.a}
-      why={g.why}
+      why={g.uz ? `${g.why} Tarjima: «${g.uz}»` : g.why}
       onDone={(ok) => {
         if (ok) {
           setRight((r) => r + 1);
@@ -170,6 +183,7 @@ function Grammar() {
         setI((x) => x + 1);
       }}
     />
+    </>
   );
 }
 
@@ -181,25 +195,15 @@ function Texts({ items, listen }: { items: TopikText[]; listen: boolean }) {
   const [showText, setShowText] = useState(!listen);
   const [showUz, setShowUz] = useState(false);
 
+  // Server ovozi (har qurilmada chiqadi); qurilma ovozi — faqat zaxira. Ekrandan chiqilganda to'xtaydi.
   const play = (t: TopikText) => {
     if (!ttsSupported()) return;
-    // Dialogda ikki ovoz — tezlik bilan farqlaymiz (brauzerda bitta koreyscha ovoz bo'lishi mumkin).
-    const lines = t.lines.map((l) => l.ko);
-    // Android ilovada (WebView) speechSynthesis yo'q — telefon TTS ko'prigi orqali ketma-ket o'qiymiz.
-    if (!('speechSynthesis' in window)) return speakQueue(lines, 0.9 * state.settings.ttsRate);
-    let k = 0;
-    const next = () => {
-      if (k >= lines.length) return;
-      const u = new SpeechSynthesisUtterance(lines[k]);
-      u.lang = 'ko-KR';
-      u.rate = (t.lines[k].who ? 1.0 : 0.88) * state.settings.ttsRate;
-      u.pitch = t.lines[k].who ? 1.15 : 0.95;
-      k++;
-      u.onend = next;
-      speechSynthesis.speak(u);
-    };
-    speechSynthesis.cancel();
-    next();
+    speakQueue(t.lines.map((l) => l.ko), 0.9 * state.settings.ttsRate);
+  };
+  useEffect(() => () => stopSpeaking(), []);
+  const close = () => {
+    stopSpeaking();
+    setOpen(null);
   };
 
   if (open === null) {
@@ -227,9 +231,12 @@ function Texts({ items, listen }: { items: TopikText[]; listen: boolean }) {
     );
   }
   const t = items[open];
-  if (qi >= t.qs.length) return <Summary right={right} total={t.qs.length} onAgain={() => (setQi(-1), setRight(0))} onBack={() => setOpen(null)} />;
+  if (qi >= t.qs.length) return <Summary right={right} total={t.qs.length} onAgain={() => (setQi(-1), setRight(0))} onBack={close} />;
   return (
     <div className="tp-text">
+      <button type="button" className="back-pill tp-back" onClick={close}>
+        <BackIc /> Ro'yxatga qaytish
+      </button>
       <div className="tp-card">
         <div className="tp-card-head">
           <h3>{t.title}</h3>
@@ -244,7 +251,7 @@ function Texts({ items, listen }: { items: TopikText[]; listen: boolean }) {
             {t.lines.map((l, k) => (
               <p key={k} className={t.lines.length > 1 ? `who-${l.who}` : ''}>
                 {t.lines.length > 1 && <span className="tp-who">{l.who ? 'B' : 'A'}</span>}
-                {l.ko}
+                <Glossed text={l.ko} words={t.words} />
               </p>
             ))}
           </div>
@@ -281,7 +288,7 @@ function Texts({ items, listen }: { items: TopikText[]; listen: boolean }) {
           }}
         />
       )}
-      <button type="button" className="btn btn-text" onClick={() => setOpen(null)}>
+      <button type="button" className="btn btn-text" onClick={close}>
         Ro'yxatga qaytish
       </button>
     </div>

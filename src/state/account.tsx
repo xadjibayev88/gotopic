@@ -150,6 +150,18 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     else ready.current = false;
   }, [me.user, pull]);
 
+  // Boshqa qurilmada dars qilingan bo'lsa ham XP/turnir yangilansin: ilova qayta ochilganda va har 2 daqiqada serverdan olinadi.
+  useEffect(() => {
+    if (!me.user) return;
+    const onShow = () => { if (!document.hidden) void pull(); };
+    document.addEventListener('visibilitychange', onShow);
+    const id = window.setInterval(onShow, 120_000);
+    return () => {
+      document.removeEventListener('visibilitychange', onShow);
+      clearInterval(id);
+    };
+  }, [me.user, pull]);
+
   // Progress o'zgarganda (4 s kechikish bilan) serverga yuboriladi.
   useEffect(() => {
     if (!me.user || !ready.current || !state.onboarded) return;

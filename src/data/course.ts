@@ -84,7 +84,7 @@ export const COURSE: Unit[] = [
   "lessons": [
    {
     "id": "u1l1",
-    "title": "ㅏ ㅓ ㅗ ㅜ ㅡ",
+    "title": "ㅏ ㅓ ㅗ ㅜ ㅣ",
     "words": [
      {
       "fr": "ㅏ",
@@ -107,9 +107,9 @@ export const COURSE: Unit[] = [
       "ro": "u"
      },
      {
-      "fr": "ㅡ",
-      "uz": "eu",
-      "ro": "eu"
+      "fr": "ㅣ",
+      "uz": "i",
+      "ro": "i"
      }
     ],
     "sentences": [
@@ -117,11 +117,6 @@ export const COURSE: Unit[] = [
       "fr": "아이",
       "uz": "bola",
       "ro": "ai"
-     },
-     {
-      "fr": "우유",
-      "uz": "sut",
-      "ro": "uyu"
      },
      {
       "fr": "오이",
@@ -134,20 +129,20 @@ export const COURSE: Unit[] = [
       "ro": "i"
      },
      {
-      "fr": "여우",
-      "uz": "tulki",
-      "ro": "yeou"
+      "fr": "오",
+      "uz": "besh (5)",
+      "ro": "o"
      }
     ]
    },
    {
     "id": "u1l2",
-    "title": "ㅣ ㅑ ㅕ ㅛ ㅠ",
+    "title": "ㅡ ㅑ ㅕ ㅛ ㅠ",
     "words": [
      {
-      "fr": "ㅣ",
-      "uz": "i",
-      "ro": "i"
+      "fr": "ㅡ",
+      "uz": "eu",
+      "ro": "eu"
      },
      {
       "fr": "ㅑ",
@@ -172,9 +167,9 @@ export const COURSE: Unit[] = [
     ],
     "sentences": [
      {
-      "fr": "이",
-      "uz": "tish; ikki",
-      "ro": "i"
+      "fr": "우유",
+      "uz": "sut",
+      "ro": "uyu"
      },
      {
       "fr": "여우",
@@ -182,19 +177,24 @@ export const COURSE: Unit[] = [
       "ro": "yeou"
      },
      {
-      "fr": "우아",
-      "uz": "nafis",
-      "ro": "ua"
-     },
-     {
-      "fr": "아우",
-      "uz": "uka (eskicha)",
-      "ro": "au"
-     },
-     {
       "fr": "여유",
       "uz": "bo'sh vaqt",
       "ro": "yeoyu"
+     },
+     {
+      "fr": "유아",
+      "uz": "go'dak",
+      "ro": "yua"
+     },
+     {
+      "fr": "이유",
+      "uz": "sabab",
+      "ro": "iyu"
+     },
+     {
+      "fr": "아이",
+      "uz": "bola",
+      "ro": "ai"
      }
     ]
    }
@@ -286,24 +286,29 @@ export const COURSE: Unit[] = [
       "ro": "namu"
      },
      {
-      "fr": "바다",
-      "uz": "dengiz",
-      "ro": "bada"
+      "fr": "고기",
+      "uz": "go'sht",
+      "ro": "gogi"
      },
      {
-      "fr": "모자",
-      "uz": "bosh kiyim",
-      "ro": "moja"
+      "fr": "머리",
+      "uz": "bosh",
+      "ro": "meori"
      },
      {
-      "fr": "하나",
-      "uz": "bitta",
-      "ro": "hana"
+      "fr": "누나",
+      "uz": "opa (o'g'il bola aytadi)",
+      "ro": "nuna"
      },
      {
-      "fr": "나비",
-      "uz": "kapalak",
-      "ro": "nabi"
+      "fr": "어머니",
+      "uz": "ona",
+      "ro": "eomeoni"
+     },
+     {
+      "fr": "다리",
+      "uz": "oyoq",
+      "ro": "dari"
      }
     ]
    },
@@ -347,19 +352,24 @@ export const COURSE: Unit[] = [
     ],
     "sentences": [
      {
-      "fr": "하나",
-      "uz": "bitta",
-      "ro": "hana"
+      "fr": "어머니",
+      "uz": "ona",
+      "ro": "eomeoni"
+     },
+     {
+      "fr": "바다",
+      "uz": "dengiz",
+      "ro": "bada"
+     },
+     {
+      "fr": "모자",
+      "uz": "bosh kiyim",
+      "ro": "moja"
      },
      {
       "fr": "나비",
       "uz": "kapalak",
       "ro": "nabi"
-     },
-     {
-      "fr": "고기",
-      "uz": "go'sht",
-      "ro": "gogi"
      },
      {
       "fr": "지도",
@@ -409,16 +419,6 @@ export const COURSE: Unit[] = [
     ],
     "sentences": [
      {
-      "fr": "지도",
-      "uz": "xarita",
-      "ro": "jido"
-     },
-     {
-      "fr": "기차",
-      "uz": "poyezd",
-      "ro": "gicha"
-     },
-     {
       "fr": "커피",
       "uz": "qahva",
       "ro": "keopi"
@@ -432,6 +432,21 @@ export const COURSE: Unit[] = [
       "fr": "포도",
       "uz": "uzum",
       "ro": "podo"
+     },
+     {
+      "fr": "하나",
+      "uz": "bitta",
+      "ro": "hana"
+     },
+     {
+      "fr": "하마",
+      "uz": "begemot",
+      "ro": "hama"
+     },
+     {
+      "fr": "코",
+      "uz": "burun",
+      "ro": "ko"
      }
     ]
    }
@@ -553,7 +568,7 @@ export const COURSE: Unit[] = [
    },
    {
     "id": "u3l2",
-    "title": "Xayr, xayr",
+    "title": "Xayr, tanishganimdan xursandman",
     "words": [
      {
       "fr": "안녕히 가세요",
@@ -1941,7 +1956,7 @@ export const COURSE: Unit[] = [
      {
       "fr": "색깔",
       "uz": "rang",
-      "ro": "saekkkal",
+      "ro": "saekkal",
       "emoji": "🎨"
      },
      {
@@ -1994,7 +2009,7 @@ export const COURSE: Unit[] = [
      {
       "fr": "바나나는 노란색이에요.",
       "uz": "Banan sariq.",
-      "ro": "bananeun noransaegieyo."
+      "ro": "banananeun noransaegieyo."
      },
      {
       "fr": "흰색 셔츠를 샀어요.",
@@ -2048,7 +2063,7 @@ export const COURSE: Unit[] = [
      {
       "fr": "바나나는 노란색이에요.",
       "uz": "Banan sariq.",
-      "ro": "bananeun noransaegieyo."
+      "ro": "banananeun noransaegieyo."
      },
      {
       "fr": "흰색 셔츠를 샀어요.",
@@ -2261,55 +2276,37 @@ export const COURSE: Unit[] = [
   "lessons": [
    {
     "id": "u13l1",
-    "title": "Qulupnay, apelsin",
+    "title": "Meva, sabzavot",
     "words": [
      {
-      "fr": "딸기",
-      "uz": "qulupnay",
-      "ro": "ttalgi",
+      "fr": "과일",
+      "uz": "meva",
+      "ro": "gwail",
       "emoji": "🍓"
      },
      {
-      "fr": "오렌지",
-      "uz": "apelsin",
-      "ro": "orenji",
-      "emoji": "🍊"
+      "fr": "채소",
+      "uz": "sabzavot",
+      "ro": "chaeso",
+      "emoji": "🥗"
      },
      {
-      "fr": "감자",
-      "uz": "kartoshka",
-      "ro": "gamja",
-      "emoji": "🥔"
+      "fr": "바나나",
+      "uz": "banan",
+      "ro": "banana",
+      "emoji": "🍌"
      },
      {
-      "fr": "양파",
-      "uz": "piyoz",
-      "ro": "yangpa",
-      "emoji": "🧅"
+      "fr": "포도",
+      "uz": "uzum",
+      "ro": "podo",
+      "emoji": "🍇"
      },
      {
-      "fr": "당근",
-      "uz": "sabzi",
-      "ro": "danggeun",
-      "emoji": "🥕"
-     },
-     {
-      "fr": "토마토",
-      "uz": "pomidor",
-      "ro": "tomato",
-      "emoji": "🍅"
-     },
-     {
-      "fr": "오이",
-      "uz": "bodring",
-      "ro": "oi",
-      "emoji": "🥒"
-     },
-     {
-      "fr": "마늘",
-      "uz": "sarimsoq",
-      "ro": "maneul",
-      "emoji": "🧄"
+      "fr": "수박",
+      "uz": "tarvuz",
+      "ro": "subak",
+      "emoji": "🍉"
      }
     ],
     "sentences": [
@@ -2448,58 +2445,37 @@ export const COURSE: Unit[] = [
   "lessons": [
    {
     "id": "u14l1",
-    "title": "Og'iz, quloq",
+    "title": "Tana, bosh",
     "words": [
      {
-      "fr": "입",
-      "uz": "og'iz",
-      "ro": "ip",
-      "emoji": "👄"
+      "fr": "몸",
+      "uz": "tana",
+      "ro": "mom",
+      "emoji": "🧍"
      },
      {
-      "fr": "귀",
-      "uz": "quloq",
-      "ro": "gwi",
-      "emoji": "👂"
+      "fr": "머리",
+      "uz": "bosh",
+      "ro": "meori",
+      "emoji": "🧠"
      },
      {
-      "fr": "목",
-      "uz": "bo'yin",
-      "ro": "mok",
-      "emoji": "🦒"
+      "fr": "얼굴",
+      "uz": "yuz",
+      "ro": "eolgul",
+      "emoji": "🙂"
      },
      {
-      "fr": "어깨",
-      "uz": "yelka",
-      "ro": "eokkae",
-      "emoji": "💪"
+      "fr": "눈",
+      "uz": "ko'z",
+      "ro": "nun",
+      "emoji": "👁️"
      },
      {
-      "fr": "손",
-      "uz": "qo'l (kaft)",
-      "ro": "son",
-      "emoji": "✋",
-      "alt": [
-       "qo'l"
-      ]
-     },
-     {
-      "fr": "다리",
-      "uz": "oyoq",
-      "ro": "dari",
-      "emoji": "🦵"
-     },
-     {
-      "fr": "발",
-      "uz": "oyoq panjasi",
-      "ro": "bal",
-      "emoji": "🦶"
-     },
-     {
-      "fr": "허리",
-      "uz": "bel",
-      "ro": "heori",
-      "emoji": "🧘"
+      "fr": "코",
+      "uz": "burun",
+      "ro": "ko",
+      "emoji": "👃"
      }
     ],
     "sentences": [
@@ -3272,7 +3248,7 @@ export const COURSE: Unit[] = [
      {
       "fr": "우체국은 은행 옆에 있어요.",
       "uz": "Pochta bank yonida.",
-      "ro": "ucheguk-eun eunhaeng yeope isseoyo."
+      "ro": "uchegugeun eunhaeng yeope isseoyo."
      },
      {
       "fr": "주말에 영화관에 가요.",
@@ -4334,7 +4310,7 @@ export const COURSE: Unit[] = [
      },
      {
       "fr": "받다",
-      "uz": "qabul qilib olmoq",
+      "uz": "olmoq",
       "ro": "batda",
       "emoji": "📥"
      },
@@ -4403,7 +4379,7 @@ export const COURSE: Unit[] = [
      },
      {
       "fr": "모르다",
-      "uz": "bilmaslik",
+      "uz": "bilmamoq",
       "ro": "moreuda",
       "emoji": "🤷"
      },
@@ -5697,7 +5673,7 @@ export const COURSE: Unit[] = [
      {
       "fr": "토론 후에 결론을 내렸습니다.",
       "uz": "Munozaradan so'ng xulosa chiqardik.",
-      "ro": "toron hue gyeollon-eul naeryeotseumnida."
+      "ro": "toron hue gyeolloneul naeryeotseumnida."
      }
     ]
    },
@@ -5740,7 +5716,7 @@ export const COURSE: Unit[] = [
      {
       "fr": "토론 후에 결론을 내렸습니다.",
       "uz": "Munozaradan so'ng xulosa chiqardik.",
-      "ro": "toron hue gyeollon-eul naeryeotseumnida."
+      "ro": "toron hue gyeolloneul naeryeotseumnida."
      },
      {
       "fr": "두 문화의 차이를 인정해야 합니다.",
@@ -6172,7 +6148,7 @@ export const COURSE: Unit[] = [
      {
       "fr": "이론만으로는 한계가 있습니다.",
       "uz": "Faqat nazariya bilan cheklov bor.",
-      "ro": "iron-maneuroneun hangyega itseumnida."
+      "ro": "ironmaneuroneun hangyega itseumnida."
      },
      {
       "fr": "실험으로 가설을 입증했습니다.",
@@ -6226,7 +6202,7 @@ export const COURSE: Unit[] = [
      {
       "fr": "이론만으로는 한계가 있습니다.",
       "uz": "Faqat nazariya bilan cheklov bor.",
-      "ro": "iron-maneuroneun hangyega itseumnida."
+      "ro": "ironmaneuroneun hangyega itseumnida."
      },
      {
       "fr": "실험으로 가설을 입증했습니다.",
@@ -6236,7 +6212,7 @@ export const COURSE: Unit[] = [
      {
       "fr": "미래 전망이 밝습니다.",
       "uz": "Kelajak istiqboli porloq.",
-      "ro": "mirae jeonmangi balkseumnida."
+      "ro": "mirae jeonmangi bakseumnida."
      },
      {
       "fr": "맥락을 이해하는 것이 중요합니다.",
@@ -6557,7 +6533,7 @@ export const COURSE: Unit[] = [
      {
       "fr": "간과하다",
       "uz": "e'tibordan chetda qoldirmoq",
-      "ro": "ganggwahada"
+      "ro": "gangwahada"
      },
      {
       "fr": "모색하다",
@@ -6588,7 +6564,7 @@ export const COURSE: Unit[] = [
      {
       "fr": "우리는 이 문제를 간과해서는 안 됩니다.",
       "uz": "Bu muammoni e'tibordan chetda qoldirmasligimiz kerak.",
-      "ro": "urineun i munjereul ganggwahaeseoneun an doemnida."
+      "ro": "urineun i munjereul gangwahaeseoneun an doemnida."
      },
      {
       "fr": "새로운 해결책을 모색해야 합니다.",

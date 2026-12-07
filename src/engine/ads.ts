@@ -106,15 +106,34 @@ const listeners = new Set<() => void>();
 const emit = () => listeners.forEach((l) => l());
 export const onAdsChange = (l: () => void) => (listeners.add(l), () => listeners.delete(l));
 
-async function prepareRewarded() {
+// Reklama yuklanmasa (AdMob «no fill», tarmoq) — o'zi qayta urinadi: 20s, 40s, 80s ... 5 daqiqagacha.
+let rewardedRetry = 0;
+let rewardedTimer = 0;
+let rewardedLoading: Promise<void> | null = null;
+function reportAdError(where: string, e: unknown) {
+  const message = String((e as Error)?.message ?? e ?? '').slice(0, 300);
+  void fetch('./api/client-error', { method: 'POST', credentials: 'include', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ where, message }) }).catch(() => undefined);
+}
+function prepareRewarded(): Promise<void> {
+  if (rewardedLoading) return rewardedLoading;
   const u = unit(cfg().admobRewarded, TEST.rewarded);
-  try {
-    await call('prepareRewardVideoAd', u.id, u.testing);
-    rewardedReady = true;
-  } catch {
-    rewardedReady = false;
-  }
-  emit();
+  clearTimeout(rewardedTimer);
+  rewardedLoading = (async () => {
+    try {
+      await call('prepareRewardVideoAd', u.id, u.testing);
+      rewardedReady = true;
+      rewardedRetry = 0;
+    } catch (e) {
+      rewardedReady = false;
+      if (rewardedRetry < 3) reportAdError('admob-rewarded', e);
+      rewardedRetry++;
+      rewardedTimer = window.setTimeout(() => void prepareRewarded(), Math.min(300_000, 20_000 * 2 ** (rewardedRetry - 1)));
+    } finally {
+      rewardedLoading = null;
+    }
+    emit();
+  })();
+  return rewardedLoading;
 }
 
 async function prepareInterstitial() {

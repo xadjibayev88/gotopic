@@ -330,7 +330,9 @@ public final class MainActivity extends Activity {
         }
     }
 
-    @Override protected void onPause() { CookieManager.getInstance().flush(); super.onPause(); }
+    // Ilova yig'ilganda sahifa ham to'xtaydi (document.hidden = true, taymerlar pauza) — statistika fonda o'smaydi, batareya tejaladi.
+    @Override protected void onPause() { CookieManager.getInstance().flush(); if (webView != null) { webView.onPause(); webView.pauseTimers(); } super.onPause(); }
+    @Override protected void onResume() { super.onResume(); if (webView != null) { webView.resumeTimers(); webView.onResume(); } }
     @Override public void onBackPressed() { if (webView != null && webView.canGoBack()) webView.goBack(); else super.onBackPressed(); }
     @Override protected void onDestroy() { if (tts != null) tts.shutdown(); if (banner != null) banner.destroy(); if (webView != null) webView.destroy(); super.onDestroy(); }
 }

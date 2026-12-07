@@ -47,6 +47,8 @@ export interface GameState {
   frozenDays: string[];
   xpByDay: Record<string, number>;
   chatXpByDay: Record<string, number>;
+  /** O'yinlar bo'limidan olingan XP (kunlik chegara uchun, faqat bugungi kun saqlanadi). */
+  gameXpByDay?: Record<string, number>;
   chatMessages: number;
   /** AI ustoz suhbatidan lug'atga qo'shilgan so'zlar. */
   customWords: { fr: string; uz: string; addedAt: number }[];
@@ -182,18 +184,11 @@ export const LEAGUES = [
 /** Hafta yakunidagi mukofot (XP): 1-, 2-, 3-o'rin. */
 export const LEAGUE_PRIZE_XP = [0, 100, 60, 40];
 
-/** Guruh: 20 kishi — 1–5 ko'tarilish zonasi, 6–15 qolish zonasi, 16–20 tushish zonasi. */
+/** Guruh: 20 kishi — 1–10 ko'tarilish zonasi (egasi qarori 2026-12-03), 11–15 qolish zonasi, 16–20 tushish zonasi. */
 export const LEAGUE_SIZE = 20;
-export const PROMOTE = 5;
+export const PROMOTE = 10;
 export const DEMOTE = 5;
 
-const BOT_NAMES = [
-  'Madina', 'Jasur', 'Camille', 'Sardor', 'Léa', 'Dilnoza', 'Bekzod', 'Hugo', 'Nilufar', 'Aziz',
-  'Chloé', 'Otabek', 'Malika', 'Louis', 'Shahzod', 'Gulnora', 'Timur', 'Inès', 'Rustam', 'Zarina',
-  'Lucas', 'Feruza', 'Doniyor', 'Manon', 'Kamola', 'Ulugbek', 'Emma', 'Sevara', 'Javohir', 'Nathan',
-  'Shoira', 'Akmal', 'Jade', 'Sanjar', 'Laylo', 'Jules', 'Mohira', 'Islom', 'Zoé', 'Diyora',
-];
-const AVATARS = ['🦊', '🐼', '🐯', '🦁', '🐨', '🐸', '🐵', '🦉', '🐧', '🐙', '🦄', '🐻', '🐰', '🐶', '🐯', '🦋'];
 
 export interface LeagueRow {
   id: string;
@@ -203,28 +198,17 @@ export interface LeagueRow {
   isMe: boolean;
 }
 
-/** Haftaning qancha qismi o'tgani (0..1). */
-function weekProgress(wid: string, now: Date): number {
-  const start = weekStart(wid).getTime();
-  return Math.min(1, Math.max(0, (now.getTime() - start) / (7 * 86_400_000)));
+/** Serverdan olingan haqiqiy ishtirokchilar (shu hafta, shu liga) — oxirgi natija xotirada saqlanadi (hafta yakuni hisobi uchun). */
+const boardCache = new Map<string, LeagueRow[]>();
+export function setLeagueBoard(league: Pick<LeagueState, 'weekId' | 'tier'>, rows: LeagueRow[]): void {
+  boardCache.set(`${league.weekId}:${league.tier}`, rows.filter((r) => !r.isMe));
 }
 
-export function leagueStandings(league: LeagueState, now = new Date(), name = 'Siz', avatar = '🐯'): LeagueRow[] {
-  const r = rng(hashString(`${league.weekId}:${league.tier}`));
-  const p = weekProgress(league.weekId, now);
-  const pool = BOT_NAMES.slice();
-  const rows: LeagueRow[] = [];
-  for (let i = 0; i < LEAGUE_SIZE - 1; i++) {
-    const idx = Math.floor(r() * pool.length);
-    const botName = pool.splice(idx, 1)[0];
-    // Har bir bot o'z "faollik" darajasiga ega; yuqori ligada kuchliroq.
-    const activity = Math.pow(r(), 1.6) * (300 + league.tier * 120);
-    const jitter = 0.75 + r() * 0.5;
-    const curve = Math.pow(p, 0.85 + r() * 0.4);
-    rows.push({ id: `b${i}`, name: botName, avatar: AVATARS[Math.floor(r() * AVATARS.length)], xp: Math.round(activity * jitter * curve), isMe: false });
-  }
-  rows.push({ id: 'me', name: name || 'Siz', avatar: avatar || '🐯', xp: league.weeklyXp, isMe: true });
-  return rows.sort((a, b) => b.xp - a.xp || (a.isMe ? -1 : b.isMe ? 1 : 0));
+/** Reyting: faqat haqiqiy foydalanuvchilar (soxta botlar yo'q) + siz. */
+export function leagueStandings(league: LeagueState, _now = new Date(), name = 'Siz', avatar = '🐯', others?: LeagueRow[]): LeagueRow[] {
+  const list = (others ?? boardCache.get(`${league.weekId}:${league.tier}`) ?? []).filter((r) => !r.isMe);
+  const rows = [...list, { id: 'me', name: name || 'Siz', avatar: avatar || '🐯', xp: league.weeklyXp, isMe: true }];
+  return rows.sort((a, b) => b.xp - a.xp || (a.isMe ? -1 : b.isMe ? 1 : 0)).slice(0, 50);
 }
 
 /** Yangi hafta boshlanganda ligani yangilaydi (ko'tarilish / tushish). */
@@ -234,9 +218,10 @@ export function rolloverLeague(s: GameState, now = new Date()): GameState {
   const prev = s.league;
   const end = new Date(weekStart(prev.weekId).getTime() + 7 * 86_400_000 - 1000);
   const rank = leagueStandings(prev, end, s.name).findIndex((r) => r.isMe) + 1;
+  const size = leagueStandings(prev, end, s.name).length;
   let toTier = prev.tier;
   if (prev.weeklyXp > 0 && rank <= PROMOTE) toTier = Math.min(LEAGUES.length - 1, prev.tier + 1);
-  else if (rank > LEAGUE_SIZE - DEMOTE && prev.tier > 0) toTier = prev.tier - 1;
+  else if (size >= 10 && rank > size - DEMOTE && prev.tier > 0) toTier = prev.tier - 1;
   const participated = prev.weeklyXp > 0;
   return {
     ...s,

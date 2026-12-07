@@ -1,14 +1,17 @@
 import { currentLang, LANG_EVENT, LANGUAGES, type Lang } from '../i18n';
+import { VideoShelf } from '../components/VideoShelf';
 import { Ic } from '../components/Icons';
 import { HoldButton, RangeValue } from '../components/Micro';
 import { chooseLanguage } from '../i18n/choose';
 import { liquidGlassSupported, readLiquidGlass, saveLiquidGlass } from '../components/LiquidGlass';
 import { DrawLine } from '../components/StripeFx';
 import { ReviewForm } from '../components/SocialProof';
-import { PinSetupSheet } from '../components/PinLock';
+import { FingerIcon, PinSetupSheet } from '../components/PinLock';
+import { bioAvailable, bioEnabled, bioLabel, disableBio, enableBio } from '../engine/biometric';
 import { ThemeToggle } from '../components/ThemeToggle';
 import { Folder } from '../components/Folder';
 import { clearPin, hasPin, setPin, verifyPin } from '../engine/applock';
+import { openExternal } from '../engine/telegram';
 import { TAB_MOTIONS, saveTabMotion, useTabMotion } from '../components/TabBar';
 import { themePref, setThemePref, type ThemePref } from '../engine/theme';
 import { useEffect, useState } from 'react';
@@ -223,9 +226,18 @@ export function Profile({ onManageAiConsent }: { onManageAiConsent: () => void }
         <ReviewForm />
       </div>
 
-      {/* Android telefonda (ilovaning o'zida va Telegram ichida emas) — APK'ni yuklab olish. */}
-      {/Android/i.test(navigator.userAgent) && !window.AndroidAuth && !window.Telegram?.WebApp?.initData && (
-        <a className="btn btn-ghost btn-lg about-link" href="./download/GoTopic.apk" download>
+      <VideoShelf title="Ilova haqida videolar" />
+      {/* Android telefonda (ilovaning o'zidan tashqari) — APK'ni yuklab olish. Telegram ichida havola
+          telefon brauzerida ochiladi, chunki Telegram WebView faylni o'zi yuklab olmaydi. */}
+      {/Android/i.test(navigator.userAgent) && !window.AndroidAuth && (
+        <a
+          className="btn btn-ghost btn-lg about-link"
+          href="./download/GoTopic.apk"
+          download
+          onClick={(e) => {
+            if (openExternal('./download/GoTopic.apk')) e.preventDefault();
+          }}
+        >
           <Ic name="gift" size={18} /> Android ilovasini yuklab olish (APK)
         </a>
       )}
@@ -319,6 +331,8 @@ function TabMotionSetting() {
   );
 }
 
+const APP_NAME = 'Go Topic';
+
 /** Shaxsiy PIN: qo'yilsa, ilova ochilganda «OTP» uslubidagi qulf ekrani PIN so'raydi. */
 function PinSetting() {
   const [on, setOn] = useState(hasPin);
@@ -328,6 +342,7 @@ function PinSetting() {
     return r.ok ? true : r.waitMs ? `Juda ko'p urinish. ${Math.ceil(r.waitMs / 1000)} soniya kuting.` : "Noto'g'ri PIN.";
   };
   return (
+    <>
     <div className="setting pin-setting">
       <span>
         <Ic name="lock" size={18} /> Kirish paroli (PIN)
@@ -347,13 +362,53 @@ function PinSetting() {
           mode={sheet}
           verifyCurrent={verifyCurrent}
           save={setPin}
-          remove={clearPin}
+          remove={() => {
+            clearPin();
+            disableBio();
+          }}
           onClose={() => {
             setSheet(null);
             setOn(hasPin());
           }}
         />
       )}
+    </div>
+    {on && <BioSetting />}
+    </>
+  );
+}
+
+/** Barmoq izi / Face ID: PIN yoqilgan bo'lsa, qulfni bir tegishda ochish (PIN zaxira bo'lib qoladi). */
+function BioSetting() {
+  const [can, setCan] = useState(false);
+  const [bio, setBio] = useState(bioEnabled);
+  const [msg, setMsg] = useState('');
+  useEffect(() => {
+    void bioAvailable().then(setCan);
+  }, []);
+  if (!can) return null;
+  const label = bioLabel();
+  const toggle = async () => {
+    setMsg('');
+    if (bio) {
+      disableBio();
+      setBio(false);
+      return;
+    }
+    const r = await enableBio(APP_NAME);
+    if (r === true) setBio(true);
+    else setMsg(r);
+  };
+  return (
+    <div className="setting pin-setting">
+      <span>
+        <FingerIcon size={18} /> {label} bilan ochish
+        <br />
+        <small className="muted">{msg || (bio ? 'Yoqilgan — ilova ochilganda bir tegishda ochiladi.' : 'PIN o‘rniga barmoq izi yoki yuz bilan oching.')}</small>
+      </span>
+      <button type="button" className={`btn small ${bio ? 'btn-text' : 'btn-primary'}`} onClick={() => void toggle()}>
+        {bio ? "O'chirish" : 'Yoqish'}
+      </button>
     </div>
   );
 }

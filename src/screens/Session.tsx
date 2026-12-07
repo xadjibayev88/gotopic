@@ -29,7 +29,7 @@ export type SessionConfig =
   | { kind: 'jump'; level: Cefr }
   | { kind: 'practice'; mode: 'smart' | 'mistakes' | 'listening' };
 
-const PRAISE = ['Go Topic !', 'Go Topic !', 'Ajoyib!', "Zo'r!", 'Barakalla!', 'Juda yaxshi!', 'Très bien !', 'Parfait !', 'Qoyil!', 'Super!'];
+const PRAISE = ['Go Topic!', '잘했어요!', 'Ajoyib!', "Zo'r!", 'Barakalla!', 'Juda yaxshi!', '최고예요!', 'Mukammal!', 'Qoyil!', 'Super!'];
 
 function generate(cfg: SessionConfig, state: ReturnType<typeof useStore>['state']): Exercise[] {
   const tts = ttsSupported() && state.settings.listening;
@@ -285,13 +285,16 @@ export function Session({ config, onExit }: { config: SessionConfig; onExit: (co
                 {evaluation.correct && !evaluation.note && ex.kind === 'listen' && <div className="fb-sol muted">{ex.sentence.uz}</div>}
               </div>
             </div>
-          ) : (
-            ex.kind === 'listen' && (
-              <button type="button" className="btn btn-ghost" onClick={skip}>
-                Hozir tinglay olmayman
-              </button>
-            )
-          )}
+          ) : ex.kind === 'listen' ? (
+            <button type="button" className="btn btn-ghost" onClick={skip}>
+              Hozir tinglay olmayman
+            </button>
+          ) : ex.kind === 'type' ? (
+            // «Bilmayman» — to'g'ri javob ko'rsatiladi, mashq keyinroq qayta beriladi.
+            <button type="button" className="btn btn-ghost" onClick={() => check({ kind: 'type', text: '' })}>
+              Bilmayman
+            </button>
+          ) : null}
           {ex.kind !== 'match' || evaluation ? (
             <button
               type="button"

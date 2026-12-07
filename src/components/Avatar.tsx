@@ -2,7 +2,7 @@
 import { useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 
-export const isImageAvatar = (v?: string | null) => !!v && /^(data:image\/|https:\/\/)/.test(v);
+export const isImageAvatar = (v?: string | null) => !!v && /^(data:image\/|https:\/\/|\/api\/lb-avatar\/[\w-]+$)/.test(v);
 
 export function Avatar({ value, size = 40, className = '' }: { value?: string | null; size?: number; className?: string }) {
   const v = value || '🐯';

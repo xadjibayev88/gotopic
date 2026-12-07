@@ -1,16 +1,20 @@
 // Go Topic serves dist/ and keeps AI routes disabled until provider and shared-quota readiness are verified.
 // AI credentials are server-only; no legacy provider fallback routes are registered.
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
+import { createReadStream } from 'node:fs';
 import { readFile, stat } from 'node:fs/promises';
 import { createHash, randomBytes } from 'node:crypto';
 import { extname, join, normalize, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { telegramBotId } from './accounts.ts';
-import { collectStats, recordVisit, statsTokenOk, type VisitSource } from './stats.ts';
+import { collectStats, dashSigOk, recordVisit, statsTokenOk, type VisitSource } from './stats.ts';
+import { db } from './db.ts';
+const lbAvatars = new Map<string, string>();
+import { sayAudio } from './say.ts';
 import { startTgLogin, takeTgLogin, tgLoginStatus } from './tglogin.ts';
 import { clearCookie, createSessionToken, currentAiSubject, currentUserId, deleteUser, getProgress, getUser, login, putProgress, register, sessionCookie, upsertGoogleUser, verifyGoogleIdToken, upsertSocialUser, verifyAppleIdToken, verifyFacebookToken, verifyTelegramLogin, verifyTelegramWebApp } from './accounts.ts';
 import { activePlan, click, createCardOrder, createOrder, decideOrder, isAdmin, orderStatus, receiptOf, receiptOwner, reviewOrders, payme, paymeAuthError, paymeAuthorized, paymeInternalError, plansPayload } from './billing.ts';
-import { bot, botUsername, createLinkCode, startBot } from './bot.ts';
+import { adminChats, bot, botUsername, createLinkCode, startBot } from './bot.ts';
 import { decideReview, myReview, pendingReviews, publicReviews, recentPurchases, stats, submitReview } from './social.ts';
 import { aiConfigProblems, loadAiRuntimeConfig } from './ai-config.ts';
 import { AI_CONSENT_POLICY_VERSION, AI_PROVIDER_MODE, aiConsentRequirements, deleteAiMemory, getAiConsent, grantAiConsent, hasAiConsent, revokeAiConsent, sanitizeTutorBodyForMemoryConsent } from './ai-consent.ts';
@@ -21,12 +25,15 @@ import { createGoogleCloudProvider } from './google-cloud-provider.ts';
 import { createGoogleAdcTokenSource } from './google-auth.ts';
 import { createProviderCall, geminiApiProviderConfigFromEnv, googleProviderConfigFromEnv } from './ai-runtime.ts';
 import { createGeminiApiProvider } from './gemini-api-provider.ts';
+import { claudeTextConfigFromEnv, withClaudeText } from './claude-text-provider.ts';
 import { createAiKeyAlerter } from './ai-alerts.ts';
 import { createLiveTokenRoute, mintGeminiLiveToken } from './live-route.ts';
 import { liveInstruction, parseTutorRequest } from './tutor.ts';
 import { adsConfigScript, appAdsTxt, createKeyCache, verifySsv } from './admob-ssv.ts';
 import { registerClientLogRoute, type RouteTable } from './client-log.ts';
 import { loadDictionary, searchDictionary } from './dictionary.ts';
+import * as duel from './duel.ts';
+import * as ludo from './ludo.ts';
 
 const ROOT = resolve(fileURLToPath(new URL('.', import.meta.url)), '..', 'dist');
 const env = process.env;
@@ -49,6 +56,8 @@ const MIME: Record<string, string> = {
   '.ico': 'image/x-icon',
   '.woff2': 'font/woff2',
   '.apk': 'application/vnd.android.package-archive',
+  '.mp4': 'video/mp4',
+  '.jpg': 'image/jpeg',
 };
 
 // ---------- Xotiradagi limitlar (har bir yo'nalish uchun alohida) ----------
@@ -61,7 +70,12 @@ const BUCKETS: Record<string, Bucket> = {
   reward: { perMinute: 6, perDay: 40 },
   auth: { perMinute: 10, perDay: 200 },
   tgcheck: { perMinute: 60, perDay: 3000 },
-  visit: { perMinute: 6, perDay: 600 },
+  // Mobil operatorlarda yuzlab odam bitta IP'dan chiqadi — IP limiti keng, asosiy cheklov qurilma bo'yicha.
+  visit: { perMinute: 600, perDay: 200_000 },
+  visitDevice: { perMinute: 6, perDay: 3000 },
+  clientError: { perMinute: 30, perDay: 5000 },
+  duel: { perMinute: 12, perDay: 400 },
+  ludo: { perMinute: 12, perDay: 300 },
   billing: { perMinute: 10, perDay: 100 },
   live: { perMinute: 4, perDay: num('LIVE_TOKENS_PER_DAY', 40) },
 };
@@ -133,6 +147,20 @@ const aiTrustedOrigin = (req: IncomingMessage) => deriveTrustedExternalOrigin(re
 });
 const aiRequestOriginAllowed = (req: IncomingMessage) =>
   strictRequestOriginAllowed(req, AI_ALLOWED_ORIGINS, aiTrustedOrigin(req));
+
+function ludoAct(a: unknown, pid: unknown, token: unknown, v: unknown): boolean | string {
+  switch (a) {
+    case 'roll': return ludo.doRoll(pid, token);
+    case 'move': return ludo.doMove(pid, token, v);
+    case 'bot': return ludo.addBot(pid, token);
+    case 'kick': return ludo.kickBot(pid, token, v);
+    case 'start': return ludo.start(pid, token);
+    case 'rematch': return ludo.rematch(pid, token);
+    case 'react': return ludo.react(pid, token, v);
+    case 'leave': return ludo.leave(pid, token);
+    default: return false;
+  }
+}
 
 const SECURITY: Record<string, string> = {
   'x-content-type-options': 'nosniff',
@@ -243,7 +271,10 @@ async function notifyAdmin(text: string) {
 }
 
 // ---------- Yo'nalishlar ----------
-const googleClientIds = () => (env.GOOGLE_CLIENT_ID ?? '').split(',').map((v) => v.trim()).filter(Boolean);
+// Asosiy Web client (Google Cloud «Go Topic» loyihasi, Android client ham shu loyihada: uz.gotopic.app). Client ID maxfiy emas.
+// Birinchi turgani Android ilovaga serverClientId sifatida beriladi; env'dagilar (eski client) ham qabul qilinadi.
+const GOOGLE_WEB_CLIENT_ID = '481171352427-ch244de0ubkbvo2r56b658ip49t0up75.apps.googleusercontent.com';
+const googleClientIds = () => [...new Set([GOOGLE_WEB_CLIENT_ID, ...(env.GOOGLE_CLIENT_ID ?? '').split(',').map((v) => v.trim()).filter(Boolean)])];
 const isSecure = (req: IncomingMessage) =>
   (TRUST_PROXY && String(req.headers['x-forwarded-proto'] ?? '').startsWith('https')) || (env.PUBLIC_ORIGIN ?? '').startsWith('https://');
 const publicOrigin = (req: IncomingMessage) => env.PUBLIC_ORIGIN || `${isSecure(req) ? 'https' : 'http'}://${req.headers.host ?? 'localhost'}`;
@@ -387,14 +418,81 @@ const routeHandlers: RouteTable = Object.freeze(registerClientLogRoute({
   'POST /api/visit': async (req, res) => {
     if (!originOk(req)) return json(res, 403, { message: 'Ruxsat etilmagan manba' });
     if (take('visit', clientIp(req))) return json(res, 429, { ok: false });
-    const b = (await readBody(req, 1024).catch(() => ({}))) as { d?: unknown; s?: unknown };
+    const b = (await readBody(req, 1024).catch(() => ({}))) as { d?: unknown; s?: unknown; a?: unknown; t?: unknown; c?: unknown };
+    const device = String(b.d ?? '').slice(0, 64);
+    if (take('visitDevice', device)) return json(res, 429, { ok: false });
     const src: VisitSource = b.s === 'app' || b.s === 'tg' ? b.s : 'web';
-    json(res, 200, { ok: recordVisit(String(b.d ?? ''), currentUserId(req), src) });
+    const uid = currentUserId(req);
+    // Admin (egasi) statistikaga qo'shilmaydi; eski mijozning faol bo'lmagan signali (a: 0) sanalmaydi.
+    if ((uid && isAdmin(uid)) || (b.a === 0 && typeof b.t !== 'number')) return json(res, 200, { ok: true });
+    const secs = typeof b.t === 'number' && Number.isFinite(b.t) ? b.t : undefined;
+    json(res, 200, { ok: recordVisit(device, uid, src, Date.now(), { secs, live: b.c !== 1 }) });
+  },
+
+  // Mijozdagi xato sababi (masalan, Android Google kirish) — faqat logga, shaxsiy ma'lumotsiz.
+  // Tezkor duel 1v1: qo'shilish → SSE oqim → javoblar. Holat server xotirasida (duel.ts).
+  'POST /api/duel/join': async (req, res) => {
+    if (!originOk(req)) return json(res, 403, { message: 'origin' });
+    const limited = take('duel', clientIp(req));
+    if (limited) return json(res, 429, { message: limited });
+    const b = (await readBody(req, 1024).catch(() => ({}))) as { name?: unknown; av?: unknown; code?: unknown; mode?: unknown };
+    const uid = currentUserId(req);
+    const user = uid ? getUser(uid) : null;
+    const r = duel.join({ name: user?.name || b.name, av: b.av, code: b.code, mode: b.mode });
+    if ('error' in r) return json(res, 404, { message: r.error });
+    json(res, 200, r);
+  },
+  'GET /api/duel/events': (req, res) => {
+    const u = new URL(req.url ?? '/', 'http://x');
+    if (!duel.stream(u.searchParams.get('pid'), u.searchParams.get('token'), res, SECURITY)) json(res, 404, { message: "o'yin topilmadi" });
+  },
+  'POST /api/duel/answer': async (req, res) => {
+    if (!originOk(req)) return json(res, 403, { ok: false });
+    const b = (await readBody(req, 512).catch(() => ({}))) as { pid?: unknown; token?: unknown; q?: unknown; choice?: unknown; guess?: unknown };
+    json(res, 200, { ok: duel.answer(b.pid, b.token, b.q, b.choice, b.guess) });
+  },
+  'POST /api/duel/leave': async (req, res) => {
+    if (!originOk(req)) return json(res, 403, { ok: false });
+    const b = (await readBody(req, 512).catch(() => ({}))) as { pid?: unknown; token?: unknown };
+    json(res, 200, { ok: duel.leave(b.pid, b.token) });
+  },
+
+  // Ludo (4 kishilik jonli o'yin): xona → SSE oqim → zar/yurish. Holat server xotirasida (ludo.ts).
+  'POST /api/ludo/join': async (req, res) => {
+    if (!originOk(req)) return json(res, 403, { message: 'origin' });
+    const limited = take('ludo', clientIp(req));
+    if (limited) return json(res, 429, { message: limited });
+    const b = (await readBody(req, 1024).catch(() => ({}))) as { name?: unknown; av?: unknown; code?: unknown; mode?: unknown };
+    const uid = currentUserId(req);
+    const user = uid ? getUser(uid) : null;
+    const who = { name: user?.name || b.name, av: b.av };
+    const r = b.mode === 'quick' ? ludo.quick(who) : b.mode === 'bots' ? ludo.create({ ...who, bots: true }) : b.mode === 'create' ? ludo.create(who) : ludo.join({ ...who, code: b.code });
+    if ('error' in r) return json(res, 404, { message: r.error });
+    json(res, 200, r);
+  },
+  'GET /api/ludo/events': (req, res) => {
+    const u = new URL(req.url ?? '/', 'http://x');
+    if (!ludo.stream(u.searchParams.get('pid'), u.searchParams.get('token'), res, SECURITY)) json(res, 404, { message: "o'yin topilmadi" });
+  },
+  'POST /api/ludo/act': async (req, res) => {
+    if (!originOk(req)) return json(res, 403, { ok: false });
+    const b = (await readBody(req, 512).catch(() => ({}))) as { pid?: unknown; token?: unknown; a?: unknown; v?: unknown };
+    const r = ludoAct(b.a, b.pid, b.token, b.v);
+    json(res, 200, typeof r === 'string' ? { ok: false, message: r } : { ok: r });
+  },
+
+  'POST /api/client-error': async (req, res) => {
+    if (!originOk(req)) return json(res, 403, { ok: false });
+    if (take('clientError', clientIp(req))) return json(res, 429, { ok: false });
+    const b = (await readBody(req, 2048).catch(() => ({}))) as { where?: unknown; message?: unknown };
+    const clean = (v: unknown, n: number) => String(v ?? '').replace(/[^\w\s.,:;()\[\]'"\/-]/g, '').slice(0, n);
+    console.warn('client-error', JSON.stringify({ where: clean(b.where, 40), message: clean(b.message, 300) }));
+    json(res, 200, { ok: true });
   },
 
   // Ikkinchi ilovaning boti shu raqamlarni oladi (umumiy STATS_TOKEN bilan).
   'GET /api/stats/peer': (req, res) => {
-    if (!statsTokenOk(req.headers.authorization)) return json(res, 403, { message: "Ruxsat yo'q" });
+    if (!statsTokenOk(req.headers.authorization) && !dashSigOk(req.headers['x-apex-dash'], '/api/stats/peer')) return json(res, 403, { message: "Ruxsat yo'q" });
     json(res, 200, collectStats());
   },
 
@@ -445,6 +543,13 @@ const routeHandlers: RouteTable = Object.freeze(registerClientLogRoute({
     });
   },
 
+  // Lug'at so'zining ovozi (bosganda): keshlangan MP3. Telefonda ovoz dvigateli bo'lmasa ham ishlaydi.
+  'GET /api/say': async (req, res) => {
+    const buf = await sayAudio(new URL(req.url ?? '/', 'http://x').searchParams.get('t'));
+    if (!buf) return json(res, 503, { message: 'Ovoz hozir olinmadi' });
+    res.writeHead(200, { 'content-type': 'audio/mpeg', 'content-length': buf.byteLength, 'cache-control': 'public, max-age=31536000, immutable' });
+    res.end(buf);
+  },
   'GET /api/me': (req, res) => {
     const uid = currentUserId(req);
     const user = uid ? getUser(uid) : null;
@@ -551,6 +656,48 @@ const routeHandlers: RouteTable = Object.freeze(registerClientLogRoute({
     json(res, 200, { ok: true });
   },
 
+  // Turnir reytingi: shu hafta va shu ligadagi haqiqiy foydalanuvchilar (soxta botlarsiz). Faqat ism va avatar — email/ID yo'q.
+  'GET /api/leaderboard': (req, res) => {
+    const limited = take('tgcheck', clientIp(req));
+    if (limited) return json(res, 429, { message: limited });
+    const q = new URL(req.url ?? '/', 'http://x').searchParams;
+    const week = (q.get('week') ?? '').slice(0, 10);
+    const tier = Math.max(0, Math.min(20, Number(q.get('tier')) || 0));
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(week)) return json(res, 400, { message: "Hafta noto'g'ri" });
+    const me = currentUserId(req);
+    const rows = db().prepare(`SELECT p.user_id AS uid, u.name AS name, json_extract(p.state, '$.avatar') AS avatar,
+        CAST(json_extract(p.state, '$.league.weeklyXp') AS INTEGER) AS xp
+      FROM progress p JOIN users u ON u.id = p.user_id
+      WHERE json_extract(p.state, '$.league.weekId') = ? AND CAST(json_extract(p.state, '$.league.tier') AS INTEGER) = ?
+        AND CAST(json_extract(p.state, '$.league.weeklyXp') AS INTEGER) > 0
+      ORDER BY xp DESC LIMIT 50`).all(week, tier) as { uid: string; name: string | null; avatar: string | null; xp: number }[];
+    // Avatar: emoji — o'zi; https rasm — havolasi; yuklangan rasm (data:) — ro'yxatni og'irlashtirmaslik uchun alohida manzil orqali.
+    const avatarOf = (r: { uid: string; avatar: string | null }) => {
+      const a = typeof r.avatar === 'string' ? r.avatar : '';
+      if (/^https:\/\//.test(a) && a.length <= 800) return a;
+      if (/^data:image\/(jpeg|png|webp);base64,/.test(a) && a.length <= 120_000) {
+        const key = createHash('sha256').update(`${r.uid}:${a.length}:${a.slice(-32)}`).digest('base64url').slice(0, 22);
+        lbAvatars.set(key, a);
+        if (lbAvatars.size > 2000) lbAvatars.delete(lbAvatars.keys().next().value as string);
+        return `/api/lb-avatar/${key}`;
+      }
+      return a && a.length <= 16 && !/[<>"']/.test(a) ? a : '🐯';
+    };
+    json(res, 200, {
+      rows: rows.map((r, i) => ({ id: `u${i}`, name: (r.name || 'Foydalanuvchi').split(/\s+/)[0].slice(0, 24), avatar: avatarOf(r), xp: Number(r.xp) || 0, isMe: r.uid === me })),
+    });
+  },
+
+  'GET /api/lb-avatar/*': (req, res) => {
+    const key = (req.url ?? '').split('/').pop()?.split('?')[0] ?? '';
+    const a = lbAvatars.get(key);
+    const m = a ? /^data:(image\/(?:jpeg|png|webp));base64,(.+)$/.exec(a) : null;
+    if (!m) return json(res, 404, { message: 'Topilmadi' });
+    const body = Buffer.from(m[2], 'base64');
+    res.writeHead(200, { 'content-type': m[1], 'content-length': body.length, 'cache-control': 'public, max-age=86400, immutable', 'x-content-type-options': 'nosniff' });
+    res.end(body);
+  },
+
   'GET /api/progress': (req, res) => {
     const uid = currentUserId(req);
     if (!uid) return json(res, 401, { message: 'Kirilmagan' });
@@ -600,6 +747,21 @@ const routeHandlers: RouteTable = Object.freeze(registerClientLogRoute({
     json(res, 200, r);
   },
 
+  // Admin paneli (public/admin-dashboard.html): sayt sessiyasi yoki Telegram bot ichidagi Mini App (initData + admin chat ID).
+  'GET /api/admin/dashboard': (req, res) => {
+    const uid = currentUserId(req);
+    let ok = !!uid && isAdmin(uid);
+    if (!ok) {
+      const init = String(req.headers['x-tg-init'] ?? '');
+      try {
+        ok = !!init && !!env.TELEGRAM_BOT_TOKEN && adminChats().includes(verifyTelegramWebApp(init, env.TELEGRAM_BOT_TOKEN).id);
+      } catch {
+        ok = false;
+      }
+    }
+    if (!ok) return json(res, 403, { message: "Ruxsat yo'q" });
+    json(res, 200, { at: Date.now(), 'gotopic': collectStats() });
+  },
   'GET /api/admin/orders': (req, res) => {
     const uid = currentUserId(req);
     if (!uid || !isAdmin(uid)) return json(res, 403, { message: "Ruxsat yo'q" });
@@ -687,7 +849,7 @@ const GOOGLE_TTS_VOICE = AI_PROVIDER_MODE === 'gemini-api'
   ? geminiApiProviderConfigFromEnv(process.env).voice
   : GOOGLE_PROVIDER_CONFIG.textToSpeech?.voice ?? 'Leda';
 // VIVI_AI_PROVIDER=google-gemini-api → no-cost Gemini Developer API (AI Studio key); otherwise billed Vertex.
-const googleProvider = AI_PROVIDER_MODE === 'gemini-api'
+const baseGoogleProvider = AI_PROVIDER_MODE === 'gemini-api'
   ? createGeminiApiProvider({
     ...geminiApiProviderConfigFromEnv(process.env),
     // Limit reached / key rejected → Telegram message to ADMIN_TELEGRAM_CHAT_ID (or admin accounts linked to the bot).
@@ -697,6 +859,8 @@ const googleProvider = AI_PROVIDER_MODE === 'gemini-api'
     auth: createGoogleAdcTokenSource(),
     fetchImpl: fetch,
   });
+// Matnli javoblar: Claude (MIRAI_API_KEY berilgan bo'lsa: Opus 5.5 → Fable) → ishlamasa Gemini. Ovoz Gemini'da qoladi.
+const googleProvider = withClaudeText(baseGoogleProvider, claudeTextConfigFromEnv(process.env), fetch, (m) => console.warn(m));
 function aiRoutesEffectivelyReady(): boolean {
   return effectiveAiRouteReady({
     providerReady: AI_RUNTIME_CONFIG.providerEnabled,
@@ -784,6 +948,32 @@ async function serveStatic(req: IncomingMessage, res: ServerResponse) {
   } catch {
     file = join(ROOT, 'index.html'); // SPA fallback
   }
+  // Video: Range so'rovlari (206) — telefonlar videoni bo'laklab yuklaydi, iPhone busiz o'ynatmaydi.
+  if (extname(file) === '.mp4') {
+    try {
+      const size = (await stat(file)).size;
+      const m = /^bytes=(\d*)-(\d*)$/.exec(String(req.headers.range ?? ''));
+      const start = m && m[1] ? Number(m[1]) : m && m[2] ? Math.max(0, size - Number(m[2])) : 0;
+      const end = m && m[1] && m[2] ? Math.min(size - 1, Number(m[2])) : size - 1;
+      if (m && (start >= size || start > end)) {
+        res.writeHead(416, { 'content-range': `bytes */${size}` });
+        return res.end();
+      }
+      res.writeHead(m ? 206 : 200, {
+        ...SECURITY,
+        'content-type': 'video/mp4',
+        'accept-ranges': 'bytes',
+        'content-length': String(end - start + 1),
+        'cache-control': 'public, max-age=86400',
+        ...(m ? { 'content-range': `bytes ${start}-${end}/${size}` } : {}),
+      });
+      if (req.method === 'HEAD') return res.end();
+      createReadStream(file, { start, end }).pipe(res);
+    } catch {
+      json(res, 404, { message: 'topilmadi' });
+    }
+    return;
+  }
   try {
     const data = await readFile(file);
     const isHtml = extname(file) === '.html';
@@ -823,7 +1013,7 @@ const server = createServer((req, res) => {
       if (!res.headersSent) json(res, 500, { message: 'Server xatosi' });
     });
   }
-  const route = routes[routeKey];
+  const route = routes[routeKey] ?? (routeKey.startsWith('GET /api/lb-avatar/') ? routes['GET /api/lb-avatar/*'] : undefined);
   if (route) {
     return void Promise.resolve(route(req, res)).catch(() => {
       if (!res.headersSent) json(res, 500, { message: 'Server xatosi' });

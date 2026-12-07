@@ -3,6 +3,7 @@
 // Hisob bog'lash: ilovadagi «Telegram orqali to'lash» → t.me/<bot>?start=pay_<kod> (kod 30 daqiqa amal qiladi).
 // Kodsiz kirgan foydalanuvchi uchun Telegram hisobi ochiladi (ilovaga «Telegram bilan kirish» orqali shu hisob bilan kiradi).
 import { randomBytes } from 'node:crypto';
+import { dueReminders, markBlocked, markSent, setReminderOptOut } from './retention.ts';
 import { db } from './db.ts';
 import { decideReview } from './social.ts';
 import { collectStats, dashOf, dayOf, fetchPeerStats, saveDash, statsText } from './stats.ts';
@@ -10,6 +11,7 @@ import { confirmTgLogin, tgLoginStatus } from './tglogin.ts';
 import { getUser, upsertSocialUser } from './accounts.ts';
 import { loadDictionary, searchDictionary } from './dictionary.ts';
 import { cardBrand, groupCardNumber } from '../src/shared/card.ts';
+import { contestReportDue, contestText, markContestSent } from './contest.ts';
 import { PLANS, activePlan, toUsd, usdRate, createCardOrder, createOrder, decideOrder, grantDays, oldPriceUzs, onGrant, revokeSuper, plansPayload, priceUzs, providers, visiblePlans, type PlanId } from './billing.ts';
 
 type Tg = (method: string, body: Record<string, unknown>) => Promise<any>;
@@ -292,6 +294,9 @@ function meText(userId: string): string {
 
 /** Faqat admin chatida ko'rinadigan doimiy pastki tugma. */
 export const ADMIN_STATS_BUTTON = '📊 Statistika';
+export const ADMIN_DASH_BUTTON = '📈 Dashboard';
+/** Admin paneli bot ichida Mini App bo'lib ochiladi (faqat admin chatlariga yuboriladi; ma'lumot initData bilan tekshiriladi). */
+export const dashboardKb = () => ({ inline_keyboard: [[{ text: '📊 Dashboard ochish', web_app: { url: `${appUrl()}/admin-dashboard.html` } }]] });
 /** Pastki doimiy menyu tugmalari (matni bo'yicha ushlanadi). */
 export const MENU = {
   app: '🚀 Ilovani ochish',
@@ -309,12 +314,12 @@ function menuKb(admin: boolean) {
   const rows: { text: string; web_app?: { url: string } }[][] = [
     [{ text: MENU.app, web_app: { url: appUrl() } }],
     [{ text: MENU.plans }, { text: MENU.me }],
-    HAS_DICT ? [{ text: MENU.dict }, { text: MENU.help }] : [{ text: MENU.help }],
+    ...(HAS_DICT ? [[{ text: MENU.dict }]] : []),
   ];
-  if (admin) rows.push([{ text: ADMIN_STATS_BUTTON }]);
+  // Statistika paneli faqat adminga (egasiga) ko'rinadi; «Yordam» va «Statistika» tugmalari olib tashlandi (egasi, 2026-12-03).
+  if (admin) rows.push([{ text: ADMIN_DASH_BUTTON }]);
   return { keyboard: rows, resize_keyboard: true, is_persistent: true, input_field_placeholder: HAS_DICT ? "So'z yozing yoki menyudan tanlang" : 'Menyudan tanlang' };
 }
-const adminKb = () => menuKb(true);
 
 // ---------- Bot mantiqi ----------
 
@@ -417,14 +422,14 @@ export function createBot(tg: Tg, download: (fileId: string) => Promise<{ mime: 
         link_preview_options: { url: `${appUrl()}/bot-banner.jpg`, prefer_large_media: true, show_above_text: true },
       }).catch(() => send(chat, welcomeText(name), { reply_markup: mainKb() }));
       const isAdmin = adminChats().includes(chat);
-      await send(chat, isAdmin ? '⌨️ Menyu pastda. 🔐 Admin: «📊 Statistika» va /super (Super berish) — faqat sizga ko\'rinadi.' : '⌨️ Tezkor menyu pastda 👇', { reply_markup: menuKb(isAdmin) });
+      await send(chat, isAdmin ? '⌨️ Menyu pastda. 🔐 Admin: «📈 Dashboard» va /super (Super berish) — faqat sizga ko\'rinadi.' : '⌨️ Tezkor menyu pastda 👇', { reply_markup: menuKb(isAdmin) });
       return;
     }
     const isAdminChat = adminChats().includes(chat);
     if (/^\/(super|unsuper)(@\w+)?(\s|$)/.test(text)) {
       if (!isAdminChat) return; // faqat admin — boshqalarga hech narsa ko'rinmaydi
       const [cmd, who = '', daysRaw = '30'] = text.trim().split(/\s+/);
-      if (!who) return send(chat, SUPER_HELP, { reply_markup: adminKb() });
+      if (!who) return send(chat, SUPER_HELP, { reply_markup: menuKb(true) });
       const target = findTarget(who);
       if (!target) return send(chat, `⚠️ <code>${esc(who)}</code> topilmadi. Odam avval botda /start bosgan bo'lishi kerak (yoki ilovaga shu email bilan kirgan bo'lishi).`);
       if (cmd.startsWith('/unsuper')) return send(chat, await adminRevoke(target.userId));
@@ -458,11 +463,21 @@ export function createBot(tg: Tg, download: (fileId: string) => Promise<{ mime: 
       if (!adminChats().includes(chat)) return; // faqat admin — boshqalarga hech narsa ko'rinmaydi
       void tg('sendChatAction', { chat_id: chat, action: 'typing' }).catch(() => {});
       const stats = statsText(collectStats(), await fetchPeerStats());
-      await send(chat, stats, { reply_markup: adminKb() });
+      await send(chat, stats, { reply_markup: menuKb(true) });
       return;
+    }
+    if (text === '/turnir' || text === '/turnir50') {
+      if (!adminChats().includes(chat)) return;
+      return send(chat, contestText(Date.now(), text === '/turnir50' ? 50 : 10), { reply_markup: menuKb(true) });
+    }
+    if (text === '/dashboard' || text === '/panel' || text === ADMIN_DASH_BUTTON) {
+      if (!adminChats().includes(chat)) return;
+      return send(chat, "📊 Boshqaruv paneli — onlayn, ro'yxatdan o'tganlar (Google/Telegram), obunalar, dars qilganlar.", { reply_markup: dashboardKb() });
     }
     if (text === '/me' || text === MENU.me) return send(chat, meText(userOf(from)), { reply_markup: mainKb() });
     if (text === MENU.plans) return send(chat, plansText(), { reply_markup: plansKb() });
+    if (text === '/eslatma_off') return send(chat, setReminderOptOut(chat, true) ? "🔕 Eslatmalar o'chirildi. Qayta yoqish: /eslatma_on" : "Avval ilovaga Telegram orqali kiring.", { reply_markup: mainKb() });
+    if (text === '/eslatma_on') return send(chat, setReminderOptOut(chat, false) ? '🔔 Eslatmalar yoqildi.' : "Avval ilovaga Telegram orqali kiring.", { reply_markup: mainKb() });
     if (text === '/menu') return send(chat, '⌨️ Menyu pastda 👇', { reply_markup: menuKb(adminChats().includes(chat)) });
     if (text === '/help' || text === '/yordam' || text === MENU.help) return send(chat, helpText(), { reply_markup: mainKb() });
     if (/^\/(lugat|dict)\b/.test(text) || text === MENU.dict) return send(chat, dictText(text === MENU.dict ? '' : text.replace(/^\/\S+\s*/, '')), { reply_markup: dictKb() });
@@ -504,6 +519,7 @@ export function createBot(tg: Tg, download: (fileId: string) => Promise<{ mime: 
     const data: string = q.data ?? '';
     const ack = (text = '', alert = false) => tg('answerCallbackQuery', { callback_query_id: q.id, text, show_alert: alert }).catch(() => {});
 
+    if (data === 'rem_off') return ack("🔕 Eslatmalar o'chirildi"), void setReminderOptOut(chat, true);
     if (data === 'plans') return ack(), send(chat, plansText(), { reply_markup: plansKb() });
     if (data === 'home') return ack(), send(chat, 'Asosiy menyu 👇', { reply_markup: mainKb() });
     if (data === 'me') return ack(), send(chat, meText(userOf(q.from)), { reply_markup: mainKb() });
@@ -713,8 +729,8 @@ export function startBot(token = env('TELEGRAM_BOT_TOKEN')): Bot | null {
     await tg('setMyCommands', { commands: [{ command: 'start', description: '🚀 Boshlash va ilovaga kirish' }, { command: 'lugat', description: "📖 Lug'at: so'z qidirish" }, { command: 'plans', description: '💎 Super tariflari' }, { command: 'me', description: '👤 Mening obunam' }, { command: 'menu', description: '⌨️ Menyu' }, { command: 'help', description: '❓ Yordam' }] }).catch(() => {});
     // Admin chatida qo'shimcha /stats buyrug'i va doimiy «📊 Statistika» tugmasi (boshqalar ko'rmaydi).
     for (const chat of adminChats()) {
-      await tg('setMyCommands', { commands: [...[{ command: 'start', description: '🚀 Boshlash va ilovaga kirish' }, { command: 'lugat', description: "📖 Lug'at: so'z qidirish" }, { command: 'plans', description: '💎 Super tariflari' }, { command: 'me', description: '👤 Mening obunam' }, { command: 'menu', description: '⌨️ Menyu' }, { command: 'help', description: '❓ Yordam' }], { command: 'stats', description: '📊 Statistika (admin)' }], scope: { type: 'chat', chat_id: chat } }).catch(() => {});
-      if (!dashOf(chat)?.message_id) await tg('sendMessage', { chat_id: chat, text: '🔐 Admin paneli: «📊 Statistika» tugmasini bosing — hozirgi statistika keladi.', reply_markup: menuKb(true) }).catch(() => {});
+      await tg('setMyCommands', { commands: [...[{ command: 'start', description: '🚀 Boshlash va ilovaga kirish' }, { command: 'lugat', description: "📖 Lug'at: so'z qidirish" }, { command: 'plans', description: '💎 Super tariflari' }, { command: 'me', description: '👤 Mening obunam' }, { command: 'menu', description: '⌨️ Menyu' }, { command: 'help', description: '❓ Yordam' }], { command: 'stats', description: '📊 Statistika (admin)' }, { command: 'dashboard', description: '📈 Dashboard (admin)' }], scope: { type: 'chat', chat_id: chat } }).catch(() => {});
+      if (!dashOf(chat)?.message_id) await tg('sendMessage', { chat_id: chat, text: '🔐 Admin paneli: «📈 Dashboard» tugmasi — faqat sizga ko\'rinadi.', reply_markup: menuKb(true) }).catch(() => {});
     }
     let offset = 0;
     for (;;) {
@@ -733,6 +749,30 @@ export function startBot(token = env('TELEGRAM_BOT_TOKEN')): Bot | null {
   // Admin statistikasi: ishga tushgandan 20 s keyin, so'ng har 5 daqiqada.
   setTimeout(() => void b.refreshDashboard().catch(() => {}), 20_000);
   setInterval(() => void b.refreshDashboard().catch(() => {}), 5 * 60_000).unref?.();
+  // Saqlab qolish eslatmalari: har 30 daqiqada (faqat 10:00–21:00, har odamga kuniga ≤1).
+  const remind = async () => {
+    if ((process.env.RETENTION_REMINDERS ?? '1') === '0') return;
+    for (const r of dueReminders()) {
+      try {
+        await tg('sendMessage', { chat_id: r.chat, text: r.text, parse_mode: 'HTML', reply_markup: { inline_keyboard: [[{ text: r.kind === 'streak' ? '🔥 Seriyani saqlash' : "🚀 Darsni boshlash", web_app: { url: appUrl() } }], [{ text: '🔕 Eslatmasin', callback_data: 'rem_off' }]] } });
+        markSent(r.userId);
+      } catch (e) {
+        if ((e as { code?: number }).code === 403) markBlocked(r.userId);
+      }
+      await new Promise((ok) => setTimeout(ok, 60));
+    }
+  };
+  // Turnir konkursi: har kuni 09:00 (Toshkent) dan keyin adminlarga Top 10 alohida xabar.
+  const contest = async () => {
+    const day = contestReportDue();
+    if (!day) return;
+    markContestSent(day);
+    await b.notifyAdmins(contestText());
+  };
+  setTimeout(() => void contest().catch(() => {}), 60_000);
+  setInterval(() => void contest().catch(() => {}), 10 * 60_000).unref?.();
+  setTimeout(() => void remind().catch(() => {}), 90_000);
+  setInterval(() => void remind().catch(() => {}), 30 * 60_000).unref?.();
   console.log('Telegram bot ishga tushdi');
   return b;
 }

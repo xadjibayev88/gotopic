@@ -1,0 +1,310 @@
+{
+ "source": "recording:voice.mp3",
+ "precision": "silence",
+ "offset": 0,
+ "duration": 27.92,
+ "sentences": [
+  {
+   "text": "Bu uch so'zni K-pop qo'shiqlarida ko'p eshitgansiz, lekin ma'nosini bilmagansiz.",
+   "start": 0,
+   "end": 5.049
+  },
+  {
+   "text": "Birinchisi: 사랑 — sevgi.",
+   "start": 5.42,
+   "end": 7.9
+  },
+  {
+   "text": "Ikkinchisi: 보고 싶어 — sog'indim.",
+   "start": 8.346,
+   "end": 10.122
+  },
+  {
+   "text": "Uchinchisi: 괜찮아 — hammasi joyida.",
+   "start": 10.579,
+   "end": 14.471
+  },
+  {
+   "text": "Endi qo'shiqni tushunib tinglaysiz.",
+   "start": 14.983,
+   "end": 16.874
+  },
+  {
+   "text": "Ho'ri AI bilan koreyschani o'zbek tilida o'rganing.",
+   "start": 17.238,
+   "end": 20.001
+  },
+  {
+   "text": "Kanalga obuna bo'ling, videoga layk bosing.",
+   "start": 20.317,
+   "end": 22.602
+  },
+  {
+   "text": "Go Topic Telegramda ham bor: Go Topic Uz bot.",
+   "start": 22.9,
+   "end": 25.872
+  },
+  {
+   "text": "Foydali bo'lsa, saqlab qo'ying.",
+   "start": 26.177,
+   "end": 27.702
+  }
+ ],
+ "words": [
+  {
+   "word": "Bu",
+   "start": 0,
+   "end": 0.183
+  },
+  {
+   "word": "uch",
+   "start": 0.183,
+   "end": 0.366
+  },
+  {
+   "word": "so'zni",
+   "start": 0.366,
+   "end": 0.733
+  },
+  {
+   "word": "K-pop",
+   "start": 0.733,
+   "end": 1.099
+  },
+  {
+   "word": "qo'shiqlarida",
+   "start": 1.099,
+   "end": 2.015
+  },
+  {
+   "word": "ko'p",
+   "start": 2.015,
+   "end": 2.381
+  },
+  {
+   "word": "eshitgansiz",
+   "start": 2.381,
+   "end": 3.114
+  },
+  {
+   "word": "lekin",
+   "start": 3.34,
+   "end": 3.682
+  },
+  {
+   "word": "ma'nosini",
+   "start": 3.682,
+   "end": 4.365
+  },
+  {
+   "word": "bilmagansiz",
+   "start": 4.365,
+   "end": 5.049
+  },
+  {
+   "word": "Birinchisi",
+   "start": 5.42,
+   "end": 5.947
+  },
+  {
+   "word": "사랑",
+   "start": 6.419,
+   "end": 6.947
+  },
+  {
+   "word": "sevgi",
+   "start": 7.371,
+   "end": 7.9
+  },
+  {
+   "word": "Ikkinchisi",
+   "start": 8.346,
+   "end": 8.835
+  },
+  {
+   "word": "보고",
+   "start": 8.835,
+   "end": 9.507
+  },
+  {
+   "word": "싶어",
+   "start": 9.507,
+   "end": 9.752
+  },
+  {
+   "word": "sog'indim",
+   "start": 9.752,
+   "end": 10.122
+  },
+  {
+   "word": "Uchinchisi",
+   "start": 10.579,
+   "end": 11.238
+  },
+  {
+   "word": "괜찮아",
+   "start": 11.639,
+   "end": 13.239
+  },
+  {
+   "word": "hammasi",
+   "start": 13.663,
+   "end": 14.148
+  },
+  {
+   "word": "joyida",
+   "start": 14.148,
+   "end": 14.471
+  },
+  {
+   "word": "Endi",
+   "start": 14.983,
+   "end": 15.327
+  },
+  {
+   "word": "qo'shiqni",
+   "start": 15.327,
+   "end": 15.843
+  },
+  {
+   "word": "tushunib",
+   "start": 15.843,
+   "end": 16.358
+  },
+  {
+   "word": "tinglaysiz",
+   "start": 16.358,
+   "end": 16.874
+  },
+  {
+   "word": "Ho'ri",
+   "start": 17.238,
+   "end": 17.563
+  },
+  {
+   "word": "AI",
+   "start": 17.563,
+   "end": 17.726
+  },
+  {
+   "word": "bilan",
+   "start": 17.726,
+   "end": 18.051
+  },
+  {
+   "word": "koreyschani",
+   "start": 18.051,
+   "end": 18.701
+  },
+  {
+   "word": "o'zbek",
+   "start": 18.701,
+   "end": 19.026
+  },
+  {
+   "word": "tilida",
+   "start": 19.026,
+   "end": 19.513
+  },
+  {
+   "word": "o'rganing",
+   "start": 19.513,
+   "end": 20.001
+  },
+  {
+   "word": "Kanalga",
+   "start": 20.317,
+   "end": 20.803
+  },
+  {
+   "word": "obuna",
+   "start": 20.803,
+   "end": 21.289
+  },
+  {
+   "word": "bo'ling",
+   "start": 21.289,
+   "end": 21.613
+  },
+  {
+   "word": "videoga",
+   "start": 21.63,
+   "end": 22.116
+  },
+  {
+   "word": "layk",
+   "start": 22.116,
+   "end": 22.278
+  },
+  {
+   "word": "bosing",
+   "start": 22.278,
+   "end": 22.602
+  },
+  {
+   "word": "Go",
+   "start": 22.9,
+   "end": 23.066
+  },
+  {
+   "word": "Topic",
+   "start": 23.066,
+   "end": 23.399
+  },
+  {
+   "word": "Telegramda",
+   "start": 23.399,
+   "end": 24.064
+  },
+  {
+   "word": "ham",
+   "start": 24.064,
+   "end": 24.231
+  },
+  {
+   "word": "bor",
+   "start": 24.231,
+   "end": 24.397
+  },
+  {
+   "word": "Go",
+   "start": 24.632,
+   "end": 24.88
+  },
+  {
+   "word": "Topic",
+   "start": 24.88,
+   "end": 25.376
+  },
+  {
+   "word": "Uz",
+   "start": 25.376,
+   "end": 25.624
+  },
+  {
+   "word": "bot",
+   "start": 25.624,
+   "end": 25.872
+  },
+  {
+   "word": "Foydali",
+   "start": 26.177,
+   "end": 26.68
+  },
+  {
+   "word": "bo'lsa",
+   "start": 26.68,
+   "end": 27.015
+  },
+  {
+   "word": "saqlab",
+   "start": 27.032,
+   "end": 27.367
+  },
+  {
+   "word": "qo'ying",
+   "start": 27.367,
+   "end": 27.702
+  }
+ ]
+}

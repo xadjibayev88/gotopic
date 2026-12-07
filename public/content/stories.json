@@ -1,0 +1,7320 @@
+[
+ {
+  "id": "heungbu-nolbu",
+  "title": "흥부와 놀부",
+  "titleUz": "Hingbu va Nolbu",
+  "level": "TOPIK 2",
+  "shelf": "Ertaklar",
+  "cover": "🐦",
+  "colors": [
+   "#F6D365",
+   "#FDA085"
+  ],
+  "sentences": [
+   {
+    "ko": "옛날에 두 형제가 살았어요.",
+    "uz": "Qadim zamonda ikki aka-uka yashagan ekan."
+   },
+   {
+    "ko": "형 놀부는 욕심이 많았어요.",
+    "uz": "Akasi Nolbu juda ochko'z edi."
+   },
+   {
+    "ko": "동생 흥부는 착하고 가난했어요.",
+    "uz": "Ukasi Hingbu mehribon va kambag'al edi."
+   },
+   {
+    "ko": "어느 봄날, 흥부는 다리를 다친 제비를 보았어요.",
+    "uz": "Bir bahor kuni Hingbu oyog'i jarohatlangan qaldirg'ochni ko'rdi."
+   },
+   {
+    "ko": "흥부는 제비의 다리를 정성껏 고쳐 주었어요.",
+    "uz": "Hingbu qaldirg'ochning oyog'ini astoydil davolab qo'ydi."
+   },
+   {
+    "ko": "다음 해 봄에 제비가 박씨 하나를 가지고 왔어요.",
+    "uz": "Keyingi yili bahorda qaldirg'och bitta qovoq urug'ini olib keldi."
+   },
+   {
+    "ko": "가을에 지붕 위에 큰 박이 열렸어요.",
+    "uz": "Kuzda tom ustida katta qovoq pishdi."
+   },
+   {
+    "ko": "박을 열자 금과 쌀이 가득 나왔어요.",
+    "uz": "Qovoqni ochishi bilan undan oltin va guruch to'lib chiqdi."
+   },
+   {
+    "ko": "이 소식을 듣고 놀부는 몹시 부러웠어요.",
+    "uz": "Bu xabarni eshitib, Nolbu qattiq havas qildi."
+   },
+   {
+    "ko": "놀부는 일부러 제비의 다리를 부러뜨렸어요.",
+    "uz": "Nolbu ataylab qaldirg'ochning oyog'ini sindirdi."
+   },
+   {
+    "ko": "놀부의 박에서는 도깨비들이 나왔어요.",
+    "uz": "Nolbuning qovog'idan esa jinlar chiqdi."
+   },
+   {
+    "ko": "도깨비들은 놀부의 집과 돈을 모두 가져갔어요.",
+    "uz": "Jinlar Nolbuning uyini ham, pulini ham olib ketdi."
+   },
+   {
+    "ko": "흥부는 형을 자기 집으로 데려왔어요.",
+    "uz": "Hingbu akasini o'z uyiga olib keldi."
+   },
+   {
+    "ko": "그 후로 놀부도 착한 사람이 되었어요.",
+    "uz": "Shundan keyin Nolbu ham yaxshi odam bo'ldi."
+   }
+  ],
+  "words": {
+   "옛날에": "qadim zamonda",
+   "두": "ikki",
+   "형제가": "aka-uka (ega)",
+   "살았어요": "yashagan ekan",
+   "형": "aka",
+   "놀부는": "Nolbu (esa)",
+   "욕심이": "ochko'zlik (ega)",
+   "많았어요": "ko'p edi",
+   "동생": "uka",
+   "흥부는": "Hingbu (esa)",
+   "착하고": "mehribon va",
+   "가난했어요": "kambag'al edi",
+   "어느": "bir, qandaydir",
+   "봄날": "bahor kuni",
+   "다리를": "oyog'ini",
+   "다친": "jarohatlangan",
+   "제비를": "qaldirg'ochni",
+   "보았어요": "ko'rdi",
+   "제비의": "qaldirg'ochning",
+   "정성껏": "astoydil",
+   "고쳐": "tuzatib, davolab",
+   "주었어요": "berdi (birov uchun qildi)",
+   "다음": "keyingi",
+   "해": "yil",
+   "봄에": "bahorda",
+   "제비가": "qaldirg'och (ega)",
+   "박씨": "qovoq urug'i",
+   "하나를": "bittasini",
+   "가지고": "olib",
+   "왔어요": "keldi",
+   "가을에": "kuzda",
+   "지붕": "tom",
+   "위에": "ustida",
+   "큰": "katta",
+   "박이": "qovoq (ega)",
+   "열렸어요": "pishdi, hosil berdi",
+   "박을": "qovoqni",
+   "열자": "ochishi bilan",
+   "금과": "oltin va",
+   "쌀이": "guruch (ega)",
+   "가득": "to'la",
+   "나왔어요": "chiqdi",
+   "이": "bu",
+   "소식을": "xabarni",
+   "듣고": "eshitib",
+   "몹시": "qattiq, juda",
+   "부러웠어요": "havas qildi",
+   "일부러": "ataylab",
+   "부러뜨렸어요": "sindirdi",
+   "놀부의": "Nolbuning",
+   "박에서는": "qovog'idan esa",
+   "도깨비들이": "jinlar (ega)",
+   "도깨비들은": "jinlar (esa)",
+   "집과": "uyi va",
+   "돈을": "pulini",
+   "모두": "hammasini",
+   "가져갔어요": "olib ketdi",
+   "형을": "akasini",
+   "자기": "o'zining",
+   "집으로": "uyiga",
+   "데려왔어요": "olib keldi (odamni)",
+   "그": "o'sha",
+   "후로": "keyin",
+   "놀부도": "Nolbu ham",
+   "착한": "yaxshi, mehribon",
+   "사람이": "odam",
+   "되었어요": "bo'ldi"
+  },
+  "imageClip": "21152",
+  "image": "./content/covers/heungbu-nolbu.jpg"
+ },
+ {
+  "id": "haenim-dalnim",
+  "title": "해님 달님",
+  "titleUz": "Quyosh va Oy",
+  "level": "TOPIK 2",
+  "shelf": "Ertaklar",
+  "cover": "🌙",
+  "colors": [
+   "#2B3A67",
+   "#F9C46B"
+  ],
+  "sentences": [
+   {
+    "ko": "옛날 깊은 산속에 엄마와 오누이가 살았어요.",
+    "uz": "Qadim zamonda chuqur tog' ichida ona va aka-singil yashardi."
+   },
+   {
+    "ko": "어느 날 엄마는 떡을 팔러 마을에 갔어요.",
+    "uz": "Bir kuni ona tteok sotgani qishloqqa bordi."
+   },
+   {
+    "ko": "밤에 집으로 돌아오는 길에 호랑이를 만났어요.",
+    "uz": "Kechasi uyga qaytayotib, yo'lda yo'lbarsga duch keldi."
+   },
+   {
+    "ko": "떡 하나 주면 안 잡아먹지!",
+    "uz": "Bitta tteok bersang, seni yemayman!",
+    "who": "호랑이"
+   },
+   {
+    "ko": "호랑이는 떡을 다 먹고 엄마까지 잡아먹었어요.",
+    "uz": "Yo'lbars tteokning hammasini yedi, keyin onani ham yeb qo'ydi."
+   },
+   {
+    "ko": "그리고 엄마 옷을 입고 오누이의 집에 갔어요.",
+    "uz": "Keyin onaning kiyimini kiyib, aka-singilning uyiga bordi."
+   },
+   {
+    "ko": "얘들아, 엄마 왔다. 문 열어라.",
+    "uz": "Bolalarim, onang keldi. Eshikni och.",
+    "who": "호랑이"
+   },
+   {
+    "ko": "오빠는 문틈으로 호랑이의 손을 보았어요.",
+    "uz": "Akasi eshik tirqishidan yo'lbarsning qo'lini ko'rib qoldi."
+   },
+   {
+    "ko": "오누이는 몰래 뒷문으로 나가서 나무 위로 올라갔어요.",
+    "uz": "Aka-singil yashirincha orqa eshikdan chiqib, daraxt ustiga chiqib oldi."
+   },
+   {
+    "ko": "호랑이도 나무를 타고 따라 올라왔어요.",
+    "uz": "Yo'lbars ham daraxtga tirmashib, ortidan chiqib keldi."
+   },
+   {
+    "ko": "하느님, 저희를 살려 주세요!",
+    "uz": "Xudoyim, bizni qutqaring!",
+    "who": "오빠"
+   },
+   {
+    "ko": "그때 하늘에서 튼튼한 동아줄이 내려왔어요.",
+    "uz": "Shunda osmondan mustahkam arqon tushdi."
+   },
+   {
+    "ko": "오누이는 줄을 잡고 하늘로 올라갔어요.",
+    "uz": "Aka-singil arqonni ushlab, osmonga ko'tarildi."
+   },
+   {
+    "ko": "호랑이에게는 썩은 줄이 내려와서 호랑이는 땅으로 떨어졌어요.",
+    "uz": "Yo'lbarsga esa chirigan arqon tushdi va u yerga yiqildi."
+   },
+   {
+    "ko": "오빠는 달이 되고 동생은 해가 되었어요.",
+    "uz": "Akasi oy bo'ldi, singlisi esa quyosh bo'ldi."
+   }
+  ],
+  "words": {
+   "옛날": "qadim zamonda",
+   "깊은": "chuqur",
+   "산속에": "tog' ichida",
+   "엄마와": "ona va",
+   "오누이가": "aka-singil (ega)",
+   "살았어요": "yashardi",
+   "어느": "bir",
+   "날": "kun",
+   "엄마는": "ona (esa)",
+   "떡을": "tteokni (guruch noni)",
+   "팔러": "sotgani",
+   "마을에": "qishloqqa",
+   "갔어요": "bordi",
+   "밤에": "kechasi",
+   "집으로": "uyga",
+   "돌아오는": "qaytayotgan",
+   "길에": "yo'lda",
+   "호랑이를": "yo'lbarsni (yo'lbarsga)",
+   "만났어요": "uchratdi",
+   "떡": "tteok (guruch noni)",
+   "하나": "bitta",
+   "주면": "bersang",
+   "안": "-ma (inkor)",
+   "잡아먹지": "yeb qo'yaman (안 bilan: yemayman)",
+   "호랑이는": "yo'lbars (esa)",
+   "다": "hammasini",
+   "먹고": "yeb",
+   "엄마까지": "onani ham",
+   "잡아먹었어요": "yeb qo'ydi",
+   "그리고": "keyin, va",
+   "엄마": "ona, onaning",
+   "옷을": "kiyimni",
+   "입고": "kiyib",
+   "오누이의": "aka-singilning",
+   "집에": "uyiga",
+   "얘들아": "bolalar! (chaqiruv)",
+   "왔다": "keldi",
+   "문": "eshik",
+   "열어라": "och (buyruq)",
+   "오빠는": "akasi (esa)",
+   "문틈으로": "eshik tirqishidan",
+   "호랑이의": "yo'lbarsning",
+   "손을": "qo'lini",
+   "보았어요": "ko'rdi",
+   "오누이는": "aka-singil (esa)",
+   "몰래": "yashirincha",
+   "뒷문으로": "orqa eshikdan",
+   "나가서": "chiqib",
+   "나무": "daraxt",
+   "위로": "ustiga",
+   "올라갔어요": "chiqdi, ko'tarildi",
+   "호랑이도": "yo'lbars ham",
+   "나무를": "daraxtga (daraxtni)",
+   "타고": "tirmashib",
+   "따라": "ortidan",
+   "올라왔어요": "chiqib keldi",
+   "하느님": "Xudoyim",
+   "저희를": "bizni",
+   "살려": "qutqarib",
+   "주세요": "bering, iltimos",
+   "그때": "shunda",
+   "하늘에서": "osmondan",
+   "튼튼한": "mustahkam",
+   "동아줄이": "yo'g'on arqon (ega)",
+   "내려왔어요": "tushdi",
+   "줄을": "arqonni",
+   "잡고": "ushlab",
+   "하늘로": "osmonga",
+   "호랑이에게는": "yo'lbarsga esa",
+   "썩은": "chirigan",
+   "줄이": "arqon (ega)",
+   "내려와서": "tushib",
+   "땅으로": "yerga",
+   "떨어졌어요": "yiqildi",
+   "달이": "oy",
+   "되고": "bo'lib",
+   "동생은": "singlisi (esa)",
+   "해가": "quyosh",
+   "되었어요": "bo'ldi"
+  },
+  "imageClip": "34372",
+  "image": "./content/covers/haenim-dalnim.jpg"
+ },
+ {
+  "id": "tokki-geobuk",
+  "title": "토끼와 거북이",
+  "titleUz": "Quyon va toshbaqa",
+  "level": "TOPIK 1",
+  "shelf": "Ertaklar",
+  "cover": "🐢",
+  "colors": [
+   "#A8E063",
+   "#56AB2F"
+  ],
+  "sentences": [
+   {
+    "ko": "토끼는 아주 빨리 달려요.",
+    "uz": "Quyon juda tez yuguradi."
+   },
+   {
+    "ko": "거북이는 아주 천천히 걸어요.",
+    "uz": "Toshbaqa juda sekin yuradi."
+   },
+   {
+    "ko": "거북아, 너는 왜 이렇게 느려?",
+    "uz": "Toshbaqa, nega bunchalik sekinsan?",
+    "who": "토끼"
+   },
+   {
+    "ko": "그럼 우리 경주를 해 볼까?",
+    "uz": "Unda poyga qilib ko'ramizmi?",
+    "who": "거북이"
+   },
+   {
+    "ko": "둘은 산 위의 큰 나무까지 달리기로 했어요.",
+    "uz": "Ikkalasi tog' ustidagi katta daraxtgacha yugurishga kelishdi."
+   },
+   {
+    "ko": "토끼는 금방 멀리 갔어요.",
+    "uz": "Quyon bir zumda uzoqlab ketdi."
+   },
+   {
+    "ko": "거북이는 아직 멀었네. 잠깐 자야지.",
+    "uz": "Toshbaqa hali ancha orqada ekan. Biroz uxlab olay.",
+    "who": "토끼"
+   },
+   {
+    "ko": "토끼는 나무 아래에서 낮잠을 잤어요.",
+    "uz": "Quyon daraxt tagida tushlikdan keyingi uyquga ketdi."
+   },
+   {
+    "ko": "거북이는 쉬지 않고 계속 걸었어요.",
+    "uz": "Toshbaqa dam olmay yurishda davom etdi."
+   },
+   {
+    "ko": "토끼가 일어났을 때 거북이는 벌써 도착했어요.",
+    "uz": "Quyon uyg'onganida toshbaqa allaqachon yetib kelgan edi."
+   },
+   {
+    "ko": "천천히 가도 포기하지 않으면 이길 수 있어.",
+    "uz": "Sekin yursang ham, taslim bo'lmasang yuta olasan.",
+    "who": "거북이"
+   },
+   {
+    "ko": "토끼는 얼굴이 빨개졌어요.",
+    "uz": "Quyonning yuzi qizarib ketdi."
+   }
+  ],
+  "words": {
+   "토끼는": "quyon (esa)",
+   "아주": "juda",
+   "빨리": "tez",
+   "달려요": "yuguradi",
+   "거북이는": "toshbaqa (esa)",
+   "천천히": "sekin",
+   "걸어요": "yuradi",
+   "거북아": "toshbaqa! (chaqiruv)",
+   "너는": "sen (esa)",
+   "왜": "nega",
+   "이렇게": "bunchalik",
+   "느려": "sekinsan",
+   "그럼": "unda",
+   "우리": "biz",
+   "경주를": "poygani",
+   "해": "qilib",
+   "볼까": "ko'ramizmi",
+   "둘은": "ikkalasi (esa)",
+   "산": "tog'",
+   "위의": "ustidagi",
+   "큰": "katta",
+   "나무까지": "daraxtgacha",
+   "달리기로": "yugurishga",
+   "했어요": "kelishdi, qaror qildi",
+   "금방": "bir zumda",
+   "멀리": "uzoqqa",
+   "갔어요": "ketdi",
+   "아직": "hali",
+   "멀었네": "ancha uzoq ekan",
+   "잠깐": "biroz",
+   "자야지": "uxlab olay",
+   "나무": "daraxt",
+   "아래에서": "tagida",
+   "낮잠을": "kunduzgi uyquni",
+   "잤어요": "uxladi",
+   "쉬지": "dam ol- (않고 bilan: dam olmay)",
+   "않고": "-masdan",
+   "계속": "davomli, to'xtamay",
+   "걸었어요": "yurdi",
+   "토끼가": "quyon (ega)",
+   "일어났을": "uyg'ongan",
+   "때": "paytda",
+   "벌써": "allaqachon",
+   "도착했어요": "yetib keldi",
+   "가도": "borsang ham",
+   "포기하지": "taslim bo'l- (않으면 bilan)",
+   "않으면": "-masang",
+   "이길": "yutish",
+   "수": "imkon",
+   "있어": "bor (수 있어: -a olasan)",
+   "얼굴이": "yuzi (ega)",
+   "빨개졌어요": "qizarib ketdi"
+  },
+  "imageClip": "40657",
+  "image": "./content/covers/tokki-geobuk.jpg"
+ },
+ {
+  "id": "seonnyeo-namukkun",
+  "title": "선녀와 나무꾼",
+  "titleUz": "Pari va o'tinchi",
+  "level": "TOPIK 2",
+  "shelf": "Ertaklar",
+  "cover": "🧚",
+  "colors": [
+   "#A18CD1",
+   "#FBC2EB"
+  ],
+  "sentences": [
+   {
+    "ko": "옛날에 착한 나무꾼이 산에서 나무를 했어요.",
+    "uz": "Qadim zamonda bir mehribon o'tinchi tog'da o'tin terardi."
+   },
+   {
+    "ko": "어느 날 사슴 한 마리가 급하게 뛰어왔어요.",
+    "uz": "Bir kuni bitta kiyik shoshib yugurib keldi."
+   },
+   {
+    "ko": "사냥꾼이 쫓아와요. 저를 숨겨 주세요!",
+    "uz": "Ovchi quvib kelyapti. Meni yashirib qo'ying!",
+    "who": "사슴"
+   },
+   {
+    "ko": "나무꾼은 사슴을 나무 뒤에 숨겨 주었어요.",
+    "uz": "O'tinchi kiyikni daraxt orqasiga yashirib qo'ydi."
+   },
+   {
+    "ko": "사슴은 고마워서 비밀을 하나 알려 주었어요.",
+    "uz": "Kiyik minnatdor bo'lib, unga bitta sirni aytdi."
+   },
+   {
+    "ko": "보름달이 뜨는 밤에 호수에 가 보세요.",
+    "uz": "To'lin oy chiqadigan kechasi ko'lga borib ko'ring.",
+    "who": "사슴"
+   },
+   {
+    "ko": "호수에서는 하늘의 선녀들이 목욕을 하고 있었어요.",
+    "uz": "Ko'lda osmon parilari cho'milayotgan edi."
+   },
+   {
+    "ko": "나무꾼은 선녀 한 명의 날개옷을 숨겼어요.",
+    "uz": "O'tinchi bitta parining qanotli kiyimini yashirib qo'ydi."
+   },
+   {
+    "ko": "날개옷이 없어서 선녀는 하늘로 돌아가지 못했어요.",
+    "uz": "Qanotli kiyimi bo'lmagani uchun pari osmonga qayta olmadi."
+   },
+   {
+    "ko": "선녀는 나무꾼과 결혼해서 아이 둘을 낳았어요.",
+    "uz": "Pari o'tinchiga turmushga chiqib, ikki farzand ko'rdi."
+   },
+   {
+    "ko": "몇 년 후 나무꾼은 날개옷을 보여 주었어요.",
+    "uz": "Bir necha yildan keyin o'tinchi qanotli kiyimni ko'rsatdi."
+   },
+   {
+    "ko": "선녀는 날개옷을 입고 아이들과 함께 하늘로 날아갔어요.",
+    "uz": "Pari kiyimni kiyib, bolalari bilan birga osmonga uchib ketdi."
+   },
+   {
+    "ko": "나무꾼은 매일 하늘을 보며 가족을 그리워했어요.",
+    "uz": "O'tinchi har kuni osmonga qarab, oilasini sog'inardi."
+   }
+  ],
+  "words": {
+   "옛날에": "qadim zamonda",
+   "착한": "mehribon, yaxshi",
+   "나무꾼이": "o'tinchi (ega)",
+   "산에서": "tog'da",
+   "나무를": "o'tinni, daraxtni",
+   "했어요": "qilardi (나무를 하다: o'tin termoq)",
+   "어느": "bir",
+   "날": "kun",
+   "사슴": "kiyik",
+   "한": "bir",
+   "마리가": "dona (hayvon sanog'i, ega)",
+   "급하게": "shoshib",
+   "뛰어왔어요": "yugurib keldi",
+   "사냥꾼이": "ovchi (ega)",
+   "쫓아와요": "quvib kelyapti",
+   "저를": "meni",
+   "숨겨": "yashirib",
+   "주세요": "bering, iltimos",
+   "나무꾼은": "o'tinchi (esa)",
+   "사슴을": "kiyikni",
+   "나무": "daraxt",
+   "뒤에": "orqasiga",
+   "주었어요": "qo'ydi (birov uchun qildi)",
+   "사슴은": "kiyik (esa)",
+   "고마워서": "minnatdor bo'lib",
+   "비밀을": "sirni",
+   "하나": "bitta",
+   "알려": "aytib, bildirib",
+   "보름달이": "to'lin oy (ega)",
+   "뜨는": "chiqadigan",
+   "밤에": "kechasi",
+   "호수에": "ko'lga",
+   "가": "borib",
+   "보세요": "ko'ring",
+   "호수에서는": "ko'lda esa",
+   "하늘의": "osmonning",
+   "선녀들이": "parilar (ega)",
+   "목욕을": "cho'milishni",
+   "하고": "qilib",
+   "있었어요": "turgan edi (-고 있었어요: -ayotgan edi)",
+   "선녀": "pari",
+   "명의": "kishining (odam sanog'i)",
+   "날개옷을": "qanotli kiyimni",
+   "숨겼어요": "yashirdi",
+   "날개옷이": "qanotli kiyim (ega)",
+   "없어서": "yo'qligi uchun",
+   "선녀는": "pari (esa)",
+   "하늘로": "osmonga",
+   "돌아가지": "qayt- (못했어요 bilan)",
+   "못했어요": "-a olmadi",
+   "나무꾼과": "o'tinchi bilan",
+   "결혼해서": "turmush qurib",
+   "아이": "bola",
+   "둘을": "ikkitasini",
+   "낳았어요": "tug'di",
+   "몇": "bir necha",
+   "년": "yil",
+   "후": "keyin",
+   "보여": "ko'rsatib",
+   "입고": "kiyib",
+   "아이들과": "bolalar bilan",
+   "함께": "birga",
+   "날아갔어요": "uchib ketdi",
+   "매일": "har kuni",
+   "하늘을": "osmonga (osmonni)",
+   "보며": "qarab",
+   "가족을": "oilasini",
+   "그리워했어요": "sog'indi"
+  },
+  "imageClip": "40647",
+  "image": "./content/covers/seonnyeo-namukkun.jpg"
+ },
+ {
+  "id": "hokburi-yeonggam",
+  "title": "혹부리 영감",
+  "titleUz": "Bo'rtiqli bobo",
+  "level": "TOPIK 2",
+  "shelf": "Ertaklar",
+  "cover": "👴",
+  "colors": [
+   "#FFB75E",
+   "#ED8F03"
+  ],
+  "sentences": [
+   {
+    "ko": "옛날 어느 마을에 볼에 큰 혹이 있는 할아버지가 살았어요.",
+    "uz": "Qadim zamonda bir qishloqda yuzida katta bo'rtig'i bor bobo yashardi."
+   },
+   {
+    "ko": "할아버지는 노래를 아주 잘 불렀어요.",
+    "uz": "Bobo qo'shiqni juda yaxshi kuylardi."
+   },
+   {
+    "ko": "어느 날 산에서 나무를 하다가 밤이 되었어요.",
+    "uz": "Bir kuni tog'da o'tin terayotganida tun tushib qoldi."
+   },
+   {
+    "ko": "할아버지는 빈집에 들어가서 노래를 불렀어요.",
+    "uz": "Bobo bo'sh uyga kirib, qo'shiq aytdi."
+   },
+   {
+    "ko": "그러자 도깨비들이 나타났어요.",
+    "uz": "Shunda jinlar paydo bo'ldi."
+   },
+   {
+    "ko": "영감, 그 좋은 노래는 어디에서 나와요?",
+    "uz": "Bobo, o'sha chiroyli qo'shiq qayerdan chiqadi?",
+    "who": "도깨비"
+   },
+   {
+    "ko": "이 혹에서 나오지요.",
+    "uz": "Mana shu bo'rtiqdan chiqadi-da.",
+    "who": "할아버지"
+   },
+   {
+    "ko": "도깨비들은 보물을 주고 혹을 떼어 갔어요.",
+    "uz": "Jinlar xazina berib, bo'rtiqni uzib olib ketishdi."
+   },
+   {
+    "ko": "이웃 마을의 욕심쟁이 할아버지도 혹이 있었어요.",
+    "uz": "Qo'shni qishloqdagi ochko'z boboning ham bo'rtig'i bor edi."
+   },
+   {
+    "ko": "그 할아버지도 보물을 받으려고 도깨비를 찾아갔어요.",
+    "uz": "U bobo ham xazina olish uchun jinlarni izlab bordi."
+   },
+   {
+    "ko": "하지만 도깨비들은 거짓말에 화가 났어요.",
+    "uz": "Lekin jinlar yolg'ondan g'azablandi."
+   },
+   {
+    "ko": "도깨비들은 혹을 하나 더 붙여 주었어요.",
+    "uz": "Jinlar unga yana bitta bo'rtiq yopishtirib qo'yishdi."
+   },
+   {
+    "ko": "욕심쟁이 할아버지는 혹이 두 개가 되었어요.",
+    "uz": "Ochko'z boboning bo'rtig'i ikkita bo'lib qoldi."
+   }
+  ],
+  "words": {
+   "옛날": "qadim zamonda",
+   "어느": "bir",
+   "마을에": "qishloqda",
+   "볼에": "yuzida, lunjida",
+   "큰": "katta",
+   "혹이": "bo'rtiq (ega)",
+   "있는": "bor bo'lgan",
+   "할아버지가": "bobo (ega)",
+   "살았어요": "yashardi",
+   "할아버지는": "bobo (esa)",
+   "노래를": "qo'shiqni",
+   "아주": "juda",
+   "잘": "yaxshi",
+   "불렀어요": "kuyladi",
+   "날": "kun",
+   "산에서": "tog'da",
+   "나무를": "o'tinni",
+   "하다가": "qilayotib",
+   "밤이": "tun (ega)",
+   "되었어요": "bo'ldi",
+   "빈집에": "bo'sh uyga",
+   "들어가서": "kirib",
+   "그러자": "shunda",
+   "도깨비들이": "jinlar (ega)",
+   "나타났어요": "paydo bo'ldi",
+   "영감": "bobo, oqsoqol (chaqiruv)",
+   "그": "o'sha",
+   "좋은": "yaxshi, chiroyli",
+   "노래는": "qo'shiq (esa)",
+   "어디에서": "qayerdan",
+   "나와요": "chiqadi",
+   "이": "bu",
+   "혹에서": "bo'rtiqdan",
+   "나오지요": "chiqadi-da",
+   "도깨비들은": "jinlar (esa)",
+   "보물을": "xazinani",
+   "주고": "berib",
+   "혹을": "bo'rtiqni",
+   "떼어": "uzib",
+   "갔어요": "ketdi (떼어 갔어요: uzib olib ketdi)",
+   "이웃": "qo'shni",
+   "마을의": "qishloqning",
+   "욕심쟁이": "ochko'z",
+   "할아버지도": "bobo ham",
+   "있었어요": "bor edi",
+   "받으려고": "olish uchun",
+   "도깨비를": "jinlarni",
+   "찾아갔어요": "izlab bordi",
+   "하지만": "lekin",
+   "거짓말에": "yolg'onga",
+   "화가": "g'azab (ega)",
+   "났어요": "chiqdi (화가 났어요: g'azablandi)",
+   "하나": "bitta",
+   "더": "yana",
+   "붙여": "yopishtirib",
+   "주었어요": "qo'ydi (birov uchun qildi)",
+   "두": "ikki",
+   "개가": "dona (ega)"
+  },
+  "imageClip": "10031",
+  "image": "./content/covers/hokburi-yeonggam.jpg"
+ },
+ {
+  "id": "seoul-gil-mutgi",
+  "title": "서울에서 길 묻기",
+  "titleUz": "Seulda yo'l so'rash",
+  "level": "TOPIK 1",
+  "shelf": "Kundalik hayot",
+  "cover": "🗺️",
+  "colors": [
+   "#4FACFE",
+   "#00F2FE"
+  ],
+  "sentences": [
+   {
+    "ko": "실례합니다. 경복궁에 어떻게 가요?",
+    "uz": "Kechirasiz. Gyongbokgungga qanday boraman?",
+    "who": "아지즈"
+   },
+   {
+    "ko": "경복궁이요? 지하철을 타세요.",
+    "uz": "Gyongbokgungmi? Metroga chiqing.",
+    "who": "아주머니"
+   },
+   {
+    "ko": "몇 호선을 타야 해요?",
+    "uz": "Nechanchi liniyaga chiqishim kerak?",
+    "who": "아지즈"
+   },
+   {
+    "ko": "3호선을 타고 경복궁역에서 내리세요.",
+    "uz": "3-liniyaga chiqib, Gyongbokgung bekatida tushing.",
+    "who": "아주머니"
+   },
+   {
+    "ko": "지하철역은 어디에 있어요?",
+    "uz": "Metro bekati qayerda?",
+    "who": "아지즈"
+   },
+   {
+    "ko": "저기 은행 보이지요?",
+    "uz": "Ana u bank ko'rinyaptimi?",
+    "who": "아주머니"
+   },
+   {
+    "ko": "은행 앞에서 오른쪽으로 가세요.",
+    "uz": "Bank oldidan o'ngga yuring.",
+    "who": "아주머니"
+   },
+   {
+    "ko": "그러면 입구가 있어요.",
+    "uz": "Shunda kirish joyi bor.",
+    "who": "아주머니"
+   },
+   {
+    "ko": "여기에서 멀어요?",
+    "uz": "Bu yerdan uzoqmi?",
+    "who": "아지즈"
+   },
+   {
+    "ko": "아니요, 걸어서 오 분쯤 걸려요.",
+    "uz": "Yo'q, piyoda besh daqiqacha yo'l.",
+    "who": "아주머니"
+   },
+   {
+    "ko": "정말 감사합니다!",
+    "uz": "Katta rahmat!",
+    "who": "아지즈"
+   },
+   {
+    "ko": "천만에요. 좋은 여행 하세요!",
+    "uz": "Arzimaydi. Yaxshi sayohat qiling!",
+    "who": "아주머니"
+   }
+  ],
+  "words": {
+   "실례합니다": "kechirasiz",
+   "경복궁에": "Gyongbokgungga (saroy)",
+   "어떻게": "qanday",
+   "가요": "boraman, boriladi",
+   "경복궁이요": "Gyongbokgungmi?",
+   "지하철을": "metroga (metroni)",
+   "타세요": "chiqing, miniq",
+   "몇": "nechanchi, necha",
+   "호선을": "liniyaga",
+   "타야": "chiqishim (-야 해요: kerak)",
+   "해요": "kerak (-야 해요)",
+   "3호선을": "3-liniyaga",
+   "타고": "chiqib",
+   "경복궁역에서": "Gyongbokgung bekatida",
+   "내리세요": "tushing",
+   "지하철역은": "metro bekati (esa)",
+   "어디에": "qayerda",
+   "있어요": "bor",
+   "저기": "ana u yerda",
+   "은행": "bank",
+   "보이지요": "ko'rinyapti-a?",
+   "앞에서": "oldidan, oldida",
+   "오른쪽으로": "o'ngga",
+   "가세요": "yuring",
+   "그러면": "shunda",
+   "입구가": "kirish joyi (ega)",
+   "여기에서": "bu yerdan",
+   "멀어요": "uzoqmi",
+   "아니요": "yo'q",
+   "걸어서": "piyoda",
+   "오": "besh",
+   "분쯤": "daqiqacha",
+   "걸려요": "ketadi (vaqt)",
+   "정말": "rostdan",
+   "감사합니다": "rahmat",
+   "천만에요": "arzimaydi",
+   "좋은": "yaxshi",
+   "여행": "sayohat",
+   "하세요": "qiling"
+  },
+  "imageClip": "22337",
+  "image": "./content/covers/seoul-gil-mutgi.jpg"
+ },
+ {
+  "id": "kape-eseo",
+  "title": "카페에서",
+  "titleUz": "Kafeda",
+  "level": "TOPIK 1",
+  "shelf": "Kundalik hayot",
+  "cover": "☕",
+  "colors": [
+   "#D7A86E",
+   "#8E5B3C"
+  ],
+  "sentences": [
+   {
+    "ko": "어서 오세요. 주문하시겠어요?",
+    "uz": "Xush kelibsiz. Buyurtma berasizmi?",
+    "who": "직원"
+   },
+   {
+    "ko": "아이스 아메리카노 한 잔 주세요.",
+    "uz": "Bitta muzli amerikano bering.",
+    "who": "수진"
+   },
+   {
+    "ko": "사이즈는 어떻게 해 드릴까요?",
+    "uz": "O'lchami qanday bo'lsin?",
+    "who": "직원"
+   },
+   {
+    "ko": "큰 사이즈로 주세요.",
+    "uz": "Katta o'lchamda bering.",
+    "who": "수진"
+   },
+   {
+    "ko": "여기에서 드시고 가세요?",
+    "uz": "Shu yerda ichasizmi?",
+    "who": "직원"
+   },
+   {
+    "ko": "네, 여기에서 마실게요.",
+    "uz": "Ha, shu yerda ichaman.",
+    "who": "수진"
+   },
+   {
+    "ko": "그리고 치즈케이크도 하나 주세요.",
+    "uz": "Yana bitta chizkeyk ham bering.",
+    "who": "수진"
+   },
+   {
+    "ko": "모두 만 원입니다.",
+    "uz": "Hammasi o'n ming von.",
+    "who": "직원"
+   },
+   {
+    "ko": "카드로 계산할게요.",
+    "uz": "Karta bilan to'layman.",
+    "who": "수진"
+   },
+   {
+    "ko": "진동벨이 울리면 가지러 오세요.",
+    "uz": "Signal qurilmasi jiringlasa, olib ketgani keling.",
+    "who": "직원"
+   },
+   {
+    "ko": "잠시 후 수진은 창가 자리에 앉아서 커피를 마셨어요.",
+    "uz": "Birozdan keyin Sujin deraza yonidagi joyga o'tirib, qahva ichdi."
+   },
+   {
+    "ko": "와, 진짜 맛있다!",
+    "uz": "Voy, rostdan mazali ekan!",
+    "who": "수진"
+   }
+  ],
+  "words": {
+   "어서": "tezroq (어서 오세요: xush kelibsiz)",
+   "오세요": "keling",
+   "주문하시겠어요": "buyurtma berasizmi",
+   "아이스": "muzli",
+   "아메리카노": "amerikano (qahva)",
+   "한": "bir",
+   "잔": "stakan, piyola",
+   "주세요": "bering",
+   "사이즈는": "o'lcham (esa)",
+   "어떻게": "qanday",
+   "해": "qilib",
+   "드릴까요": "beraymi (hurmat)",
+   "큰": "katta",
+   "사이즈로": "o'lchamda",
+   "여기에서": "shu yerda",
+   "드시고": "ichib (hurmat)",
+   "가세요": "ketasizmi",
+   "네": "ha",
+   "마실게요": "ichaman",
+   "그리고": "va yana",
+   "치즈케이크도": "chizkeyk ham",
+   "하나": "bitta",
+   "모두": "hammasi",
+   "만": "o'n ming",
+   "원입니다": "von bo'ladi",
+   "카드로": "karta bilan",
+   "계산할게요": "to'layman",
+   "진동벨이": "signal qurilmasi (ega)",
+   "울리면": "jiringlasa",
+   "가지러": "olgani",
+   "잠시": "biroz",
+   "후": "keyin",
+   "수진은": "Sujin (esa)",
+   "창가": "deraza yoni",
+   "자리에": "joyga",
+   "앉아서": "o'tirib",
+   "커피를": "qahvani",
+   "마셨어요": "ichdi",
+   "와": "voy",
+   "진짜": "rostdan",
+   "맛있다": "mazali"
+  },
+  "imageClip": "3574",
+  "image": "./content/covers/kape-eseo.jpg"
+ },
+ {
+  "id": "daehak-cheonnal",
+  "title": "대학교 첫날",
+  "titleUz": "Universitetdagi birinchi kun",
+  "level": "TOPIK 2",
+  "shelf": "Kundalik hayot",
+  "cover": "🎓",
+  "colors": [
+   "#43CEA2",
+   "#185A9D"
+  ],
+  "sentences": [
+   {
+    "ko": "오늘은 한국 대학교에 처음 가는 날이에요.",
+    "uz": "Bugun Koreya universitetiga birinchi marta boradigan kunim."
+   },
+   {
+    "ko": "저는 아침 일찍 일어나서 학교에 갔어요.",
+    "uz": "Men erta tongda turib, universitetga bordim."
+   },
+   {
+    "ko": "캠퍼스가 너무 넓어서 강의실을 찾기 어려웠어요.",
+    "uz": "Kampus juda keng bo'lgani uchun auditoriyani topish qiyin bo'ldi."
+   },
+   {
+    "ko": "그때 한 학생이 웃으면서 도와주었어요.",
+    "uz": "Shunda bir talaba jilmayib yordam berdi."
+   },
+   {
+    "ko": "안녕하세요? 저는 민호예요. 신입생이에요?",
+    "uz": "Salom! Men Minhoman. Birinchi kurs talabasimisiz?",
+    "who": "민호"
+   },
+   {
+    "ko": "네, 저는 우즈베키스탄에서 온 딜노자예요.",
+    "uz": "Ha, men O'zbekistondan kelgan Dilnozaman.",
+    "who": "딜노자"
+   },
+   {
+    "ko": "반가워요! 우리 같은 수업을 들어요.",
+    "uz": "Tanishganimdan xursandman! Biz bitta darsga qatnashamiz.",
+    "who": "민호"
+   },
+   {
+    "ko": "우리는 함께 강의실에 들어갔어요.",
+    "uz": "Biz birga auditoriyaga kirdik."
+   },
+   {
+    "ko": "교수님은 친절하고 수업은 재미있었어요.",
+    "uz": "Professor xushmuomala, dars esa qiziqarli edi."
+   },
+   {
+    "ko": "점심에는 민호와 학생 식당에서 비빔밥을 먹었어요.",
+    "uz": "Tushlikda Minho bilan talabalar oshxonasida pibimpap yedik."
+   },
+   {
+    "ko": "처음에는 긴장했지만 지금은 마음이 편해요.",
+    "uz": "Avvaliga hayajonlangan edim, hozir esa ko'nglim xotirjam."
+   },
+   {
+    "ko": "내일도 학교에 가는 것이 기대돼요.",
+    "uz": "Ertaga ham universitetga borishni intiq kutyapman."
+   }
+  ],
+  "words": {
+   "오늘은": "bugun (esa)",
+   "한국": "Koreya",
+   "대학교에": "universitetga",
+   "처음": "birinchi marta",
+   "가는": "boradigan",
+   "날이에요": "kun",
+   "저는": "men (esa)",
+   "아침": "ertalab",
+   "일찍": "erta",
+   "일어나서": "turib",
+   "학교에": "o'qishga, maktabga",
+   "갔어요": "bordim",
+   "캠퍼스가": "kampus (ega)",
+   "너무": "juda",
+   "넓어서": "keng bo'lgani uchun",
+   "강의실을": "auditoriyani",
+   "찾기": "topish",
+   "어려웠어요": "qiyin bo'ldi",
+   "그때": "shunda",
+   "한": "bir",
+   "학생이": "talaba (ega)",
+   "웃으면서": "jilmayib",
+   "도와주었어요": "yordam berdi",
+   "안녕하세요": "salom",
+   "민호예요": "Minhoman",
+   "신입생이에요": "birinchi kurs talabasimisiz",
+   "네": "ha",
+   "우즈베키스탄에서": "O'zbekistondan",
+   "온": "kelgan",
+   "딜노자예요": "Dilnozaman",
+   "반가워요": "tanishganimdan xursandman",
+   "우리": "biz",
+   "같은": "bir xil, bitta",
+   "수업을": "darsni",
+   "들어요": "tinglaymiz, qatnashamiz",
+   "우리는": "biz (esa)",
+   "함께": "birga",
+   "강의실에": "auditoriyaga",
+   "들어갔어요": "kirdik",
+   "교수님은": "professor (esa)",
+   "친절하고": "xushmuomala va",
+   "수업은": "dars (esa)",
+   "재미있었어요": "qiziqarli edi",
+   "점심에는": "tushlikda",
+   "민호와": "Minho bilan",
+   "학생": "talaba",
+   "식당에서": "oshxonada",
+   "비빔밥을": "pibimpapni",
+   "먹었어요": "yedik",
+   "처음에는": "avvaliga",
+   "긴장했지만": "hayajonlandim, lekin",
+   "지금은": "hozir (esa)",
+   "마음이": "ko'nglim (ega)",
+   "편해요": "xotirjam",
+   "내일도": "ertaga ham",
+   "것이": "-ish (narsa, ega)",
+   "기대돼요": "intiq kutyapman"
+  },
+  "imageClip": "5891",
+  "image": "./content/covers/daehak-cheonnal.jpg"
+ },
+ {
+  "id": "busan-haeundae",
+  "title": "부산 해운대 여행",
+  "titleUz": "Pusan, Hevunde plyaji",
+  "level": "TOPIK 2",
+  "shelf": "Koreyada sayohat",
+  "cover": "🏖️",
+  "colors": [
+   "#36D1DC",
+   "#5B86E5"
+  ],
+  "sentences": [
+   {
+    "ko": "여름 방학에 친구와 부산에 여행을 갔어요.",
+    "uz": "Yozgi ta'tilda do'stim bilan Pusanga sayohatga bordim."
+   },
+   {
+    "ko": "서울에서 KTX를 타고 두 시간 반 정도 걸렸어요.",
+    "uz": "Seuldan KTX poyezdida ikki yarim soatcha yo'l yurdik."
+   },
+   {
+    "ko": "우리는 먼저 해운대 해수욕장에 갔어요.",
+    "uz": "Biz avval Hevunde plyajiga bordik."
+   },
+   {
+    "ko": "바다는 파랗고 모래는 아주 부드러웠어요.",
+    "uz": "Dengiz moviy, qum esa juda yumshoq edi."
+   },
+   {
+    "ko": "우리는 바다에서 수영하고 사진을 많이 찍었어요.",
+    "uz": "Dengizda suzdik va ko'p rasmga tushdik."
+   },
+   {
+    "ko": "저녁에는 시장에서 신선한 생선회를 먹었어요.",
+    "uz": "Kechqurun bozorda yangi baliqdan tayyorlangan hwe yedik."
+   },
+   {
+    "ko": "부산 사람들은 사투리를 써서 처음에는 조금 어려웠어요.",
+    "uz": "Pusanliklar shevada gapirgani uchun avvaliga biroz qiyin bo'ldi."
+   },
+   {
+    "ko": "하지만 모두 친절하게 길을 알려 주었어요.",
+    "uz": "Lekin hamma xushmuomalalik bilan yo'l ko'rsatib berdi."
+   },
+   {
+    "ko": "밤에는 광안대교의 불빛이 정말 아름다웠어요.",
+    "uz": "Kechasi Gvanan ko'prigining chiroqlari juda chiroyli edi."
+   },
+   {
+    "ko": "다음에는 가족과 함께 다시 오고 싶어요.",
+    "uz": "Keyingi safar oilam bilan yana kelgim keladi."
+   }
+  ],
+  "words": {
+   "여름": "yoz",
+   "방학에": "ta'tilda",
+   "친구와": "do'stim bilan",
+   "부산에": "Pusanga",
+   "여행을": "sayohatga (sayohatni)",
+   "갔어요": "bordik",
+   "서울에서": "Seuldan",
+   "KTX를": "KTX poyezdiga",
+   "타고": "chiqib",
+   "두": "ikki",
+   "시간": "soat",
+   "반": "yarim",
+   "정도": "chamasi",
+   "걸렸어요": "vaqt ketdi",
+   "우리는": "biz (esa)",
+   "먼저": "avval",
+   "해운대": "Hevunde",
+   "해수욕장에": "plyajga",
+   "바다는": "dengiz (esa)",
+   "파랗고": "moviy va",
+   "모래는": "qum (esa)",
+   "아주": "juda",
+   "부드러웠어요": "yumshoq edi",
+   "바다에서": "dengizda",
+   "수영하고": "suzib",
+   "사진을": "rasmni",
+   "많이": "ko'p",
+   "찍었어요": "oldik (rasm)",
+   "저녁에는": "kechqurun",
+   "시장에서": "bozorda",
+   "신선한": "yangi, toza",
+   "생선회를": "xom baliq taomini (hwe)",
+   "먹었어요": "yedik",
+   "부산": "Pusan",
+   "사람들은": "odamlar (esa)",
+   "사투리를": "shevani",
+   "써서": "ishlatgani uchun",
+   "처음에는": "avvaliga",
+   "조금": "biroz",
+   "어려웠어요": "qiyin bo'ldi",
+   "하지만": "lekin",
+   "모두": "hamma",
+   "친절하게": "xushmuomalalik bilan",
+   "길을": "yo'lni",
+   "알려": "ko'rsatib, bildirib",
+   "주었어요": "berdi (birov uchun qildi)",
+   "밤에는": "kechasi",
+   "광안대교의": "Gvanan ko'prigining",
+   "불빛이": "chiroqlari (ega)",
+   "정말": "juda, rostdan",
+   "아름다웠어요": "chiroyli edi",
+   "다음에는": "keyingi safar",
+   "가족과": "oilam bilan",
+   "함께": "birga",
+   "다시": "yana",
+   "오고": "kelishni",
+   "싶어요": "xohlayman (-고 싶어요)"
+  },
+  "imageClip": "37008",
+  "image": "./content/covers/busan-haeundae.jpg"
+ },
+ {
+  "id": "jeju-yeohaeng",
+  "title": "제주도 여행",
+  "titleUz": "Chejudo sayohati",
+  "level": "TOPIK 2",
+  "shelf": "Koreyada sayohat",
+  "cover": "🍊",
+  "colors": [
+   "#F7971E",
+   "#FFD200"
+  ],
+  "sentences": [
+   {
+    "ko": "제주도는 한국에서 가장 큰 섬이에요.",
+    "uz": "Chejudo Koreyadagi eng katta orol."
+   },
+   {
+    "ko": "저는 비행기를 타고 한 시간 만에 제주도에 도착했어요.",
+    "uz": "Men samolyotda bir soatda Chejudoga yetib keldim."
+   },
+   {
+    "ko": "공항 밖에는 야자나무가 많았어요.",
+    "uz": "Aeroport tashqarisida palma daraxtlari ko'p edi."
+   },
+   {
+    "ko": "우리는 차를 빌려서 섬을 한 바퀴 돌았어요.",
+    "uz": "Biz mashina ijaraga olib, orolni bir aylanib chiqdik."
+   },
+   {
+    "ko": "아침에는 성산일출봉에 올라가서 해돋이를 봤어요.",
+    "uz": "Ertalab Songsan Ilchulbong cho'qqisiga chiqib, quyosh chiqishini ko'rdik."
+   },
+   {
+    "ko": "제주도 귤은 달고 정말 맛있었어요.",
+    "uz": "Chejudo mandarinlari shirin va juda mazali edi."
+   },
+   {
+    "ko": "해녀 할머니들이 바다에서 해산물을 따고 있었어요.",
+    "uz": "Hennyo buvilar dengizdan dengiz mahsulotlarini terayotgan edi."
+   },
+   {
+    "ko": "점심에는 전복죽을 먹었어요.",
+    "uz": "Tushlikda abalon bo'tqasi yedik."
+   },
+   {
+    "ko": "오후에는 한라산 근처의 숲길을 걸었어요.",
+    "uz": "Tushdan keyin Hallasan yaqinidagi o'rmon yo'lida sayr qildik."
+   },
+   {
+    "ko": "바람이 시원하고 공기가 맑았어요.",
+    "uz": "Shamol salqin, havo toza edi."
+   },
+   {
+    "ko": "제주도는 정말 꿈 같은 곳이에요.",
+    "uz": "Chejudo haqiqatan ham orzudagidek joy."
+   }
+  ],
+  "words": {
+   "제주도는": "Chejudo (esa)",
+   "한국에서": "Koreyada",
+   "가장": "eng",
+   "큰": "katta",
+   "섬이에요": "orol",
+   "저는": "men (esa)",
+   "비행기를": "samolyotga",
+   "타고": "chiqib",
+   "한": "bir",
+   "시간": "soat",
+   "만에": "ichida, -da (vaqt)",
+   "제주도에": "Chejudoga",
+   "도착했어요": "yetib keldim",
+   "공항": "aeroport",
+   "밖에는": "tashqarisida",
+   "야자나무가": "palma daraxtlari (ega)",
+   "많았어요": "ko'p edi",
+   "우리는": "biz (esa)",
+   "차를": "mashinani",
+   "빌려서": "ijaraga olib",
+   "섬을": "orolni",
+   "바퀴": "aylana (sanoq)",
+   "돌았어요": "aylandik",
+   "아침에는": "ertalab",
+   "성산일출봉에": "Songsan Ilchulbong cho'qqisiga",
+   "올라가서": "chiqib",
+   "해돋이를": "quyosh chiqishini",
+   "봤어요": "ko'rdik",
+   "제주도": "Chejudo",
+   "귤은": "mandarin (esa)",
+   "달고": "shirin va",
+   "정말": "juda, rostdan",
+   "맛있었어요": "mazali edi",
+   "해녀": "hennyo (dengiz g'avvos ayollari)",
+   "할머니들이": "buvilar (ega)",
+   "바다에서": "dengizdan",
+   "해산물을": "dengiz mahsulotlarini",
+   "따고": "terib",
+   "있었어요": "turgan edi (-고 있었어요: -ayotgan edi)",
+   "점심에는": "tushlikda",
+   "전복죽을": "abalon bo'tqasini",
+   "먹었어요": "yedik",
+   "오후에는": "tushdan keyin",
+   "한라산": "Hallasan tog'i",
+   "근처의": "yaqinidagi",
+   "숲길을": "o'rmon yo'lidan",
+   "걸었어요": "yurdik",
+   "바람이": "shamol (ega)",
+   "시원하고": "salqin va",
+   "공기가": "havo (ega)",
+   "맑았어요": "toza edi",
+   "꿈": "orzu, tush",
+   "같은": "-dek, kabi",
+   "곳이에요": "joy"
+  },
+  "imageClip": "49322",
+  "image": "./content/covers/jeju-yeohaeng.jpg"
+ },
+ {
+  "id": "kongjwi-patjwi",
+  "title": "콩쥐팥쥐",
+  "titleUz": "Kongjvi va Patjvi",
+  "level": "TOPIK 2",
+  "shelf": "Ertaklar",
+  "cover": "🐸",
+  "colors": [
+   "#F9D976",
+   "#F39F86"
+  ],
+  "sentences": [
+   {
+    "ko": "옛날에 콩쥐라는 착한 소녀가 살았어요.",
+    "uz": "Qadim zamonda Kongjvi ismli mehribon qiz yashagan ekan."
+   },
+   {
+    "ko": "콩쥐의 새어머니는 친딸 팥쥐만 사랑했어요.",
+    "uz": "Kongjvining o'gay onasi faqat o'z qizi Patjvini yaxshi ko'rardi."
+   },
+   {
+    "ko": "어느 날 새어머니는 큰 잔치에 가면서 일을 많이 시켰어요.",
+    "uz": "Bir kuni o'gay ona katta to'yga ketayotib, ko'p ish buyurdi."
+   },
+   {
+    "ko": "밑이 깨진 항아리에 물을 가득 채워라.",
+    "uz": "Tagi teshik ko'zani suvga to'ldir.",
+    "who": "새어머니"
+   },
+   {
+    "ko": "콩쥐는 아무리 물을 부어도 항아리를 채울 수 없었어요.",
+    "uz": "Kongjvi qancha suv quymasin, ko'zani to'ldira olmadi."
+   },
+   {
+    "ko": "그때 커다란 두꺼비가 나타났어요.",
+    "uz": "Shu payt katta qurbaqa paydo bo'ldi."
+   },
+   {
+    "ko": "걱정하지 마. 내가 구멍을 막아 줄게.",
+    "uz": "Xavotir olma. Men teshikni berkitib qo'yaman.",
+    "who": "두꺼비"
+   },
+   {
+    "ko": "두꺼비 덕분에 항아리에 물이 가득 찼어요.",
+    "uz": "Qurbaqa tufayli ko'za suvga to'ldi."
+   },
+   {
+    "ko": "이번에는 참새들이 날아와서 벼를 대신 찧어 주었어요.",
+    "uz": "Bu safar chumchuqlar uchib kelib, sholini uning o'rniga tuyib berdi."
+   },
+   {
+    "ko": "콩쥐는 서둘러 잔치에 가다가 꽃신 한 짝을 잃어버렸어요.",
+    "uz": "Kongjvi shoshib to'yga ketayotganda gulli kavushining bir poyini yo'qotib qo'ydi."
+   },
+   {
+    "ko": "마을 원님이 그 꽃신을 주웠어요.",
+    "uz": "Qishloq hokimi o'sha kavushni topib oldi."
+   },
+   {
+    "ko": "이 신발의 주인을 찾고 싶어요.",
+    "uz": "Bu poyabzalning egasini topmoqchiman.",
+    "who": "원님"
+   },
+   {
+    "ko": "팥쥐도 신어 보았지만 발이 너무 컸어요.",
+    "uz": "Patjvi ham kiyib ko'rdi, lekin oyog'i juda katta edi."
+   },
+   {
+    "ko": "꽃신은 콩쥐의 발에 꼭 맞았어요.",
+    "uz": "Gulli kavush Kongjvining oyog'iga aynan to'g'ri keldi."
+   },
+   {
+    "ko": "콩쥐는 원님과 결혼해서 행복하게 살았어요.",
+    "uz": "Kongjvi hokimga turmushga chiqib, baxtli yashadi."
+   }
+  ],
+  "words": {
+   "옛날에": "qadim zamonda",
+   "콩쥐라는": "Kongjvi ismli",
+   "착한": "mehribon, yaxshi",
+   "소녀가": "qiz (ega)",
+   "살았어요": "yashagan ekan",
+   "콩쥐의": "Kongjvining",
+   "새어머니는": "o'gay ona (esa)",
+   "친딸": "o'z qizi",
+   "팥쥐만": "faqat Patjvini",
+   "사랑했어요": "yaxshi ko'rardi",
+   "어느": "bir",
+   "날": "kun",
+   "큰": "katta",
+   "잔치에": "to'yga, bazmga",
+   "가면서": "ketayotib",
+   "일을": "ishni",
+   "많이": "ko'p",
+   "시켰어요": "buyurdi",
+   "밑이": "tagi (ega)",
+   "깨진": "singan, teshik",
+   "항아리에": "ko'zaga",
+   "물을": "suvni",
+   "가득": "to'la",
+   "채워라": "to'ldir",
+   "콩쥐는": "Kongjvi (esa)",
+   "아무리": "qancha ... -sa ham",
+   "부어도": "quysa ham",
+   "항아리를": "ko'zani",
+   "채울": "to'ldira",
+   "수": "imkon (-ㄹ 수 없다: ololmaslik)",
+   "없었어요": "olmadi, yo'q edi",
+   "그때": "shu payt",
+   "커다란": "katta, ulkan",
+   "두꺼비가": "qurbaqa (ega)",
+   "나타났어요": "paydo bo'ldi",
+   "걱정하지": "xavotir olma-",
+   "마": "-ma (buyruq inkori)",
+   "내가": "men (ega)",
+   "구멍을": "teshikni",
+   "막아": "berkitib",
+   "줄게": "qo'yaman (sen uchun)",
+   "두꺼비": "qurbaqa",
+   "덕분에": "tufayli",
+   "물이": "suv (ega)",
+   "찼어요": "to'ldi",
+   "이번에는": "bu safar",
+   "참새들이": "chumchuqlar (ega)",
+   "날아와서": "uchib kelib",
+   "벼를": "sholini",
+   "대신": "o'rniga",
+   "찧어": "tuyib",
+   "주었어요": "berdi",
+   "서둘러": "shoshib",
+   "가다가": "ketayotib",
+   "꽃신": "gulli kavush",
+   "한": "bir",
+   "짝을": "poyini (juftning biri)",
+   "잃어버렸어요": "yo'qotib qo'ydi",
+   "마을": "qishloq",
+   "원님이": "hokim (ega)",
+   "그": "o'sha",
+   "꽃신을": "gulli kavushni",
+   "주웠어요": "topib oldi, terib oldi",
+   "이": "bu",
+   "신발의": "poyabzalning",
+   "주인을": "egasini",
+   "찾고": "topmoq",
+   "싶어요": "xohlayman",
+   "팥쥐도": "Patjvi ham",
+   "신어": "kiyib",
+   "보았지만": "ko'rdi, lekin",
+   "발이": "oyog'i (ega)",
+   "너무": "juda",
+   "컸어요": "katta edi",
+   "꽃신은": "gulli kavush (esa)",
+   "발에": "oyog'iga",
+   "꼭": "aynan",
+   "맞았어요": "to'g'ri keldi",
+   "원님과": "hokim bilan",
+   "결혼해서": "turmush qurib",
+   "행복하게": "baxtli"
+  },
+  "imageClip": "46354",
+  "image": "./content/covers/kongjwi-patjwi.jpg"
+ },
+ {
+  "id": "gyeonu-jiknyeo",
+  "title": "견우와 직녀",
+  "titleUz": "Kyonu va Jikne",
+  "level": "TOPIK 2",
+  "shelf": "Ertaklar",
+  "cover": "🌌",
+  "colors": [
+   "#141E30",
+   "#6A82FB"
+  ],
+  "sentences": [
+   {
+    "ko": "하늘나라에 직녀라는 공주가 살았어요.",
+    "uz": "Osmon mamlakatida Jikne ismli malika yashardi."
+   },
+   {
+    "ko": "직녀는 옷감을 아주 잘 짰어요.",
+    "uz": "Jikne mato to'qishni juda yaxshi bilardi."
+   },
+   {
+    "ko": "하늘 강 건너편에는 소를 키우는 견우가 살았어요.",
+    "uz": "Osmon daryosining narigi tomonida mol boquvchi Kyonu yashardi."
+   },
+   {
+    "ko": "두 사람은 만나자마자 서로 사랑하게 되었어요.",
+    "uz": "Ikkovi uchrashishi bilanoq bir-birini sevib qoldi."
+   },
+   {
+    "ko": "임금님은 두 사람의 결혼을 허락했어요.",
+    "uz": "Podshoh ikkovining turmushiga ruxsat berdi."
+   },
+   {
+    "ko": "그런데 결혼한 후 두 사람은 놀기만 하고 일을 하지 않았어요.",
+    "uz": "Lekin turmush qurgach, ikkovi faqat o'ynab, ishlamay qo'ydi."
+   },
+   {
+    "ko": "임금님은 화가 많이 났어요.",
+    "uz": "Podshoh qattiq jahli chiqdi."
+   },
+   {
+    "ko": "이제부터 너희는 일 년에 한 번만 만날 수 있다.",
+    "uz": "Bundan buyon sizlar yilda faqat bir marta uchrasha olasiz.",
+    "who": "임금님"
+   },
+   {
+    "ko": "두 사람은 강의 양쪽으로 헤어졌어요.",
+    "uz": "Ikkovi daryoning ikki qirg'og'iga ajralib ketdi."
+   },
+   {
+    "ko": "칠월 칠일이 되었지만 강에는 다리가 없었어요.",
+    "uz": "Yettinchi oyning yettinchi kuni keldi, lekin daryoda ko'prik yo'q edi."
+   },
+   {
+    "ko": "두 사람이 너무 슬프게 울어서 땅에 비가 많이 내렸어요.",
+    "uz": "Ikkovi shunchalik qayg'uli yig'ladiki, yerga ko'p yomg'ir yog'di."
+   },
+   {
+    "ko": "그것을 본 까치와 까마귀들이 하늘로 날아올랐어요.",
+    "uz": "Buni ko'rgan zag'izg'on va qarg'alar osmonga uchib chiqdi."
+   },
+   {
+    "ko": "새들은 서로 몸을 이어서 다리를 만들었어요.",
+    "uz": "Qushlar tanalarini bir-biriga ulab ko'prik yasadi."
+   },
+   {
+    "ko": "견우와 직녀는 그 다리 위에서 다시 만났어요.",
+    "uz": "Kyonu va Jikne o'sha ko'prik ustida yana uchrashdi."
+   },
+   {
+    "ko": "그래서 지금도 칠석날에는 비가 자주 온다고 해요.",
+    "uz": "Shuning uchun hozir ham Chilsok kunida tez-tez yomg'ir yog'adi deyishadi."
+   }
+  ],
+  "words": {
+   "하늘나라에": "osmon mamlakatida",
+   "직녀라는": "Jikne ismli",
+   "공주가": "malika (ega)",
+   "살았어요": "yashardi",
+   "직녀는": "Jikne (esa)",
+   "옷감을": "matoni",
+   "아주": "juda",
+   "잘": "yaxshi",
+   "짰어요": "to'qirdi",
+   "하늘": "osmon",
+   "강": "daryo",
+   "건너편에는": "narigi tomonida",
+   "소를": "molni, sigirni",
+   "키우는": "boquvchi",
+   "견우가": "Kyonu (ega)",
+   "두": "ikki",
+   "사람은": "kishi (esa)",
+   "만나자마자": "uchrashishi bilanoq",
+   "서로": "bir-birini",
+   "사랑하게": "sevadigan",
+   "되었어요": "bo'ldi",
+   "임금님은": "podshoh (esa)",
+   "사람의": "kishining",
+   "결혼을": "turmushini",
+   "허락했어요": "ruxsat berdi",
+   "그런데": "lekin",
+   "결혼한": "turmush qurgan",
+   "후": "keyin",
+   "놀기만": "faqat o'ynash",
+   "하고": "qilib",
+   "일을": "ishni",
+   "하지": "qilma-",
+   "않았어요": "-madi",
+   "화가": "jahl (ega)",
+   "많이": "ko'p, qattiq",
+   "났어요": "chiqdi",
+   "이제부터": "bundan buyon",
+   "너희는": "sizlar (esa)",
+   "일": "bir",
+   "년에": "yilda",
+   "한": "bir",
+   "번만": "faqat marta",
+   "만날": "uchrasha",
+   "수": "imkon",
+   "있다": "oladi (bor)",
+   "강의": "daryoning",
+   "양쪽으로": "ikki tomonga",
+   "헤어졌어요": "ajralishdi",
+   "칠월": "yettinchi oy (iyul)",
+   "칠일이": "yettinchi kun (ega)",
+   "되었지만": "bo'ldi, lekin",
+   "강에는": "daryoda esa",
+   "다리가": "ko'prik (ega)",
+   "없었어요": "yo'q edi",
+   "사람이": "kishi (ega)",
+   "너무": "juda",
+   "슬프게": "qayg'uli",
+   "울어서": "yig'lagani uchun",
+   "땅에": "yerga",
+   "비가": "yomg'ir (ega)",
+   "내렸어요": "yog'di",
+   "그것을": "buni",
+   "본": "ko'rgan",
+   "까치와": "zag'izg'on va",
+   "까마귀들이": "qarg'alar (ega)",
+   "하늘로": "osmonga",
+   "날아올랐어요": "uchib chiqdi",
+   "새들은": "qushlar (esa)",
+   "몸을": "tanasini",
+   "이어서": "ulab",
+   "다리를": "ko'prikni",
+   "만들었어요": "yasadi",
+   "견우와": "Kyonu va",
+   "그": "o'sha",
+   "다리": "ko'prik",
+   "위에서": "ustida",
+   "다시": "yana",
+   "만났어요": "uchrashdi",
+   "그래서": "shuning uchun",
+   "지금도": "hozir ham",
+   "칠석날에는": "Chilsok kunida",
+   "자주": "tez-tez",
+   "온다고": "keladi (yog'adi) deb",
+   "해요": "aytishadi"
+  },
+  "imageClip": "30113",
+  "image": "./content/covers/gyeonu-jiknyeo.jpg"
+ },
+ {
+  "id": "geumdokki-eundokki",
+  "title": "금도끼 은도끼",
+  "titleUz": "Oltin bolta, kumush bolta",
+  "level": "TOPIK 1",
+  "shelf": "Ertaklar",
+  "cover": "🪓",
+  "colors": [
+   "#FFE259",
+   "#FFA751"
+  ],
+  "sentences": [
+   {
+    "ko": "옛날에 착한 나무꾼이 살았어요.",
+    "uz": "Qadim zamonda yaxshi o'tinchi yashagan ekan."
+   },
+   {
+    "ko": "나무꾼은 매일 산에서 나무를 했어요.",
+    "uz": "O'tinchi har kuni tog'da o'tin kesardi."
+   },
+   {
+    "ko": "어느 날 도끼가 연못에 빠졌어요.",
+    "uz": "Bir kuni bolta ko'lga tushib ketdi."
+   },
+   {
+    "ko": "아이고, 내 도끼! 어떡해요?",
+    "uz": "Voy, boltam! Endi nima qilaman?",
+    "who": "나무꾼"
+   },
+   {
+    "ko": "그때 연못에서 산신령이 나왔어요.",
+    "uz": "Shu payt ko'ldan tog' ruhi chiqdi."
+   },
+   {
+    "ko": "이 금도끼가 네 도끼냐?",
+    "uz": "Bu oltin bolta seningmi?",
+    "who": "산신령"
+   },
+   {
+    "ko": "아니요, 제 도끼가 아니에요.",
+    "uz": "Yo'q, bu mening boltam emas.",
+    "who": "나무꾼"
+   },
+   {
+    "ko": "그럼 이 은도끼가 네 도끼냐?",
+    "uz": "Unda bu kumush bolta seningmi?",
+    "who": "산신령"
+   },
+   {
+    "ko": "아니요, 제 도끼는 쇠도끼예요.",
+    "uz": "Yo'q, mening boltam temir bolta.",
+    "who": "나무꾼"
+   },
+   {
+    "ko": "너는 정말 정직하구나.",
+    "uz": "Sen rostdan ham halol ekansan.",
+    "who": "산신령"
+   },
+   {
+    "ko": "산신령은 금도끼와 은도끼도 모두 주었어요.",
+    "uz": "Tog' ruhi oltin bolta va kumush boltani ham hammasini berdi."
+   },
+   {
+    "ko": "나무꾼은 부자가 되었어요.",
+    "uz": "O'tinchi boy bo'ldi."
+   },
+   {
+    "ko": "욕심쟁이 이웃도 일부러 도끼를 연못에 던졌어요.",
+    "uz": "Ochko'z qo'shni ham ataylab boltasini ko'lga tashladi."
+   },
+   {
+    "ko": "하지만 거짓말을 해서 쇠도끼까지 잃어버렸어요.",
+    "uz": "Lekin yolg'on gapirgani uchun temir boltasidan ham ayrildi."
+   }
+  ],
+  "words": {
+   "옛날에": "qadim zamonda",
+   "착한": "yaxshi, mehribon",
+   "나무꾼이": "o'tinchi (ega)",
+   "살았어요": "yashagan ekan",
+   "나무꾼은": "o'tinchi (esa)",
+   "매일": "har kuni",
+   "산에서": "tog'da",
+   "나무를": "o'tinni",
+   "했어요": "qildi (o'tin kesdi)",
+   "어느": "bir",
+   "날": "kun",
+   "도끼가": "bolta (ega)",
+   "연못에": "ko'lga, hovuzga",
+   "빠졌어요": "tushib ketdi",
+   "아이고": "voy",
+   "내": "mening",
+   "도끼": "bolta",
+   "어떡해요": "nima qilaman",
+   "그때": "shu payt",
+   "연못에서": "ko'ldan",
+   "산신령이": "tog' ruhi (ega)",
+   "나왔어요": "chiqdi",
+   "이": "bu",
+   "금도끼가": "oltin bolta (ega)",
+   "네": "sening",
+   "도끼냐": "boltami?",
+   "아니요": "yo'q",
+   "제": "mening (kamtarona)",
+   "아니에요": "emas",
+   "그럼": "unda",
+   "은도끼가": "kumush bolta (ega)",
+   "도끼는": "bolta (esa)",
+   "쇠도끼예요": "temir bolta",
+   "너는": "sen (esa)",
+   "정말": "rostdan",
+   "정직하구나": "halol ekansan",
+   "산신령은": "tog' ruhi (esa)",
+   "금도끼와": "oltin bolta va",
+   "은도끼도": "kumush bolta ham",
+   "모두": "hammasini",
+   "주었어요": "berdi",
+   "부자가": "boy (ega)",
+   "되었어요": "bo'ldi",
+   "욕심쟁이": "ochko'z",
+   "이웃도": "qo'shni ham",
+   "일부러": "ataylab",
+   "도끼를": "boltani",
+   "던졌어요": "tashladi",
+   "하지만": "lekin",
+   "거짓말을": "yolg'onni",
+   "해서": "qilgani uchun",
+   "쇠도끼까지": "temir boltasigacha",
+   "잃어버렸어요": "yo'qotdi"
+  },
+  "imageClip": "25542",
+  "image": "./content/covers/geumdokki-eundokki.jpg"
+ },
+ {
+  "id": "hyonyeo-simcheong",
+  "title": "효녀 심청",
+  "titleUz": "Mehribon qiz Simchong",
+  "level": "TOPIK 3",
+  "shelf": "Ertaklar",
+  "cover": "🪷",
+  "colors": [
+   "#FF9A9E",
+   "#FAD0C4"
+  ],
+  "sentences": [
+   {
+    "ko": "옛날 어느 마을에 앞을 보지 못하는 심 봉사가 딸 심청과 살고 있었어요.",
+    "uz": "Qadim bir qishloqda ko'zi ojiz Sim bobo qizi Simchong bilan yashardi."
+   },
+   {
+    "ko": "심청은 어려서부터 아버지를 지극정성으로 모셨어요.",
+    "uz": "Simchong yoshligidan otasini butun qalbi bilan parvarish qilardi."
+   },
+   {
+    "ko": "어느 날 심 봉사는 개울에 빠졌다가 지나가던 스님에게 구조되었어요.",
+    "uz": "Bir kuni Sim bobo soyga yiqilib, o'tib ketayotgan rohib tomonidan qutqarildi."
+   },
+   {
+    "ko": "절에 쌀 삼백 석을 바치면 눈을 뜰 수 있을 겁니다.",
+    "uz": "Ibodatxonaga uch yuz qop guruch hadya qilsangiz, ko'zingiz ochilishi mumkin.",
+    "who": "스님"
+   },
+   {
+    "ko": "가난한 집에 그렇게 많은 쌀이 있을 리가 없었어요.",
+    "uz": "Kambag'al uyda bunchalik ko'p guruch bo'lishi mumkin emas edi."
+   },
+   {
+    "ko": "그때 바다에 바칠 처녀를 찾는 뱃사람들이 마을에 왔어요.",
+    "uz": "O'sha paytda dengizga qurbon qilish uchun qiz qidirayotgan dengizchilar qishloqqa keldi."
+   },
+   {
+    "ko": "심청은 아버지를 위해 쌀 삼백 석을 받고 배에 오르기로 결심했어요.",
+    "uz": "Simchong otasi uchun uch yuz qop guruch olib, kemaga chiqishga qaror qildi."
+   },
+   {
+    "ko": "아버지, 걱정하지 마시고 꼭 눈을 뜨세요.",
+    "uz": "Ota, xavotir olmang va albatta ko'zingiz ochilsin.",
+    "who": "심청"
+   },
+   {
+    "ko": "심청은 거친 파도 속으로 몸을 던졌어요.",
+    "uz": "Simchong o'zini qahrli to'lqinlar orasiga tashladi."
+   },
+   {
+    "ko": "그러나 바다의 용왕은 그녀의 효심에 크게 감동했어요.",
+    "uz": "Biroq dengiz ajdar podshohi uning farzandlik mehridan qattiq ta'sirlandi."
+   },
+   {
+    "ko": "용왕은 심청을 커다란 연꽃에 태워 다시 물 위로 보냈어요.",
+    "uz": "Ajdar podshoh Simchongni katta lotos guliga o'tqazib, yana suv yuziga jo'natdi."
+   },
+   {
+    "ko": "연꽃을 발견한 임금은 심청을 왕비로 맞이했어요.",
+    "uz": "Lotosni topgan podshoh Simchongni malika qilib oldi."
+   },
+   {
+    "ko": "왕비가 된 심청은 아버지를 찾으려고 전국의 맹인들을 궁궐로 초대했어요.",
+    "uz": "Malika bo'lgan Simchong otasini topish uchun butun mamlakat ko'zi ojizlarini saroyga taklif qildi."
+   },
+   {
+    "ko": "마지막 날 심 봉사가 나타나 딸의 목소리를 듣고 깜짝 놀랐어요.",
+    "uz": "Oxirgi kuni Sim bobo kelib, qizining ovozini eshitib qattiq hayron qoldi."
+   },
+   {
+    "ko": "그 순간 심 봉사의 눈이 번쩍 뜨였어요.",
+    "uz": "O'sha lahzada Sim boboning ko'zlari yarq etib ochildi."
+   }
+  ],
+  "words": {
+   "옛날": "qadim zamon",
+   "어느": "bir",
+   "마을에": "qishloqda",
+   "앞을": "oldini",
+   "보지": "ko'ra",
+   "못하는": "olmaydigan",
+   "심": "Sim (familiya)",
+   "봉사가": "ko'zi ojiz kishi (ega)",
+   "딸": "qiz (farzand)",
+   "심청과": "Simchong bilan",
+   "살고": "yashab",
+   "있었어요": "turardi",
+   "심청은": "Simchong (esa)",
+   "어려서부터": "yoshligidan",
+   "아버지를": "otasini",
+   "지극정성으로": "butun qalbi bilan",
+   "모셨어요": "parvarish qildi, xizmat qildi",
+   "날": "kun",
+   "봉사는": "ko'zi ojiz (esa)",
+   "개울에": "soyga",
+   "빠졌다가": "tushib ketib",
+   "지나가던": "o'tib ketayotgan",
+   "스님에게": "rohib tomonidan",
+   "구조되었어요": "qutqarildi",
+   "절에": "ibodatxonaga",
+   "쌀": "guruch",
+   "삼백": "uch yuz",
+   "석을": "qop (o'lchov)",
+   "바치면": "hadya qilsangiz",
+   "눈을": "ko'zni",
+   "뜰": "ocha",
+   "수": "imkon",
+   "있을": "bo'ladigan",
+   "겁니다": "bo'ladi (taxmin)",
+   "가난한": "kambag'al",
+   "집에": "uyda",
+   "그렇게": "bunchalik",
+   "많은": "ko'p",
+   "쌀이": "guruch (ega)",
+   "리가": "ehtimol (-ㄹ 리가 없다: mumkin emas)",
+   "없었어요": "yo'q edi",
+   "그때": "o'sha payt",
+   "바다에": "dengizga",
+   "바칠": "qurbon qilinadigan",
+   "처녀를": "qizni",
+   "찾는": "qidirayotgan",
+   "뱃사람들이": "dengizchilar (ega)",
+   "왔어요": "keldi",
+   "위해": "uchun",
+   "받고": "olib",
+   "배에": "kemaga",
+   "오르기로": "chiqishga",
+   "결심했어요": "qaror qildi",
+   "아버지": "ota",
+   "걱정하지": "xavotir olma-",
+   "마시고": "-mang va",
+   "꼭": "albatta",
+   "뜨세요": "oching",
+   "거친": "qahrli, dag'al",
+   "파도": "to'lqin",
+   "속으로": "ichiga",
+   "몸을": "tanani, o'zini",
+   "던졌어요": "tashladi",
+   "그러나": "biroq",
+   "바다의": "dengizning",
+   "용왕은": "ajdar podshoh (esa)",
+   "그녀의": "uning (ayol)",
+   "효심에": "farzandlik mehriga",
+   "크게": "qattiq",
+   "감동했어요": "ta'sirlandi",
+   "심청을": "Simchongni",
+   "커다란": "katta",
+   "연꽃에": "lotos guliga",
+   "태워": "o'tqazib",
+   "다시": "yana",
+   "물": "suv",
+   "위로": "yuziga, ustiga",
+   "보냈어요": "jo'natdi",
+   "연꽃을": "lotosni",
+   "발견한": "topgan",
+   "임금은": "podshoh (esa)",
+   "왕비로": "malika qilib",
+   "맞이했어요": "qabul qildi",
+   "왕비가": "malika (ega)",
+   "된": "bo'lgan",
+   "찾으려고": "topish uchun",
+   "전국의": "butun mamlakatning",
+   "맹인들을": "ko'zi ojizlarni",
+   "궁궐로": "saroyga",
+   "초대했어요": "taklif qildi",
+   "마지막": "oxirgi",
+   "나타나": "paydo bo'lib",
+   "딸의": "qizining",
+   "목소리를": "ovozini",
+   "듣고": "eshitib",
+   "깜짝": "birdan",
+   "놀랐어요": "hayron qoldi",
+   "그": "o'sha",
+   "순간": "lahza",
+   "봉사의": "ko'zi ojizning",
+   "눈이": "ko'zi (ega)",
+   "번쩍": "yarq etib",
+   "뜨였어요": "ochildi"
+  },
+  "imageClip": "47619",
+  "image": "./content/covers/hyonyeo-simcheong.jpg"
+ },
+ {
+  "id": "eunhye-kkachi",
+  "title": "은혜 갚은 까치",
+  "titleUz": "Yaxshilikni qaytargan zag'izg'on",
+  "level": "TOPIK 2",
+  "shelf": "Ertaklar",
+  "cover": "🔔",
+  "colors": [
+   "#3E5151",
+   "#DECBA4"
+  ],
+  "sentences": [
+   {
+    "ko": "옛날에 한 선비가 서울로 시험을 보러 가고 있었어요.",
+    "uz": "Qadim zamonda bir olim imtihon topshirish uchun poytaxtga ketayotgan ekan."
+   },
+   {
+    "ko": "산길에서 선비는 큰 뱀이 까치 새끼들을 잡아먹으려는 것을 보았어요.",
+    "uz": "Tog' yo'lida olim katta ilon zag'izg'on bolalarini yemoqchi bo'layotganini ko'rdi."
+   },
+   {
+    "ko": "선비는 활을 쏘아서 까치들을 구해 주었어요.",
+    "uz": "Olim kamondan o'q uzib, zag'izg'onlarni qutqarib qoldi."
+   },
+   {
+    "ko": "밤이 되자 선비는 산속의 작은 집에서 쉬었어요.",
+    "uz": "Kech tushgach, olim tog' ichidagi kichik uyda dam oldi."
+   },
+   {
+    "ko": "한밤중에 무엇인가 선비의 몸을 꽉 감았어요.",
+    "uz": "Yarim tunda nimadir olimning tanasini mahkam o'rab oldi."
+   },
+   {
+    "ko": "나는 네가 죽인 뱀의 아내다.",
+    "uz": "Men sen o'ldirgan ilonning xotiniman.",
+    "who": "뱀"
+   },
+   {
+    "ko": "새벽에 절의 종이 세 번 울리면 너를 살려 주겠다.",
+    "uz": "Tongda ibodatxona qo'ng'irog'i uch marta chalinsa, seni tirik qoldiraman.",
+    "who": "뱀"
+   },
+   {
+    "ko": "산속에는 아무도 없어서 선비는 포기하려고 했어요.",
+    "uz": "Tog' ichida hech kim yo'q edi, shuning uchun olim taslim bo'lmoqchi edi."
+   },
+   {
+    "ko": "그런데 새벽에 갑자기 종소리가 들렸어요.",
+    "uz": "Lekin tongda birdan qo'ng'iroq ovozi eshitildi."
+   },
+   {
+    "ko": "뎅, 뎅, 뎅! 종이 세 번 울렸어요.",
+    "uz": "Dang, dang, dang! Qo'ng'iroq uch marta chalindi."
+   },
+   {
+    "ko": "뱀은 약속대로 선비를 놓아주고 떠났어요.",
+    "uz": "Ilon va'dasiga ko'ra olimni qo'yib yuborib ketdi."
+   },
+   {
+    "ko": "아침에 선비는 종 밑에서 까치 두 마리를 발견했어요.",
+    "uz": "Ertalab olim qo'ng'iroq tagida ikkita zag'izg'onni topdi."
+   },
+   {
+    "ko": "까치들이 머리로 종을 쳐서 은혜를 갚은 것이었어요.",
+    "uz": "Zag'izg'onlar boshlari bilan qo'ng'iroqni urib, yaxshilikni qaytargan ekan."
+   }
+  ],
+  "words": {
+   "옛날에": "qadim zamonda",
+   "한": "bir",
+   "선비가": "olim (ega)",
+   "서울로": "poytaxtga",
+   "시험을": "imtihonni",
+   "보러": "topshirgani",
+   "가고": "ketib",
+   "있었어요": "turardi",
+   "산길에서": "tog' yo'lida",
+   "선비는": "olim (esa)",
+   "큰": "katta",
+   "뱀이": "ilon (ega)",
+   "까치": "zag'izg'on",
+   "새끼들을": "bolalarini",
+   "잡아먹으려는": "tutib yemoqchi bo'lgan",
+   "것을": "narsani, holatni",
+   "보았어요": "ko'rdi",
+   "활을": "kamonni",
+   "쏘아서": "otib",
+   "까치들을": "zag'izg'onlarni",
+   "구해": "qutqarib",
+   "주었어요": "berdi",
+   "밤이": "tun (ega)",
+   "되자": "bo'lishi bilan",
+   "산속의": "tog' ichidagi",
+   "작은": "kichik",
+   "집에서": "uyda",
+   "쉬었어요": "dam oldi",
+   "한밤중에": "yarim tunda",
+   "무엇인가": "nimadir",
+   "선비의": "olimning",
+   "몸을": "tanasini",
+   "꽉": "mahkam",
+   "감았어요": "o'rab oldi",
+   "나는": "men (esa)",
+   "네가": "sen (ega)",
+   "죽인": "o'ldirgan",
+   "뱀의": "ilonning",
+   "아내다": "xotiniman",
+   "새벽에": "tongda",
+   "절의": "ibodatxonaning",
+   "종이": "qo'ng'iroq (ega)",
+   "세": "uch",
+   "번": "marta",
+   "울리면": "chalinsa",
+   "너를": "seni",
+   "살려": "tirik qoldirib",
+   "주겠다": "beraman",
+   "산속에는": "tog' ichida esa",
+   "아무도": "hech kim",
+   "없어서": "yo'qligi uchun",
+   "포기하려고": "taslim bo'lmoqchi",
+   "했어요": "bo'ldi",
+   "그런데": "lekin",
+   "갑자기": "birdan",
+   "종소리가": "qo'ng'iroq ovozi (ega)",
+   "들렸어요": "eshitildi",
+   "뎅": "dang (qo'ng'iroq ovozi)",
+   "울렸어요": "chalindi",
+   "뱀은": "ilon (esa)",
+   "약속대로": "va'dasiga ko'ra",
+   "선비를": "olimni",
+   "놓아주고": "qo'yib yuborib",
+   "떠났어요": "ketdi",
+   "아침에": "ertalab",
+   "종": "qo'ng'iroq",
+   "밑에서": "tagida",
+   "두": "ikki",
+   "마리를": "ta (hayvon)",
+   "발견했어요": "topdi",
+   "까치들이": "zag'izg'onlar (ega)",
+   "머리로": "boshi bilan",
+   "종을": "qo'ng'iroqni",
+   "쳐서": "urib",
+   "은혜를": "yaxshilikni",
+   "갚은": "qaytargan",
+   "것이었어요": "ekan"
+  },
+  "imageClip": "21139",
+  "image": "./content/covers/eunhye-kkachi.jpg"
+ },
+ {
+  "id": "banggwi-myeoneuri",
+  "title": "방귀쟁이 며느리",
+  "titleUz": "Yel chiqaruvchi kelin",
+  "level": "TOPIK 2",
+  "shelf": "Ertaklar",
+  "cover": "💨",
+  "colors": [
+   "#C9FFBF",
+   "#FFAFBD"
+  ],
+  "sentences": [
+   {
+    "ko": "옛날에 얼굴이 예쁜 며느리가 새로 시집을 왔어요.",
+    "uz": "Qadim zamonda chiroyli kelin yangi xonadonga tushibdi."
+   },
+   {
+    "ko": "그런데 며느리의 얼굴이 날마다 노랗게 변했어요.",
+    "uz": "Lekin kelinning yuzi kundan-kunga sarg'ayib borardi."
+   },
+   {
+    "ko": "얘야, 어디가 아프니?",
+    "uz": "Qizim, biror joying og'riyaptimi?",
+    "who": "시아버지"
+   },
+   {
+    "ko": "사실은 방귀를 너무 오래 참아서 그래요.",
+    "uz": "Aslida yelni juda uzoq ushlab turganim uchun shunday.",
+    "who": "며느리"
+   },
+   {
+    "ko": "허허, 참지 말고 시원하게 뀌어라.",
+    "uz": "Ha-ha, ushlab turma, bemalol chiqaraver.",
+    "who": "시아버지"
+   },
+   {
+    "ko": "다들 기둥을 꽉 잡으세요!",
+    "uz": "Hamma ustunni mahkam ushlasin!",
+    "who": "며느리"
+   },
+   {
+    "ko": "뿡! 엄청난 방귀 소리에 집이 흔들렸어요.",
+    "uz": "Pup! Dahshatli yel ovozidan uy silkinib ketdi."
+   },
+   {
+    "ko": "시어머니는 문밖으로 날아가고 시아버지는 지붕 위로 올라갔어요.",
+    "uz": "Qaynona eshik tashqarisiga uchib ketdi, qaynota esa tom ustiga chiqib qoldi."
+   },
+   {
+    "ko": "화가 난 시아버지는 며느리를 친정으로 보내기로 했어요.",
+    "uz": "Jahli chiqqan qaynota kelinni otasining uyiga jo'natishga qaror qildi."
+   },
+   {
+    "ko": "가는 길에 사람들이 높은 배나무 아래에서 배를 못 따고 있었어요.",
+    "uz": "Yo'lda odamlar baland nok daraxti tagida nok uzolmay turgan ekan."
+   },
+   {
+    "ko": "며느리는 나무를 향해 방귀를 크게 뀌었어요.",
+    "uz": "Kelin daraxtga qarab qattiq yel chiqardi."
+   },
+   {
+    "ko": "그러자 배가 우수수 떨어졌어요.",
+    "uz": "Shunda noklar shatir-shutur to'kildi."
+   },
+   {
+    "ko": "사람들은 고마워하며 비단과 쌀을 선물했어요.",
+    "uz": "Odamlar minnatdor bo'lib, ipak va guruch sovg'a qildi."
+   },
+   {
+    "ko": "시아버지는 마음을 바꾸고 며느리를 다시 집으로 데려갔어요.",
+    "uz": "Qaynota fikrini o'zgartirib, kelinni yana uyga olib ketdi."
+   }
+  ],
+  "words": {
+   "옛날에": "qadim zamonda",
+   "얼굴이": "yuzi (ega)",
+   "예쁜": "chiroyli",
+   "며느리가": "kelin (ega)",
+   "새로": "yangi",
+   "시집을": "erga tegish (시집을 오다: kelin bo'lib tushmoq)",
+   "왔어요": "keldi",
+   "그런데": "lekin",
+   "며느리의": "kelinning",
+   "날마다": "har kuni",
+   "노랗게": "sarg'ish",
+   "변했어요": "o'zgardi",
+   "얘야": "qizim, bolam",
+   "어디가": "qayer (ega)",
+   "아프니": "og'riyaptimi?",
+   "사실은": "aslida",
+   "방귀를": "yelni",
+   "너무": "juda",
+   "오래": "uzoq",
+   "참아서": "ushlab turgani uchun",
+   "그래요": "shunday",
+   "허허": "ha-ha (kulgi)",
+   "참지": "ushlab turma-",
+   "말고": "-may",
+   "시원하게": "bemalol, yengil",
+   "뀌어라": "chiqar (yel)",
+   "다들": "hammangiz",
+   "기둥을": "ustunni",
+   "꽉": "mahkam",
+   "잡으세요": "ushlang",
+   "뿡": "pup (ovoz)",
+   "엄청난": "dahshatli, ulkan",
+   "방귀": "yel",
+   "소리에": "ovozidan",
+   "집이": "uy (ega)",
+   "흔들렸어요": "silkindi",
+   "시어머니는": "qaynona (esa)",
+   "문밖으로": "eshik tashqarisiga",
+   "날아가고": "uchib ketib",
+   "시아버지는": "qaynota (esa)",
+   "지붕": "tom",
+   "위로": "ustiga",
+   "올라갔어요": "chiqib qoldi",
+   "화가": "jahl (ega)",
+   "난": "chiqqan",
+   "며느리를": "kelinni",
+   "친정으로": "ota-onasining uyiga",
+   "보내기로": "jo'natishga",
+   "했어요": "qaror qildi",
+   "가는": "boradigan",
+   "길에": "yo'lda",
+   "사람들이": "odamlar (ega)",
+   "높은": "baland",
+   "배나무": "nok daraxti",
+   "아래에서": "tagida",
+   "배를": "nokni",
+   "못": "-olmay",
+   "따고": "uzib",
+   "있었어요": "turardi",
+   "며느리는": "kelin (esa)",
+   "나무를": "daraxtni",
+   "향해": "qarab",
+   "크게": "qattiq",
+   "뀌었어요": "chiqardi",
+   "그러자": "shunda",
+   "배가": "nok (ega)",
+   "우수수": "shatir-shutur",
+   "떨어졌어요": "tushdi, to'kildi",
+   "사람들은": "odamlar (esa)",
+   "고마워하며": "minnatdor bo'lib",
+   "비단과": "ipak va",
+   "쌀을": "guruchni",
+   "선물했어요": "sovg'a qildi",
+   "마음을": "fikrini, ko'nglini",
+   "바꾸고": "o'zgartirib",
+   "다시": "yana",
+   "집으로": "uyga",
+   "데려갔어요": "olib ketdi"
+  },
+  "imageClip": "6547",
+  "image": "./content/covers/banggwi-myeoneuri.jpg"
+ },
+ {
+  "id": "byeoljubu-jeon",
+  "title": "별주부전",
+  "titleUz": "Toshbaqa va quyon hikoyasi",
+  "level": "TOPIK 3",
+  "shelf": "Ertaklar",
+  "cover": "🐇",
+  "colors": [
+   "#00C9FF",
+   "#92FE9D"
+  ],
+  "sentences": [
+   {
+    "ko": "바닷속 용궁의 용왕이 큰 병에 걸렸어요.",
+    "uz": "Dengiz tubidagi ajdar saroyining podshohi og'ir kasalga chalindi."
+   },
+   {
+    "ko": "토끼의 간을 먹어야만 병이 낫는다고 의사가 말했어요.",
+    "uz": "Tabib faqat quyonning jigarini yesagina kasal tuzaladi, dedi."
+   },
+   {
+    "ko": "충성스러운 자라가 육지로 토끼를 찾으러 떠났어요.",
+    "uz": "Sodiq toshbaqa quyonni qidirib quruqlikka yo'l oldi."
+   },
+   {
+    "ko": "토끼 선생, 용궁에 가면 높은 벼슬을 얻을 수 있어요.",
+    "uz": "Quyon janoblari, ajdar saroyiga borsangiz yuqori lavozim olishingiz mumkin.",
+    "who": "자라"
+   },
+   {
+    "ko": "호기심이 많은 토끼는 자라의 등에 올라탔어요.",
+    "uz": "Qiziquvchan quyon toshbaqaning orqasiga minib oldi."
+   },
+   {
+    "ko": "용궁에 도착하자 병사들이 토끼를 붙잡았어요.",
+    "uz": "Ajdar saroyiga yetib kelishi bilan askarlar quyonni ushlab oldi."
+   },
+   {
+    "ko": "미안하지만 네 간이 필요하다.",
+    "uz": "Kechirasan, lekin jigaring kerak.",
+    "who": "용왕"
+   },
+   {
+    "ko": "토끼는 깜짝 놀랐지만 침착하게 꾀를 냈어요.",
+    "uz": "Quyon qattiq cho'chidi, ammo xotirjamlik bilan hiyla o'yladi."
+   },
+   {
+    "ko": "아이고, 전하. 저는 간을 꺼내서 산속 바위에 말려 두고 왔습니다.",
+    "uz": "Voy, hazratim. Men jigarimni chiqarib, tog'dagi toshda quritishga qo'yib kelganman.",
+    "who": "토끼"
+   },
+   {
+    "ko": "제가 얼른 가서 가져오겠습니다.",
+    "uz": "Men tezda borib olib kelaman.",
+    "who": "토끼"
+   },
+   {
+    "ko": "어리석은 용왕은 그 말을 그대로 믿었어요.",
+    "uz": "Ahmoq ajdar podshoh bu gapga butunlay ishondi."
+   },
+   {
+    "ko": "자라는 다시 토끼를 업고 육지로 헤엄쳐 갔어요.",
+    "uz": "Toshbaqa yana quyonni orqalab, quruqlikka suzib bordi."
+   },
+   {
+    "ko": "땅에 내리자마자 토끼는 깡충깡충 뛰어 숲으로 도망쳤어요.",
+    "uz": "Yerga tushishi bilanoq quyon sakrab-sakrab o'rmonga qochib ketdi."
+   },
+   {
+    "ko": "간을 빼놓고 다니는 동물이 세상에 어디 있니?",
+    "uz": "Jigarini chiqarib qo'yib yuradigan hayvon dunyoda qayerda bor?",
+    "who": "토끼"
+   },
+   {
+    "ko": "자라는 혼자 바다로 돌아가며 지혜의 중요함을 깨달았어요.",
+    "uz": "Toshbaqa yolg'iz dengizga qaytar ekan, aqlning muhimligini angladi."
+   }
+  ],
+  "words": {
+   "바닷속": "dengiz tubi",
+   "용궁의": "ajdar saroyining",
+   "용왕이": "ajdar podshoh (ega)",
+   "큰": "katta, og'ir",
+   "병에": "kasalga",
+   "걸렸어요": "chalindi",
+   "토끼의": "quyonning",
+   "간을": "jigarni",
+   "먹어야만": "yesagina",
+   "병이": "kasal (ega)",
+   "낫는다고": "tuzaladi deb",
+   "의사가": "tabib (ega)",
+   "말했어요": "aytdi",
+   "충성스러운": "sodiq",
+   "자라가": "toshbaqa (ega)",
+   "육지로": "quruqlikka",
+   "토끼를": "quyonni",
+   "찾으러": "qidirgani",
+   "떠났어요": "yo'l oldi",
+   "토끼": "quyon",
+   "선생": "janob",
+   "용궁에": "ajdar saroyiga",
+   "가면": "borsangiz",
+   "높은": "yuqori",
+   "벼슬을": "lavozimni",
+   "얻을": "ola",
+   "수": "imkon",
+   "있어요": "olasiz (bor)",
+   "호기심이": "qiziqish (ega)",
+   "많은": "ko'p",
+   "토끼는": "quyon (esa)",
+   "자라의": "toshbaqaning",
+   "등에": "orqasiga",
+   "올라탔어요": "minib oldi",
+   "도착하자": "yetib kelishi bilan",
+   "병사들이": "askarlar (ega)",
+   "붙잡았어요": "ushlab oldi",
+   "미안하지만": "kechirasan, lekin",
+   "네": "sening",
+   "간이": "jigar (ega)",
+   "필요하다": "kerak",
+   "깜짝": "birdan",
+   "놀랐지만": "cho'chidi, ammo",
+   "침착하게": "xotirjam",
+   "꾀를": "hiylani",
+   "냈어요": "o'yladi, topdi",
+   "아이고": "voy",
+   "전하": "hazratim",
+   "저는": "men (esa)",
+   "꺼내서": "chiqarib",
+   "산속": "tog' ichi",
+   "바위에": "toshga",
+   "말려": "quritib",
+   "두고": "qo'yib",
+   "왔습니다": "keldim",
+   "제가": "men (ega)",
+   "얼른": "tezda",
+   "가서": "borib",
+   "가져오겠습니다": "olib kelaman",
+   "어리석은": "ahmoq",
+   "용왕은": "ajdar podshoh (esa)",
+   "그": "o'sha",
+   "말을": "gapni",
+   "그대로": "aynan, butunlay",
+   "믿었어요": "ishondi",
+   "자라는": "toshbaqa (esa)",
+   "다시": "yana",
+   "업고": "orqalab",
+   "헤엄쳐": "suzib",
+   "갔어요": "bordi",
+   "땅에": "yerga",
+   "내리자마자": "tushishi bilanoq",
+   "깡충깡충": "sakrab-sakrab",
+   "뛰어": "chopib",
+   "숲으로": "o'rmonga",
+   "도망쳤어요": "qochib ketdi",
+   "빼놓고": "chiqarib qo'yib",
+   "다니는": "yuradigan",
+   "동물이": "hayvon (ega)",
+   "세상에": "dunyoda",
+   "어디": "qayerda",
+   "있니": "bormi?",
+   "혼자": "yolg'iz",
+   "바다로": "dengizga",
+   "돌아가며": "qaytar ekan",
+   "지혜의": "aqlning",
+   "중요함을": "muhimligini",
+   "깨달았어요": "angladi"
+  },
+  "imageClip": "4382",
+  "image": "./content/covers/byeoljubu-jeon.jpg"
+ },
+ {
+  "id": "byeongwon-eseo",
+  "title": "병원에서",
+  "titleUz": "Kasalxonada",
+  "level": "TOPIK 1",
+  "shelf": "Kundalik hayot",
+  "cover": "🏥",
+  "colors": [
+   "#89F7FE",
+   "#66A6FF"
+  ],
+  "sentences": [
+   {
+    "ko": "어떻게 오셨어요?",
+    "uz": "Nima bilan keldingiz?",
+    "who": "간호사"
+   },
+   {
+    "ko": "어제부터 머리가 아프고 열이 나요.",
+    "uz": "Kechadan beri boshim og'riyapti va isitmam bor.",
+    "who": "자밀라"
+   },
+   {
+    "ko": "이 종이에 이름과 전화번호를 써 주세요.",
+    "uz": "Bu qog'ozga ismingiz va telefon raqamingizni yozing.",
+    "who": "간호사"
+   },
+   {
+    "ko": "잠시 후 의사 선생님을 만났어요.",
+    "uz": "Birozdan keyin shifokorni ko'rdi."
+   },
+   {
+    "ko": "목도 아파요?",
+    "uz": "Tomog'ingiz ham og'riyaptimi?",
+    "who": "의사"
+   },
+   {
+    "ko": "네, 조금 아파요. 기침도 해요.",
+    "uz": "Ha, biroz og'riyapti. Yo'talim ham bor.",
+    "who": "자밀라"
+   },
+   {
+    "ko": "입을 크게 벌려 보세요.",
+    "uz": "Og'zingizni katta oching.",
+    "who": "의사"
+   },
+   {
+    "ko": "감기예요. 걱정하지 마세요.",
+    "uz": "Shamollash. Xavotir olmang.",
+    "who": "의사"
+   },
+   {
+    "ko": "이 약을 하루에 세 번 드세요.",
+    "uz": "Bu dorini kuniga uch marta iching.",
+    "who": "의사"
+   },
+   {
+    "ko": "그리고 물을 많이 마시고 푹 쉬세요.",
+    "uz": "Yana suvni ko'p iching va yaxshilab dam oling.",
+    "who": "의사"
+   },
+   {
+    "ko": "자밀라는 약국에서 약을 샀어요.",
+    "uz": "Jamila dorixonadan dori sotib oldi."
+   },
+   {
+    "ko": "집에 가서 따뜻한 차를 마시고 일찍 잤어요.",
+    "uz": "Uyga borib, issiq choy ichdi va erta uxladi."
+   }
+  ],
+  "words": {
+   "어떻게": "qanday",
+   "오셨어요": "keldingiz (hurmat)",
+   "어제부터": "kechadan beri",
+   "머리가": "bosh (ega)",
+   "아프고": "og'rib va",
+   "열이": "isitma (ega)",
+   "나요": "chiqyapti",
+   "이": "bu",
+   "종이에": "qog'ozga",
+   "이름과": "ism va",
+   "전화번호를": "telefon raqamini",
+   "써": "yozib",
+   "주세요": "bering",
+   "잠시": "biroz",
+   "후": "keyin",
+   "의사": "shifokor",
+   "선생님을": "janobni (shifokorni)",
+   "만났어요": "ko'rdi, uchrashdi",
+   "목도": "tomoq ham",
+   "아파요": "og'riyapti",
+   "네": "ha",
+   "조금": "biroz",
+   "기침도": "yo'tal ham",
+   "해요": "qilyapman",
+   "입을": "og'izni",
+   "크게": "katta",
+   "벌려": "ochib",
+   "보세요": "ko'ring",
+   "감기예요": "shamollash",
+   "걱정하지": "xavotir olma-",
+   "마세요": "-mang",
+   "약을": "dorini",
+   "하루에": "kuniga",
+   "세": "uch",
+   "번": "marta",
+   "드세요": "iching (hurmat)",
+   "그리고": "va yana",
+   "물을": "suvni",
+   "많이": "ko'p",
+   "마시고": "ichib",
+   "푹": "yaxshilab",
+   "쉬세요": "dam oling",
+   "자밀라는": "Jamila (esa)",
+   "약국에서": "dorixonadan",
+   "샀어요": "sotib oldi",
+   "집에": "uyga",
+   "가서": "borib",
+   "따뜻한": "issiq",
+   "차를": "choyni",
+   "일찍": "erta",
+   "잤어요": "uxladi"
+  },
+  "imageClip": "6574",
+  "image": "./content/covers/byeongwon-eseo.jpg"
+ },
+ {
+  "id": "eunhaeng-eseo",
+  "title": "은행에서 통장 만들기",
+  "titleUz": "Bankda hisob ochish",
+  "level": "TOPIK 2",
+  "shelf": "Kundalik hayot",
+  "cover": "🏦",
+  "colors": [
+   "#56CCF2",
+   "#2F80ED"
+  ],
+  "sentences": [
+   {
+    "ko": "번호표를 뽑고 기다려 주세요.",
+    "uz": "Navbat raqamini olib kuting.",
+    "who": "직원"
+   },
+   {
+    "ko": "드디어 사르도르의 번호가 화면에 나왔어요.",
+    "uz": "Nihoyat Sardorning raqami ekranda chiqdi."
+   },
+   {
+    "ko": "안녕하세요. 통장을 하나 만들고 싶어요.",
+    "uz": "Assalomu alaykum. Bitta hisob raqam ochmoqchiman.",
+    "who": "사르도르"
+   },
+   {
+    "ko": "외국인 등록증을 가지고 오셨어요?",
+    "uz": "Chet ellik ro'yxat kartangizni olib keldingizmi?",
+    "who": "직원"
+   },
+   {
+    "ko": "네, 여기 있어요. 여권도 가져왔어요.",
+    "uz": "Ha, mana. Pasportni ham olib keldim.",
+    "who": "사르도르"
+   },
+   {
+    "ko": "이 신청서를 작성해 주시고 여기에 사인해 주세요.",
+    "uz": "Bu arizani to'ldirib, shu yerga imzo qo'ying.",
+    "who": "직원"
+   },
+   {
+    "ko": "체크카드도 같이 만들어 드릴까요?",
+    "uz": "Debet kartani ham birga ochib beraymi?",
+    "who": "직원"
+   },
+   {
+    "ko": "네, 교통카드 기능도 있으면 좋겠어요.",
+    "uz": "Ha, transport karta funksiyasi ham bo'lsa yaxshi bo'lardi.",
+    "who": "사르도르"
+   },
+   {
+    "ko": "비밀번호 네 자리를 두 번 눌러 주세요.",
+    "uz": "To'rt xonali parolni ikki marta tering.",
+    "who": "직원"
+   },
+   {
+    "ko": "카드는 일주일 후에 집으로 배송될 거예요.",
+    "uz": "Karta bir haftadan keyin uyingizga yetkaziladi.",
+    "who": "직원"
+   },
+   {
+    "ko": "모바일 앱을 설치하면 해외 송금도 할 수 있어요.",
+    "uz": "Mobil ilovani o'rnatsangiz, xorijga pul o'tkazish ham mumkin.",
+    "who": "직원"
+   },
+   {
+    "ko": "사르도르는 첫 월급을 받으면 고향에 돈을 보낼 생각이에요.",
+    "uz": "Sardor birinchi oyligini olsa, vataniga pul jo'natmoqchi."
+   }
+  ],
+  "words": {
+   "번호표를": "navbat raqamini",
+   "뽑고": "olib",
+   "기다려": "kutib",
+   "주세요": "bering",
+   "드디어": "nihoyat",
+   "사르도르의": "Sardorning",
+   "번호가": "raqam (ega)",
+   "화면에": "ekranda",
+   "나왔어요": "chiqdi",
+   "안녕하세요": "assalomu alaykum",
+   "통장을": "hisob daftarchasini",
+   "하나": "bitta",
+   "만들고": "ochmoq, yasamoq",
+   "싶어요": "xohlayman",
+   "외국인": "chet ellik",
+   "등록증을": "ro'yxat kartasini",
+   "가지고": "olib",
+   "오셨어요": "keldingizmi (hurmat)",
+   "네": "ha; to'rt (son oldidan)",
+   "여기": "mana, bu yerda",
+   "있어요": "bor",
+   "여권도": "pasport ham",
+   "가져왔어요": "olib keldim",
+   "이": "bu",
+   "신청서를": "arizani",
+   "작성해": "to'ldirib",
+   "주시고": "berib",
+   "여기에": "shu yerga",
+   "사인해": "imzo qo'yib",
+   "체크카드도": "debet karta ham",
+   "같이": "birga",
+   "만들어": "ochib",
+   "드릴까요": "beraymi (hurmat)",
+   "교통카드": "transport karta",
+   "기능도": "funksiya ham",
+   "있으면": "bo'lsa",
+   "좋겠어요": "yaxshi bo'lardi",
+   "비밀번호": "parol",
+   "자리를": "xonani",
+   "두": "ikki",
+   "번": "marta",
+   "눌러": "bosib",
+   "카드는": "karta (esa)",
+   "일주일": "bir hafta",
+   "후에": "keyin",
+   "집으로": "uyga",
+   "배송될": "yetkaziladigan",
+   "거예요": "bo'ladi",
+   "모바일": "mobil",
+   "앱을": "ilovani",
+   "설치하면": "o'rnatsangiz",
+   "해외": "xorij",
+   "송금도": "pul o'tkazish ham",
+   "할": "qila",
+   "수": "imkon",
+   "사르도르는": "Sardor (esa)",
+   "첫": "birinchi",
+   "월급을": "oylikni",
+   "받으면": "olsa",
+   "고향에": "vataniga",
+   "돈을": "pulni",
+   "보낼": "jo'natadigan",
+   "생각이에요": "fikrida"
+  },
+  "imageClip": "24060",
+  "image": "./content/covers/eunhaeng-eseo.jpg"
+ },
+ {
+  "id": "ucheguk-eseo",
+  "title": "우체국에서",
+  "titleUz": "Pochtada",
+  "level": "TOPIK 1",
+  "shelf": "Kundalik hayot",
+  "cover": "📮",
+  "colors": [
+   "#F2994A",
+   "#F2C94C"
+  ],
+  "sentences": [
+   {
+    "ko": "이 상자를 우즈베키스탄에 보내고 싶어요.",
+    "uz": "Bu qutini O'zbekistonga jo'natmoqchiman.",
+    "who": "니고라"
+   },
+   {
+    "ko": "안에 뭐가 있어요?",
+    "uz": "Ichida nima bor?",
+    "who": "직원"
+   },
+   {
+    "ko": "옷하고 과자하고 화장품이 있어요.",
+    "uz": "Kiyim, pechenye va kosmetika bor.",
+    "who": "니고라"
+   },
+   {
+    "ko": "상자를 저울 위에 올려 주세요.",
+    "uz": "Qutini tarozi ustiga qo'ying.",
+    "who": "직원"
+   },
+   {
+    "ko": "삼 킬로그램이에요.",
+    "uz": "Uch kilogramm.",
+    "who": "직원"
+   },
+   {
+    "ko": "비행기로 보내면 얼마예요?",
+    "uz": "Samolyotda jo'natsam qancha bo'ladi?",
+    "who": "니고라"
+   },
+   {
+    "ko": "사만 원이에요. 일주일쯤 걸려요.",
+    "uz": "Qirq ming von. Bir haftacha vaqt ketadi.",
+    "who": "직원"
+   },
+   {
+    "ko": "배로 보내면 싸지만 한 달쯤 걸려요.",
+    "uz": "Kemada jo'natsangiz arzon, lekin bir oycha vaqt ketadi.",
+    "who": "직원"
+   },
+   {
+    "ko": "엄마 생일이 다음 주예요. 비행기로 보낼게요.",
+    "uz": "Onamning tug'ilgan kuni keyingi hafta. Samolyotda jo'nataman.",
+    "who": "니고라"
+   },
+   {
+    "ko": "그럼 여기에 주소를 영어로 써 주세요.",
+    "uz": "Unda bu yerga manzilni ingliz tilida yozing.",
+    "who": "직원"
+   },
+   {
+    "ko": "니고라는 카드에 엄마에게 편지도 썼어요.",
+    "uz": "Nigora kartochkaga onasiga xat ham yozdi."
+   },
+   {
+    "ko": "엄마, 생일 축하해요. 사랑해요!",
+    "uz": "Onajon, tug'ilgan kuningiz bilan. Sizni yaxshi ko'raman!",
+    "who": "니고라"
+   }
+  ],
+  "words": {
+   "이": "bu",
+   "상자를": "qutini",
+   "우즈베키스탄에": "O'zbekistonga",
+   "보내고": "jo'natmoq",
+   "싶어요": "xohlayman",
+   "안에": "ichida",
+   "뭐가": "nima (ega)",
+   "있어요": "bor",
+   "옷하고": "kiyim va",
+   "과자하고": "pechenye va",
+   "화장품이": "kosmetika (ega)",
+   "저울": "tarozi",
+   "위에": "ustiga",
+   "올려": "qo'yib",
+   "주세요": "bering",
+   "삼": "uch",
+   "킬로그램이에요": "kilogramm",
+   "비행기로": "samolyotda",
+   "보내면": "jo'natsa",
+   "얼마예요": "qancha",
+   "사만": "qirq ming",
+   "원이에요": "von",
+   "일주일쯤": "bir haftacha",
+   "걸려요": "vaqt ketadi",
+   "배로": "kemada",
+   "싸지만": "arzon, lekin",
+   "한": "bir",
+   "달쯤": "oycha",
+   "엄마": "ona",
+   "생일이": "tug'ilgan kun (ega)",
+   "다음": "keyingi",
+   "주예요": "hafta",
+   "보낼게요": "jo'nataman",
+   "그럼": "unda",
+   "여기에": "bu yerga",
+   "주소를": "manzilni",
+   "영어로": "ingliz tilida",
+   "써": "yozib",
+   "니고라는": "Nigora (esa)",
+   "카드에": "kartochkaga",
+   "엄마에게": "onasiga",
+   "편지도": "xat ham",
+   "썼어요": "yozdi",
+   "생일": "tug'ilgan kun",
+   "축하해요": "tabriklayman",
+   "사랑해요": "yaxshi ko'raman"
+  },
+  "imageClip": "6633",
+  "image": "./content/covers/ucheguk-eseo.jpg"
+ },
+ {
+  "id": "bang-guhagi",
+  "title": "자취방 구하기",
+  "titleUz": "Ijaraga xona topish",
+  "level": "TOPIK 3",
+  "shelf": "Kundalik hayot",
+  "cover": "🔑",
+  "colors": [
+   "#B993D6",
+   "#8CA6DB"
+  ],
+  "sentences": [
+   {
+    "ko": "유학생 로라는 학교 근처에서 혼자 살 방을 구하고 있었어요.",
+    "uz": "Talaba Lola maktab yaqinida yolg'iz yashash uchun xona qidirayotgan edi."
+   },
+   {
+    "ko": "그녀는 부동산 중개사무소에 들어가서 조건을 설명했어요.",
+    "uz": "U ko'chmas mulk agentligiga kirib, shartlarini tushuntirdi."
+   },
+   {
+    "ko": "월세 오십만 원 이하로 학교에서 걸어갈 수 있는 원룸을 찾고 있어요.",
+    "uz": "Oyiga besh yuz ming vondan oshmaydigan, maktabgacha piyoda boriladigan bir xonali uy qidiryapman.",
+    "who": "로라"
+   },
+   {
+    "ko": "보증금은 얼마까지 생각하세요?",
+    "uz": "Garov puliga qanchagacha tayyorsiz?",
+    "who": "중개인"
+   },
+   {
+    "ko": "오백만 원 정도는 낼 수 있어요.",
+    "uz": "Besh million vonchani to'lay olaman.",
+    "who": "로라"
+   },
+   {
+    "ko": "마침 좋은 방이 하나 나왔는데 지금 보러 가실래요?",
+    "uz": "Ayni paytda bitta yaxshi xona bo'shadi, hozir ko'rgani borasizmi?",
+    "who": "중개인"
+   },
+   {
+    "ko": "방은 좁았지만 햇빛이 잘 들고 깨끗했어요.",
+    "uz": "Xona tor edi, lekin yorug' va toza edi."
+   },
+   {
+    "ko": "관리비에 인터넷과 수도 요금이 포함되어 있나요?",
+    "uz": "Kommunal to'lovga internet va suv haqi kiradimi?",
+    "who": "로라"
+   },
+   {
+    "ko": "인터넷은 포함인데 전기 요금은 따로 내셔야 해요.",
+    "uz": "Internet kiradi, lekin elektr haqini alohida to'lashingiz kerak.",
+    "who": "중개인"
+   },
+   {
+    "ko": "로라는 계약하기 전에 벽에 곰팡이가 있는지 꼼꼼히 확인했어요.",
+    "uz": "Lola shartnoma tuzishdan oldin devorda mog'or bor-yo'qligini sinchiklab tekshirdi."
+   },
+   {
+    "ko": "또 집주인과 계약 기간을 일 년으로 정했어요.",
+    "uz": "Shuningdek uy egasi bilan shartnoma muddatini bir yil qilib belgiladi."
+   },
+   {
+    "ko": "계약서에 도장 대신 서명을 하자 마음이 놓였어요.",
+    "uz": "Shartnomaga muhr o'rniga imzo qo'ygach, ko'ngli joyiga tushdi."
+   },
+   {
+    "ko": "이사하는 날 친구들이 와서 짐 옮기는 것을 도와주었어요.",
+    "uz": "Ko'chish kuni do'stlari kelib, yuk tashishga yordam berishdi."
+   },
+   {
+    "ko": "그날 저녁 로라는 새 방에서 친구들과 짜장면을 시켜 먹었어요.",
+    "uz": "O'sha kuni kechqurun Lola yangi xonada do'stlari bilan jajangmyon buyurtma qilib yedi."
+   }
+  ],
+  "words": {
+   "유학생": "chet ellik talaba",
+   "로라는": "Lola (esa)",
+   "학교": "maktab, o'qish joyi",
+   "근처에서": "yaqinida",
+   "혼자": "yolg'iz",
+   "살": "yashaydigan",
+   "방을": "xonani",
+   "구하고": "qidirib",
+   "있었어요": "turardi",
+   "그녀는": "u (ayol, esa)",
+   "부동산": "ko'chmas mulk",
+   "중개사무소에": "agentlik idorasiga",
+   "들어가서": "kirib",
+   "조건을": "shartni",
+   "설명했어요": "tushuntirdi",
+   "월세": "oylik ijara",
+   "오십만": "besh yuz ming",
+   "원": "von",
+   "이하로": "dan oshmaydigan",
+   "학교에서": "maktabdan",
+   "걸어갈": "piyoda boradigan",
+   "수": "imkon",
+   "있는": "bo'lgan",
+   "원룸을": "bir xonali uyni",
+   "찾고": "qidirib",
+   "있어요": "turibman",
+   "보증금은": "garov puli (esa)",
+   "얼마까지": "qanchagacha",
+   "생각하세요": "o'ylaysiz",
+   "오백만": "besh million",
+   "정도는": "chamasini",
+   "낼": "to'lay",
+   "마침": "ayni paytda",
+   "좋은": "yaxshi",
+   "방이": "xona (ega)",
+   "하나": "bitta",
+   "나왔는데": "chiqdi (bo'shadi), ...",
+   "지금": "hozir",
+   "보러": "ko'rgani",
+   "가실래요": "borasizmi",
+   "방은": "xona (esa)",
+   "좁았지만": "tor edi, lekin",
+   "햇빛이": "quyosh nuri (ega)",
+   "잘": "yaxshi",
+   "들고": "tushib",
+   "깨끗했어요": "toza edi",
+   "관리비에": "kommunal to'lovga",
+   "인터넷과": "internet va",
+   "수도": "suv",
+   "요금이": "haq (ega)",
+   "포함되어": "kiritilgan",
+   "있나요": "bormi",
+   "인터넷은": "internet (esa)",
+   "포함인데": "kiradi, lekin",
+   "전기": "elektr",
+   "요금은": "haq (esa)",
+   "따로": "alohida",
+   "내셔야": "to'lashingiz",
+   "해요": "kerak",
+   "계약하기": "shartnoma tuzish",
+   "전에": "oldin",
+   "벽에": "devorda",
+   "곰팡이가": "mog'or (ega)",
+   "있는지": "bor-yo'qligini",
+   "꼼꼼히": "sinchiklab",
+   "확인했어요": "tekshirdi",
+   "또": "yana",
+   "집주인과": "uy egasi bilan",
+   "계약": "shartnoma",
+   "기간을": "muddatini",
+   "일": "bir",
+   "년으로": "yil qilib",
+   "정했어요": "belgiladi",
+   "계약서에": "shartnomaga",
+   "도장": "muhr",
+   "대신": "o'rniga",
+   "서명을": "imzoni",
+   "하자": "qilishi bilan",
+   "마음이": "ko'ngil (ega)",
+   "놓였어요": "tinchlandi",
+   "이사하는": "ko'chadigan",
+   "날": "kun",
+   "친구들이": "do'stlar (ega)",
+   "와서": "kelib",
+   "짐": "yuk",
+   "옮기는": "tashiydigan",
+   "것을": "ishni",
+   "도와주었어요": "yordam berishdi",
+   "그날": "o'sha kun",
+   "저녁": "kechqurun",
+   "새": "yangi",
+   "방에서": "xonada",
+   "친구들과": "do'stlar bilan",
+   "짜장면을": "jajangmyonni",
+   "시켜": "buyurtma qilib",
+   "먹었어요": "yedi"
+  },
+  "imageClip": "22304",
+  "image": "./content/covers/bang-guhagi.jpg"
+ },
+ {
+  "id": "pyeonuijeom-alba",
+  "title": "편의점 아르바이트",
+  "titleUz": "Do'konda yarim kunlik ish",
+  "level": "TOPIK 2",
+  "shelf": "Kundalik hayot",
+  "cover": "🏪",
+  "colors": [
+   "#11998E",
+   "#38EF7D"
+  ],
+  "sentences": [
+   {
+    "ko": "도니요르는 주말마다 편의점에서 아르바이트를 해요.",
+    "uz": "Doniyor har dam olish kuni do'konda yarim kunlik ishlaydi."
+   },
+   {
+    "ko": "첫날 사장님이 일을 친절하게 가르쳐 주었어요.",
+    "uz": "Birinchi kuni xo'jayin ishni mehribonlik bilan o'rgatdi."
+   },
+   {
+    "ko": "손님이 오면 먼저 어서 오세요라고 인사하세요.",
+    "uz": "Mijoz kelsa, avval xush kelibsiz deb salom bering.",
+    "who": "사장님"
+   },
+   {
+    "ko": "물건은 이 기계로 바코드를 찍으면 돼요.",
+    "uz": "Mahsulotning shtrix-kodini shu apparat bilan o'qitsangiz bo'ldi.",
+    "who": "사장님"
+   },
+   {
+    "ko": "유통기한이 지난 도시락은 꼭 버려야 해요.",
+    "uz": "Muddati o'tgan tushlik qutilarini albatta tashlash kerak.",
+    "who": "사장님"
+   },
+   {
+    "ko": "저녁이 되자 손님이 많이 왔어요.",
+    "uz": "Kechqurun bo'lgach, mijozlar ko'p keldi."
+   },
+   {
+    "ko": "이거 봉투에 넣어 주세요.",
+    "uz": "Buni paketga solib bering.",
+    "who": "손님"
+   },
+   {
+    "ko": "봉투는 백 원인데 괜찮으세요?",
+    "uz": "Paket yuz von, mayli bo'ladimi?",
+    "who": "도니요르"
+   },
+   {
+    "ko": "네, 그리고 교통카드도 충전해 주세요.",
+    "uz": "Ha, yana transport kartani ham to'ldirib bering.",
+    "who": "손님"
+   },
+   {
+    "ko": "얼마나 충전해 드릴까요?",
+    "uz": "Qancha to'ldirib beray?",
+    "who": "도니요르"
+   },
+   {
+    "ko": "손님이 웃으면서 만 원을 주었어요.",
+    "uz": "Mijoz kulib, o'n ming von berdi."
+   },
+   {
+    "ko": "일이 끝난 후 사장님이 삼각김밥을 하나 주었어요.",
+    "uz": "Ish tugagach, xo'jayin bitta uchburchak kimbap berdi."
+   },
+   {
+    "ko": "오늘 정말 잘했어요. 다음 주에도 부탁해요.",
+    "uz": "Bugun juda yaxshi ishladingiz. Keyingi haftada ham sizga umid.",
+    "who": "사장님"
+   }
+  ],
+  "words": {
+   "도니요르는": "Doniyor (esa)",
+   "주말마다": "har dam olish kuni",
+   "편의점에서": "kichik do'konda",
+   "아르바이트를": "yarim kunlik ishni",
+   "해요": "qiladi",
+   "첫날": "birinchi kun",
+   "사장님이": "xo'jayin (ega)",
+   "일을": "ishni",
+   "친절하게": "mehribonlik bilan",
+   "가르쳐": "o'rgatib",
+   "주었어요": "berdi",
+   "손님이": "mijoz (ega)",
+   "오면": "kelsa",
+   "먼저": "avval",
+   "어서": "tezroq (어서 오세요: xush kelibsiz)",
+   "오세요라고": "keling deb",
+   "인사하세요": "salom bering",
+   "물건은": "mahsulot (esa)",
+   "이": "bu",
+   "기계로": "apparat bilan",
+   "바코드를": "shtrix-kodni",
+   "찍으면": "o'qitsangiz",
+   "돼요": "bo'ladi",
+   "유통기한이": "yaroqlilik muddati (ega)",
+   "지난": "o'tgan",
+   "도시락은": "tushlik qutisi (esa)",
+   "꼭": "albatta",
+   "버려야": "tashlash",
+   "저녁이": "kechqurun (ega)",
+   "되자": "bo'lishi bilan",
+   "많이": "ko'p",
+   "왔어요": "keldi",
+   "이거": "buni",
+   "봉투에": "paketga",
+   "넣어": "solib",
+   "주세요": "bering",
+   "봉투는": "paket (esa)",
+   "백": "yuz",
+   "원인데": "von, ...",
+   "괜찮으세요": "mayli bo'ladimi",
+   "네": "ha",
+   "그리고": "va yana",
+   "교통카드도": "transport karta ham",
+   "충전해": "to'ldirib (pul)",
+   "얼마나": "qancha",
+   "드릴까요": "beraymi (hurmat)",
+   "만": "o'n ming",
+   "원을": "vonni",
+   "하나": "bitta",
+   "웃으면서": "kulib",
+   "일이": "ish (ega)",
+   "끝난": "tugagan",
+   "후": "keyin",
+   "삼각김밥을": "uchburchak kimbapni",
+   "오늘": "bugun",
+   "정말": "juda, rostdan",
+   "잘했어요": "yaxshi qildingiz",
+   "다음": "keyingi",
+   "주에도": "haftada ham",
+   "부탁해요": "iltimos qilaman"
+  },
+  "imageClip": "5903",
+  "image": "./content/covers/pyeonuijeom-alba.jpg"
+ },
+ {
+  "id": "cheot-deiteu",
+  "title": "첫 데이트",
+  "titleUz": "Birinchi uchrashuv",
+  "level": "TOPIK 2",
+  "shelf": "Kundalik hayot",
+  "cover": "💐",
+  "colors": [
+   "#FF758C",
+   "#FF7EB3"
+  ],
+  "sentences": [
+   {
+    "ko": "민호는 오늘 처음으로 수아와 데이트를 해요.",
+    "uz": "Minho bugun birinchi marta Sua bilan uchrashuvga chiqadi."
+   },
+   {
+    "ko": "약속 시간보다 삼십 분 일찍 도착했어요.",
+    "uz": "Kelishilgan vaqtdan o'ttiz daqiqa oldin yetib keldi."
+   },
+   {
+    "ko": "손에는 작은 꽃다발을 들고 있었어요.",
+    "uz": "Qo'lida kichik guldasta bor edi."
+   },
+   {
+    "ko": "민호 씨, 많이 기다렸어요?",
+    "uz": "Minho, ko'p kutdingizmi?",
+    "who": "수아"
+   },
+   {
+    "ko": "아니요, 저도 방금 왔어요. 이거 수아 씨 주려고 샀어요.",
+    "uz": "Yo'q, men ham hozirgina keldim. Buni sizga berish uchun oldim.",
+    "who": "민호"
+   },
+   {
+    "ko": "와, 정말 예뻐요. 고마워요.",
+    "uz": "Voy, juda chiroyli. Rahmat.",
+    "who": "수아"
+   },
+   {
+    "ko": "두 사람은 영화를 보고 근처 식당에 갔어요.",
+    "uz": "Ikkovi kino ko'rib, yaqindagi oshxonaga borishdi."
+   },
+   {
+    "ko": "수아 씨는 무슨 음식을 좋아해요?",
+    "uz": "Sua, qanday ovqatni yaxshi ko'rasiz?",
+    "who": "민호"
+   },
+   {
+    "ko": "저는 매운 음식을 좋아해요. 떡볶이 어때요?",
+    "uz": "Men achchiq ovqatni yaxshi ko'raman. Tteokbokki qalay?",
+    "who": "수아"
+   },
+   {
+    "ko": "민호는 매운 음식을 잘 못 먹지만 괜찮다고 했어요.",
+    "uz": "Minho achchiq ovqatni yaxshi yeya olmasa ham, mayli dedi."
+   },
+   {
+    "ko": "떡볶이를 먹으면서 민호의 얼굴이 빨개졌어요.",
+    "uz": "Tteokbokki yeyayotganda Minhoning yuzi qizarib ketdi."
+   },
+   {
+    "ko": "수아는 웃으면서 물을 건네주었어요.",
+    "uz": "Sua kulib, unga suv uzatdi."
+   },
+   {
+    "ko": "다음 주에도 또 만날까요?",
+    "uz": "Keyingi haftada ham yana uchrashamizmi?",
+    "who": "수아"
+   },
+   {
+    "ko": "네, 좋아요! 다음에는 안 매운 음식으로 해요.",
+    "uz": "Ha, yaxshi! Keyingi safar achchiq bo'lmagan ovqat yeylik.",
+    "who": "민호"
+   }
+  ],
+  "words": {
+   "민호는": "Minho (esa)",
+   "오늘": "bugun",
+   "처음으로": "birinchi marta",
+   "수아와": "Sua bilan",
+   "데이트를": "uchrashuvni",
+   "해요": "qiladi",
+   "약속": "kelishuv",
+   "시간보다": "vaqtdan",
+   "삼십": "o'ttiz",
+   "분": "daqiqa",
+   "일찍": "erta",
+   "도착했어요": "yetib keldi",
+   "손에는": "qo'lida esa",
+   "작은": "kichik",
+   "꽃다발을": "guldastani",
+   "들고": "ushlab",
+   "있었어요": "turardi",
+   "민호": "Minho",
+   "씨": "janob/xonim (hurmat)",
+   "많이": "ko'p",
+   "기다렸어요": "kutdingizmi",
+   "아니요": "yo'q",
+   "저도": "men ham",
+   "방금": "hozirgina",
+   "왔어요": "keldim",
+   "이거": "buni",
+   "수아": "Sua",
+   "주려고": "berish uchun",
+   "샀어요": "sotib oldim",
+   "와": "voy",
+   "정말": "juda",
+   "예뻐요": "chiroyli",
+   "고마워요": "rahmat",
+   "두": "ikki",
+   "사람은": "kishi (esa)",
+   "영화를": "kinoni",
+   "보고": "ko'rib",
+   "근처": "yaqin",
+   "식당에": "oshxonaga",
+   "갔어요": "borishdi",
+   "씨는": "(hurmat) esa",
+   "무슨": "qanday",
+   "음식을": "ovqatni",
+   "좋아해요": "yaxshi ko'raman",
+   "저는": "men (esa)",
+   "매운": "achchiq",
+   "떡볶이": "tteokbokki",
+   "어때요": "qalay",
+   "잘": "yaxshi",
+   "못": "-olmay",
+   "먹지만": "yesa ham",
+   "괜찮다고": "mayli deb",
+   "했어요": "aytdi",
+   "떡볶이를": "tteokbokkini",
+   "먹으면서": "yeyayotib",
+   "민호의": "Minhoning",
+   "얼굴이": "yuzi (ega)",
+   "빨개졌어요": "qizarib ketdi",
+   "수아는": "Sua (esa)",
+   "웃으면서": "kulib",
+   "물을": "suvni",
+   "건네주었어요": "uzatdi",
+   "다음": "keyingi",
+   "주에도": "haftada ham",
+   "또": "yana",
+   "만날까요": "uchrashamizmi",
+   "네": "ha",
+   "좋아요": "yaxshi",
+   "다음에는": "keyingi safar",
+   "안": "emas (inkor)",
+   "음식으로": "ovqat bilan"
+  },
+  "imageClip": "46790",
+  "image": "./content/covers/cheot-deiteu.jpg"
+ },
+ {
+  "id": "helseujang",
+  "title": "헬스장에서",
+  "titleUz": "Sport zalda",
+  "level": "TOPIK 1",
+  "shelf": "Kundalik hayot",
+  "cover": "🏋️",
+  "colors": [
+   "#F857A6",
+   "#FF5858"
+  ],
+  "sentences": [
+   {
+    "ko": "저는 요즘 헬스장에 다녀요.",
+    "uz": "Men hozir sport zalga qatnayapman.",
+    "who": "아지즈"
+   },
+   {
+    "ko": "오늘은 트레이너와 처음 운동했어요.",
+    "uz": "Bugun murabbiy bilan birinchi marta shug'ullandim."
+   },
+   {
+    "ko": "먼저 스트레칭을 하세요.",
+    "uz": "Avval cho'zilish mashqini qiling.",
+    "who": "트레이너"
+   },
+   {
+    "ko": "다음은 러닝머신에서 이십 분 걸으세요.",
+    "uz": "Keyin yugurish yo'lakchasida yigirma daqiqa yuring.",
+    "who": "트레이너"
+   },
+   {
+    "ko": "조금 힘들어요. 물 마셔도 돼요?",
+    "uz": "Biroz qiyin. Suv ichsam bo'ladimi?",
+    "who": "아지즈"
+   },
+   {
+    "ko": "네, 마시세요. 천천히 하세요.",
+    "uz": "Ha, iching. Sekin qiling.",
+    "who": "트레이너"
+   },
+   {
+    "ko": "이제 아령을 들어 보세요. 열 번 하세요.",
+    "uz": "Endi gantelni ko'tarib ko'ring. O'n marta qiling.",
+    "who": "트레이너"
+   },
+   {
+    "ko": "하나, 둘, 셋... 열! 팔이 아파요.",
+    "uz": "Bir, ikki, uch... o'n! Qo'lim og'riyapti.",
+    "who": "아지즈"
+   },
+   {
+    "ko": "잘했어요. 매일 조금씩 하면 건강해져요.",
+    "uz": "Yaxshi qildingiz. Har kuni ozdan qilsangiz sog'lom bo'lasiz.",
+    "who": "트레이너"
+   },
+   {
+    "ko": "운동 후에 샤워를 하고 집에 갔어요.",
+    "uz": "Mashqdan keyin dush qabul qilib, uyga ketdim."
+   },
+   {
+    "ko": "내일도 또 올게요!",
+    "uz": "Ertaga ham yana kelaman!",
+    "who": "아지즈"
+   }
+  ],
+  "words": {
+   "저는": "men (esa)",
+   "요즘": "hozirgi kunda",
+   "헬스장에": "sport zalga",
+   "다녀요": "qatnayman",
+   "오늘은": "bugun (esa)",
+   "트레이너와": "murabbiy bilan",
+   "처음": "birinchi marta",
+   "운동했어요": "shug'ullandim",
+   "먼저": "avval",
+   "스트레칭을": "cho'zilish mashqini",
+   "하세요": "qiling",
+   "다음은": "keyingisi",
+   "러닝머신에서": "yugurish yo'lakchasida",
+   "이십": "yigirma",
+   "분": "daqiqa",
+   "걸으세요": "yuring",
+   "조금": "biroz",
+   "힘들어요": "qiyin",
+   "물": "suv",
+   "마셔도": "ichsam ham",
+   "돼요": "bo'ladimi",
+   "네": "ha",
+   "마시세요": "iching",
+   "천천히": "sekin",
+   "이제": "endi",
+   "아령을": "gantelni",
+   "들어": "ko'tarib",
+   "보세요": "ko'ring",
+   "열": "o'n",
+   "번": "marta",
+   "하나": "bir",
+   "둘": "ikki",
+   "셋": "uch",
+   "팔이": "qo'l (ega)",
+   "아파요": "og'riyapti",
+   "잘했어요": "yaxshi qildingiz",
+   "매일": "har kuni",
+   "조금씩": "ozdan",
+   "하면": "qilsangiz",
+   "건강해져요": "sog'lom bo'lasiz",
+   "운동": "mashq",
+   "후에": "keyin",
+   "샤워를": "dushni",
+   "하고": "qilib",
+   "집에": "uyga",
+   "갔어요": "ketdim",
+   "내일도": "ertaga ham",
+   "또": "yana",
+   "올게요": "kelaman"
+  },
+  "imageClip": "48564",
+  "image": "./content/covers/helseujang.jpg"
+ },
+ {
+  "id": "hyudaepon-gage",
+  "title": "휴대폰 가게에서",
+  "titleUz": "Telefon do'konida",
+  "level": "TOPIK 2",
+  "shelf": "Kundalik hayot",
+  "cover": "📱",
+  "colors": [
+   "#434343",
+   "#8E9EAB"
+  ],
+  "sentences": [
+   {
+    "ko": "제 휴대폰 화면이 깨져서 새 휴대폰을 사러 왔어요.",
+    "uz": "Telefonimning ekrani singani uchun yangi telefon olgani keldim.",
+    "who": "딜노자"
+   },
+   {
+    "ko": "어떤 모델을 찾으세요?",
+    "uz": "Qaysi modelni qidiryapsiz?",
+    "who": "직원"
+   },
+   {
+    "ko": "사진을 많이 찍어서 카메라가 좋은 것이 필요해요.",
+    "uz": "Ko'p rasm olaman, shuning uchun kamerasi yaxshisi kerak.",
+    "who": "딜노자"
+   },
+   {
+    "ko": "그럼 이 모델이 어떠세요? 요즘 제일 인기가 많아요.",
+    "uz": "Unda bu model qalay? Hozir eng mashhuri.",
+    "who": "직원"
+   },
+   {
+    "ko": "가격이 얼마예요?",
+    "uz": "Narxi qancha?",
+    "who": "딜노자"
+   },
+   {
+    "ko": "백만 원인데 이 요금제로 가입하시면 이십만 원 할인돼요.",
+    "uz": "Bir million von, lekin shu tarifga ulansangiz ikki yuz ming von chegirma bo'ladi.",
+    "who": "직원"
+   },
+   {
+    "ko": "요금제는 한 달에 얼마예요?",
+    "uz": "Tarif oyiga qancha?",
+    "who": "딜노자"
+   },
+   {
+    "ko": "데이터 무제한이고 한 달에 오만 오천 원이에요.",
+    "uz": "Internet cheksiz, oyiga ellik besh ming von.",
+    "who": "직원"
+   },
+   {
+    "ko": "조금 비싸네요. 더 싼 요금제는 없어요?",
+    "uz": "Biroz qimmat ekan. Arzonroq tarif yo'qmi?",
+    "who": "딜노자"
+   },
+   {
+    "ko": "삼만 원짜리도 있지만 데이터가 적어요.",
+    "uz": "O'ttiz ming vonlik ham bor, lekin interneti kam.",
+    "who": "직원"
+   },
+   {
+    "ko": "딜노자는 한참 고민한 후 싼 요금제를 골랐어요.",
+    "uz": "Dilnoza ancha o'ylab, arzon tarifni tanladi."
+   },
+   {
+    "ko": "직원은 사진과 연락처를 새 휴대폰으로 옮겨 주었어요.",
+    "uz": "Xodim rasmlar va kontaktlarni yangi telefonga ko'chirib berdi."
+   },
+   {
+    "ko": "이번에는 꼭 케이스를 씌워서 조심히 쓸 거예요.",
+    "uz": "Bu safar albatta g'ilof kiydirib, ehtiyot bilan ishlataman.",
+    "who": "딜노자"
+   }
+  ],
+  "words": {
+   "제": "mening",
+   "휴대폰": "telefon",
+   "화면이": "ekran (ega)",
+   "깨져서": "singani uchun",
+   "새": "yangi",
+   "휴대폰을": "telefonni",
+   "사러": "sotib olgani",
+   "왔어요": "keldim",
+   "어떤": "qanday, qaysi",
+   "모델을": "modelni",
+   "찾으세요": "qidiryapsiz",
+   "사진을": "rasmni",
+   "많이": "ko'p",
+   "찍어서": "olgani uchun",
+   "카메라가": "kamera (ega)",
+   "좋은": "yaxshi",
+   "것이": "narsa (ega)",
+   "필요해요": "kerak",
+   "그럼": "unda",
+   "이": "bu",
+   "모델이": "model (ega)",
+   "어떠세요": "qalay",
+   "요즘": "hozir",
+   "제일": "eng",
+   "인기가": "mashhurlik (ega)",
+   "많아요": "ko'p",
+   "가격이": "narx (ega)",
+   "얼마예요": "qancha",
+   "백만": "bir million",
+   "원인데": "von, lekin",
+   "요금제로": "tarifga",
+   "가입하시면": "ulansangiz",
+   "이십만": "ikki yuz ming",
+   "원": "von",
+   "할인돼요": "chegirma bo'ladi",
+   "요금제는": "tarif (esa)",
+   "한": "bir",
+   "달에": "oyiga",
+   "데이터": "mobil internet",
+   "무제한이고": "cheksiz va",
+   "오만": "ellik ming",
+   "오천": "besh ming",
+   "원이에요": "von",
+   "조금": "biroz",
+   "비싸네요": "qimmat ekan",
+   "더": "ko'proq",
+   "싼": "arzon",
+   "없어요": "yo'qmi",
+   "삼만": "o'ttiz ming",
+   "원짜리도": "vonlik ham",
+   "있지만": "bor, lekin",
+   "데이터가": "internet (ega)",
+   "적어요": "kam",
+   "딜노자는": "Dilnoza (esa)",
+   "한참": "ancha",
+   "고민한": "o'ylagan",
+   "후": "keyin",
+   "요금제를": "tarifni",
+   "골랐어요": "tanladi",
+   "직원은": "xodim (esa)",
+   "사진과": "rasm va",
+   "연락처를": "kontaktlarni",
+   "휴대폰으로": "telefonga",
+   "옮겨": "ko'chirib",
+   "주었어요": "berdi",
+   "이번에는": "bu safar",
+   "꼭": "albatta",
+   "케이스를": "g'ilofni",
+   "씌워서": "kiydirib",
+   "조심히": "ehtiyot bilan",
+   "쓸": "ishlatadigan",
+   "거예요": "bo'laman"
+  },
+  "imageClip": "99896",
+  "image": "./content/covers/hyudaepon-gage.jpg"
+ },
+ {
+  "id": "ilheobeorin-jigap",
+  "title": "잃어버린 지갑",
+  "titleUz": "Yo'qolgan hamyon",
+  "level": "TOPIK 2",
+  "shelf": "Kundalik hayot",
+  "cover": "👛",
+  "colors": [
+   "#E6DADA",
+   "#274046"
+  ],
+  "sentences": [
+   {
+    "ko": "집에 도착한 자스미나는 지갑이 없다는 것을 알았어요.",
+    "uz": "Uyga yetib kelgan Jasmina hamyoni yo'qligini bildi."
+   },
+   {
+    "ko": "지갑 안에는 카드와 외국인 등록증이 있었어요.",
+    "uz": "Hamyon ichida karta va chet ellik ro'yxat kartasi bor edi."
+   },
+   {
+    "ko": "아마 지하철에 두고 내린 것 같아요.",
+    "uz": "Ehtimol metroda qoldirib tushgan bo'lsam kerak.",
+    "who": "자스미나"
+   },
+   {
+    "ko": "자스미나는 바로 역의 유실물 센터에 전화했어요.",
+    "uz": "Jasmina darhol bekatning topilmalar markaziga qo'ng'iroq qildi."
+   },
+   {
+    "ko": "어떤 지갑이에요? 색깔을 말해 주세요.",
+    "uz": "Qanday hamyon? Rangini ayting.",
+    "who": "직원"
+   },
+   {
+    "ko": "빨간색 작은 지갑이에요. 고양이 그림이 있어요.",
+    "uz": "Qizil rangli kichik hamyon. Mushuk rasmi bor.",
+    "who": "자스미나"
+   },
+   {
+    "ko": "몇 호선을 타셨어요?",
+    "uz": "Nechanchi liniyaga chiqqan edingiz?",
+    "who": "직원"
+   },
+   {
+    "ko": "2호선을 타고 저녁 여섯 시쯤 홍대입구역에서 내렸어요.",
+    "uz": "2-liniyaga chiqib, kechki soat oltilarda Hongdae bekatida tushdim.",
+    "who": "자스미나"
+   },
+   {
+    "ko": "잠깐만요. 아까 그런 지갑이 들어왔어요.",
+    "uz": "Bir daqiqa. Hozirgina shunday hamyon kelib tushdi.",
+    "who": "직원"
+   },
+   {
+    "ko": "다음 날 자스미나는 신분증을 가지고 센터에 갔어요.",
+    "uz": "Ertasi kuni Jasmina hujjatini olib markazga bordi."
+   },
+   {
+    "ko": "지갑 안의 물건은 하나도 없어지지 않았어요.",
+    "uz": "Hamyon ichidagi narsalardan birortasi ham yo'qolmagan edi."
+   },
+   {
+    "ko": "직원 말로는 한 학생이 지갑을 찾아서 맡겼대요.",
+    "uz": "Xodimning aytishicha, bir talaba hamyonni topib topshirgan ekan."
+   },
+   {
+    "ko": "자스미나는 그 학생에게 정말 고마웠어요.",
+    "uz": "Jasmina o'sha talabadan juda minnatdor bo'ldi."
+   }
+  ],
+  "words": {
+   "집에": "uyga",
+   "도착한": "yetib kelgan",
+   "자스미나는": "Jasmina (esa)",
+   "지갑이": "hamyon (ega)",
+   "없다는": "yo'qligi haqidagi",
+   "것을": "narsani",
+   "알았어요": "bildi",
+   "지갑": "hamyon",
+   "안에는": "ichida esa",
+   "카드와": "karta va",
+   "외국인": "chet ellik",
+   "등록증이": "ro'yxat kartasi (ega)",
+   "있었어요": "bor edi",
+   "아마": "ehtimol",
+   "지하철에": "metroda",
+   "두고": "qoldirib",
+   "내린": "tushgan",
+   "것": "narsa",
+   "같아요": "o'xshaydi",
+   "바로": "darhol",
+   "역의": "bekatning",
+   "유실물": "topilma",
+   "센터에": "markazga",
+   "전화했어요": "qo'ng'iroq qildi",
+   "어떤": "qanday",
+   "지갑이에요": "hamyon",
+   "색깔을": "rangini",
+   "말해": "aytib",
+   "주세요": "bering",
+   "빨간색": "qizil rang",
+   "작은": "kichik",
+   "고양이": "mushuk",
+   "그림이": "rasm (ega)",
+   "있어요": "bor",
+   "몇": "nechanchi",
+   "호선을": "liniyaga",
+   "타셨어요": "chiqdingiz (hurmat)",
+   "2호선을": "2-liniyaga",
+   "타고": "chiqib",
+   "저녁": "kechqurun",
+   "여섯": "olti",
+   "시쯤": "soatlarda",
+   "홍대입구역에서": "Hongdae bekatida",
+   "내렸어요": "tushdim",
+   "잠깐만요": "bir daqiqa",
+   "아까": "hozirgina",
+   "그런": "shunday",
+   "들어왔어요": "kelib tushdi",
+   "다음": "keyingi",
+   "날": "kun",
+   "신분증을": "shaxs hujjatini",
+   "가지고": "olib",
+   "갔어요": "bordi",
+   "안의": "ichidagi",
+   "물건은": "narsalar (esa)",
+   "하나도": "birortasi ham",
+   "없어지지": "yo'qolma-",
+   "않았어요": "-madi",
+   "직원": "xodim",
+   "말로는": "gapiga ko'ra",
+   "한": "bir",
+   "학생이": "talaba (ega)",
+   "지갑을": "hamyonni",
+   "찾아서": "topib",
+   "맡겼대요": "topshirgan ekan",
+   "그": "o'sha",
+   "학생에게": "talabaga",
+   "정말": "juda",
+   "고마웠어요": "minnatdor bo'ldi"
+  },
+  "imageClip": "40671",
+  "image": "./content/covers/ilheobeorin-jigap.jpg"
+ },
+ {
+  "id": "iut-saram",
+  "title": "새 이웃",
+  "titleUz": "Yangi qo'shnilar",
+  "level": "TOPIK 2",
+  "shelf": "Kundalik hayot",
+  "cover": "🥟",
+  "colors": [
+   "#FDC830",
+   "#F37335"
+  ],
+  "sentences": [
+   {
+    "ko": "페루자 가족은 지난주에 새 아파트로 이사했어요.",
+    "uz": "Feruza oilasi o'tgan hafta yangi kvartiraga ko'chib o'tdi."
+   },
+   {
+    "ko": "우즈베키스탄에서는 이웃에게 음식을 나누는 문화가 있어요.",
+    "uz": "O'zbekistonda qo'shnilarga ovqat ulashish madaniyati bor."
+   },
+   {
+    "ko": "그래서 페루자는 만두를 만들어서 옆집 문을 두드렸어요.",
+    "uz": "Shuning uchun Feruza chuchvara tayyorlab, qo'shni eshigini taqillatdi."
+   },
+   {
+    "ko": "안녕하세요. 옆집에 새로 이사 온 사람이에요.",
+    "uz": "Assalomu alaykum. Qo'shni uyga yangi ko'chib kelgan odamman.",
+    "who": "페루자"
+   },
+   {
+    "ko": "어머, 반가워요. 저는 김순자예요.",
+    "uz": "Voy, xursandman. Men Kim Sunjaman.",
+    "who": "할머니"
+   },
+   {
+    "ko": "이거 우즈베키스탄 만두예요. 한번 드셔 보세요.",
+    "uz": "Bu o'zbek chuchvarasi. Bir tatib ko'ring.",
+    "who": "페루자"
+   },
+   {
+    "ko": "고마워요. 한국 만두하고 모양이 조금 다르네요.",
+    "uz": "Rahmat. Koreys mandusidan shakli biroz farq qilarkan.",
+    "who": "할머니"
+   },
+   {
+    "ko": "며칠 후 할머니가 김치를 한 통 가지고 오셨어요.",
+    "uz": "Bir necha kundan keyin buvi bir idish kimchi olib keldilar."
+   },
+   {
+    "ko": "만두가 정말 맛있었어요. 우리 손자도 좋아했어요.",
+    "uz": "Chuchvara juda mazali ekan. Nevaram ham yoqtirdi.",
+    "who": "할머니"
+   },
+   {
+    "ko": "그 후로 두 집은 자주 음식을 나누어 먹었어요.",
+    "uz": "Shundan keyin ikki xonadon tez-tez ovqat ulashib yedi."
+   },
+   {
+    "ko": "하지만 어느 날 아랫집에서 소음 때문에 연락이 왔어요.",
+    "uz": "Lekin bir kuni pastki qavatdagi uydan shovqin sababli xabar keldi."
+   },
+   {
+    "ko": "밤에 아이들이 뛰어서 시끄러워요. 조금만 조심해 주세요.",
+    "uz": "Kechasi bolalar yugurib shovqin qilyapti. Biroz ehtiyot bo'ling.",
+    "who": "아랫집"
+   },
+   {
+    "ko": "페루자는 바로 사과하고 바닥에 두꺼운 매트를 깔았어요.",
+    "uz": "Feruza darhol uzr so'radi va polga qalin gilam to'shadi."
+   },
+   {
+    "ko": "다음 날 아랫집에도 만두를 가져다주었어요.",
+    "uz": "Ertasi kuni pastki qavatga ham chuchvara olib bordi."
+   }
+  ],
+  "words": {
+   "페루자": "Feruza",
+   "가족은": "oilasi (esa)",
+   "지난주에": "o'tgan hafta",
+   "새": "yangi",
+   "아파트로": "kvartiraga",
+   "이사했어요": "ko'chib o'tdi",
+   "우즈베키스탄에서는": "O'zbekistonda esa",
+   "이웃에게": "qo'shniga",
+   "음식을": "ovqatni",
+   "나누는": "ulashadigan",
+   "문화가": "madaniyat (ega)",
+   "있어요": "bor",
+   "그래서": "shuning uchun",
+   "페루자는": "Feruza (esa)",
+   "만두를": "chuchvarani",
+   "만들어서": "tayyorlab",
+   "옆집": "qo'shni uy",
+   "문을": "eshikni",
+   "두드렸어요": "taqillatdi",
+   "안녕하세요": "assalomu alaykum",
+   "옆집에": "qo'shni uyga",
+   "새로": "yangi",
+   "이사": "ko'chish",
+   "온": "kelgan",
+   "사람이에요": "odamman",
+   "어머": "voy (ayollar undovi)",
+   "반가워요": "tanishganimdan xursandman",
+   "저는": "men (esa)",
+   "김순자예요": "Kim Sunjaman",
+   "이거": "bu",
+   "우즈베키스탄": "O'zbekiston",
+   "만두예요": "chuchvara",
+   "한번": "bir marta",
+   "드셔": "yeb (hurmat)",
+   "보세요": "ko'ring",
+   "고마워요": "rahmat",
+   "한국": "Koreya",
+   "만두하고": "mandu bilan",
+   "모양이": "shakli (ega)",
+   "조금": "biroz",
+   "다르네요": "farq qilarkan",
+   "며칠": "bir necha kun",
+   "후": "keyin",
+   "할머니가": "buvi (ega)",
+   "김치를": "kimchini",
+   "한": "bir",
+   "통": "idish",
+   "가지고": "olib",
+   "오셨어요": "keldilar",
+   "만두가": "chuchvara (ega)",
+   "정말": "juda",
+   "맛있었어요": "mazali edi",
+   "우리": "bizning",
+   "손자도": "nevaram ham",
+   "좋아했어요": "yoqtirdi",
+   "그": "o'sha",
+   "후로": "keyin",
+   "두": "ikki",
+   "집은": "xonadon (esa)",
+   "자주": "tez-tez",
+   "나누어": "ulashib",
+   "먹었어요": "yedi",
+   "하지만": "lekin",
+   "어느": "bir",
+   "날": "kun",
+   "아랫집에서": "pastki qavatdagi uydan",
+   "소음": "shovqin",
+   "때문에": "sababli",
+   "연락이": "xabar (ega)",
+   "왔어요": "keldi",
+   "밤에": "kechasi",
+   "아이들이": "bolalar (ega)",
+   "뛰어서": "yugurib",
+   "시끄러워요": "shovqinli",
+   "조금만": "ozgina",
+   "조심해": "ehtiyot bo'lib",
+   "주세요": "bering",
+   "바로": "darhol",
+   "사과하고": "uzr so'rab",
+   "바닥에": "polga",
+   "두꺼운": "qalin",
+   "매트를": "gilamchani",
+   "깔았어요": "to'shadi",
+   "다음": "keyingi",
+   "아랫집에도": "pastki uyga ham",
+   "가져다주었어요": "olib borib berdi"
+  },
+  "imageClip": "32105",
+  "image": "./content/covers/iut-saram.jpg"
+ },
+ {
+  "id": "gyeongbokgung-hanbok",
+  "title": "한복 입고 경복궁",
+  "titleUz": "Hanbok kiyib Gyongbokgungda",
+  "level": "TOPIK 1",
+  "shelf": "Koreyada sayohat",
+  "cover": "👘",
+  "colors": [
+   "#ED4264",
+   "#FFEDBC"
+  ],
+  "sentences": [
+   {
+    "ko": "오늘 저는 친구와 경복궁에 갔어요.",
+    "uz": "Bugun men do'stim bilan Gyongbokgungga bordim.",
+    "who": "말리카"
+   },
+   {
+    "ko": "경복궁 앞에 한복 가게가 많아요.",
+    "uz": "Gyongbokgung oldida hanbok do'konlari ko'p."
+   },
+   {
+    "ko": "이 한복 입어 봐도 돼요?",
+    "uz": "Bu hanbokni kiyib ko'rsam bo'ladimi?",
+    "who": "말리카"
+   },
+   {
+    "ko": "네, 손님한테 정말 잘 어울려요.",
+    "uz": "Ha, sizga juda yarashadi.",
+    "who": "직원"
+   },
+   {
+    "ko": "저는 분홍색 치마와 하얀색 저고리를 입었어요.",
+    "uz": "Men pushti yubka va oq jogori kiydim.",
+    "who": "말리카"
+   },
+   {
+    "ko": "한복을 입으면 입장료가 무료예요.",
+    "uz": "Hanbok kiysangiz kirish bepul."
+   },
+   {
+    "ko": "궁 안은 정말 넓고 아름다웠어요.",
+    "uz": "Saroy ichi juda keng va go'zal edi."
+   },
+   {
+    "ko": "우리는 연못 앞에서 사진을 많이 찍었어요.",
+    "uz": "Biz ko'l oldida ko'p rasm oldik."
+   },
+   {
+    "ko": "열 시에는 수문장 교대식도 봤어요.",
+    "uz": "Soat o'nda qorovullar almashinuvi marosimini ham ko'rdik."
+   },
+   {
+    "ko": "외국 사람들이 우리에게 사진을 같이 찍자고 했어요.",
+    "uz": "Chet elliklar biz bilan birga rasmga tushaylik deyishdi."
+   },
+   {
+    "ko": "한복이 조금 불편했지만 정말 재미있었어요.",
+    "uz": "Hanbok biroz noqulay edi, lekin juda qiziqarli bo'ldi.",
+    "who": "말리카"
+   },
+   {
+    "ko": "다음에는 엄마하고 같이 오고 싶어요.",
+    "uz": "Keyingi safar onam bilan birga kelmoqchiman.",
+    "who": "말리카"
+   }
+  ],
+  "words": {
+   "오늘": "bugun",
+   "저는": "men (esa)",
+   "친구와": "do'st bilan",
+   "경복궁에": "Gyongbokgungga (saroy)",
+   "갔어요": "bordim",
+   "경복궁": "Gyongbokgung",
+   "앞에": "oldida",
+   "한복": "hanbok (milliy kiyim)",
+   "가게가": "do'kon (ega)",
+   "많아요": "ko'p",
+   "이": "bu",
+   "입어": "kiyib",
+   "봐도": "ko'rsam ham",
+   "돼요": "bo'ladimi",
+   "네": "ha",
+   "손님한테": "mijozga, sizga",
+   "정말": "juda, rostdan",
+   "잘": "yaxshi",
+   "어울려요": "yarashadi",
+   "분홍색": "pushti rang",
+   "치마와": "yubka va",
+   "하얀색": "oq rang",
+   "저고리를": "jogorini (kalta ko'ylak)",
+   "입었어요": "kiydim",
+   "한복을": "hanbokni",
+   "입으면": "kiysa",
+   "입장료가": "kirish narxi (ega)",
+   "무료예요": "bepul",
+   "궁": "saroy",
+   "안은": "ichi (esa)",
+   "넓고": "keng va",
+   "아름다웠어요": "go'zal edi",
+   "우리는": "biz (esa)",
+   "연못": "ko'l, hovuz",
+   "앞에서": "oldida",
+   "사진을": "rasmni",
+   "많이": "ko'p",
+   "찍었어요": "oldik",
+   "열": "o'n",
+   "시에는": "soatda esa",
+   "수문장": "darvoza qorovuli",
+   "교대식도": "almashinuv marosimi ham",
+   "봤어요": "ko'rdik",
+   "외국": "chet el",
+   "사람들이": "odamlar (ega)",
+   "우리에게": "bizga",
+   "같이": "birga",
+   "찍자고": "olaylik deb",
+   "했어요": "aytdi",
+   "한복이": "hanbok (ega)",
+   "조금": "biroz",
+   "불편했지만": "noqulay edi, lekin",
+   "재미있었어요": "qiziqarli edi",
+   "다음에는": "keyingi safar",
+   "엄마하고": "onam bilan",
+   "오고": "kelmoq",
+   "싶어요": "xohlayman"
+  },
+  "imageClip": "20095",
+  "image": "./content/covers/gyeongbokgung-hanbok.jpg"
+ },
+ {
+  "id": "namsan-tawo",
+  "title": "남산 서울타워",
+  "titleUz": "Namsan Seul minorasi",
+  "level": "TOPIK 1",
+  "shelf": "Koreyada sayohat",
+  "cover": "🗼",
+  "colors": [
+   "#654EA3",
+   "#EAAFC8"
+  ],
+  "sentences": [
+   {
+    "ko": "토요일 저녁에 형과 남산에 올라갔어요.",
+    "uz": "Shanba kuni kechqurun akam bilan Namsanga chiqdim.",
+    "who": "자수르"
+   },
+   {
+    "ko": "케이블카를 탈까요? 걸어갈까요?",
+    "uz": "Kanatli yo'lga chiqamizmi? Piyoda boramizmi?",
+    "who": "형"
+   },
+   {
+    "ko": "저는 걷고 싶어요. 날씨가 좋아요.",
+    "uz": "Men yurmoqchiman. Havo yaxshi.",
+    "who": "자수르"
+   },
+   {
+    "ko": "삼십 분쯤 걸어서 타워 앞에 도착했어요.",
+    "uz": "O'ttiz daqiqacha yurib, minora oldiga yetib keldik."
+   },
+   {
+    "ko": "타워 앞에는 자물쇠가 정말 많았어요.",
+    "uz": "Minora oldida qulflar juda ko'p edi."
+   },
+   {
+    "ko": "연인들이 자물쇠에 이름을 써요.",
+    "uz": "Sevishganlar qulflarga ismlarini yozishadi."
+   },
+   {
+    "ko": "우리는 엘리베이터를 타고 전망대에 올라갔어요.",
+    "uz": "Biz liftga chiqib, kuzatuv maydonchasiga ko'tarildik."
+   },
+   {
+    "ko": "와, 서울이 다 보여요!",
+    "uz": "Voy, butun Seul ko'rinyapti!",
+    "who": "자수르"
+   },
+   {
+    "ko": "저기가 한강이에요. 다리가 정말 많지요?",
+    "uz": "Ana u Hangang daryosi. Ko'priklar juda ko'p-a?",
+    "who": "형"
+   },
+   {
+    "ko": "밤이 되자 도시의 불빛이 별처럼 반짝였어요.",
+    "uz": "Tun tushgach, shahar chiroqlari yulduzdek charaqladi."
+   },
+   {
+    "ko": "우리는 타워 식당에서 저녁을 먹었어요.",
+    "uz": "Biz minoradagi oshxonada kechki ovqat yedik."
+   },
+   {
+    "ko": "정말 잊을 수 없는 밤이었어요.",
+    "uz": "Haqiqatan ham unutilmas tun bo'ldi.",
+    "who": "자수르"
+   }
+  ],
+  "words": {
+   "토요일": "shanba",
+   "저녁에": "kechqurun",
+   "형과": "akam bilan",
+   "남산에": "Namsanga (tog')",
+   "올라갔어요": "chiqdim, ko'tarildim",
+   "케이블카를": "kanatli yo'lni",
+   "탈까요": "chiqamizmi",
+   "걸어갈까요": "piyoda boramizmi",
+   "저는": "men (esa)",
+   "걷고": "yurmoq",
+   "싶어요": "xohlayman",
+   "날씨가": "havo (ega)",
+   "좋아요": "yaxshi",
+   "삼십": "o'ttiz",
+   "분쯤": "daqiqacha",
+   "걸어서": "yurib",
+   "타워": "minora",
+   "앞에": "oldiga",
+   "도착했어요": "yetib keldik",
+   "앞에는": "oldida esa",
+   "자물쇠가": "qulf (ega)",
+   "정말": "juda, rostdan",
+   "많았어요": "ko'p edi",
+   "연인들이": "sevishganlar (ega)",
+   "자물쇠에": "qulfga",
+   "이름을": "ismni",
+   "써요": "yozishadi",
+   "우리는": "biz (esa)",
+   "엘리베이터를": "liftni",
+   "타고": "minib",
+   "전망대에": "kuzatuv maydonchasiga",
+   "와": "voy",
+   "서울이": "Seul (ega)",
+   "다": "hammasi",
+   "보여요": "ko'rinadi",
+   "저기가": "ana u yer",
+   "한강이에요": "Hangang daryosi",
+   "다리가": "ko'prik (ega)",
+   "많지요": "ko'p-a?",
+   "밤이": "tun (ega)",
+   "되자": "bo'lishi bilan",
+   "도시의": "shaharning",
+   "불빛이": "chiroqlari (ega)",
+   "별처럼": "yulduzdek",
+   "반짝였어요": "charaqladi",
+   "식당에서": "oshxonada",
+   "저녁을": "kechki ovqatni",
+   "먹었어요": "yedik",
+   "잊을": "unuta",
+   "수": "imkon",
+   "없는": "olmaydigan",
+   "밤이었어요": "tun edi"
+  },
+  "imageClip": "39437",
+  "image": "./content/covers/namsan-tawo.jpg"
+ },
+ {
+  "id": "myeongdong-shopping",
+  "title": "명동에서 쇼핑",
+  "titleUz": "Myondongda xarid",
+  "level": "TOPIK 1",
+  "shelf": "Koreyada sayohat",
+  "cover": "🛍️",
+  "colors": [
+   "#FC5C7D",
+   "#6A82FB"
+  ],
+  "sentences": [
+   {
+    "ko": "명동은 쇼핑하는 사람들로 늘 복잡해요.",
+    "uz": "Myondong xarid qiluvchi odamlar bilan doim gavjum."
+   },
+   {
+    "ko": "길에는 화장품 가게와 옷 가게가 많아요.",
+    "uz": "Ko'chada kosmetika va kiyim do'konlari ko'p."
+   },
+   {
+    "ko": "어서 오세요. 오늘 마스크팩 세일해요!",
+    "uz": "Xush kelibsiz. Bugun niqob-paketlarga chegirma!",
+    "who": "직원"
+   },
+   {
+    "ko": "이거 하나에 얼마예요?",
+    "uz": "Bittasi qancha?",
+    "who": "카밀라"
+   },
+   {
+    "ko": "하나에 천 원이에요. 열 개 사면 하나 더 드려요.",
+    "uz": "Bittasi ming von. O'nta olsangiz yana bittasini beraman.",
+    "who": "직원"
+   },
+   {
+    "ko": "그럼 열 개 주세요. 친구들 선물이에요.",
+    "uz": "Unda o'nta bering. Do'stlarimga sovg'a.",
+    "who": "카밀라"
+   },
+   {
+    "ko": "카밀라는 옷 가게에서 따뜻한 스웨터도 샀어요.",
+    "uz": "Kamila kiyim do'konidan issiq sviter ham oldi."
+   },
+   {
+    "ko": "저녁이 되자 길에 포장마차가 나왔어요.",
+    "uz": "Kechqurun ko'chaga ko'cha ovqat aravachalari chiqdi."
+   },
+   {
+    "ko": "카밀라는 계란빵과 호떡을 먹었어요.",
+    "uz": "Kamila tuxumli non va hotteok yedi."
+   },
+   {
+    "ko": "아, 뜨거워요! 그런데 정말 달고 맛있어요.",
+    "uz": "Voy, issiq ekan! Lekin juda shirin va mazali.",
+    "who": "카밀라"
+   },
+   {
+    "ko": "두 손에 쇼핑백이 가득했어요.",
+    "uz": "Ikki qo'li xarid sumkalariga to'la edi."
+   },
+   {
+    "ko": "오늘 돈을 너무 많이 썼어요!",
+    "uz": "Bugun juda ko'p pul sarfladim!",
+    "who": "카밀라"
+   }
+  ],
+  "words": {
+   "명동은": "Myondong (esa)",
+   "쇼핑하는": "xarid qiladigan",
+   "사람들로": "odamlar bilan",
+   "늘": "doim",
+   "복잡해요": "gavjum",
+   "길에는": "ko'chada esa",
+   "화장품": "kosmetika",
+   "가게와": "do'kon va",
+   "옷": "kiyim",
+   "가게가": "do'kon (ega)",
+   "많아요": "ko'p",
+   "어서": "tezroq (어서 오세요: xush kelibsiz)",
+   "오세요": "keling",
+   "오늘": "bugun",
+   "마스크팩": "niqob-paket (yuz uchun)",
+   "세일해요": "chegirma qilamiz",
+   "이거": "bu",
+   "하나에": "bittasiga",
+   "얼마예요": "qancha",
+   "천": "ming",
+   "원이에요": "von",
+   "열": "o'n",
+   "개": "ta (dona)",
+   "사면": "olsangiz",
+   "하나": "bitta",
+   "더": "yana",
+   "드려요": "beraman (hurmat)",
+   "그럼": "unda",
+   "주세요": "bering",
+   "친구들": "do'stlar",
+   "선물이에요": "sovg'a",
+   "카밀라는": "Kamila (esa)",
+   "가게에서": "do'kondan",
+   "따뜻한": "issiq",
+   "스웨터도": "sviter ham",
+   "샀어요": "sotib oldi",
+   "저녁이": "kechqurun (ega)",
+   "되자": "bo'lishi bilan",
+   "길에": "ko'chaga",
+   "포장마차가": "ko'cha ovqat aravachasi (ega)",
+   "나왔어요": "chiqdi",
+   "계란빵과": "tuxumli non va",
+   "호떡을": "hotteokni (shirin quymoq)",
+   "먹었어요": "yedi",
+   "아": "voy",
+   "뜨거워요": "issiq",
+   "그런데": "lekin",
+   "정말": "juda",
+   "달고": "shirin va",
+   "맛있어요": "mazali",
+   "두": "ikki",
+   "손에": "qo'lida",
+   "쇼핑백이": "xarid sumkasi (ega)",
+   "가득했어요": "to'la edi",
+   "돈을": "pulni",
+   "너무": "juda",
+   "많이": "ko'p",
+   "썼어요": "sarfladim"
+  },
+  "imageClip": "21330",
+  "image": "./content/covers/myeongdong-shopping.jpg"
+ },
+ {
+  "id": "busan-sijang",
+  "title": "부산 자갈치 시장",
+  "titleUz": "Pusandagi Jagalchi bozori",
+  "level": "TOPIK 2",
+  "shelf": "Koreyada sayohat",
+  "cover": "🐟",
+  "colors": [
+   "#1CB5E0",
+   "#000851"
+  ],
+  "sentences": [
+   {
+    "ko": "부산에 온 둘째 날, 우리는 자갈치 시장에 갔어요.",
+    "uz": "Pusanga kelganimizning ikkinchi kuni Jagalchi bozoriga bordik."
+   },
+   {
+    "ko": "시장에 들어가자마자 바다 냄새가 났어요.",
+    "uz": "Bozorga kirishimiz bilanoq dengiz hidi keldi."
+   },
+   {
+    "ko": "수조 안에는 살아 있는 생선과 게가 가득했어요.",
+    "uz": "Akvariumlar ichida tirik baliq va qisqichbaqalar to'la edi."
+   },
+   {
+    "ko": "학생, 이 생선 좀 봐요. 아침에 잡은 거예요.",
+    "uz": "Talaba, mana bu baliqni ko'ring. Ertalab tutilgan.",
+    "who": "아주머니"
+   },
+   {
+    "ko": "이 생선은 이름이 뭐예요?",
+    "uz": "Bu baliqning nomi nima?",
+    "who": "아브로르"
+   },
+   {
+    "ko": "광어예요. 회로 먹어도 되고 구워 먹어도 돼요.",
+    "uz": "Kambala. Xom holda ham yesa bo'ladi, qovurib ham.",
+    "who": "아주머니"
+   },
+   {
+    "ko": "저는 날생선을 잘 못 먹어요. 구워 주실 수 있어요?",
+    "uz": "Men xom baliqni yaxshi yeya olmayman. Qovurib bera olasizmi?",
+    "who": "아브로르"
+   },
+   {
+    "ko": "그럼요. 이층 식당에 가면 바로 구워 줘요.",
+    "uz": "Albatta. Ikkinchi qavatdagi oshxonaga borsangiz darhol qovurib berishadi.",
+    "who": "아주머니"
+   },
+   {
+    "ko": "우리는 생선을 사서 이층으로 올라갔어요.",
+    "uz": "Biz baliqni sotib olib, ikkinchi qavatga chiqdik."
+   },
+   {
+    "ko": "창밖으로 배들이 항구에 들어오는 모습이 보였어요.",
+    "uz": "Derazadan kemalarning portga kirib kelayotgani ko'rinardi."
+   },
+   {
+    "ko": "구운 생선은 고소하고 부드러웠어요.",
+    "uz": "Qovurilgan baliq mazali va yumshoq edi."
+   },
+   {
+    "ko": "아주머니가 덤으로 미역국도 주셨어요.",
+    "uz": "Opa qo'shimcha ravishda dengiz karami sho'rvasi ham berdilar."
+   },
+   {
+    "ko": "부산 사람들은 정이 많다는 말이 맞았어요.",
+    "uz": "Pusanliklar mehribon degan gap to'g'ri ekan."
+   }
+  ],
+  "words": {
+   "부산에": "Pusanga",
+   "온": "kelgan",
+   "둘째": "ikkinchi",
+   "날": "kun",
+   "우리는": "biz (esa)",
+   "자갈치": "Jagalchi",
+   "시장에": "bozorga",
+   "갔어요": "bordik",
+   "들어가자마자": "kirishi bilanoq",
+   "바다": "dengiz",
+   "냄새가": "hid (ega)",
+   "났어요": "keldi",
+   "수조": "akvarium, suv idishi",
+   "안에는": "ichida esa",
+   "살아": "tirik",
+   "있는": "turgan",
+   "생선과": "baliq va",
+   "게가": "qisqichbaqa (ega)",
+   "가득했어요": "to'la edi",
+   "학생": "talaba",
+   "이": "bu",
+   "생선": "baliq",
+   "좀": "biroz, iltimos",
+   "봐요": "ko'ring",
+   "아침에": "ertalab",
+   "잡은": "tutilgan",
+   "거예요": "narsa",
+   "생선은": "baliq (esa)",
+   "이름이": "nomi (ega)",
+   "뭐예요": "nima",
+   "광어예요": "kambala baliq",
+   "회로": "xom (hve) holda",
+   "먹어도": "yesa ham",
+   "되고": "bo'ladi va",
+   "구워": "qovurib",
+   "돼요": "bo'ladi",
+   "저는": "men (esa)",
+   "날생선을": "xom baliqni",
+   "잘": "yaxshi",
+   "못": "-olmay",
+   "먹어요": "yeyman",
+   "주실": "bera",
+   "수": "imkon",
+   "있어요": "olasizmi",
+   "그럼요": "albatta",
+   "이층": "ikkinchi qavat",
+   "식당에": "oshxonaga",
+   "가면": "borsangiz",
+   "바로": "darhol",
+   "줘요": "berishadi",
+   "생선을": "baliqni",
+   "사서": "sotib olib",
+   "이층으로": "ikkinchi qavatga",
+   "올라갔어요": "chiqdik",
+   "창밖으로": "deraza tashqarisida",
+   "배들이": "kemalar (ega)",
+   "항구에": "portga",
+   "들어오는": "kirib kelayotgan",
+   "모습이": "ko'rinish (ega)",
+   "보였어요": "ko'rindi",
+   "구운": "qovurilgan",
+   "고소하고": "xushta'm va",
+   "부드러웠어요": "yumshoq edi",
+   "아주머니가": "opa (ega)",
+   "덤으로": "qo'shimcha (tekin)",
+   "미역국도": "dengiz karami sho'rvasi ham",
+   "주셨어요": "berdilar",
+   "부산": "Pusan",
+   "사람들은": "odamlar (esa)",
+   "정이": "mehr (ega)",
+   "많다는": "ko'p degan",
+   "말이": "gap (ega)",
+   "맞았어요": "to'g'ri edi"
+  },
+  "imageClip": "30125",
+  "image": "./content/covers/busan-sijang.jpg"
+ },
+ {
+  "id": "jeonju-hanok",
+  "title": "전주 한옥마을",
+  "titleUz": "Chonju hanok qishlog'i",
+  "level": "TOPIK 2",
+  "shelf": "Koreyada sayohat",
+  "cover": "🏯",
+  "colors": [
+   "#C79081",
+   "#DFA579"
+  ],
+  "sentences": [
+   {
+    "ko": "주말에 친구들과 전주 한옥마을에 놀러 갔어요.",
+    "uz": "Dam olish kuni do'stlarim bilan Chonju hanok qishlog'iga sayrga bordim."
+   },
+   {
+    "ko": "한옥마을에는 기와지붕이 있는 옛날 집이 칠백 채쯤 있어요.",
+    "uz": "Hanok qishlog'ida cherepitsali tomli eski uylardan yetti yuztacha bor."
+   },
+   {
+    "ko": "골목을 걸으니까 옛날로 돌아간 것 같았어요.",
+    "uz": "Tor ko'chalarda yurganda, o'tmishga qaytgandek bo'ldik."
+   },
+   {
+    "ko": "전주는 비빔밥으로 유명하대요. 꼭 먹어 봐야 해요.",
+    "uz": "Chonju bibimbap bilan mashhur ekan. Albatta tatib ko'rish kerak.",
+    "who": "다니야르"
+   },
+   {
+    "ko": "우리는 오래된 식당에서 전주비빔밥을 먹었어요.",
+    "uz": "Biz eski oshxonada Chonju bibimbapini yedik."
+   },
+   {
+    "ko": "나물이 많이 들어 있어서 건강한 맛이었어요.",
+    "uz": "Ko'katlar ko'p solingan, shuning uchun sog'lom ta'mi bor edi."
+   },
+   {
+    "ko": "오후에는 전통 부채를 만드는 체험을 했어요.",
+    "uz": "Tushdan keyin an'anaviy yelpig'ich yasash mashg'ulotida qatnashdik."
+   },
+   {
+    "ko": "부채에 무슨 그림을 그릴 거예요?",
+    "uz": "Yelpig'ichga qanday rasm chizasan?",
+    "who": "친구"
+   },
+   {
+    "ko": "저는 우리 고향의 석류를 그릴 거예요.",
+    "uz": "Men vatanimning anorini chizaman.",
+    "who": "다니야르"
+   },
+   {
+    "ko": "밤에는 한옥 게스트하우스에서 잤어요.",
+    "uz": "Kechasi hanok mehmonxonasida uxladik."
+   },
+   {
+    "ko": "방바닥이 따뜻해서 침대 없이도 편하게 잤어요.",
+    "uz": "Xona poli issiq bo'lgani uchun karavotsiz ham qulay uxladik."
+   },
+   {
+    "ko": "아침에 주인 할머니가 따뜻한 콩나물국밥을 끓여 주셨어요.",
+    "uz": "Ertalab uy egasi buvi issiq soya nihollari sho'rvasini qaynatib berdilar."
+   },
+   {
+    "ko": "전주는 맛과 멋이 모두 있는 도시였어요.",
+    "uz": "Chonju ham ta'm, ham go'zallik bor shahar ekan."
+   }
+  ],
+  "words": {
+   "주말에": "dam olish kuni",
+   "친구들과": "do'stlar bilan",
+   "전주": "Chonju (shahar)",
+   "한옥마을에": "hanok qishlog'iga",
+   "놀러": "sayr qilgani",
+   "갔어요": "bordim",
+   "한옥마을에는": "hanok qishlog'ida esa",
+   "기와지붕이": "cherepitsali tom (ega)",
+   "있는": "bor bo'lgan",
+   "옛날": "eski, qadimgi",
+   "집이": "uy (ega)",
+   "칠백": "yetti yuz",
+   "채쯤": "tacha (uy)",
+   "있어요": "bor",
+   "골목을": "tor ko'chani",
+   "걸으니까": "yurganda",
+   "옛날로": "o'tmishga",
+   "돌아간": "qaytgan",
+   "것": "narsa",
+   "같았어요": "o'xshardi",
+   "전주는": "Chonju (esa)",
+   "비빔밥으로": "bibimbap bilan",
+   "유명하대요": "mashhur ekan",
+   "꼭": "albatta",
+   "먹어": "yeb",
+   "봐야": "ko'rish",
+   "해요": "kerak",
+   "우리는": "biz (esa)",
+   "오래된": "eski",
+   "식당에서": "oshxonada",
+   "전주비빔밥을": "Chonju bibimbapini",
+   "먹었어요": "yedik",
+   "나물이": "ko'katlar (ega)",
+   "많이": "ko'p",
+   "들어": "solingan",
+   "있어서": "bo'lgani uchun",
+   "건강한": "sog'lom",
+   "맛이었어요": "ta'm edi",
+   "오후에는": "tushdan keyin",
+   "전통": "an'anaviy",
+   "부채를": "yelpig'ichni",
+   "만드는": "yasaydigan",
+   "체험을": "mashg'ulotni, tajribani",
+   "했어요": "qildik",
+   "부채에": "yelpig'ichga",
+   "무슨": "qanday",
+   "그림을": "rasmni",
+   "그릴": "chizadigan",
+   "거예요": "bo'lasan",
+   "저는": "men (esa)",
+   "우리": "bizning",
+   "고향의": "vatanning",
+   "석류를": "anorni",
+   "밤에는": "kechasi",
+   "한옥": "hanok (an'anaviy uy)",
+   "게스트하우스에서": "mehmonxonada",
+   "잤어요": "uxladik",
+   "방바닥이": "xona poli (ega)",
+   "따뜻해서": "issiq bo'lgani uchun",
+   "침대": "karavot",
+   "없이도": "siz ham",
+   "편하게": "qulay",
+   "아침에": "ertalab",
+   "주인": "egasi",
+   "할머니가": "buvi (ega)",
+   "따뜻한": "issiq",
+   "콩나물국밥을": "soya nihollari sho'rvasini",
+   "끓여": "qaynatib",
+   "주셨어요": "berdilar",
+   "맛과": "ta'm va",
+   "멋이": "go'zallik (ega)",
+   "모두": "hammasi",
+   "도시였어요": "shahar edi"
+  },
+  "imageClip": "10169",
+  "image": "./content/covers/jeonju-hanok.jpg"
+ },
+ {
+  "id": "ktx-yeohaeng",
+  "title": "KTX 타고 여행",
+  "titleUz": "KTX poyezdida sayohat",
+  "level": "TOPIK 2",
+  "shelf": "Koreyada sayohat",
+  "cover": "🚄",
+  "colors": [
+   "#4776E6",
+   "#8E54E9"
+  ],
+  "sentences": [
+   {
+    "ko": "서울역에서 부산까지 KTX로 두 시간 반 걸려요.",
+    "uz": "Seul vokzalidan Pusangacha KTX bilan ikki yarim soat ketadi."
+   },
+   {
+    "ko": "저는 앱으로 미리 표를 예매했어요.",
+    "uz": "Men ilova orqali chiptani oldindan bron qildim.",
+    "who": "샤흐조드"
+   },
+   {
+    "ko": "기차를 타기 전에 편의점에서 김밥과 물을 샀어요.",
+    "uz": "Poyezdga chiqishdan oldin do'kondan kimbap va suv oldim."
+   },
+   {
+    "ko": "실례지만 여기 제 자리인 것 같아요.",
+    "uz": "Kechirasiz, bu mening joyim shekilli.",
+    "who": "할아버지"
+   },
+   {
+    "ko": "샤흐조드는 표를 다시 확인했어요.",
+    "uz": "Shahzod chiptasini qayta tekshirdi."
+   },
+   {
+    "ko": "아, 죄송합니다. 저는 5호차인데 6호차에 탔네요.",
+    "uz": "Voy, kechirasiz. Men 5-vagonda bo'lishim kerak edi, 6-vagonga chiqib qolibman.",
+    "who": "샤흐조드"
+   },
+   {
+    "ko": "괜찮아요. 처음에는 다들 헷갈려요.",
+    "uz": "Hechqisi yo'q. Avvaliga hamma adashadi.",
+    "who": "할아버지"
+   },
+   {
+    "ko": "샤흐조드는 가방을 들고 옆 칸으로 옮겼어요.",
+    "uz": "Shahzod sumkasini olib, yondagi vagonga o'tdi."
+   },
+   {
+    "ko": "창밖으로 논과 산이 빠르게 지나갔어요.",
+    "uz": "Deraza tashqarisida sholizorlar va tog'lar tez o'tib borardi."
+   },
+   {
+    "ko": "기차가 너무 조용해서 금방 잠이 들었어요.",
+    "uz": "Poyezd juda jim bo'lgani uchun tezda uxlab qoldim."
+   },
+   {
+    "ko": "이번 역은 부산역입니다. 내리실 때 물건을 잊지 마세요.",
+    "uz": "Ushbu bekat Pusan vokzali. Tushayotganda narsalaringizni unutmang.",
+    "who": "안내 방송"
+   },
+   {
+    "ko": "샤흐조드는 깜짝 놀라서 일어났어요.",
+    "uz": "Shahzod cho'chib uyg'ondi."
+   },
+   {
+    "ko": "벌써 도착했어요? 정말 빠르네요!",
+    "uz": "Allaqachon yetib keldikmi? Juda tez ekan!",
+    "who": "샤흐조드"
+   }
+  ],
+  "words": {
+   "서울역에서": "Seul vokzalidan",
+   "부산까지": "Pusangacha",
+   "KTX로": "KTX bilan (tezyurar poyezd)",
+   "두": "ikki",
+   "시간": "soat",
+   "반": "yarim",
+   "걸려요": "vaqt ketadi",
+   "저는": "men (esa)",
+   "앱으로": "ilova orqali",
+   "미리": "oldindan",
+   "표를": "chiptani",
+   "예매했어요": "bron qildim",
+   "기차를": "poyezdni",
+   "타기": "chiqish",
+   "전에": "oldin",
+   "편의점에서": "do'kondan",
+   "김밥과": "kimbap va",
+   "물을": "suvni",
+   "샀어요": "sotib oldim",
+   "실례지만": "kechirasiz, lekin",
+   "여기": "bu yer",
+   "제": "mening",
+   "자리인": "joyi bo'lgan",
+   "것": "narsa",
+   "같아요": "o'xshaydi",
+   "샤흐조드는": "Shahzod (esa)",
+   "다시": "qayta",
+   "확인했어요": "tekshirdi",
+   "아": "voy",
+   "죄송합니다": "kechirasiz",
+   "5호차인데": "5-vagon edi, ...",
+   "6호차에": "6-vagonga",
+   "탔네요": "chiqibman",
+   "괜찮아요": "hechqisi yo'q",
+   "처음에는": "avvaliga",
+   "다들": "hamma",
+   "헷갈려요": "adashadi",
+   "가방을": "sumkani",
+   "들고": "olib",
+   "옆": "yon",
+   "칸으로": "vagonga",
+   "옮겼어요": "o'tdi",
+   "창밖으로": "deraza tashqarisida",
+   "논과": "sholizor va",
+   "산이": "tog' (ega)",
+   "빠르게": "tez",
+   "지나갔어요": "o'tib ketdi",
+   "기차가": "poyezd (ega)",
+   "너무": "juda",
+   "조용해서": "jim bo'lgani uchun",
+   "금방": "tezda",
+   "잠이": "uyqu (ega)",
+   "들었어요": "keldi (uxlab qoldim)",
+   "이번": "bu galgi",
+   "역은": "bekat (esa)",
+   "부산역입니다": "Pusan vokzali",
+   "내리실": "tushadigan (hurmat)",
+   "때": "paytda",
+   "물건을": "narsani",
+   "잊지": "unutma-",
+   "마세요": "-mang",
+   "깜짝": "birdan",
+   "놀라서": "cho'chib",
+   "일어났어요": "turdi, uyg'ondi",
+   "벌써": "allaqachon",
+   "도착했어요": "yetib keldikmi",
+   "정말": "juda",
+   "빠르네요": "tez ekan"
+  },
+  "imageClip": "36320",
+  "image": "./content/covers/ktx-yeohaeng.jpg"
+ },
+ {
+  "id": "nami-seom",
+  "title": "남이섬의 가을",
+  "titleUz": "Nami orolida kuz",
+  "level": "TOPIK 3",
+  "shelf": "Koreyada sayohat",
+  "cover": "🍁",
+  "colors": [
+   "#F09819",
+   "#EDDE5D"
+  ],
+  "sentences": [
+   {
+    "ko": "시월 말, 유학생 모임에서 춘천에 있는 남이섬으로 단체 여행을 떠났어요.",
+    "uz": "Oktyabr oxirida chet ellik talabalar uyushmasi Chunchondagi Nami oroliga guruh sayohatiga yo'l oldi."
+   },
+   {
+    "ko": "섬에 들어가려면 작은 배를 타거나 집라인을 타야 해요.",
+    "uz": "Orolga kirish uchun kichik kemaga yoki zip-laynga chiqish kerak."
+   },
+   {
+    "ko": "겁이 많은 마디나는 배를 선택했지만 용감한 친구들은 집라인을 탔어요.",
+    "uz": "Qo'rqoq Madina kemani tanladi, jasur do'stlari esa zip-laynga chiqishdi."
+   },
+   {
+    "ko": "섬에 도착하자 빨갛고 노란 단풍이 눈앞에 펼쳐졌어요.",
+    "uz": "Orolga yetib kelishlari bilan qizil va sariq kuzgi barglar ko'z oldida yoyildi."
+   },
+   {
+    "ko": "특히 메타세쿼이아 길은 드라마 촬영지로 알려져서 사진을 찍는 사람들로 붐볐어요.",
+    "uz": "Ayniqsa metasekvoyya xiyoboni drama suratga olingan joy sifatida tanilgani uchun rasm olayotgan odamlar bilan gavjum edi."
+   },
+   {
+    "ko": "떨어진 은행잎을 밟을 때마다 바스락거리는 소리가 났어요.",
+    "uz": "To'kilgan ginkgo barglarini bosgan sayin shitirlagan ovoz chiqardi."
+   },
+   {
+    "ko": "길을 걷다가 다람쥐 한 마리가 나무 위로 쏜살같이 올라가는 것을 보았어요.",
+    "uz": "Yo'lda ketayotib, bir sincap daraxt ustiga o'qdek chiqib ketganini ko'rdik."
+   },
+   {
+    "ko": "점심에는 춘천의 명물인 닭갈비를 철판에 볶아 먹었어요.",
+    "uz": "Tushlikda Chunchonning mashhur taomi tak-galbini temir tovada qovurib yedik."
+   },
+   {
+    "ko": "마디나는 매운 양념 때문에 눈물을 흘리면서도 계속 먹었어요.",
+    "uz": "Madina achchiq ziravor tufayli ko'z yoshi to'kib bo'lsa-da, yeyishda davom etdi."
+   },
+   {
+    "ko": "오후에는 자전거를 빌려서 강을 따라 섬을 한 바퀴 돌았어요.",
+    "uz": "Tushdan keyin velosiped ijaraga olib, daryo bo'ylab orolni bir aylanib chiqdik."
+   },
+   {
+    "ko": "노을이 강물에 비치는 풍경은 그림보다 더 아름다웠어요.",
+    "uz": "Shafaqning daryo suvida aks etgan manzarasi rasmdan ham go'zalroq edi."
+   },
+   {
+    "ko": "고향에 계신 부모님께 영상 통화로 이 풍경을 보여 드렸어요.",
+    "uz": "Vatandagi ota-onasiga video qo'ng'iroq orqali bu manzarani ko'rsatdi."
+   },
+   {
+    "ko": "부모님은 언젠가 꼭 함께 오자고 하셨어요.",
+    "uz": "Ota-onasi qachondir albatta birga kelaylik dedilar."
+   }
+  ],
+  "words": {
+   "시월": "oktyabr",
+   "말": "oxiri",
+   "유학생": "chet ellik talaba",
+   "모임에서": "uyushmada, guruhda",
+   "춘천에": "Chunchonda",
+   "있는": "joylashgan",
+   "남이섬으로": "Nami oroliga",
+   "단체": "guruh",
+   "여행을": "sayohatni",
+   "떠났어요": "yo'l oldi",
+   "섬에": "orolga",
+   "들어가려면": "kirish uchun",
+   "작은": "kichik",
+   "배를": "kemani",
+   "타거나": "chiqish yoki",
+   "집라인을": "zip-laynni",
+   "타야": "minish",
+   "해요": "kerak",
+   "겁이": "qo'rquv (ega)",
+   "많은": "ko'p",
+   "마디나는": "Madina (esa)",
+   "선택했지만": "tanladi, lekin",
+   "용감한": "jasur",
+   "친구들은": "do'stlar (esa)",
+   "탔어요": "minishdi",
+   "도착하자": "yetib kelishi bilan",
+   "빨갛고": "qizil va",
+   "노란": "sariq",
+   "단풍이": "kuzgi barglar (ega)",
+   "눈앞에": "ko'z oldida",
+   "펼쳐졌어요": "yoyildi",
+   "특히": "ayniqsa",
+   "메타세쿼이아": "metasekvoyya (daraxt)",
+   "길은": "xiyobon (esa)",
+   "드라마": "drama, serial",
+   "촬영지로": "suratga olingan joy sifatida",
+   "알려져서": "tanilgani uchun",
+   "사진을": "rasmni",
+   "찍는": "oladigan",
+   "사람들로": "odamlar bilan",
+   "붐볐어요": "gavjum edi",
+   "떨어진": "to'kilgan",
+   "은행잎을": "ginkgo bargini",
+   "밟을": "bosadigan",
+   "때마다": "har safar",
+   "바스락거리는": "shitirlaydigan",
+   "소리가": "ovoz (ega)",
+   "났어요": "chiqdi",
+   "길을": "yo'lni",
+   "걷다가": "yurib ketayotib",
+   "다람쥐": "sincap",
+   "한": "bir",
+   "마리가": "ta (hayvon, ega)",
+   "나무": "daraxt",
+   "위로": "ustiga",
+   "쏜살같이": "o'qdek tez",
+   "올라가는": "chiqib ketayotgan",
+   "것을": "narsani",
+   "보았어요": "ko'rdik",
+   "점심에는": "tushlikda",
+   "춘천의": "Chunchonning",
+   "명물인": "mashhur taomi bo'lgan",
+   "닭갈비를": "tak-galbini (tovuq taomi)",
+   "철판에": "temir tovada",
+   "볶아": "qovurib",
+   "먹었어요": "yedik",
+   "매운": "achchiq",
+   "양념": "ziravor",
+   "때문에": "tufayli",
+   "눈물을": "ko'z yoshini",
+   "흘리면서도": "to'kib tursa ham",
+   "계속": "davomli",
+   "오후에는": "tushdan keyin",
+   "자전거를": "velosipedni",
+   "빌려서": "ijaraga olib",
+   "강을": "daryoni",
+   "따라": "bo'ylab",
+   "섬을": "orolni",
+   "바퀴": "aylana",
+   "돌았어요": "aylandik",
+   "노을이": "shafaq (ega)",
+   "강물에": "daryo suviga",
+   "비치는": "aks etgan",
+   "풍경은": "manzara (esa)",
+   "그림보다": "rasmdan",
+   "더": "ko'proq",
+   "아름다웠어요": "go'zal edi",
+   "고향에": "vatanda",
+   "계신": "bo'lgan (hurmat)",
+   "부모님께": "ota-onaga (hurmat)",
+   "영상": "video",
+   "통화로": "qo'ng'iroq orqali",
+   "이": "bu",
+   "풍경을": "manzarani",
+   "보여": "ko'rsatib",
+   "드렸어요": "berdi (hurmat)",
+   "부모님은": "ota-ona (esa)",
+   "언젠가": "qachondir",
+   "꼭": "albatta",
+   "함께": "birga",
+   "오자고": "kelaylik deb",
+   "하셨어요": "aytdilar"
+  },
+  "imageClip": "33237",
+  "image": "./content/covers/nami-seom.jpg"
+ },
+ {
+  "id": "itaewon-halal",
+  "title": "이태원 할랄 식당",
+  "titleUz": "Itevondagi halol oshxona",
+  "level": "TOPIK 2",
+  "shelf": "Koreyada sayohat",
+  "cover": "🕌",
+  "colors": [
+   "#134E5E",
+   "#71B280"
+  ],
+  "sentences": [
+   {
+    "ko": "한국에 처음 왔을 때 할랄 음식을 찾기가 어려웠어요.",
+    "uz": "Koreyaga ilk kelganimda halol ovqat topish qiyin edi.",
+    "who": "아지자"
+   },
+   {
+    "ko": "그래서 친구가 이태원에 가 보라고 했어요.",
+    "uz": "Shuning uchun do'stim Itevonga borib ko'r dedi."
+   },
+   {
+    "ko": "이태원역에서 내려서 언덕을 올라가면 큰 모스크가 있어요.",
+    "uz": "Itevon bekatida tushib, tepalikka chiqsangiz katta masjid bor."
+   },
+   {
+    "ko": "모스크 근처에는 할랄 식당과 가게가 많아요.",
+    "uz": "Masjid yaqinida halol oshxona va do'konlar ko'p."
+   },
+   {
+    "ko": "이 가게 고기는 모두 할랄이에요?",
+    "uz": "Bu do'kondagi go'shtlarning hammasi halolmi?",
+    "who": "아지자"
+   },
+   {
+    "ko": "네, 할랄 인증을 받은 고기만 팔아요.",
+    "uz": "Ha, faqat halol sertifikatini olgan go'sht sotamiz.",
+    "who": "사장님"
+   },
+   {
+    "ko": "아지자는 양고기와 쌀을 사고 식당에 들어갔어요.",
+    "uz": "Aziza qo'y go'shti va guruch sotib olib, oshxonaga kirdi."
+   },
+   {
+    "ko": "메뉴에 플로프가 있어서 깜짝 놀랐어요.",
+    "uz": "Menyuda palov borligidan hayron qoldi."
+   },
+   {
+    "ko": "사장님, 혹시 우즈베키스탄 분이세요?",
+    "uz": "Xo'jayin, balki o'zbekistonliksiz?",
+    "who": "아지자"
+   },
+   {
+    "ko": "네, 사마르칸트에서 왔어요. 고향 음식이 그리웠지요?",
+    "uz": "Ha, Samarqanddan keldim. Vatan taomini sog'indingizmi?",
+    "who": "사장님"
+   },
+   {
+    "ko": "오랜만에 먹은 플로프는 엄마가 만든 맛과 비슷했어요.",
+    "uz": "Uzoq vaqtdan keyin yegan palov onam tayyorlagan ta'mga o'xshardi.",
+    "who": "아지자"
+   },
+   {
+    "ko": "식사 후에 따뜻한 녹차도 마셨어요.",
+    "uz": "Ovqatdan keyin issiq ko'k choy ham ichdi."
+   },
+   {
+    "ko": "이제 저는 한 달에 한 번은 꼭 이태원에 가요.",
+    "uz": "Endi men oyida bir marta albatta Itevonga boraman.",
+    "who": "아지자"
+   }
+  ],
+  "words": {
+   "한국에": "Koreyaga",
+   "처음": "birinchi marta",
+   "왔을": "kelgan",
+   "때": "paytda",
+   "할랄": "halol",
+   "음식을": "ovqatni",
+   "찾기가": "topish (ega)",
+   "어려웠어요": "qiyin edi",
+   "그래서": "shuning uchun",
+   "친구가": "do'st (ega)",
+   "이태원에": "Itevonga",
+   "가": "borib",
+   "보라고": "ko'r deb",
+   "했어요": "aytdi",
+   "이태원역에서": "Itevon bekatida",
+   "내려서": "tushib",
+   "언덕을": "tepalikni",
+   "올라가면": "chiqsangiz",
+   "큰": "katta",
+   "모스크가": "masjid (ega)",
+   "있어요": "bor",
+   "모스크": "masjid",
+   "근처에는": "yaqinida esa",
+   "식당과": "oshxona va",
+   "가게가": "do'kon (ega)",
+   "많아요": "ko'p",
+   "이": "bu",
+   "가게": "do'kon",
+   "고기는": "go'sht (esa)",
+   "모두": "hammasi",
+   "할랄이에요": "halolmi",
+   "네": "ha",
+   "인증을": "sertifikatni",
+   "받은": "olgan",
+   "고기만": "faqat go'shtni",
+   "팔아요": "sotamiz",
+   "아지자는": "Aziza (esa)",
+   "양고기와": "qo'y go'shti va",
+   "쌀을": "guruchni",
+   "사고": "sotib olib",
+   "식당에": "oshxonaga",
+   "들어갔어요": "kirdi",
+   "메뉴에": "menyuda",
+   "플로프가": "palov (ega)",
+   "있어서": "bo'lgani uchun",
+   "깜짝": "birdan",
+   "놀랐어요": "hayron qoldi",
+   "사장님": "xo'jayin",
+   "혹시": "balki, tasodifan",
+   "우즈베키스탄": "O'zbekiston",
+   "분이세요": "kishimisiz (hurmat)",
+   "사마르칸트에서": "Samarqanddan",
+   "왔어요": "keldim",
+   "고향": "vatan",
+   "음식이": "ovqat (ega)",
+   "그리웠지요": "sog'indingiz-a?",
+   "오랜만에": "uzoq vaqtdan keyin",
+   "먹은": "yegan",
+   "플로프는": "palov (esa)",
+   "엄마가": "onam (ega)",
+   "만든": "tayyorlagan",
+   "맛과": "ta'm bilan",
+   "비슷했어요": "o'xshash edi",
+   "식사": "ovqatlanish",
+   "후에": "keyin",
+   "따뜻한": "issiq",
+   "녹차도": "ko'k choy ham",
+   "마셨어요": "ichdi",
+   "이제": "endi",
+   "저는": "men (esa)",
+   "한": "bir",
+   "달에": "oyda",
+   "번은": "marta (esa)",
+   "꼭": "albatta",
+   "가요": "boraman"
+  },
+  "imageClip": "32457",
+  "image": "./content/covers/itaewon-halal.jpg"
+ },
+ {
+  "id": "konseoteu-tiketing",
+  "title": "콘서트 티켓팅",
+  "titleUz": "Konsert chiptasi uchun kurash",
+  "level": "TOPIK 2",
+  "shelf": "K-pop va K-drama",
+  "cover": "🎫",
+  "colors": [
+   "#DA22FF",
+   "#9733EE"
+  ],
+  "sentences": [
+   {
+    "ko": "오늘 저녁 여덟 시에 좋아하는 그룹의 콘서트 티켓팅이 있어요.",
+    "uz": "Bugun kechki soat sakkizda sevimli guruhimning konsert chiptalari sotuvi bor."
+   },
+   {
+    "ko": "수빈과 굴노라는 일곱 시부터 컴퓨터 앞에 앉아 있었어요.",
+    "uz": "Subin va Gulnora soat yettidan beri kompyuter oldida o'tirishgan edi."
+   },
+   {
+    "ko": "인터넷이 빠른 피시방에 가는 게 어때?",
+    "uz": "Interneti tez kompyuter klubiga borsak-chi?",
+    "who": "수빈"
+   },
+   {
+    "ko": "좋아! 거기서 같이 하자.",
+    "uz": "Yaxshi! O'sha yerda birga qilamiz.",
+    "who": "굴노라"
+   },
+   {
+    "ko": "일곱 시 오십구 분, 두 사람은 숨도 쉬지 않고 시계를 봤어요.",
+    "uz": "Soat yettiyu ellik to'qqizda ikkovi nafas ham olmay soatga qarab turdi."
+   },
+   {
+    "ko": "여덟 시가 되자마자 예매 버튼을 눌렀어요.",
+    "uz": "Soat sakkiz bo'lishi bilanoq bron tugmasini bosishdi."
+   },
+   {
+    "ko": "그런데 화면에 대기 번호 삼만 번이 나왔어요.",
+    "uz": "Lekin ekranda o'ttiz minginchi navbat raqami chiqdi."
+   },
+   {
+    "ko": "아, 망했다. 우리 앞에 사람이 너무 많아.",
+    "uz": "Voy, tamom. Oldimizda odam juda ko'p.",
+    "who": "수빈"
+   },
+   {
+    "ko": "포기하지 마. 아직 기회가 있어.",
+    "uz": "Taslim bo'lma. Hali imkoniyat bor.",
+    "who": "굴노라"
+   },
+   {
+    "ko": "이십 분 후에 드디어 좌석 선택 화면이 열렸어요.",
+    "uz": "Yigirma daqiqadan keyin nihoyat joy tanlash ekrani ochildi."
+   },
+   {
+    "ko": "굴노라는 남은 자리 두 개를 빠르게 클릭했어요.",
+    "uz": "Gulnora qolgan ikki joyni tezda bosdi."
+   },
+   {
+    "ko": "결제 완료! 우리 진짜 간다!",
+    "uz": "To'lov tugadi! Biz rostdan boramiz!",
+    "who": "굴노라"
+   },
+   {
+    "ko": "두 사람은 피시방에서 소리를 지르며 껴안았어요.",
+    "uz": "Ikkovi kompyuter klubida qichqirib quchoqlashdi."
+   }
+  ],
+  "words": {
+   "오늘": "bugun",
+   "저녁": "kechqurun",
+   "여덟": "sakkiz",
+   "시에": "soatda",
+   "좋아하는": "yaxshi ko'radigan",
+   "그룹의": "guruhning",
+   "콘서트": "konsert",
+   "티켓팅이": "chipta sotuvi (ega)",
+   "있어요": "bor",
+   "수빈과": "Subin va",
+   "굴노라는": "Gulnora (esa)",
+   "일곱": "yetti",
+   "시부터": "soatdan beri",
+   "컴퓨터": "kompyuter",
+   "앞에": "oldida",
+   "앉아": "o'tirib",
+   "있었어요": "turardi",
+   "인터넷이": "internet (ega)",
+   "빠른": "tez",
+   "피시방에": "kompyuter klubiga",
+   "가는": "boradigan",
+   "게": "narsa",
+   "어때": "qalay?",
+   "좋아": "yaxshi",
+   "거기서": "o'sha yerda",
+   "같이": "birga",
+   "하자": "qilaylik",
+   "오십구": "ellik to'qqiz",
+   "분": "daqiqa",
+   "두": "ikki",
+   "사람은": "kishi (esa)",
+   "숨도": "nafas ham",
+   "쉬지": "olma-",
+   "않고": "-may",
+   "시계를": "soatni",
+   "봤어요": "qaradi",
+   "시가": "soat (ega)",
+   "되자마자": "bo'lishi bilanoq",
+   "예매": "bron",
+   "버튼을": "tugmani",
+   "눌렀어요": "bosdi",
+   "그런데": "lekin",
+   "화면에": "ekranda",
+   "대기": "kutish, navbat",
+   "번호": "raqam",
+   "삼만": "o'ttiz ming",
+   "번이": "-inchi raqam (ega)",
+   "나왔어요": "chiqdi",
+   "아": "voy",
+   "망했다": "tamom bo'ldi",
+   "우리": "biz, bizning",
+   "사람이": "odam (ega)",
+   "너무": "juda",
+   "많아": "ko'p",
+   "포기하지": "taslim bo'lma-",
+   "마": "-ma",
+   "아직": "hali",
+   "기회가": "imkoniyat (ega)",
+   "있어": "bor",
+   "이십": "yigirma",
+   "후에": "keyin",
+   "드디어": "nihoyat",
+   "좌석": "o'rindiq",
+   "선택": "tanlash",
+   "화면이": "ekran (ega)",
+   "열렸어요": "ochildi",
+   "남은": "qolgan",
+   "자리": "joy",
+   "개를": "tani",
+   "빠르게": "tez",
+   "클릭했어요": "bosdi",
+   "결제": "to'lov",
+   "완료": "tugadi",
+   "진짜": "rostdan",
+   "간다": "boramiz",
+   "피시방에서": "kompyuter klubida",
+   "소리를": "ovozni",
+   "지르며": "qichqirib",
+   "껴안았어요": "quchoqlashdi",
+   "시": "soat"
+  },
+  "imageClip": "206",
+  "image": "./content/covers/konseoteu-tiketing.jpg"
+ },
+ {
+  "id": "paen-miting",
+  "title": "팬미팅 가는 날",
+  "titleUz": "Muxlislar uchrashuvi kuni",
+  "level": "TOPIK 2",
+  "shelf": "K-pop va K-drama",
+  "cover": "💜",
+  "colors": [
+   "#B24592",
+   "#F15F79"
+  ],
+  "sentences": [
+   {
+    "ko": "오늘은 배우 윤시우의 팬미팅 날이에요.",
+    "uz": "Bugun aktyor Yun Siuning muxlislar bilan uchrashuvi kuni."
+   },
+   {
+    "ko": "아이게림은 아침 일찍 일어나서 응원봉과 편지를 챙겼어요.",
+    "uz": "Aygerim ertalab erta turib, yoritgich tayoqcha va xatini oldi."
+   },
+   {
+    "ko": "공연장 앞에는 벌써 팬들이 길게 줄을 서 있었어요.",
+    "uz": "Zal oldida allaqachon muxlislar uzun navbatda turishardi."
+   },
+   {
+    "ko": "어디에서 오셨어요? 한국어를 정말 잘하시네요.",
+    "uz": "Qayerdan keldingiz? Koreyschani juda yaxshi gapirarkansiz.",
+    "who": "옆 사람"
+   },
+   {
+    "ko": "카자흐스탄에서 왔어요. 시우 씨 드라마로 한국어를 배웠어요.",
+    "uz": "Qozog'istondan keldim. Siuning dramalari orqali koreys tilini o'rgandim.",
+    "who": "아이게림"
+   },
+   {
+    "ko": "팬미팅이 시작되자 모두 큰 소리로 이름을 불렀어요.",
+    "uz": "Uchrashuv boshlanishi bilan hamma baland ovozda ismini chaqirdi."
+   },
+   {
+    "ko": "시우는 팬들과 게임도 하고 노래도 불렀어요.",
+    "uz": "Siu muxlislar bilan o'yin ham o'ynadi, qo'shiq ham kuyladi."
+   },
+   {
+    "ko": "마지막에는 하이터치 시간이 있었어요.",
+    "uz": "Oxirida qo'l urishib salomlashish vaqti bo'ldi."
+   },
+   {
+    "ko": "아이게림은 너무 떨려서 아무 말도 못 했어요.",
+    "uz": "Aygerim shunchalik hayajonlandiki, hech narsa deya olmadi."
+   },
+   {
+    "ko": "멀리서 와 줘서 고마워요. 편지 꼭 읽을게요.",
+    "uz": "Uzoqdan kelganingiz uchun rahmat. Xatingizni albatta o'qiyman.",
+    "who": "시우"
+   },
+   {
+    "ko": "그 한마디에 아이게림은 눈물이 났어요.",
+    "uz": "Shu bir og'iz so'zdan Aygerimning ko'zidan yosh chiqdi."
+   },
+   {
+    "ko": "집에 돌아오는 길에 아이게림은 한국어를 더 열심히 공부하기로 했어요.",
+    "uz": "Uyga qaytayotib Aygerim koreys tilini yanada tirishib o'rganishga qaror qildi."
+   }
+  ],
+  "words": {
+   "오늘은": "bugun (esa)",
+   "배우": "aktyor",
+   "윤시우의": "Yun Siuning",
+   "팬미팅": "muxlislar uchrashuvi",
+   "날이에요": "kuni",
+   "아이게림은": "Aygerim (esa)",
+   "아침": "ertalab",
+   "일찍": "erta",
+   "일어나서": "turib",
+   "응원봉과": "yoritgich tayoqcha va",
+   "편지를": "xatni",
+   "챙겼어요": "oldi, tayyorladi",
+   "공연장": "konsert zali",
+   "앞에는": "oldida esa",
+   "벌써": "allaqachon",
+   "팬들이": "muxlislar (ega)",
+   "길게": "uzun",
+   "줄을": "navbatni",
+   "서": "turib",
+   "있었어요": "turardi",
+   "어디에서": "qayerdan",
+   "오셨어요": "keldingiz (hurmat)",
+   "한국어를": "koreys tilini",
+   "정말": "juda",
+   "잘하시네요": "yaxshi bilarkansiz",
+   "카자흐스탄에서": "Qozog'istondan",
+   "왔어요": "keldim",
+   "시우": "Siu",
+   "씨": "janob (hurmat)",
+   "드라마로": "drama orqali",
+   "배웠어요": "o'rgandim",
+   "팬미팅이": "uchrashuv (ega)",
+   "시작되자": "boshlanishi bilan",
+   "모두": "hamma",
+   "큰": "katta, baland",
+   "소리로": "ovozda",
+   "이름을": "ismni",
+   "불렀어요": "chaqirdi; kuyladi",
+   "시우는": "Siu (esa)",
+   "팬들과": "muxlislar bilan",
+   "게임도": "o'yin ham",
+   "하고": "qilib",
+   "노래도": "qo'shiq ham",
+   "마지막에는": "oxirida",
+   "하이터치": "qo'l urishish (hi-touch)",
+   "시간이": "vaqt (ega)",
+   "너무": "juda",
+   "떨려서": "hayajonlangani uchun",
+   "아무": "hech qanday",
+   "말도": "so'z ham",
+   "못": "-olmadi",
+   "했어요": "qildi",
+   "멀리서": "uzoqdan",
+   "와": "kelib",
+   "줘서": "bergani uchun",
+   "고마워요": "rahmat",
+   "편지": "xat",
+   "꼭": "albatta",
+   "읽을게요": "o'qiyman",
+   "그": "o'sha",
+   "한마디에": "bir og'iz so'zdan",
+   "눈물이": "ko'z yoshi (ega)",
+   "났어요": "chiqdi",
+   "집에": "uyga",
+   "돌아오는": "qaytayotgan",
+   "길에": "yo'lda",
+   "더": "yanada",
+   "열심히": "tirishib",
+   "공부하기로": "o'qishga"
+  },
+  "imageClip": "45651",
+  "image": "./content/covers/paen-miting.jpg"
+ },
+ {
+  "id": "chum-baeugi",
+  "title": "춤 배우기",
+  "titleUz": "Raqs o'rganish",
+  "level": "TOPIK 1",
+  "shelf": "K-pop va K-drama",
+  "cover": "💃",
+  "colors": [
+   "#FF512F",
+   "#DD2476"
+  ],
+  "sentences": [
+   {
+    "ko": "저는 케이팝 춤을 좋아해요.",
+    "uz": "Men K-pop raqslarini yaxshi ko'raman.",
+    "who": "레일로"
+   },
+   {
+    "ko": "그래서 지난달부터 댄스 학원에 다녀요.",
+    "uz": "Shuning uchun o'tgan oydan beri raqs kursiga qatnayapman."
+   },
+   {
+    "ko": "수업은 화요일과 목요일 저녁에 있어요.",
+    "uz": "Dars seshanba va payshanba kechqurun bo'ladi."
+   },
+   {
+    "ko": "자, 오늘은 새 춤을 배워요. 거울을 보세요.",
+    "uz": "Qani, bugun yangi raqs o'rganamiz. Oynaga qarang.",
+    "who": "선생님"
+   },
+   {
+    "ko": "오른쪽, 왼쪽, 점프! 다시 한번 해요.",
+    "uz": "O'ngga, chapga, sakrash! Yana bir marta qilamiz.",
+    "who": "선생님"
+   },
+   {
+    "ko": "처음에는 너무 어려웠어요.",
+    "uz": "Avvaliga juda qiyin edi."
+   },
+   {
+    "ko": "저는 자꾸 반대쪽으로 갔어요.",
+    "uz": "Men qayta-qayta teskari tomonga ketdim.",
+    "who": "레일로"
+   },
+   {
+    "ko": "괜찮아요. 천천히 연습하면 돼요.",
+    "uz": "Hechqisi yo'q. Sekin mashq qilsangiz bo'ldi.",
+    "who": "선생님"
+   },
+   {
+    "ko": "집에서도 매일 한 시간씩 연습했어요.",
+    "uz": "Uyda ham har kuni bir soatdan mashq qildim."
+   },
+   {
+    "ko": "한 달 후에 학원에서 작은 발표회가 있었어요.",
+    "uz": "Bir oydan keyin kursda kichik namoyish kechasi bo'ldi."
+   },
+   {
+    "ko": "저는 친구들 앞에서 실수 없이 춤을 췄어요.",
+    "uz": "Men do'stlarim oldida xatosiz raqsga tushdim.",
+    "who": "레일로"
+   },
+   {
+    "ko": "모두 박수를 쳐 주었어요. 정말 행복했어요!",
+    "uz": "Hamma qarsak chaldi. Juda baxtli bo'ldim!",
+    "who": "레일로"
+   }
+  ],
+  "words": {
+   "저는": "men (esa)",
+   "케이팝": "K-pop",
+   "춤을": "raqsni",
+   "좋아해요": "yaxshi ko'raman",
+   "그래서": "shuning uchun",
+   "지난달부터": "o'tgan oydan beri",
+   "댄스": "raqs",
+   "학원에": "kursga",
+   "다녀요": "qatnayman",
+   "수업은": "dars (esa)",
+   "화요일과": "seshanba va",
+   "목요일": "payshanba",
+   "저녁에": "kechqurun",
+   "있어요": "bor",
+   "자": "qani",
+   "오늘은": "bugun (esa)",
+   "새": "yangi",
+   "배워요": "o'rganamiz",
+   "거울을": "oynani",
+   "보세요": "qarang",
+   "오른쪽": "o'ng",
+   "왼쪽": "chap",
+   "점프": "sakrash",
+   "다시": "yana",
+   "한번": "bir marta",
+   "해요": "qilamiz",
+   "처음에는": "avvaliga",
+   "너무": "juda",
+   "어려웠어요": "qiyin edi",
+   "자꾸": "qayta-qayta",
+   "반대쪽으로": "teskari tomonga",
+   "갔어요": "ketdim",
+   "괜찮아요": "hechqisi yo'q",
+   "천천히": "sekin",
+   "연습하면": "mashq qilsangiz",
+   "돼요": "bo'ladi",
+   "집에서도": "uyda ham",
+   "매일": "har kuni",
+   "한": "bir",
+   "시간씩": "soatdan",
+   "연습했어요": "mashq qildim",
+   "달": "oy",
+   "후에": "keyin",
+   "학원에서": "kursda",
+   "작은": "kichik",
+   "발표회가": "namoyish kechasi (ega)",
+   "있었어요": "bor edi",
+   "친구들": "do'stlar",
+   "앞에서": "oldida",
+   "실수": "xato",
+   "없이": "siz",
+   "췄어요": "raqsga tushdim",
+   "모두": "hamma",
+   "박수를": "qarsakni",
+   "쳐": "chalib",
+   "주었어요": "berishdi",
+   "정말": "juda",
+   "행복했어요": "baxtli bo'ldim"
+  },
+  "imageClip": "4823",
+  "image": "./content/covers/chum-baeugi.jpg"
+ },
+ {
+  "id": "deurama-sarang",
+  "title": "우산 속 사랑",
+  "titleUz": "Soyabon ostidagi sevgi",
+  "level": "TOPIK 3",
+  "shelf": "K-pop va K-drama",
+  "cover": "☔",
+  "colors": [
+   "#2C3E50",
+   "#4CA1AF"
+  ],
+  "sentences": [
+   {
+    "ko": "갑자기 소나기가 쏟아지던 여름 오후, 지은은 버스 정류장에 서 있었어요.",
+    "uz": "To'satdan jala quyib yuborgan yoz kuni tushdan keyin Jiun avtobus bekatida turardi."
+   },
+   {
+    "ko": "우산을 가져오지 않은 그녀는 발을 동동 구르고 있었어요.",
+    "uz": "Soyabon olmagan qiz sabrsizlanib oyoq tepinardi."
+   },
+   {
+    "ko": "그때 낯선 남자가 말없이 우산을 그녀 쪽으로 기울여 주었어요.",
+    "uz": "Shu payt notanish yigit indamay soyabonni uning tomoniga engashtirib berdi."
+   },
+   {
+    "ko": "저는 괜찮으니까 이 우산 쓰고 가세요.",
+    "uz": "Menga hechqisi yo'q, bu soyabonni olib keting.",
+    "who": "남자"
+   },
+   {
+    "ko": "그럼 그쪽은 비를 다 맞잖아요.",
+    "uz": "Unda o'zingiz butunlay ho'l bo'lasiz-ku.",
+    "who": "지은"
+   },
+   {
+    "ko": "남자는 웃으며 빗속으로 뛰어가 버렸어요.",
+    "uz": "Yigit kulib, yomg'ir ichiga yugurib ketib qoldi."
+   },
+   {
+    "ko": "지은의 손에는 이름 대신 작은 별이 그려진 파란 우산만 남았어요.",
+    "uz": "Jiunning qo'lida ism o'rniga kichik yulduz chizilgan ko'k soyabongina qoldi."
+   },
+   {
+    "ko": "며칠 뒤, 회사에 새로 온 팀장이 인사를 하러 들어왔어요.",
+    "uz": "Bir necha kundan keyin kompaniyaga yangi kelgan bo'lim boshlig'i salomlashgani kirdi."
+   },
+   {
+    "ko": "지은은 그 얼굴을 보고 숨이 멎는 줄 알았어요.",
+    "uz": "Jiun o'sha yuzni ko'rib, nafasi to'xtab qoldi deb o'yladi."
+   },
+   {
+    "ko": "바로 그 비 오는 날의 남자였기 때문이에요.",
+    "uz": "Chunki u aynan o'sha yomg'irli kundagi yigit edi."
+   },
+   {
+    "ko": "퇴근길에 지은은 용기를 내어 그 파란 우산을 돌려주었어요.",
+    "uz": "Ishdan qaytishda Jiun jur'at qilib, o'sha ko'k soyabonni qaytarib berdi."
+   },
+   {
+    "ko": "우산을 돌려받으려고 한 게 아닌데요.",
+    "uz": "Soyabonni qaytarib olish niyatim yo'q edi.",
+    "who": "팀장"
+   },
+   {
+    "ko": "사실 그날부터 다시 만나기를 바라고 있었어요.",
+    "uz": "Aslida o'sha kundan beri yana uchrashishni umid qilib yurgandim.",
+    "who": "팀장"
+   },
+   {
+    "ko": "그 순간 또 비가 내리기 시작했고, 두 사람은 하나의 우산 아래에서 함께 걸었어요.",
+    "uz": "O'sha lahzada yana yomg'ir yog'a boshladi va ikkovi bitta soyabon ostida birga yurdi."
+   }
+  ],
+  "words": {
+   "갑자기": "to'satdan",
+   "소나기가": "jala (ega)",
+   "쏟아지던": "quyib turgan",
+   "여름": "yoz",
+   "오후": "tushdan keyin",
+   "지은은": "Jiun (esa)",
+   "버스": "avtobus",
+   "정류장에": "bekatda",
+   "서": "turib",
+   "있었어요": "turardi",
+   "우산을": "soyabonni",
+   "가져오지": "olib kelma-",
+   "않은": "-gan (inkor)",
+   "그녀는": "u (ayol, esa)",
+   "발을": "oyoqni",
+   "동동": "tipirchilab",
+   "구르고": "tepinib",
+   "그때": "shu payt",
+   "낯선": "notanish",
+   "남자가": "yigit (ega)",
+   "말없이": "indamay",
+   "그녀": "u (ayol)",
+   "쪽으로": "tomonga",
+   "기울여": "engashtirib",
+   "주었어요": "berdi",
+   "저는": "men (esa)",
+   "괜찮으니까": "hechqisi yo'qligi uchun",
+   "이": "bu",
+   "우산": "soyabon",
+   "쓰고": "tutib",
+   "가세요": "keting",
+   "그럼": "unda",
+   "그쪽은": "siz (esa)",
+   "비를": "yomg'irni",
+   "다": "butunlay",
+   "맞잖아요": "ho'l bo'lasiz-ku",
+   "남자는": "yigit (esa)",
+   "웃으며": "kulib",
+   "빗속으로": "yomg'ir ichiga",
+   "뛰어가": "yugurib ketib",
+   "버렸어요": "qoldi",
+   "지은의": "Jiunning",
+   "손에는": "qo'lida esa",
+   "이름": "ism",
+   "대신": "o'rniga",
+   "작은": "kichik",
+   "별이": "yulduz (ega)",
+   "그려진": "chizilgan",
+   "파란": "ko'k",
+   "우산만": "faqat soyabon",
+   "남았어요": "qoldi",
+   "며칠": "bir necha kun",
+   "뒤": "keyin",
+   "회사에": "kompaniyaga",
+   "새로": "yangi",
+   "온": "kelgan",
+   "팀장이": "bo'lim boshlig'i (ega)",
+   "인사를": "salomni",
+   "하러": "qilgani",
+   "들어왔어요": "kirib keldi",
+   "그": "o'sha",
+   "얼굴을": "yuzni",
+   "보고": "ko'rib",
+   "숨이": "nafas (ega)",
+   "멎는": "to'xtaydigan",
+   "줄": "deb (-는 줄 알다: deb o'ylamoq)",
+   "알았어요": "o'yladi",
+   "바로": "aynan",
+   "비": "yomg'ir",
+   "오는": "yog'adigan",
+   "날의": "kunning",
+   "남자였기": "yigit bo'lgani",
+   "때문이에요": "uchun",
+   "퇴근길에": "ishdan qaytishda",
+   "용기를": "jur'atni",
+   "내어": "qilib",
+   "돌려주었어요": "qaytarib berdi",
+   "돌려받으려고": "qaytarib olish uchun",
+   "한": "qilgan",
+   "게": "narsa",
+   "아닌데요": "emas edi",
+   "사실": "aslida",
+   "그날부터": "o'sha kundan beri",
+   "다시": "yana",
+   "만나기를": "uchrashishni",
+   "바라고": "umid qilib",
+   "순간": "lahza",
+   "또": "yana",
+   "내리기": "yog'ish",
+   "시작했고": "boshladi va",
+   "두": "ikki",
+   "사람은": "kishi (esa)",
+   "하나의": "bitta",
+   "아래에서": "ostida",
+   "함께": "birga",
+   "걸었어요": "yurdi",
+   "비가": "yomg'ir (ega)"
+  },
+  "imageClip": "48755",
+  "image": "./content/covers/deurama-sarang.jpg"
+ },
+ {
+  "id": "aidol-yeonseupsaeng",
+  "title": "연습생의 꿈",
+  "titleUz": "Stajyorning orzusi",
+  "level": "TOPIK 3",
+  "shelf": "K-pop va K-drama",
+  "cover": "🎤",
+  "colors": [
+   "#0F2027",
+   "#2C5364"
+  ],
+  "sentences": [
+   {
+    "ko": "열여섯 살 하준은 작은 기획사의 연습생이에요.",
+    "uz": "O'n olti yoshli Hajun kichik prodyuserlik kompaniyasining stajyori."
+   },
+   {
+    "ko": "그는 매일 학교가 끝나면 연습실로 달려가 밤늦게까지 노래와 춤을 연습해요.",
+    "uz": "U har kuni maktab tugagach mashq xonasiga yugurib borib, kech tungacha qo'shiq va raqs mashq qiladi."
+   },
+   {
+    "ko": "한 달에 한 번 있는 평가에서 탈락하면 회사를 떠나야 해요.",
+    "uz": "Oyiga bir marta bo'ladigan baholashdan o'tolmasa, kompaniyani tark etishi kerak."
+   },
+   {
+    "ko": "지난 평가에서 하준은 긴장한 나머지 가사를 잊어버렸어요.",
+    "uz": "O'tgan baholashda Hajun hayajonlanganidan so'zlarni unutib qo'ydi."
+   },
+   {
+    "ko": "실력은 있는데 자신감이 부족해. 무대를 즐겨 봐.",
+    "uz": "Mahorating bor, lekin o'ziga ishonching yetishmaydi. Sahnadan zavqlanib ko'r.",
+    "who": "트레이너"
+   },
+   {
+    "ko": "그날 밤 하준은 연습실 거울 앞에서 혼자 오랫동안 생각했어요.",
+    "uz": "O'sha kecha Hajun mashq xonasidagi oyna oldida yolg'iz uzoq o'yladi."
+   },
+   {
+    "ko": "함께 연습하던 친구가 조용히 들어와 바나나 우유를 건넸어요.",
+    "uz": "Birga mashq qilib yurgan do'sti jimgina kirib, banan sutini uzatdi."
+   },
+   {
+    "ko": "우리 데뷔하면 이 연습실을 꼭 기억하자.",
+    "uz": "Debyut qilsak, bu mashq xonasini albatta eslaylik.",
+    "who": "친구"
+   },
+   {
+    "ko": "그 후로 하준은 실수를 두려워하지 않고 매일 무대에 선 것처럼 연습했어요.",
+    "uz": "Shundan keyin Hajun xatodan qo'rqmay, har kuni sahnada turgandek mashq qildi."
+   },
+   {
+    "ko": "석 달 뒤의 평가에서 그는 처음으로 일등을 했어요.",
+    "uz": "Uch oydan keyingi baholashda u birinchi marta birinchi o'rinni oldi."
+   },
+   {
+    "ko": "대표님은 그를 새 그룹의 멤버로 뽑았다고 발표했어요.",
+    "uz": "Direktor uni yangi guruh a'zosi qilib tanlaganini e'lon qildi."
+   },
+   {
+    "ko": "하준은 부모님께 전화를 걸어 목이 메인 목소리로 소식을 전했어요.",
+    "uz": "Hajun ota-onasiga qo'ng'iroq qilib, bo'g'ilgan ovoz bilan xabarni yetkazdi."
+   },
+   {
+    "ko": "아직 갈 길이 멀지만 그의 꿈은 이제 막 시작되었어요.",
+    "uz": "Hali yo'l uzoq, lekin uning orzusi endigina boshlandi."
+   }
+  ],
+  "words": {
+   "열여섯": "o'n olti",
+   "살": "yosh",
+   "하준은": "Hajun (esa)",
+   "작은": "kichik",
+   "기획사의": "prodyuserlik kompaniyasining",
+   "연습생이에요": "stajyor",
+   "그는": "u (esa)",
+   "매일": "har kuni",
+   "학교가": "maktab (ega)",
+   "끝나면": "tugasa",
+   "연습실로": "mashq xonasiga",
+   "달려가": "yugurib borib",
+   "밤늦게까지": "kech tungacha",
+   "노래와": "qo'shiq va",
+   "춤을": "raqsni",
+   "연습해요": "mashq qiladi",
+   "한": "bir",
+   "달에": "oyda",
+   "번": "marta",
+   "있는": "bo'ladigan",
+   "평가에서": "baholashda",
+   "탈락하면": "o'tolmasa, chiqib ketsa",
+   "회사를": "kompaniyani",
+   "떠나야": "tark etishi",
+   "해요": "kerak",
+   "지난": "o'tgan",
+   "긴장한": "hayajonlangan",
+   "나머지": "oqibatida",
+   "가사를": "qo'shiq so'zlarini",
+   "잊어버렸어요": "unutib qo'ydi",
+   "실력은": "mahorat (esa)",
+   "있는데": "bor, lekin",
+   "자신감이": "o'ziga ishonch (ega)",
+   "부족해": "yetishmaydi",
+   "무대를": "sahnani",
+   "즐겨": "zavqlanib",
+   "봐": "ko'r",
+   "그날": "o'sha kun",
+   "밤": "kecha",
+   "연습실": "mashq xonasi",
+   "거울": "oyna",
+   "앞에서": "oldida",
+   "혼자": "yolg'iz",
+   "오랫동안": "uzoq vaqt",
+   "생각했어요": "o'yladi",
+   "함께": "birga",
+   "연습하던": "mashq qilib yurgan",
+   "친구가": "do'st (ega)",
+   "조용히": "jimgina",
+   "들어와": "kirib",
+   "바나나": "banan",
+   "우유를": "sutni",
+   "건넸어요": "uzatdi",
+   "우리": "biz",
+   "데뷔하면": "debyut qilsak",
+   "이": "bu",
+   "연습실을": "mashq xonasini",
+   "꼭": "albatta",
+   "기억하자": "eslaylik",
+   "그": "o'sha",
+   "후로": "keyin",
+   "실수를": "xatoni",
+   "두려워하지": "qo'rqma-",
+   "않고": "-may",
+   "무대에": "sahnada",
+   "선": "turgan",
+   "것처럼": "kabi",
+   "연습했어요": "mashq qildi",
+   "석": "uch",
+   "뒤의": "keyingi",
+   "처음으로": "birinchi marta",
+   "일등을": "birinchi o'rinni",
+   "했어요": "oldi, qildi",
+   "대표님은": "direktor (esa)",
+   "그를": "uni",
+   "새": "yangi",
+   "그룹의": "guruhning",
+   "멤버로": "a'zo qilib",
+   "뽑았다고": "tanladi deb",
+   "발표했어요": "e'lon qildi",
+   "부모님께": "ota-onaga (hurmat)",
+   "전화를": "qo'ng'iroqni",
+   "걸어": "qilib",
+   "목이": "tomoq (ega)",
+   "메인": "bo'g'ilgan",
+   "목소리로": "ovoz bilan",
+   "소식을": "xabarni",
+   "전했어요": "yetkazdi",
+   "아직": "hali",
+   "갈": "boriladigan",
+   "길이": "yo'l (ega)",
+   "멀지만": "uzoq, lekin",
+   "그의": "uning",
+   "꿈은": "orzu (esa)",
+   "이제": "endi",
+   "막": "endigina",
+   "시작되었어요": "boshlandi",
+   "달": "oy"
+  },
+  "imageClip": "51287",
+  "image": "./content/covers/aidol-yeonseupsaeng.jpg"
+ },
+ {
+  "id": "noraebang",
+  "title": "노래방에서",
+  "titleUz": "Norebangda (karaoke)",
+  "level": "TOPIK 1",
+  "shelf": "K-pop va K-drama",
+  "cover": "🎶",
+  "colors": [
+   "#7F00FF",
+   "#E100FF"
+  ],
+  "sentences": [
+   {
+    "ko": "시험이 끝나서 친구들과 노래방에 갔어요.",
+    "uz": "Imtihon tugagani uchun do'stlarim bilan karaokega bordim."
+   },
+   {
+    "ko": "몇 분이세요? 한 시간에 이만 원이에요.",
+    "uz": "Necha kishisiz? Bir soati yigirma ming von.",
+    "who": "사장님"
+   },
+   {
+    "ko": "네 명이에요. 한 시간 주세요.",
+    "uz": "To'rt kishimiz. Bir soat bering.",
+    "who": "로지야"
+   },
+   {
+    "ko": "방 안에는 큰 화면과 마이크 두 개가 있었어요.",
+    "uz": "Xona ichida katta ekran va ikkita mikrofon bor edi."
+   },
+   {
+    "ko": "누가 먼저 노래할래요?",
+    "uz": "Kim birinchi kuylaydi?",
+    "who": "준수"
+   },
+   {
+    "ko": "제가 할게요! 이 노래 정말 좋아해요.",
+    "uz": "Men kuylayman! Bu qo'shiqni juda yaxshi ko'raman.",
+    "who": "로지야"
+   },
+   {
+    "ko": "로지야는 신나는 노래를 불렀어요.",
+    "uz": "Roziya quvnoq qo'shiq kuyladi."
+   },
+   {
+    "ko": "친구들은 탬버린을 치면서 같이 춤을 췄어요.",
+    "uz": "Do'stlari doira chalib, birga raqsga tushishdi."
+   },
+   {
+    "ko": "와, 점수가 백 점이에요!",
+    "uz": "Voy, ball yuz!",
+    "who": "준수"
+   },
+   {
+    "ko": "시간이 너무 빨리 지나갔어요.",
+    "uz": "Vaqt juda tez o'tib ketdi."
+   },
+   {
+    "ko": "사장님이 서비스로 삼십 분을 더 주셨어요.",
+    "uz": "Xo'jayin tekinga yana o'ttiz daqiqa berdilar."
+   },
+   {
+    "ko": "우리는 목이 아플 때까지 노래했어요.",
+    "uz": "Biz tomog'imiz og'riguncha kuyladik."
+   }
+  ],
+  "words": {
+   "시험이": "imtihon (ega)",
+   "끝나서": "tugagani uchun",
+   "친구들과": "do'stlar bilan",
+   "노래방에": "karaokega",
+   "갔어요": "bordim",
+   "몇": "necha",
+   "분이세요": "kishisiz (hurmat)",
+   "한": "bir",
+   "시간에": "soatiga",
+   "이만": "yigirma ming",
+   "원이에요": "von",
+   "네": "to'rt",
+   "명이에요": "kishi",
+   "시간": "soat",
+   "주세요": "bering",
+   "방": "xona",
+   "안에는": "ichida esa",
+   "큰": "katta",
+   "화면과": "ekran va",
+   "마이크": "mikrofon",
+   "두": "ikki",
+   "개가": "ta (ega)",
+   "있었어요": "bor edi",
+   "누가": "kim",
+   "먼저": "birinchi",
+   "노래할래요": "kuylaysizmi",
+   "제가": "men (ega)",
+   "할게요": "qilaman",
+   "이": "bu",
+   "노래": "qo'shiq",
+   "정말": "juda",
+   "좋아해요": "yaxshi ko'raman",
+   "로지야는": "Roziya (esa)",
+   "신나는": "quvnoq",
+   "노래를": "qo'shiqni",
+   "불렀어요": "kuyladi",
+   "친구들은": "do'stlar (esa)",
+   "탬버린을": "doirani",
+   "치면서": "chalib",
+   "같이": "birga",
+   "춤을": "raqsni",
+   "췄어요": "tushishdi",
+   "와": "voy",
+   "점수가": "ball (ega)",
+   "백": "yuz",
+   "점이에요": "ball",
+   "시간이": "vaqt (ega)",
+   "너무": "juda",
+   "빨리": "tez",
+   "지나갔어요": "o'tib ketdi",
+   "사장님이": "xo'jayin (ega)",
+   "서비스로": "tekinga (sovg'a sifatida)",
+   "삼십": "o'ttiz",
+   "분을": "daqiqani",
+   "더": "yana",
+   "주셨어요": "berdilar",
+   "우리는": "biz (esa)",
+   "목이": "tomoq (ega)",
+   "아플": "og'riydigan",
+   "때까지": "paytgacha",
+   "노래했어요": "kuyladik"
+  },
+  "imageClip": "41924",
+  "image": "./content/covers/noraebang.jpg"
+ },
+ {
+  "id": "webtoon-kape",
+  "title": "웹툰 카페",
+  "titleUz": "Vebtun kafesi",
+  "level": "TOPIK 2",
+  "shelf": "K-pop va K-drama",
+  "cover": "📚",
+  "colors": [
+   "#FFAFBD",
+   "#C9FFBF"
+  ],
+  "sentences": [
+   {
+    "ko": "요즘 한국에는 만화를 마음껏 볼 수 있는 만화 카페가 많아요.",
+    "uz": "Hozir Koreyada komikslarni xohlagancha o'qish mumkin bo'lgan komiks kafelari ko'p."
+   },
+   {
+    "ko": "주말에 사요라는 친구 소라와 처음으로 만화 카페에 갔어요.",
+    "uz": "Dam olish kuni Sayyora dugonasi Sora bilan birinchi marta komiks kafesiga bordi."
+   },
+   {
+    "ko": "한 시간에 사천 원이고 음료는 따로 주문해야 해요.",
+    "uz": "Bir soati to'rt ming von, ichimlikni esa alohida buyurtma qilish kerak."
+   },
+   {
+    "ko": "카페 안에는 다락방처럼 작은 방이 있어서 누워서 볼 수도 있었어요.",
+    "uz": "Kafe ichida chordoq kabi kichik xonalar bor edi, shuning uchun yotib o'qish ham mumkin edi."
+   },
+   {
+    "ko": "소라야, 요즘 무슨 웹툰이 재미있어?",
+    "uz": "Sora, hozir qaysi vebtun qiziqarli?",
+    "who": "사요라"
+   },
+   {
+    "ko": "이 판타지 웹툰 봐. 주인공이 시간을 되돌리는 이야기야.",
+    "uz": "Mana bu fantaziya vebtunni o'qi. Qahramon vaqtni orqaga qaytaradigan hikoya.",
+    "who": "소라"
+   },
+   {
+    "ko": "사요라는 첫 화를 읽자마자 이야기에 푹 빠졌어요.",
+    "uz": "Sayyora birinchi qismni o'qishi bilanoq hikoyaga butunlay sho'ng'ib ketdi."
+   },
+   {
+    "ko": "모르는 단어는 휴대폰 사전으로 찾아보았어요.",
+    "uz": "Bilmagan so'zlarini telefon lug'atidan qidirib ko'rdi."
+   },
+   {
+    "ko": "배가 고파서 카페에서 라면과 떡볶이도 시켜 먹었어요.",
+    "uz": "Qorni ochgani uchun kafedan ramyon va tteokbokki ham buyurtma qilib yedi."
+   },
+   {
+    "ko": "벌써 세 시간이 지났어. 이제 가야 해.",
+    "uz": "Allaqachon uch soat o'tibdi. Endi ketish kerak.",
+    "who": "소라"
+   },
+   {
+    "ko": "벌써? 딱 한 화만 더 볼게.",
+    "uz": "Allaqachonmi? Faqat yana bitta qismni o'qiyman.",
+    "who": "사요라"
+   },
+   {
+    "ko": "결국 두 사람은 한 시간을 더 있다가 나왔어요.",
+    "uz": "Oxir-oqibat ikkovi yana bir soat qolib, keyin chiqishdi."
+   },
+   {
+    "ko": "그날부터 사요라는 매일 밤 웹툰을 읽으면서 한국어를 공부해요.",
+    "uz": "O'sha kundan beri Sayyora har kecha vebtun o'qib koreys tilini o'rganadi."
+   }
+  ],
+  "words": {
+   "요즘": "hozir",
+   "한국에는": "Koreyada esa",
+   "만화를": "komiksni",
+   "마음껏": "xohlagancha",
+   "볼": "ko'ra",
+   "수": "imkon",
+   "있는": "bo'lgan",
+   "만화": "komiks",
+   "카페가": "kafe (ega)",
+   "많아요": "ko'p",
+   "주말에": "dam olish kuni",
+   "사요라는": "Sayyora (esa)",
+   "친구": "do'st",
+   "소라와": "Sora bilan",
+   "처음으로": "birinchi marta",
+   "카페에": "kafega",
+   "갔어요": "bordi",
+   "한": "bir",
+   "시간에": "soatiga",
+   "사천": "to'rt ming",
+   "원이고": "von va",
+   "음료는": "ichimlik (esa)",
+   "따로": "alohida",
+   "주문해야": "buyurtma qilish",
+   "해요": "kerak",
+   "카페": "kafe",
+   "안에는": "ichida esa",
+   "다락방처럼": "chordoq kabi",
+   "작은": "kichik",
+   "방이": "xona (ega)",
+   "있어서": "bo'lgani uchun",
+   "누워서": "yotib",
+   "수도": "imkon ham",
+   "있었어요": "bor edi",
+   "소라야": "Sora (chaqiruv)",
+   "무슨": "qanday",
+   "웹툰이": "vebtun (ega)",
+   "재미있어": "qiziqarli",
+   "이": "bu",
+   "판타지": "fantaziya",
+   "웹툰": "vebtun",
+   "봐": "o'qi, ko'r",
+   "주인공이": "bosh qahramon (ega)",
+   "시간을": "soatni",
+   "되돌리는": "orqaga qaytaradigan",
+   "이야기야": "hikoya",
+   "첫": "birinchi",
+   "화를": "qismni",
+   "읽자마자": "o'qishi bilanoq",
+   "이야기에": "hikoyaga",
+   "푹": "butunlay",
+   "빠졌어요": "sho'ng'idi",
+   "모르는": "bilmagan",
+   "단어는": "so'z (esa)",
+   "휴대폰": "telefon",
+   "사전으로": "lug'at orqali",
+   "찾아보았어요": "qidirib ko'rdi",
+   "배가": "qorin (ega)",
+   "고파서": "ochgani uchun",
+   "카페에서": "kafedan",
+   "라면과": "ramyon va",
+   "떡볶이도": "tteokbokki ham",
+   "시켜": "buyurtma qilib",
+   "먹었어요": "yedi",
+   "벌써": "allaqachon",
+   "세": "uch",
+   "시간이": "soat (ega)",
+   "지났어": "o'tdi",
+   "이제": "endi",
+   "가야": "ketish",
+   "해": "kerak",
+   "딱": "faqat, aynan",
+   "화만": "faqat qism",
+   "더": "yana",
+   "볼게": "o'qiyman",
+   "결국": "oxir-oqibat",
+   "두": "ikki",
+   "사람은": "kishi (esa)",
+   "있다가": "qolib, keyin",
+   "나왔어요": "chiqishdi",
+   "그날부터": "o'sha kundan beri",
+   "매일": "har",
+   "밤": "kecha",
+   "웹툰을": "vebtunni",
+   "읽으면서": "o'qib",
+   "한국어를": "koreys tilini",
+   "공부해요": "o'rganadi"
+  },
+  "imageClip": "6621",
+  "image": "./content/covers/webtoon-kape.jpg"
+ },
+ {
+  "id": "chwaryeongji-tambang",
+  "title": "드라마 촬영지 탐방",
+  "titleUz": "Drama suratga olingan joylarga sayohat",
+  "level": "TOPIK 3",
+  "shelf": "K-pop va K-drama",
+  "cover": "🎬",
+  "colors": [
+   "#E44D26",
+   "#F16529"
+  ],
+  "sentences": [
+   {
+    "ko": "드라마를 보며 한국어를 독학한 나르기자는 드디어 서울에 왔어요.",
+    "uz": "Dramalar ko'rib koreys tilini mustaqil o'rgangan Nargiza nihoyat Seulga keldi."
+   },
+   {
+    "ko": "그녀의 첫 번째 목표는 좋아하는 드라마의 촬영지를 직접 가 보는 것이었어요.",
+    "uz": "Uning birinchi maqsadi sevimli dramasi suratga olingan joylarga o'zi borib ko'rish edi."
+   },
+   {
+    "ko": "그녀는 미리 지도에 장소들을 표시하고 동선을 꼼꼼하게 짰어요.",
+    "uz": "U oldindan xaritada joylarni belgilab, yo'nalishini sinchiklab tuzdi."
+   },
+   {
+    "ko": "첫 번째 장소는 주인공들이 처음 만난 청계천의 작은 다리였어요.",
+    "uz": "Birinchi joy qahramonlar ilk bor uchrashgan Chonggyechondagi kichik ko'prik edi."
+   },
+   {
+    "ko": "화면에서 볼 때보다 실제로는 훨씬 아담하고 조용했어요.",
+    "uz": "Ekrandagiga qaraganda haqiqatda ancha ixcham va sokin edi."
+   },
+   {
+    "ko": "나르기자는 드라마 장면과 똑같은 자세로 사진을 찍었어요.",
+    "uz": "Nargiza drama sahnasidagi bilan bir xil holatda rasmga tushdi."
+   },
+   {
+    "ko": "혹시 그 드라마 보셨어요? 저도 그 장면 정말 좋아해요.",
+    "uz": "Balki o'sha dramani ko'rgandirsiz? Men ham o'sha sahnani juda yaxshi ko'raman.",
+    "who": "지나가던 학생"
+   },
+   {
+    "ko": "두 사람은 금세 친해져서 다음 촬영지인 카페까지 함께 갔어요.",
+    "uz": "Ikkovi tezda do'stlashib, keyingi suratga olish joyi bo'lgan kafegacha birga borishdi."
+   },
+   {
+    "ko": "카페 벽에는 배우들의 사인과 촬영 당시 사진이 걸려 있었어요.",
+    "uz": "Kafe devorida aktyorlarning imzolari va suratga olish paytidagi rasmlar osig'liq edi."
+   },
+   {
+    "ko": "사장님은 촬영 뒷이야기를 재미있게 들려주셨어요.",
+    "uz": "Xo'jayin suratga olish ortidagi hikoyalarni qiziqarli qilib so'zlab berdi."
+   },
+   {
+    "ko": "배우가 같은 장면을 스무 번이나 다시 찍었어요.",
+    "uz": "Aktyor o'sha sahnani yigirma marta qayta suratga oldi.",
+    "who": "사장님"
+   },
+   {
+    "ko": "나르기자는 화면 뒤에 숨은 많은 사람들의 노력을 처음으로 느꼈어요.",
+    "uz": "Nargiza ekran ortida yashiringan ko'p odamlarning mehnatini ilk bor his qildi."
+   },
+   {
+    "ko": "그날 저녁 그녀는 일기에 드라마보다 더 드라마 같은 하루였다고 썼어요.",
+    "uz": "O'sha kuni kechqurun u kundaligiga dramadan ham ko'proq dramaga o'xshash kun bo'ldi deb yozdi."
+   }
+  ],
+  "words": {
+   "드라마를": "dramani",
+   "보며": "ko'rib",
+   "한국어를": "koreys tilini",
+   "독학한": "mustaqil o'rgangan",
+   "나르기자는": "Nargiza (esa)",
+   "드디어": "nihoyat",
+   "서울에": "Seulga",
+   "왔어요": "keldi",
+   "그녀의": "uning (ayol)",
+   "첫": "birinchi",
+   "번째": "-inchi",
+   "목표는": "maqsad (esa)",
+   "좋아하는": "yaxshi ko'radigan",
+   "드라마의": "dramaning",
+   "촬영지를": "suratga olingan joyni",
+   "직접": "o'zi, bevosita",
+   "가": "borib",
+   "보는": "ko'radigan",
+   "것이었어요": "narsa edi",
+   "그녀는": "u (ayol, esa)",
+   "미리": "oldindan",
+   "지도에": "xaritada",
+   "장소들을": "joylarni",
+   "표시하고": "belgilab",
+   "동선을": "yo'nalishni",
+   "꼼꼼하게": "sinchiklab",
+   "짰어요": "tuzdi",
+   "장소는": "joy (esa)",
+   "주인공들이": "qahramonlar (ega)",
+   "처음": "ilk bor",
+   "만난": "uchrashgan",
+   "청계천의": "Chonggyechondagi",
+   "작은": "kichik",
+   "다리였어요": "ko'prik edi",
+   "화면에서": "ekranda",
+   "볼": "ko'rgan",
+   "때보다": "paytdagidan",
+   "실제로는": "haqiqatda esa",
+   "훨씬": "ancha",
+   "아담하고": "ixcham va",
+   "조용했어요": "sokin edi",
+   "드라마": "drama",
+   "장면과": "sahna bilan",
+   "똑같은": "bir xil",
+   "자세로": "holatda",
+   "사진을": "rasmni",
+   "찍었어요": "oldi",
+   "혹시": "balki",
+   "그": "o'sha",
+   "보셨어요": "ko'rdingizmi (hurmat)",
+   "저도": "men ham",
+   "장면": "sahna",
+   "정말": "juda",
+   "좋아해요": "yaxshi ko'raman",
+   "두": "ikki",
+   "사람은": "kishi (esa)",
+   "금세": "tezda",
+   "친해져서": "do'stlashib",
+   "다음": "keyingi",
+   "촬영지인": "suratga olish joyi bo'lgan",
+   "카페까지": "kafegacha",
+   "함께": "birga",
+   "갔어요": "borishdi",
+   "카페": "kafe",
+   "벽에는": "devorda esa",
+   "배우들의": "aktyorlarning",
+   "사인과": "imzo va",
+   "촬영": "suratga olish",
+   "당시": "o'sha paytdagi",
+   "사진이": "rasm (ega)",
+   "걸려": "osilib",
+   "있었어요": "turardi",
+   "사장님은": "xo'jayin (esa)",
+   "뒷이야기를": "ortidagi hikoyani",
+   "재미있게": "qiziqarli qilib",
+   "들려주셨어요": "so'zlab berdi (hurmat)",
+   "배우가": "aktyor (ega)",
+   "같은": "o'xshash",
+   "장면을": "sahnani",
+   "스무": "yigirma",
+   "번이나": "martagacha",
+   "다시": "qayta",
+   "화면": "ekran",
+   "뒤에": "ortida",
+   "숨은": "yashiringan",
+   "많은": "ko'p",
+   "사람들의": "odamlarning",
+   "노력을": "mehnatini",
+   "처음으로": "ilk bor",
+   "느꼈어요": "his qildi",
+   "그날": "o'sha kun",
+   "저녁": "kechqurun",
+   "일기에": "kundalikka",
+   "드라마보다": "dramadan",
+   "더": "ko'proq",
+   "하루였다고": "kun bo'ldi deb",
+   "썼어요": "yozdi"
+  },
+  "imageClip": "39466",
+  "image": "./content/covers/chwaryeongji-tambang.jpg"
+ },
+ {
+  "id": "myeonjeop",
+  "title": "취업 면접",
+  "titleUz": "Ishga kirish suhbati",
+  "level": "TOPIK 3",
+  "shelf": "Ish va o'qish",
+  "cover": "💼",
+  "colors": [
+   "#232526",
+   "#414345"
+  ],
+  "sentences": [
+   {
+    "ko": "졸업을 앞둔 바흐롬은 한국 무역 회사의 최종 면접을 보게 되었어요.",
+    "uz": "O'qishni bitirish arafasidagi Bahrom Koreya savdo kompaniyasining yakuniy suhbatiga taklif qilindi."
+   },
+   {
+    "ko": "그는 면접 전날 예상 질문에 대한 답을 소리 내어 연습했어요.",
+    "uz": "U suhbatdan bir kun oldin kutilayotgan savollarga javoblarni ovoz chiqarib mashq qildi."
+   },
+   {
+    "ko": "면접 당일, 그는 약속 시간보다 이십 분 일찍 회사에 도착했어요.",
+    "uz": "Suhbat kuni u belgilangan vaqtdan yigirma daqiqa oldin kompaniyaga yetib keldi."
+   },
+   {
+    "ko": "간단하게 자기소개를 해 주시겠어요?",
+    "uz": "Qisqacha o'zingizni tanishtirib bera olasizmi?",
+    "who": "면접관"
+   },
+   {
+    "ko": "저는 우즈베키스탄에서 온 바흐롬이고 경영학을 전공했습니다.",
+    "uz": "Men O'zbekistondan kelgan Bahromman, menejment mutaxassisligida o'qiganman.",
+    "who": "바흐롬"
+   },
+   {
+    "ko": "우리 회사에 지원한 이유는 무엇입니까?",
+    "uz": "Kompaniyamizga ariza topshirishingiz sababi nima?",
+    "who": "면접관"
+   },
+   {
+    "ko": "귀사는 중앙아시아 시장에 진출하려고 하는데, 저는 현지 언어와 문화를 잘 알고 있습니다.",
+    "uz": "Kompaniyangiz Markaziy Osiyo bozoriga chiqmoqchi, men esa mahalliy til va madaniyatni yaxshi bilaman.",
+    "who": "바흐롬"
+   },
+   {
+    "ko": "본인의 단점은 무엇이라고 생각합니까?",
+    "uz": "O'zingizning kamchiligingiz nima deb o'ylaysiz?",
+    "who": "면접관"
+   },
+   {
+    "ko": "가끔 일을 완벽하게 하려다가 시간이 오래 걸리지만, 요즘은 우선순위를 정해서 일하고 있습니다.",
+    "uz": "Ba'zan ishni mukammal qilmoqchi bo'lib ko'p vaqt sarflayman, lekin hozir ustuvorliklarni belgilab ishlayapman.",
+    "who": "바흐롬"
+   },
+   {
+    "ko": "면접관들은 고개를 끄덕이며 무언가를 메모했어요.",
+    "uz": "Suhbatdoshlar bosh irg'ab nimanidir yozib olishdi."
+   },
+   {
+    "ko": "마지막으로 하고 싶은 말이 있으면 해 보세요.",
+    "uz": "Oxirida aytmoqchi bo'lgan gapingiz bo'lsa, ayting.",
+    "who": "면접관"
+   },
+   {
+    "ko": "기회를 주신다면 두 나라를 잇는 다리가 되겠습니다.",
+    "uz": "Imkoniyat bersangiz, ikki davlatni bog'laydigan ko'prik bo'laman.",
+    "who": "바흐롬"
+   },
+   {
+    "ko": "일주일 후, 바흐롬은 합격을 알리는 문자를 받고 기뻐서 소리를 질렀어요.",
+    "uz": "Bir haftadan keyin Bahrom qabul qilinganini bildiruvchi xabar olib, xursandligidan qichqirib yubordi."
+   }
+  ],
+  "words": {
+   "졸업을": "bitirishni",
+   "앞둔": "arafasidagi",
+   "바흐롬은": "Bahrom (esa)",
+   "한국": "Koreya",
+   "무역": "savdo",
+   "회사의": "kompaniyaning",
+   "최종": "yakuniy",
+   "면접을": "suhbatni",
+   "보게": "ko'radigan (topshiradigan)",
+   "되었어요": "bo'ldi",
+   "그는": "u (esa)",
+   "면접": "suhbat",
+   "전날": "bir kun oldin",
+   "예상": "kutilgan",
+   "질문에": "savolga",
+   "대한": "oid",
+   "답을": "javobni",
+   "소리": "ovoz",
+   "내어": "chiqarib",
+   "연습했어요": "mashq qildi",
+   "당일": "o'sha kuni",
+   "약속": "kelishuv",
+   "시간보다": "vaqtdan",
+   "이십": "yigirma",
+   "분": "daqiqa",
+   "일찍": "erta",
+   "회사에": "kompaniyaga",
+   "도착했어요": "yetib keldi",
+   "간단하게": "qisqacha",
+   "자기소개를": "o'zini tanishtirishni",
+   "해": "qilib",
+   "주시겠어요": "bera olasizmi",
+   "저는": "men (esa)",
+   "우즈베키스탄에서": "O'zbekistondan",
+   "온": "kelgan",
+   "바흐롬이고": "Bahromman va",
+   "경영학을": "menejmentni",
+   "전공했습니다": "mutaxassislik qilib o'qidim",
+   "우리": "bizning",
+   "지원한": "ariza topshirgan",
+   "이유는": "sabab (esa)",
+   "무엇입니까": "nima",
+   "귀사는": "kompaniyangiz (hurmat, esa)",
+   "중앙아시아": "Markaziy Osiyo",
+   "시장에": "bozorga",
+   "진출하려고": "chiqmoqchi",
+   "하는데": "bo'lyapti, ...",
+   "현지": "mahalliy",
+   "언어와": "til va",
+   "문화를": "madaniyatni",
+   "잘": "yaxshi",
+   "알고": "bilib",
+   "있습니다": "turibman",
+   "본인의": "o'zingizning",
+   "단점은": "kamchilik (esa)",
+   "무엇이라고": "nima deb",
+   "생각합니까": "o'ylaysiz",
+   "가끔": "ba'zan",
+   "일을": "ishni",
+   "완벽하게": "mukammal",
+   "하려다가": "qilmoqchi bo'lib",
+   "시간이": "vaqt (ega)",
+   "오래": "uzoq",
+   "걸리지만": "ketadi, lekin",
+   "요즘은": "hozir esa",
+   "우선순위를": "ustuvorlikni",
+   "정해서": "belgilab",
+   "일하고": "ishlab",
+   "면접관들은": "suhbatdoshlar (esa)",
+   "고개를": "boshni",
+   "끄덕이며": "irg'ab",
+   "무언가를": "nimanidir",
+   "메모했어요": "yozib oldi",
+   "마지막으로": "oxirida",
+   "하고": "qilmoq",
+   "싶은": "istagan",
+   "말이": "gap (ega)",
+   "있으면": "bo'lsa",
+   "보세요": "ko'ring",
+   "기회를": "imkoniyatni",
+   "주신다면": "bersangiz (hurmat)",
+   "두": "ikki",
+   "나라를": "davlatni",
+   "잇는": "bog'laydigan",
+   "다리가": "ko'prik (ega)",
+   "되겠습니다": "bo'laman",
+   "일주일": "bir hafta",
+   "후": "keyin",
+   "합격을": "qabul qilinganini",
+   "알리는": "bildiruvchi",
+   "문자를": "SMS xabarni",
+   "받고": "olib",
+   "기뻐서": "xursandligidan",
+   "질렀어요": "qichqirdi",
+   "소리를": "ovozni"
+  },
+  "imageClip": "16109",
+  "image": "./content/covers/myeonjeop.jpg"
+ },
+ {
+  "id": "hoesa-cheonnal",
+  "title": "회사 첫 출근",
+  "titleUz": "Ishxonadagi birinchi kun",
+  "level": "TOPIK 2",
+  "shelf": "Ish va o'qish",
+  "cover": "🏢",
+  "colors": [
+   "#3A7BD5",
+   "#3A6073"
+  ],
+  "sentences": [
+   {
+    "ko": "오늘은 마흐무드가 회사에 처음 출근하는 날이에요.",
+    "uz": "Bugun Mahmudning ishxonaga birinchi marta boradigan kuni."
+   },
+   {
+    "ko": "아침 여덟 시 반에 정장을 입고 사무실에 들어갔어요.",
+    "uz": "Ertalab soat sakkiz yarimda kostyum kiyib ofisga kirdi."
+   },
+   {
+    "ko": "안녕하십니까? 오늘부터 일하게 된 마흐무드입니다.",
+    "uz": "Assalomu alaykum! Bugundan ishlaydigan Mahmudman.",
+    "who": "마흐무드"
+   },
+   {
+    "ko": "반가워요. 저는 김 과장이에요. 자리는 여기예요.",
+    "uz": "Xursandman. Men bo'lim boshlig'i Kimman. Joyingiz shu yerda.",
+    "who": "김 과장"
+   },
+   {
+    "ko": "과장님은 사무실을 돌면서 동료들을 소개해 주었어요.",
+    "uz": "Bo'lim boshlig'i ofisni aylanib, hamkasblarni tanishtirdi."
+   },
+   {
+    "ko": "모르는 것이 있으면 언제든지 물어보세요.",
+    "uz": "Bilmagan narsangiz bo'lsa, istalgan payt so'rang.",
+    "who": "동료"
+   },
+   {
+    "ko": "오전에는 컴퓨터를 설치하고 회사 규칙을 배웠어요.",
+    "uz": "Tushgacha kompyuterni sozlab, kompaniya qoidalarini o'rgandi."
+   },
+   {
+    "ko": "점심시간에 팀 사람들과 같이 김치찌개를 먹었어요.",
+    "uz": "Tushlik vaqtida jamoa a'zolari bilan birga kimchi sho'rvasini yedi."
+   },
+   {
+    "ko": "마흐무드 씨, 한국 회사 생활이 힘들지 않을까요?",
+    "uz": "Mahmud, Koreya ishxona hayoti qiyin emasmi?",
+    "who": "동료"
+   },
+   {
+    "ko": "조금 긴장되지만 열심히 배우겠습니다.",
+    "uz": "Biroz hayajonliman, lekin tirishib o'rganaman.",
+    "who": "마흐무드"
+   },
+   {
+    "ko": "오후에는 첫 회의에 들어가서 열심히 메모했어요.",
+    "uz": "Tushdan keyin birinchi yig'ilishga kirib, tirishib yozib bordi."
+   },
+   {
+    "ko": "퇴근할 때 과장님이 오늘 수고했어요라고 말했어요.",
+    "uz": "Ishdan ketayotganda bo'lim boshlig'i bugun yaxshi ishladingiz dedi."
+   },
+   {
+    "ko": "마흐무드는 피곤했지만 마음은 뿌듯했어요.",
+    "uz": "Mahmud charchagan edi, lekin ko'ngli to'q edi."
+   }
+  ],
+  "words": {
+   "오늘은": "bugun (esa)",
+   "마흐무드가": "Mahmud (ega)",
+   "회사에": "ishxonaga",
+   "처음": "birinchi marta",
+   "출근하는": "ishga boradigan",
+   "날이에요": "kuni",
+   "아침": "ertalab",
+   "여덟": "sakkiz",
+   "시": "soat",
+   "반에": "yarimda",
+   "정장을": "kostyumni",
+   "입고": "kiyib",
+   "사무실에": "ofisga",
+   "들어갔어요": "kirdi",
+   "안녕하십니까": "assalomu alaykum (rasmiy)",
+   "오늘부터": "bugundan",
+   "일하게": "ishlaydigan",
+   "된": "bo'lgan",
+   "마흐무드입니다": "Mahmudman",
+   "반가워요": "xursandman",
+   "저는": "men (esa)",
+   "김": "Kim (familiya)",
+   "과장이에요": "bo'lim boshlig'iman",
+   "자리는": "joy (esa)",
+   "여기예요": "shu yerda",
+   "과장님은": "bo'lim boshlig'i (esa)",
+   "사무실을": "ofisni",
+   "돌면서": "aylanib",
+   "동료들을": "hamkasblarni",
+   "소개해": "tanishtirib",
+   "주었어요": "berdi",
+   "모르는": "bilmagan",
+   "것이": "narsa (ega)",
+   "있으면": "bo'lsa",
+   "언제든지": "istalgan payt",
+   "물어보세요": "so'rang",
+   "오전에는": "tushgacha",
+   "컴퓨터를": "kompyuterni",
+   "설치하고": "sozlab",
+   "회사": "kompaniya",
+   "규칙을": "qoidalarni",
+   "배웠어요": "o'rgandi",
+   "점심시간에": "tushlik vaqtida",
+   "팀": "jamoa",
+   "사람들과": "odamlar bilan",
+   "같이": "birga",
+   "김치찌개를": "kimchi sho'rvasini",
+   "먹었어요": "yedi",
+   "마흐무드": "Mahmud",
+   "씨": "janob (hurmat)",
+   "한국": "Koreya",
+   "생활이": "hayot (ega)",
+   "힘들지": "qiyin",
+   "않을까요": "emasmikin",
+   "조금": "biroz",
+   "긴장되지만": "hayajonliman, lekin",
+   "열심히": "tirishib",
+   "배우겠습니다": "o'rganaman",
+   "오후에는": "tushdan keyin",
+   "첫": "birinchi",
+   "회의에": "yig'ilishga",
+   "들어가서": "kirib",
+   "메모했어요": "yozib bordi",
+   "퇴근할": "ishdan ketadigan",
+   "때": "paytda",
+   "과장님이": "bo'lim boshlig'i (ega)",
+   "수고했어요라고": "yaxshi ishladingiz deb",
+   "말했어요": "aytdi",
+   "마흐무드는": "Mahmud (esa)",
+   "피곤했지만": "charchagan edi, lekin",
+   "마음은": "ko'ngil (esa)",
+   "뿌듯했어요": "to'q, mamnun edi",
+   "오늘": "bugun"
+  },
+  "imageClip": "48692",
+  "image": "./content/covers/hoesa-cheonnal.jpg"
+ },
+ {
+  "id": "daehak-dongari",
+  "title": "대학교 동아리",
+  "titleUz": "Universitet to'garagi",
+  "level": "TOPIK 1",
+  "shelf": "Ish va o'qish",
+  "cover": "🥾",
+  "colors": [
+   "#56AB2F",
+   "#A8E063"
+  ],
+  "sentences": [
+   {
+    "ko": "학교에 동아리가 많아요.",
+    "uz": "Universitetda to'garaklar ko'p."
+   },
+   {
+    "ko": "저는 등산 동아리에 들어갔어요.",
+    "uz": "Men tog'ga chiqish to'garagiga a'zo bo'ldim.",
+    "who": "수흐롭"
+   },
+   {
+    "ko": "동아리 사람들은 모두 친절해요.",
+    "uz": "To'garak a'zolari hammasi mehribon."
+   },
+   {
+    "ko": "이번 토요일에 북한산에 같이 가요.",
+    "uz": "Shu shanba kuni Bukhansanga birga boramiz.",
+    "who": "선배"
+   },
+   {
+    "ko": "아침 일곱 시에 학교 앞에서 만났어요.",
+    "uz": "Ertalab soat yettida universitet oldida uchrashdik."
+   },
+   {
+    "ko": "산이 높아서 조금 힘들었어요.",
+    "uz": "Tog' baland bo'lgani uchun biroz qiyin bo'ldi."
+   },
+   {
+    "ko": "수흐롭 씨, 괜찮아요? 물 드세요.",
+    "uz": "Suhrob, yaxshimisiz? Suv iching.",
+    "who": "선배"
+   },
+   {
+    "ko": "감사합니다. 저는 괜찮아요.",
+    "uz": "Rahmat. Men yaxshiman.",
+    "who": "수흐롭"
+   },
+   {
+    "ko": "세 시간 후에 산 위에 도착했어요.",
+    "uz": "Uch soatdan keyin tog' tepasiga yetib keldik."
+   },
+   {
+    "ko": "우리는 산 위에서 김밥을 먹었어요.",
+    "uz": "Biz tog' tepasida kimbap yedik."
+   },
+   {
+    "ko": "서울이 아주 작게 보였어요.",
+    "uz": "Seul juda kichkina ko'rindi."
+   },
+   {
+    "ko": "다음 달에도 꼭 같이 가고 싶어요.",
+    "uz": "Keyingi oyda ham albatta birga bormoqchiman.",
+    "who": "수흐롭"
+   }
+  ],
+  "words": {
+   "학교에": "universitetda",
+   "동아리가": "to'garak (ega)",
+   "많아요": "ko'p",
+   "저는": "men (esa)",
+   "등산": "tog'ga chiqish",
+   "동아리에": "to'garakka",
+   "들어갔어요": "kirdim",
+   "동아리": "to'garak",
+   "사람들은": "odamlar (esa)",
+   "모두": "hammasi",
+   "친절해요": "mehribon",
+   "이번": "shu",
+   "토요일에": "shanba kuni",
+   "북한산에": "Bukhansanga (tog')",
+   "같이": "birga",
+   "가요": "boramiz",
+   "아침": "ertalab",
+   "일곱": "yetti",
+   "시에": "soatda",
+   "학교": "universitet, maktab",
+   "앞에서": "oldida",
+   "만났어요": "uchrashdik",
+   "산이": "tog' (ega)",
+   "높아서": "baland bo'lgani uchun",
+   "조금": "biroz",
+   "힘들었어요": "qiyin bo'ldi",
+   "수흐롭": "Suhrob",
+   "씨": "janob (hurmat)",
+   "괜찮아요": "yaxshi, hechqisi yo'q",
+   "물": "suv",
+   "드세요": "iching (hurmat)",
+   "감사합니다": "rahmat",
+   "세": "uch",
+   "시간": "soat",
+   "후에": "keyin",
+   "산": "tog'",
+   "위에": "tepasiga",
+   "도착했어요": "yetib keldik",
+   "우리는": "biz (esa)",
+   "위에서": "tepasida",
+   "김밥을": "kimbapni",
+   "먹었어요": "yedik",
+   "서울이": "Seul (ega)",
+   "아주": "juda",
+   "작게": "kichik",
+   "보였어요": "ko'rindi",
+   "다음": "keyingi",
+   "달에도": "oyda ham",
+   "꼭": "albatta",
+   "가고": "bormoq",
+   "싶어요": "xohlayman"
+  },
+  "imageClip": "43150",
+  "image": "./content/covers/daehak-dongari.jpg"
+ },
+ {
+  "id": "doseogwan",
+  "title": "도서관에서",
+  "titleUz": "Kutubxonada",
+  "level": "TOPIK 2",
+  "shelf": "Ish va o'qish",
+  "cover": "📖",
+  "colors": [
+   "#D3CCE3",
+   "#E9E4F0"
+  ],
+  "sentences": [
+   {
+    "ko": "시험이 다가와서 저는 매일 학교 도서관에 가요.",
+    "uz": "Imtihon yaqinlashgani uchun men har kuni universitet kutubxonasiga boraman.",
+    "who": "오이벡"
+   },
+   {
+    "ko": "도서관에 들어가려면 학생증이 필요해요.",
+    "uz": "Kutubxonaga kirish uchun talabalik guvohnomasi kerak."
+   },
+   {
+    "ko": "열람실은 아주 조용해서 공부가 잘 돼요.",
+    "uz": "O'quv zali juda jim, shuning uchun o'qish yaxshi ketadi."
+   },
+   {
+    "ko": "오늘은 한국 역사에 대한 책을 빌리고 싶었어요.",
+    "uz": "Bugun Koreya tarixiga oid kitob olmoqchi edim."
+   },
+   {
+    "ko": "이 책을 찾고 있는데 어디에 있어요?",
+    "uz": "Shu kitobni qidiryapman, qayerda ekan?",
+    "who": "오이벡"
+   },
+   {
+    "ko": "삼층 역사 코너에 있어요. 번호를 보고 찾으세요.",
+    "uz": "Uchinchi qavatdagi tarix bo'limida. Raqamiga qarab toping.",
+    "who": "사서"
+   },
+   {
+    "ko": "책을 몇 권까지 빌릴 수 있어요?",
+    "uz": "Nechta kitobgacha olish mumkin?",
+    "who": "오이벡"
+   },
+   {
+    "ko": "다섯 권까지 이 주 동안 빌릴 수 있어요.",
+    "uz": "Beshtagacha, ikki hafta muddatga olish mumkin.",
+    "who": "사서"
+   },
+   {
+    "ko": "반납이 늦으면 일주일 동안 책을 못 빌려요.",
+    "uz": "Qaytarish kechiksa, bir hafta kitob ololmaysiz.",
+    "who": "사서"
+   },
+   {
+    "ko": "오이벡은 책 세 권을 빌려서 창가 자리에 앉았어요.",
+    "uz": "Oybek uchta kitob olib, deraza yonidagi joyga o'tirdi."
+   },
+   {
+    "ko": "옆자리 학생이 졸고 있어서 조금 웃음이 나왔어요.",
+    "uz": "Yonidagi talaba mudrab o'tirgani uchun biroz kulgisi qistadi."
+   },
+   {
+    "ko": "저녁 열 시가 되자 도서관 문을 닫는다는 방송이 나왔어요.",
+    "uz": "Kechki soat o'n bo'lgach, kutubxona yopilishi haqida e'lon eshittirildi."
+   },
+   {
+    "ko": "오이벡은 내일도 일찍 와서 자리를 맡기로 했어요.",
+    "uz": "Oybek ertaga ham erta kelib joy egallashga qaror qildi."
+   }
+  ],
+  "words": {
+   "시험이": "imtihon (ega)",
+   "다가와서": "yaqinlashgani uchun",
+   "저는": "men (esa)",
+   "매일": "har kuni",
+   "학교": "universitet",
+   "도서관에": "kutubxonaga",
+   "가요": "boraman",
+   "들어가려면": "kirish uchun",
+   "학생증이": "talabalik guvohnomasi (ega)",
+   "필요해요": "kerak",
+   "열람실은": "o'quv zali (esa)",
+   "아주": "juda",
+   "조용해서": "jim bo'lgani uchun",
+   "공부가": "o'qish (ega)",
+   "잘": "yaxshi",
+   "돼요": "bo'ladi",
+   "오늘은": "bugun (esa)",
+   "한국": "Koreya",
+   "역사에": "tarixga",
+   "대한": "oid",
+   "책을": "kitobni",
+   "빌리고": "olmoq (vaqtincha)",
+   "싶었어요": "xohlagan edim",
+   "이": "bu; ikki (son oldidan)",
+   "찾고": "qidirib",
+   "있는데": "turibman, ...",
+   "어디에": "qayerda",
+   "있어요": "bor",
+   "삼층": "uchinchi qavat",
+   "역사": "tarix",
+   "코너에": "bo'limida",
+   "번호를": "raqamni",
+   "보고": "ko'rib",
+   "찾으세요": "toping",
+   "몇": "necha",
+   "권까지": "tagacha (kitob)",
+   "빌릴": "ola (vaqtincha)",
+   "수": "imkon",
+   "다섯": "besh",
+   "주": "hafta",
+   "동안": "davomida",
+   "반납이": "qaytarish (ega)",
+   "늦으면": "kechiksa",
+   "일주일": "bir hafta",
+   "못": "-olmay",
+   "빌려요": "olasiz",
+   "오이벡은": "Oybek (esa)",
+   "책": "kitob",
+   "세": "uch",
+   "권을": "tani (kitob)",
+   "빌려서": "olib",
+   "창가": "deraza yoni",
+   "자리에": "joyga",
+   "앉았어요": "o'tirdi",
+   "옆자리": "yondagi joy",
+   "학생이": "talaba (ega)",
+   "졸고": "mudrab",
+   "있어서": "turgani uchun",
+   "조금": "biroz",
+   "웃음이": "kulgi (ega)",
+   "나왔어요": "chiqdi",
+   "저녁": "kechqurun",
+   "열": "o'n",
+   "시가": "soat (ega)",
+   "되자": "bo'lishi bilan",
+   "도서관": "kutubxona",
+   "문을": "eshikni",
+   "닫는다는": "yopadi degan",
+   "방송이": "e'lon (ega)",
+   "내일도": "ertaga ham",
+   "일찍": "erta",
+   "와서": "kelib",
+   "자리를": "joyni",
+   "맡기로": "egallashga",
+   "했어요": "qaror qildi"
+  },
+  "imageClip": "1741",
+  "image": "./content/covers/doseogwan.jpg"
+ },
+ {
+  "id": "siheom-gigan",
+  "title": "시험 기간",
+  "titleUz": "Imtihon haftasi",
+  "level": "TOPIK 2",
+  "shelf": "Ish va o'qish",
+  "cover": "📝",
+  "colors": [
+   "#FF416C",
+   "#FF4B2B"
+  ],
+  "sentences": [
+   {
+    "ko": "다음 주부터 기말시험이 시작돼요.",
+    "uz": "Keyingi haftadan yakuniy imtihonlar boshlanadi."
+   },
+   {
+    "ko": "그래서 기숙사 친구들은 모두 밤늦게까지 공부하고 있어요.",
+    "uz": "Shuning uchun yotoqxonadagi do'stlarning hammasi kech tungacha o'qiyapti."
+   },
+   {
+    "ko": "나는 시험이 다섯 과목이나 있어서 걱정이야.",
+    "uz": "Mening besh fandan imtihonim bor, shuning uchun xavotirdaman.",
+    "who": "미나"
+   },
+   {
+    "ko": "나도 그래. 우리 같이 스터디하자.",
+    "uz": "Men ham shunday. Keling, birga o'qiylik.",
+    "who": "샤흐노자"
+   },
+   {
+    "ko": "두 사람은 카페에서 서로 문제를 내고 답을 맞혔어요.",
+    "uz": "Ikkovi kafeda bir-biriga savol berib, javob topishdi."
+   },
+   {
+    "ko": "모르는 부분은 교수님께 이메일로 질문했어요.",
+    "uz": "Tushunmagan qismlarini professorga elektron pochta orqali so'rashdi."
+   },
+   {
+    "ko": "밤에는 커피를 너무 많이 마셔서 잠이 안 왔어요.",
+    "uz": "Kechasi juda ko'p qahva ichgani uchun uyqusi kelmadi."
+   },
+   {
+    "ko": "샤흐노자, 커피보다 잠을 자는 게 더 중요해.",
+    "uz": "Shahnoza, qahvadan ko'ra uxlash muhimroq.",
+    "who": "미나"
+   },
+   {
+    "ko": "시험 날 아침, 샤흐노자는 일찍 일어나서 아침밥을 먹었어요.",
+    "uz": "Imtihon kuni ertalab Shahnoza erta turib nonushta qildi."
+   },
+   {
+    "ko": "시험지를 받자 아는 문제가 많이 나와서 마음이 놓였어요.",
+    "uz": "Imtihon varag'ini olgach, bilgan savollar ko'p chiqqani uchun ko'ngli joyiga tushdi."
+   },
+   {
+    "ko": "마지막 시험이 끝난 날, 두 사람은 치킨을 시켜서 파티를 했어요.",
+    "uz": "Oxirgi imtihon tugagan kuni ikkovi tovuq buyurtma qilib bayram qilishdi."
+   },
+   {
+    "ko": "시험 끝! 이제 방학이다!",
+    "uz": "Imtihon tugadi! Endi ta'til!",
+    "who": "샤흐노자"
+   }
+  ],
+  "words": {
+   "다음": "keyingi",
+   "주부터": "haftadan",
+   "기말시험이": "yakuniy imtihon (ega)",
+   "시작돼요": "boshlanadi",
+   "그래서": "shuning uchun",
+   "기숙사": "yotoqxona",
+   "친구들은": "do'stlar (esa)",
+   "모두": "hammasi",
+   "밤늦게까지": "kech tungacha",
+   "공부하고": "o'qib",
+   "있어요": "turibdi",
+   "나는": "men (esa)",
+   "시험이": "imtihon (ega)",
+   "다섯": "besh",
+   "과목이나": "fangacha",
+   "있어서": "bo'lgani uchun",
+   "걱정이야": "xavotirdaman",
+   "나도": "men ham",
+   "그래": "shunday",
+   "우리": "biz",
+   "같이": "birga",
+   "스터디하자": "birga o'qiylik",
+   "두": "ikki",
+   "사람은": "kishi (esa)",
+   "카페에서": "kafeda",
+   "서로": "bir-biriga",
+   "문제를": "savolni",
+   "내고": "berib",
+   "답을": "javobni",
+   "맞혔어요": "topishdi",
+   "모르는": "bilmagan",
+   "부분은": "qism (esa)",
+   "교수님께": "professorga (hurmat)",
+   "이메일로": "elektron pochta orqali",
+   "질문했어요": "so'radi",
+   "밤에는": "kechasi",
+   "커피를": "qahvani",
+   "너무": "juda",
+   "많이": "ko'p",
+   "마셔서": "ichgani uchun",
+   "잠이": "uyqu (ega)",
+   "안": "emas (inkor)",
+   "왔어요": "keldi",
+   "샤흐노자": "Shahnoza",
+   "커피보다": "qahvadan ko'ra",
+   "잠을": "uyquni",
+   "자는": "uxlaydigan",
+   "게": "narsa",
+   "더": "ko'proq",
+   "중요해": "muhim",
+   "시험": "imtihon",
+   "날": "kun",
+   "아침": "ertalab",
+   "샤흐노자는": "Shahnoza (esa)",
+   "일찍": "erta",
+   "일어나서": "turib",
+   "아침밥을": "nonushtani",
+   "먹었어요": "yedi",
+   "시험지를": "imtihon varag'ini",
+   "받자": "olishi bilan",
+   "아는": "bilgan",
+   "문제가": "savol (ega)",
+   "나와서": "chiqqani uchun",
+   "마음이": "ko'ngil (ega)",
+   "놓였어요": "tinchlandi",
+   "마지막": "oxirgi",
+   "끝난": "tugagan",
+   "치킨을": "qovurilgan tovuqni",
+   "시켜서": "buyurtma qilib",
+   "파티를": "bazmni",
+   "했어요": "qildi",
+   "끝": "tugadi",
+   "이제": "endi",
+   "방학이다": "ta'til"
+  },
+  "imageClip": "100326",
+  "image": "./content/covers/siheom-gigan.jpg"
+ },
+ {
+  "id": "janghakgeum",
+  "title": "장학금 소식",
+  "titleUz": "Stipendiya xabari",
+  "level": "TOPIK 3",
+  "shelf": "Ish va o'qish",
+  "cover": "🏅",
+  "colors": [
+   "#F7971E",
+   "#FFD200"
+  ],
+  "sentences": [
+   {
+    "ko": "유학생 굴라는 등록금과 생활비 때문에 늘 아르바이트를 두 개씩 해야 했어요.",
+    "uz": "Chet ellik talaba Gula o'qish to'lovi va yashash xarajatlari tufayli doim ikkita ishda ishlashga majbur edi."
+   },
+   {
+    "ko": "일이 늦게 끝나는 날에는 과제를 하다가 책상에서 잠들기도 했어요.",
+    "uz": "Ish kech tugagan kunlari vazifa bajarib o'tirib, stol ustida uxlab qolardi."
+   },
+   {
+    "ko": "어느 날 지도 교수님이 그녀를 연구실로 불렀어요.",
+    "uz": "Bir kuni ilmiy rahbari uni kabinetiga chaqirdi."
+   },
+   {
+    "ko": "굴라 씨, 이번 학기 성적이 아주 좋네요. 정부 장학금에 지원해 보는 게 어때요?",
+    "uz": "Gula, bu semestrdagi baholaringiz juda yaxshi. Davlat stipendiyasiga ariza topshirib ko'rsangiz-chi?",
+    "who": "교수님"
+   },
+   {
+    "ko": "굴라는 자신이 없었지만 교수님의 격려에 용기를 얻었어요.",
+    "uz": "Gula o'ziga ishonmasa ham, professorning dalda berishidan jur'at oldi."
+   },
+   {
+    "ko": "그녀는 한 달 동안 학업 계획서와 자기소개서를 몇 번이나 고쳐 썼어요.",
+    "uz": "U bir oy davomida o'qish rejasi va tarjimai holini bir necha marta qayta yozdi."
+   },
+   {
+    "ko": "서류를 제출한 뒤에는 면접 준비를 하느라 잠을 설쳤어요.",
+    "uz": "Hujjatlarni topshirgandan keyin suhbatga tayyorlanib, uyqusi buzildi."
+   },
+   {
+    "ko": "면접에서 그녀는 고향의 아이들에게 한국어를 가르치고 싶다는 꿈을 이야기했어요.",
+    "uz": "Suhbatda u vatanidagi bolalarga koreys tilini o'rgatish orzusini so'zlab berdi."
+   },
+   {
+    "ko": "두 달 후, 발표 날 아침에 휴대폰이 울렸어요.",
+    "uz": "Ikki oydan keyin, natija e'lon qilinadigan kuni ertalab telefoni jiringladi."
+   },
+   {
+    "ko": "축하합니다. 전액 장학생으로 선발되셨습니다.",
+    "uz": "Tabriklaymiz. Siz to'liq stipendiyaga saralandingiz.",
+    "who": "담당자"
+   },
+   {
+    "ko": "굴라는 믿을 수가 없어서 메시지를 몇 번이나 다시 읽었어요.",
+    "uz": "Gula ishonolmay, xabarni bir necha marta qayta o'qidi."
+   },
+   {
+    "ko": "그녀가 제일 먼저 전화한 사람은 고향에 계신 어머니였어요.",
+    "uz": "U eng avval qo'ng'iroq qilgan odam vatanidagi onasi edi."
+   },
+   {
+    "ko": "이제 굴라는 아르바이트를 줄이고 공부와 연구에 더 집중할 수 있게 되었어요.",
+    "uz": "Endi Gula ishni kamaytirib, o'qish va tadqiqotga ko'proq e'tibor qarata oladigan bo'ldi."
+   }
+  ],
+  "words": {
+   "유학생": "chet ellik talaba",
+   "굴라는": "Gula (esa)",
+   "등록금과": "o'qish to'lovi va",
+   "생활비": "yashash xarajati",
+   "때문에": "tufayli",
+   "늘": "doim",
+   "아르바이트를": "yarim kunlik ishni",
+   "두": "ikki",
+   "개씩": "tadan",
+   "해야": "qilish",
+   "했어요": "kerak edi; qildi",
+   "일이": "ish (ega)",
+   "늦게": "kech",
+   "끝나는": "tugaydigan",
+   "날에는": "kunlarda esa",
+   "과제를": "vazifani",
+   "하다가": "qilib turib",
+   "책상에서": "stolda",
+   "잠들기도": "uxlab qolish ham",
+   "어느": "bir",
+   "날": "kun",
+   "지도": "rahbarlik",
+   "교수님이": "professor (ega)",
+   "그녀를": "uni (ayol)",
+   "연구실로": "kabinetiga",
+   "불렀어요": "chaqirdi",
+   "굴라": "Gula",
+   "씨": "xonim (hurmat)",
+   "이번": "bu",
+   "학기": "semestr",
+   "성적이": "baholar (ega)",
+   "아주": "juda",
+   "좋네요": "yaxshi ekan",
+   "정부": "davlat",
+   "장학금에": "stipendiyaga",
+   "지원해": "ariza topshirib",
+   "보는": "ko'radigan",
+   "게": "narsa",
+   "어때요": "qalay",
+   "자신이": "ishonch (ega)",
+   "없었지만": "yo'q edi, lekin",
+   "교수님의": "professorning",
+   "격려에": "daldasidan",
+   "용기를": "jur'atni",
+   "얻었어요": "oldi",
+   "그녀는": "u (ayol, esa)",
+   "한": "bir",
+   "달": "oy",
+   "동안": "davomida",
+   "학업": "o'qish",
+   "계획서와": "reja va",
+   "자기소개서를": "tarjimai holni",
+   "몇": "necha",
+   "번이나": "martalab",
+   "고쳐": "tuzatib",
+   "썼어요": "yozdi",
+   "서류를": "hujjatlarni",
+   "제출한": "topshirgan",
+   "뒤에는": "keyin esa",
+   "면접": "suhbat",
+   "준비를": "tayyorgarlikni",
+   "하느라": "qilaman deb",
+   "잠을": "uyquni",
+   "설쳤어요": "buzdi (yaxshi uxlamadi)",
+   "면접에서": "suhbatda",
+   "고향의": "vatandagi",
+   "아이들에게": "bolalarga",
+   "한국어를": "koreys tilini",
+   "가르치고": "o'rgatmoq",
+   "싶다는": "istayman degan",
+   "꿈을": "orzuni",
+   "이야기했어요": "so'zlab berdi",
+   "후": "keyin",
+   "발표": "e'lon",
+   "아침에": "ertalab",
+   "휴대폰이": "telefon (ega)",
+   "울렸어요": "jiringladi",
+   "축하합니다": "tabriklaymiz",
+   "전액": "to'liq summa",
+   "장학생으로": "stipendiat sifatida",
+   "선발되셨습니다": "saralandingiz (hurmat)",
+   "믿을": "ishona",
+   "수가": "imkon (ega)",
+   "없어서": "yo'qligi uchun",
+   "메시지를": "xabarni",
+   "다시": "qayta",
+   "읽었어요": "o'qidi",
+   "그녀가": "u (ayol, ega)",
+   "제일": "eng",
+   "먼저": "avval",
+   "전화한": "qo'ng'iroq qilgan",
+   "사람은": "odam (esa)",
+   "고향에": "vatanda",
+   "계신": "bo'lgan (hurmat)",
+   "어머니였어요": "onasi edi",
+   "이제": "endi",
+   "줄이고": "kamaytirib",
+   "공부와": "o'qish va",
+   "연구에": "tadqiqotga",
+   "더": "ko'proq",
+   "집중할": "e'tibor qarata",
+   "수": "imkon",
+   "있게": "oladigan",
+   "되었어요": "bo'ldi"
+  },
+  "imageClip": "39815",
+  "image": "./content/covers/janghakgeum.jpg"
+ },
+ {
+  "id": "eps-gongjang",
+  "title": "공장에서 일하는 사람",
+  "titleUz": "Zavodda ishlovchi odam",
+  "level": "TOPIK 3",
+  "shelf": "Ish va o'qish",
+  "cover": "🏭",
+  "colors": [
+   "#606C88",
+   "#3F4C6B"
+  ],
+  "sentences": [
+   {
+    "ko": "이크롬은 고용허가제로 한국에 와서 경기도의 자동차 부품 공장에서 일해요.",
+    "uz": "Ikrom ish ruxsatnomasi tizimi (EPS) orqali Koreyaga kelib, Kyonggi viloyatidagi avtomobil ehtiyot qismlari zavodida ishlaydi."
+   },
+   {
+    "ko": "한국에 오기 전에 그는 고향에서 EPS-TOPIK 시험을 준비하느라 일 년 동안 한국어를 공부했어요.",
+    "uz": "Koreyaga kelishdan oldin u vatanida EPS-TOPIK imtihoniga tayyorlanib, bir yil koreys tili o'qidi."
+   },
+   {
+    "ko": "처음 공장에 왔을 때는 기계 소리가 너무 커서 동료들의 말을 거의 알아듣지 못했어요.",
+    "uz": "Zavodga ilk kelganida mashina ovozi juda baland bo'lgani uchun hamkasblarining gapini deyarli tushunmasdi."
+   },
+   {
+    "ko": "이크롬 씨, 작업할 때는 반드시 안전모와 장갑을 착용하세요.",
+    "uz": "Ikrom, ishlaganingizda albatta himoya kaskasi va qo'lqopni taqing.",
+    "who": "반장"
+   },
+   {
+    "ko": "반장님은 엄격했지만 위험한 일은 항상 직접 시범을 보여 주었어요.",
+    "uz": "Brigadir qattiqqo'l edi, lekin xavfli ishlarni doim o'zi ko'rsatib berardi."
+   },
+   {
+    "ko": "어느 날 기계에서 이상한 소리가 나자 이크롬은 즉시 비상 정지 버튼을 눌렀어요.",
+    "uz": "Bir kuni mashinadan g'alati ovoz chiqqach, Ikrom darhol favqulodda to'xtatish tugmasini bosdi."
+   },
+   {
+    "ko": "점검해 보니 부품 하나가 빠져 있어서 큰 사고로 이어질 뻔했어요.",
+    "uz": "Tekshirib ko'rishsa, bir qism tushib qolgan ekan, katta baxtsiz hodisaga olib kelishiga oz qolgan edi."
+   },
+   {
+    "ko": "잘했어요. 이크롬 씨 덕분에 모두 무사해요.",
+    "uz": "Barakalla. Ikrom tufayli hamma omon.",
+    "who": "반장"
+   },
+   {
+    "ko": "그 일 이후로 동료들은 그를 더욱 믿고 의지하게 되었어요.",
+    "uz": "O'sha voqeadan keyin hamkasblari unga yanada ishonib, tayanadigan bo'lishdi."
+   },
+   {
+    "ko": "주말에는 외국인 노동자 센터에서 무료로 한국어 수업을 들어요.",
+    "uz": "Dam olish kunlari chet ellik ishchilar markazida bepul koreys tili darsiga qatnaydi."
+   },
+   {
+    "ko": "그는 월급의 대부분을 고향에 보내서 동생의 대학 등록금을 내고 있어요.",
+    "uz": "U oyligining ko'p qismini vataniga jo'natib, ukasining universitet to'lovini to'layapti."
+   },
+   {
+    "ko": "가끔 가족이 그립지만 영상 통화로 웃는 얼굴을 보면 힘이 나요.",
+    "uz": "Ba'zan oilasini sog'inadi, lekin video qo'ng'iroqda kulayotgan yuzlarini ko'rsa kuchga to'ladi."
+   },
+   {
+    "ko": "이크롬의 꿈은 기술을 배워서 고향에 작은 정비소를 여는 것이에요.",
+    "uz": "Ikromning orzusi texnikani o'rganib, vatanida kichik ta'mirlash ustaxonasi ochish."
+   }
+  ],
+  "words": {
+   "이크롬은": "Ikrom (esa)",
+   "고용허가제로": "ish ruxsatnomasi tizimi (EPS) orqali",
+   "한국에": "Koreyaga",
+   "와서": "kelib",
+   "경기도의": "Kyonggi viloyatidagi",
+   "자동차": "avtomobil",
+   "부품": "ehtiyot qism",
+   "공장에서": "zavodda",
+   "일해요": "ishlaydi",
+   "오기": "kelish",
+   "전에": "oldin",
+   "그는": "u (esa)",
+   "고향에서": "vatanida",
+   "EPS-TOPIK": "EPS-TOPIK (ishchilar uchun koreys tili imtihoni)",
+   "시험을": "imtihonni",
+   "준비하느라": "tayyorlanaman deb",
+   "일": "bir; ish",
+   "년": "yil",
+   "동안": "davomida",
+   "한국어를": "koreys tilini",
+   "공부했어요": "o'qidi",
+   "처음": "ilk bor",
+   "공장에": "zavodga",
+   "왔을": "kelgan",
+   "때는": "paytda esa",
+   "기계": "mashina, dastgoh",
+   "소리가": "ovoz (ega)",
+   "너무": "juda",
+   "커서": "baland bo'lgani uchun",
+   "동료들의": "hamkasblarning",
+   "말을": "gapini",
+   "거의": "deyarli",
+   "알아듣지": "tushuna",
+   "못했어요": "olmadi",
+   "이크롬": "Ikrom",
+   "씨": "janob (hurmat)",
+   "작업할": "ishlaydigan",
+   "반드시": "albatta",
+   "안전모와": "himoya kaskasi va",
+   "장갑을": "qo'lqopni",
+   "착용하세요": "taqing",
+   "반장님은": "brigadir (esa)",
+   "엄격했지만": "qattiqqo'l edi, lekin",
+   "위험한": "xavfli",
+   "일은": "ish (esa)",
+   "항상": "doim",
+   "직접": "o'zi",
+   "시범을": "namunani",
+   "보여": "ko'rsatib",
+   "주었어요": "berdi",
+   "어느": "bir",
+   "날": "kun",
+   "기계에서": "mashinadan",
+   "이상한": "g'alati",
+   "나자": "chiqishi bilan",
+   "즉시": "darhol",
+   "비상": "favqulodda",
+   "정지": "to'xtatish",
+   "버튼을": "tugmani",
+   "눌렀어요": "bosdi",
+   "점검해": "tekshirib",
+   "보니": "ko'rsa",
+   "하나가": "bittasi (ega)",
+   "빠져": "tushib",
+   "있어서": "turgani uchun",
+   "큰": "katta",
+   "사고로": "baxtsiz hodisaga",
+   "이어질": "olib keladigan",
+   "뻔했어요": "oz qoldi",
+   "잘했어요": "barakalla, yaxshi qildingiz",
+   "덕분에": "tufayli",
+   "모두": "hamma",
+   "무사해요": "omon",
+   "그": "o'sha",
+   "이후로": "keyin",
+   "동료들은": "hamkasblar (esa)",
+   "그를": "uni",
+   "더욱": "yanada",
+   "믿고": "ishonib",
+   "의지하게": "tayanadigan",
+   "되었어요": "bo'ldi",
+   "주말에는": "dam olish kunlari",
+   "외국인": "chet ellik",
+   "노동자": "ishchi",
+   "센터에서": "markazda",
+   "무료로": "bepul",
+   "한국어": "koreys tili",
+   "수업을": "darsni",
+   "들어요": "tinglaydi (qatnaydi)",
+   "월급의": "oylikning",
+   "대부분을": "ko'p qismini",
+   "고향에": "vataniga",
+   "보내서": "jo'natib",
+   "동생의": "ukasining",
+   "대학": "universitet",
+   "등록금을": "o'qish to'lovini",
+   "내고": "to'lab",
+   "있어요": "turibdi",
+   "가끔": "ba'zan",
+   "가족이": "oila (ega)",
+   "그립지만": "sog'inadi, lekin",
+   "영상": "video",
+   "통화로": "qo'ng'iroq orqali",
+   "웃는": "kulayotgan",
+   "얼굴을": "yuzni",
+   "보면": "ko'rsa",
+   "힘이": "kuch (ega)",
+   "나요": "chiqadi (paydo bo'ladi)",
+   "이크롬의": "Ikromning",
+   "꿈은": "orzu (esa)",
+   "기술을": "texnikani, hunarni",
+   "배워서": "o'rganib",
+   "작은": "kichik",
+   "정비소를": "ta'mirlash ustaxonasini",
+   "여는": "ochadigan",
+   "것이에요": "narsa"
+  },
+  "imageClip": "30121",
+  "image": "./content/covers/eps-gongjang.jpg"
+ }
+]

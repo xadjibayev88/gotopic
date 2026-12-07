@@ -1,4 +1,5 @@
 // Koreyscha talaffuz (Web Speech API) va ovoz effektlari (WebAudio sintez).
+import { speakable } from './jamo';
 
 let frVoice: SpeechSynthesisVoice | null = null;
 
@@ -14,7 +15,7 @@ function webTts(): boolean {
 }
 
 export function ttsSupported(): boolean {
-  return !!nativeTts() || webTts();
+  return typeof Audio !== 'undefined' || !!nativeTts() || webTts();
 }
 
 function pickVoice() {
@@ -39,7 +40,7 @@ export function hasFrenchVoice(): boolean {
   return !!frVoice;
 }
 
-export function speak(text: string, rate = 0.9): void {
+function localSpeak(text: string, rate = 0.9): void {
   const n = nativeTts();
   if (n) return n.speak(text, 'ko-KR', rate, false);
   if (!webTts()) return;
@@ -50,28 +51,107 @@ export function speak(text: string, rate = 0.9): void {
   if (frVoice) u.voice = frVoice;
   u.rate = rate;
   u.pitch = 1;
+  u.onboundary = (e) => emitProgress({ part: 0, frac: e.charIndex / Math.max(1, text.length) });
+  u.onend = () => emitProgress(null);
   synth.speak(u);
 }
 
 /** Bir nechta koreyscha iborani ketma-ket o'qiydi. */
-export function speakQueue(parts: string[], rate = 0.9): void {
+function localQueue(parts: string[], rate = 0.9, offset = 0): void {
   const n = nativeTts();
   if (n && parts.length) return parts.forEach((p, i) => n.speak(p, 'ko-KR', rate, i > 0));
   if (!webTts() || !parts.length) return;
   const synth = window.speechSynthesis;
   synth.cancel();
-  for (const p of parts) {
+  parts.forEach((p, i) => {
     const u = new SpeechSynthesisUtterance(p);
     u.lang = 'ko-KR';
     if (frVoice) u.voice = frVoice;
     u.rate = rate;
+    u.onboundary = (e) => emitProgress({ part: offset + i, frac: e.charIndex / Math.max(1, p.length) });
+    if (i === parts.length - 1) u.onend = () => emitProgress(null);
     synth.speak(u);
-  }
+  });
 }
 
 export function stopSpeaking(): void {
+  token++;
+  emitProgress(null);
+  player?.pause();
   nativeTts()?.stop();
   if (webTts()) window.speechSynthesis.cancel();
+}
+
+// ---------- O'qilayotgan joy (karaoke uchun) ----------
+// part — navbatdagi iboraning tartibi, frac — shu ibora qancha o'qilgani (0..1); null — o'qish tugadi/to'xtadi.
+export type SpeechProgress = { part: number; frac: number } | null;
+const progressSubs = new Set<(p: SpeechProgress) => void>();
+export function onSpeechProgress(cb: (p: SpeechProgress) => void): () => void {
+  progressSubs.add(cb);
+  return () => void progressSubs.delete(cb);
+}
+function emitProgress(p: SpeechProgress) {
+  progressSubs.forEach((cb) => cb(p));
+}
+
+// ---------- Server ovozi (keshlangan MP3) ----------
+// So'z bosilganda avval serverdagi ovoz chalinadi: telefonda yoki brauzerda shu tilning ovozi o'rnatilmagan bo'lsa ham
+// (Android, Telegram ichida tez-tez shunday) ovoz chiqadi. Server javob bermasa (internet yo'q) — qurilma ovozi.
+let player: HTMLAudioElement | null = null;
+let token = 0;
+
+function playServer(text: string, rate: number, part = 0): Promise<boolean> {
+  if (typeof Audio === 'undefined' || !text.trim()) return Promise.resolve(false);
+  player ??= new Audio();
+  const a = player;
+  return new Promise((done) => {
+    let settled = false;
+    let raf = 0;
+    const tick = () => {
+      if (settled) return;
+      if (a.duration > 0 && !a.paused) emitProgress({ part, frac: Math.min(1, a.currentTime / a.duration) });
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    const finish = (ok: boolean) => {
+      if (settled) return;
+      settled = true;
+      cancelAnimationFrame(raf);
+      a.onended = null;
+      a.onerror = null;
+      done(ok);
+    };
+    a.onended = () => finish(true);
+    a.onerror = () => finish(false);
+    a.src = `./api/say?t=${encodeURIComponent(text)}`;
+    a.playbackRate = rate < 0.75 ? 0.75 : 1;
+    a.play().catch(() => finish(false));
+  });
+}
+
+export function speak(raw: string, rate = 0.9): void {
+  const text = speakable(raw);
+  const my = ++token;
+  void playServer(text, rate).then((ok) => {
+    if (!ok && my === token) localSpeak(text, rate);
+    else if (my === token) emitProgress(null);
+  });
+}
+
+/** Bir nechta iborani ketma-ket o'qiydi. */
+export function speakQueue(raw: string[], rate = 0.9): void {
+  const parts = raw.map((t) => speakable(t)).filter((t) => t.trim());
+  const my = ++token;
+  void (async () => {
+    for (let i = 0; i < parts.length; i++) {
+      if (my !== token) return;
+      if (!(await playServer(parts[i], rate, i))) {
+        if (my === token) localQueue(parts.slice(i), rate, i);
+        return;
+      }
+    }
+    if (my === token) emitProgress(null);
+  })();
 }
 
 // ---------- Effektlar ----------

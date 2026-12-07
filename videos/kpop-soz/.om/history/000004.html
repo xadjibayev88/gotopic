@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="uz" data-composition-variables='[{"id":"endHold","type":"number","label":"Yakun (s)","default":1.2,"min":0.5,"max":6,"step":0.1}]'>
+<head>
+<meta charset="utf-8">
+<title>Go Topic — K-pop'dagi 3 so'z</title>
+<script type="application/json" id="om-beats">{"version":1,"src":"assets/city-groove.mp3","name":"city-groove","start":0,"bpm":110,"confidence":0.746,"usable":true,"looped":false,"duration":29.17,"beats":[0.254,0.8,1.345,1.891,2.436,2.981,3.527,4.072,4.618,5.163,5.709,6.254,6.8,7.345,7.89,8.436,8.981,9.527,10.072,10.618,11.163,11.709,12.254,12.8,13.345,13.89,14.436,14.981,15.527,16.072,16.618,17.163,17.709,18.254,18.799,19.345,19.89,20.436,20.981,21.527,22.072,22.618,23.163,23.709,24.254,24.799,25.345,25.89,26.436,26.981,27.527,28.072,28.618,29.163,29.708,30.254,30.799,31.345,31.89,32.436,32.981,33.527,34.072,34.618,35.163,35.708,36.254,36.799,37.345,37.89,38.436,38.981],"downbeats":[1.345,3.527,5.709,7.89,10.072,12.254,14.436,16.618,18.799,20.981,23.163,25.345,27.527,29.708,31.89,34.072,36.254,38.436],"sections":[{"start":0,"end":88.617,"energy":0.943}],"drops":[]}</script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/om.js"></script>
+<script src="assets/kit.js"></script>
+<link rel="stylesheet" href="assets/kit.css">
+<style>
+  /* lyric-video uslubi: musiqa pleyeri + karaoke so'zlar */
+  #hk { position:absolute; left:0; right:0; top:190px; text-align:center; font-size:84px; z-index:5; white-space:nowrap; }
+  #hk2 { position:absolute; left:0; right:0; top:400px; text-align:center; font-size:52px; color:var(--muted); z-index:5; }
+  #fl { position:absolute; inset:0; }
+  #fl div { position:absolute; font-family:"Noto Sans KR"; font-weight:900; color:rgba(255,255,255,.9); filter:blur(10px); }
+  .kw { position:absolute; left:60px; right:60px; top:520px; height:700px; border-radius:64px; text-align:center; opacity:0; }
+  .kw .no { position:absolute; left:0; right:0; top:44px; font-size:36px; color:var(--muted); letter-spacing:.2em; }
+  .kw .k { position:absolute; left:0; right:0; top:120px; font-size:200px; line-height:1.1; white-space:nowrap; }
+  .kw .ro { position:absolute; left:0; right:0; top:390px; font-size:60px; color:var(--violet); }
+  .kw .uz { position:absolute; left:0; right:0; top:500px; font-size:96px; white-space:nowrap; }
+  #pl { position:absolute; left:80px; right:80px; top:1330px; padding:34px 40px; border-radius:48px; }
+  #pl .row { display:flex; align-items:center; gap:28px; }
+  #pl .art { width:130px; height:130px; border-radius:28px; background:var(--grad); display:grid; place-items:center; font-size:64px; flex:none; }
+  #pl .ti b { display:block; font-size:44px; } #pl .ti span { font-size:34px; color:var(--muted); }
+  #pl .bar { margin-top:30px; height:12px; border-radius:6px; background:rgba(255,255,255,.14); overflow:hidden; }
+  #pl .fill { height:100%; width:100%; background:var(--grad); transform-origin:0 50%; }
+  #eq { position:absolute; right:40px; top:50px; width:120px; height:80px; display:flex; align-items:flex-end; justify-content:space-between; }
+  #eq i { width:20px; border-radius:6px; background:var(--pink); height:30px; }
+  /* karaoke */
+  #ly { position:absolute; left:0; right:0; top:470px; text-align:center; }
+  #ly .ln { font-size:118px; margin-bottom:24px; color:rgba(255,255,255,.25); white-space:nowrap; }
+  #ly .ln small { display:block; font-family:"Onest"; font-size:44px; font-weight:700; color:var(--muted); }
+  #lyh { position:absolute; left:0; right:0; top:300px; text-align:center; font-size:56px; white-space:nowrap; }
+  /* Ho'ri */
+  #hori { position:absolute; left:340px; top:420px; width:400px; height:400px; border-radius:50%; background:rgba(255,255,255,.1); display:grid; place-items:center; }
+  #hori img { width:330px; }
+  #s3 .t { position:absolute; left:40px; right:40px; top:900px; text-align:center; font-size:84px; }
+  #s3 .bub { position:absolute; left:130px; right:130px; top:1120px; padding:30px 40px; border-radius:44px; font-size:44px; line-height:1.35; }
+  /* CTA */
+  #sub { position:absolute; left:150px; right:150px; top:620px; height:180px; border-radius:90px; background:var(--grad); color:#1b1240; display:flex; align-items:center; justify-content:center; gap:22px; font-size:56px; }
+  #heart { position:absolute; left:440px; top:900px; width:200px; height:200px; }
+  #lk { position:absolute; left:0; right:0; top:1130px; text-align:center; font-size:50px; color:var(--muted); }
+  #hand { position:absolute; left:620px; top:760px; font-size:120px; z-index:9; }
+  #tg { position:absolute; left:120px; right:120px; top:520px; padding:40px; border-radius:56px; }
+  #tg .top { display:flex; align-items:center; gap:28px; font-size:50px; }
+  #tg .top img { width:130px; height:130px; border-radius:50%; background:#fff; }
+  #tg .top small { display:block; font-size:34px; color:var(--muted); }
+  #tg .msg { margin-top:34px; padding:28px 34px; border-radius:36px; background:rgba(255,255,255,.08); font-size:42px; line-height:1.35; }
+  #tg .btn { margin-top:30px; height:120px; border-radius:60px; background:#229ED9; color:#fff; display:grid; place-items:center; font-size:46px; }
+</style>
+<script type="application/json" id="om-cues">{"source":"recording:voice.mp3","precision":"silence","offset":0,"duration":27.92,"words":[
+{"word":"Bu","start":0,"end":0.183},
+{"word":"uch","start":0.183,"end":0.366},
+{"word":"so'zni","start":0.366,"end":0.733},
+{"word":"K-pop","start":0.733,"end":1.099},
+{"word":"qo'shiqlarida","start":1.099,"end":2.015},
+{"word":"ko'p","start":2.015,"end":2.381},
+{"word":"eshitgansiz","start":2.381,"end":3.114},
+{"word":"lekin","start":3.34,"end":3.682},
+{"word":"ma'nosini","start":3.682,"end":4.365},
+{"word":"bilmagansiz","start":4.365,"end":5.049},
+{"word":"Birinchisi","start":5.42,"end":5.947},
+{"word":"사랑","start":6.419,"end":6.947},
+{"word":"sevgi","start":7.371,"end":7.9},
+{"word":"Ikkinchisi","start":8.346,"end":8.835},
+{"word":"보고","start":8.835,"end":9.507},
+{"word":"싶어","start":9.507,"end":9.752},
+{"word":"sog'indim","start":9.752,"end":10.122},
+{"word":"Uchinchisi","start":10.579,"end":11.238},
+{"word":"괜찮아","start":11.639,"end":13.239},
+{"word":"hammasi","start":13.663,"end":14.148},
+{"word":"joyida","start":14.148,"end":14.471},
+{"word":"Endi","start":14.983,"end":15.327},
+{"word":"qo'shiqni","start":15.327,"end":15.843},
+{"word":"tushunib","start":15.843,"end":16.358},
+{"word":"tinglaysiz","start":16.358,"end":16.874},
+{"word":"Ho'ri","start":17.238,"end":17.563},
+{"word":"AI","start":17.563,"end":17.726},
+{"word":"bilan","start":17.726,"end":18.051},
+{"word":"koreyschani","start":18.051,"end":18.701},
+{"word":"o'zbek","start":18.701,"end":19.026},
+{"word":"tilida","start":19.026,"end":19.513},
+{"word":"o'rganing","start":19.513,"end":20.001},
+{"word":"Kanalga","start":20.317,"end":20.803},
+{"word":"obuna","start":20.803,"end":21.289},
+{"word":"bo'ling","start":21.289,"end":21.613},
+{"word":"videoga","start":21.63,"end":22.116},
+{"word":"layk","start":22.116,"end":22.278},
+{"word":"bosing","start":22.278,"end":22.602},
+{"word":"Go","start":22.9,"end":23.066},
+{"word":"Topic","start":23.066,"end":23.399},
+{"word":"Telegramda","start":23.399,"end":24.064},
+{"word":"ham","start":24.064,"end":24.231},
+{"word":"bor","start":24.231,"end":24.397},
+{"word":"Go","start":24.632,"end":24.88},
+{"word":"Topic","start":24.88,"end":25.376},
+{"word":"Uz","start":25.376,"end":25.624},
+{"word":"bot","start":25.624,"end":25.872},
+{"word":"Foydali","start":26.177,"end":26.68},
+{"word":"bo'lsa","start":26.68,"end":27.015},
+{"word":"saqlab","start":27.032,"end":27.367},
+{"word":"qo'ying","start":27.367,"end":27.702}
+]}</script>
+</head>
+<body>
+<div id="film" data-composition-id="film" data-width="1080" data-height="1920">
+  <audio id="om-voice" src="assets/voice.wav" data-start="0.3" data-duration="27.92" data-track-index="9" data-volume="1"></audio>
+  <div class="glow" id="g1"></div><div class="glow" id="g2"></div><div class="glow" id="g3"></div>
+
+  <section class="scene first" id="s1" data-om-id="words">
+    <div id="fl"><div style="left:90px;top:640px;font-size:150px">사랑</div><div style="left:470px;top:860px;font-size:120px">보고 싶어</div><div style="left:160px;top:1080px;font-size:140px">괜찮아</div></div>
+    <div id="hk" class="disp">K-pop'da eshitgan<br><span class="grad">3 so'zingiz</span></div>
+    <div id="hk2">ma'nosini bilasizmi? 🤔</div>
+    <div class="kw glass" id="w1"><div class="no">1 / 3</div><div class="k kr">사랑</div><div class="ro">sarang</div><div class="uz disp grad">sevgi ❤️</div></div>
+    <div class="kw glass" id="w2"><div class="no">2 / 3</div><div class="k kr" style="font-size:170px">보고 싶어</div><div class="ro">bogo sipeo</div><div class="uz disp grad">sog'indim 💭</div></div>
+    <div class="kw glass" id="w3"><div class="no">3 / 3</div><div class="k kr">괜찮아</div><div class="ro">gwaenchana</div><div class="uz disp grad" style="font-size:80px">hammasi joyida 🤍</div></div>
+    <div id="pl" class="glass"><div class="row"><div class="art">🎧</div><div class="ti"><b>K-pop so'zlari</b><span>Go Topic · lug'at</span></div></div><div id="eq"><i></i><i></i><i></i><i></i></div><div class="bar"><div class="fill"></div></div></div>
+  </section>
+
+  <section class="scene" id="s2" data-om-id="lyrics">
+    <div id="lyh" class="disp">Endi qo'shiqni <span class="grad">tushunasiz</span></div>
+    <div id="ly">
+      <div class="ln kr" id="y1">사랑<small>sevgi</small></div>
+      <div class="ln kr" id="y2">보고 싶어<small>sog'indim</small></div>
+      <div class="ln kr" id="y3">괜찮아<small>hammasi joyida</small></div>
+    </div>
+  </section>
+
+  <section class="scene" id="s3" data-om-id="hori">
+    <div id="hori"><img src="assets/hori.svg" alt=""></div>
+    <div class="t disp">Ho'ri AI bilan — <span class="grad">o'zbek tilida</span></div>
+    <div class="bub glass">안녕하세요! 👋 Koreyschani birga o'rganamiz — har xatoni o'zbekcha tushuntiraman.</div>
+  </section>
+
+  <section class="scene" id="s4" data-om-id="cta">
+    <div class="disp" style="position:absolute;left:0;right:0;top:330px;text-align:center;font-size:84px">Bizga <span class="grad">qo'shiling</span></div>
+    <div id="sub">🔔 Obuna bo'lish</div>
+    <svg id="heart" viewBox="0 0 200 200"><path id="hp" d="M100 175 C40 130 15 100 15 65 C15 35 40 15 65 15 C82 15 94 25 100 38 C106 25 118 15 135 15 C160 15 185 35 185 65 C185 100 160 130 100 175 Z" fill="none" stroke="#FF8FD0" stroke-width="12"/></svg>
+    <div id="lk">videoga layk bosing</div>
+    <div id="hand">👆</div>
+  </section>
+
+  <section class="scene" id="s5" data-om-id="telegram">
+    <div class="disp" style="position:absolute;left:0;right:0;top:300px;text-align:center;font-size:80px">Go Topic <span class="grad">Telegramda</span><br>ham bor</div>
+    <div id="tg" class="glass" style="top:560px">
+      <div class="top"><img src="assets/hori.svg" alt=""><div>Go Topic<small>@GoTopicUz_bot</small></div></div>
+      <div class="msg">안녕하세요! 👋 Men Ho'ri. Koreys tilini birga o'rganamizmi?</div>
+      <div class="btn">▶ Boshlash</div>
+    </div>
+  </section>
+
+  <section class="scene endcard" id="s6" data-om-id="end">
+    <div class="icon"><img src="assets/gotopic-icon.svg" alt=""></div>
+    <div class="name disp grad">Go Topic</div>
+    <div class="line">Koreys tili · o'zbek tilida</div>
+    <div class="cta pill">🔖 Foydali bo'lsa, saqlab qo'ying</div>
+    <div class="links">@gotopic.uz · Telegram: @GoTopicUz_bot</div>
+  </section>
+</div>
+<script>
+  const V = OM.vars();
+  const tl = gsap.timeline({ paused: true, defaults: { ease: 'expo.out' } });
+  const K = KIT(tl, 0.3), w = K.w, fx = K.fx;
+  OM.music({ src: 'assets/city-groove.mp3', start: 0 });
+  const END = w(27.66) + V.endHold;
+  K.glows(END);
+  const SC = [['#s1', 0, w(14.85)], ['#s2', w(14.85), w(17.05)], ['#s3', w(17.05), w(20.1)], ['#s4', w(20.1), w(22.75)], ['#s5', w(22.75), w(26.0)], ['#s6', w(26.0), END]];
+  SC.forEach(([s, a, b], i) => {
+    if (i) { tl.set(s, { opacity: 1 }, a); tl.fromTo(s, { scale: 1.12, filter: 'blur(14px)' }, { scale: 1, filter: 'blur(0px)', duration: .45 }, a); fx('swish', a, .45); }
+    if (i < SC.length - 1) { tl.to(s, { scale: .92, filter: 'blur(14px)', duration: .28, ease: 'power3.in' }, b - .28); tl.set(s, { opacity: 0 }, b); }
+  });
+
+  // pleyer doim ishlaydi
+  const eq = [...document.querySelectorAll('#eq i')]; const ep = { t: 0 };
+  tl.fromTo(ep, { t: 0 }, { t: 1, duration: w(14.85), ease: 'none', onUpdate: () => eq.forEach((b, i) => { b.style.height = (16 + Math.abs(Math.sin(ep.t * 60 + i * 1.3)) * 64) + 'px'; }) }, 0)
+    .fromTo('#pl .fill', { scaleX: 0 }, { scaleX: 1, duration: w(14.85), ease: 'none' }, 0);
+
+  // 1 — hook: xira koreyscha so'zlar suzadi (frame 0)
+  tl.fromTo('#fl div', { y: 0, x: 0 }, { y: (i) => [-90, 70, -60][i], x: (i) => [40, -50, 30][i], duration: w(5.3), ease: 'sine.inOut' }, 0)
+    .fromTo('#hk', { scale: 1.12 }, { scale: 1, duration: .6 }, 0)
+    .fromTo('#hk2', { scale: 1 }, { scale: 1.08, duration: .5, yoyo: true, repeat: 5, ease: 'sine.inOut', immediateRender: false }, .6)
+    .to('#fl', { opacity: 0, duration: .3, ease: 'none' }, w(5.1));
+  fx('pop', .05, .5);
+  // so'zlar: chiqadi → talaffuz → ma'no
+  const WS = [['#w1', 5.32, 6.4, 7.32, 8.3], ['#w2', 8.36, 9.44, 10.56, 11.55], ['#w3', 11.6, 12.66, 13.66, 14.85]];
+  tl.set(['#w1 .ro', '#w1 .uz', '#w2 .ro', '#w2 .uz', '#w3 .ro', '#w3 .uz'], { opacity: 0 }, 0);
+  WS.forEach(([c, a, say, mean, out], i) => {
+    tl.set(c, { opacity: 1 }, w(a))
+      .fromTo(c, { y: 400, rotation: i % 2 ? 5 : -5 }, { y: 0, rotation: 0, duration: .5 }, w(a))
+      .fromTo(c + ' .k', { filter: 'blur(14px)', scale: 1.2 }, { filter: 'blur(0px)', scale: 1, duration: .5 }, w(say) - .3)
+      .fromTo(c + ' .ro', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .4 }, w(say))
+      .fromTo(c + ' .uz', { opacity: 0, scale: .6 }, { opacity: 1, scale: 1, duration: .45 }, w(mean))
+      .fromTo(c + ' .k', { color: '#ffffff' }, { color: '#FF8FD0', duration: .3, yoyo: true, repeat: 1, ease: 'sine.inOut', immediateRender: false }, w(mean))
+      .fromTo(c, { scale: 1 }, { scale: 1.03, duration: .35, yoyo: true, repeat: 1, ease: 'sine.inOut', immediateRender: false }, w(mean) + .4);
+    if (i < 2) tl.to(c, { y: -500, opacity: 0, duration: .3, ease: 'power3.in' }, w(out) - .3);
+    fx('swish', w(a), .4); fx('pop', w(say), .5); fx('success', w(mean), .55);
+  });
+  tl.to(['#hk', '#hk2'], { y: -60, opacity: 0, duration: .3, ease: 'power3.in' }, w(5.1));
+
+  // 2 — karaoke: har satr yonadi
+  tl.fromTo('#lyh', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .4 }, w(14.94));
+  [['#y1', 15.3], ['#y2', 15.82], ['#y3', 16.38]].forEach(([s, t]) => {
+    tl.fromTo(s, { color: 'rgba(255,255,255,.25)', scale: 1 }, { color: '#FF8FD0', scale: 1.08, duration: .3 }, w(t));
+    fx('click', w(t), .4);
+  });
+
+  // 3 — Ho'ri
+  tl.fromTo('#hori', { scale: .4 }, { scale: 1, duration: .5 }, w(17.14))
+    .fromTo('#hori', { rotation: -6 }, { rotation: 6, duration: .5, yoyo: true, repeat: 4, ease: 'sine.inOut', immediateRender: false }, w(17.6))
+    .fromTo('#s3 .t', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .45 }, w(17.6))
+    .fromTo('#s3 .bub', { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: .45 }, w(18.6));
+  fx('shine', w(17.14), .6); fx('ping', w(18.6), .5);
+
+  // 4 — obuna + layk
+  const hp = document.getElementById('hp'); const HL = hp.getTotalLength(); hp.style.strokeDasharray = HL;
+  tl.fromTo('#sub', { scale: .6, opacity: 0 }, { scale: 1, opacity: 1, duration: .45 }, w(20.18))
+    .fromTo('#hand', { x: 200, y: 200, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: .4 }, w(20.4))
+    .fromTo('#sub', { scale: 1 }, { scale: .94, duration: .1, yoyo: true, repeat: 1, ease: 'power1.inOut', immediateRender: false }, w(20.9))
+    .set('#sub', { textContent: '✓ Obuna bo\'ldingiz', background: 'rgba(255,255,255,.12)', color: '#EEF0FF' }, w(21.0))
+    .to('#hand', { x: -120, y: 260, duration: .45, ease: 'power3.inOut' }, w(21.24))
+    .fromTo(hp, { strokeDashoffset: HL }, { strokeDashoffset: 0, duration: .45, ease: 'power2.out' }, w(21.24))
+    .to(hp, { fill: '#FF8FD0', duration: .2, ease: 'none' }, w(21.88))
+    .fromTo('#heart', { scale: 1 }, { scale: 1.3, duration: .18, yoyo: true, repeat: 1, ease: 'power2.out', immediateRender: false }, w(21.88))
+    .fromTo('#lk', { opacity: 0 }, { opacity: 1, duration: .3, ease: 'none' }, w(21.24));
+  fx('click', w(20.9), .8); fx('pop', w(21.88), .8);
+
+  // 5 — Telegram
+  tl.fromTo('#tg', { y: 300, opacity: 0, rotation: 4 }, { y: 0, opacity: 1, rotation: 0, duration: .5 }, w(22.84))
+    .fromTo('#tg .msg', { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: .4 }, w(23.4))
+    .fromTo('#tg .btn', { opacity: 0, scale: .8 }, { opacity: 1, scale: 1, duration: .4 }, w(24.6))
+    .fromTo('#tg .btn', { scale: 1 }, { scale: 1.05, duration: .3, yoyo: true, repeat: 1, ease: 'sine.inOut', immediateRender: false }, w(25.0));
+  fx('ping', w(22.84), .6); fx('pop', w(24.6), .5);
+
+  // 6 — yakun
+  tl.fromTo('#s6 .icon', { scale: .3, rotation: -15 }, { scale: 1, rotation: 0, duration: .55 }, w(26.0))
+    .fromTo('#s6 .name', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .45 }, w(26.1))
+    .fromTo('#s6 .line', { opacity: 0 }, { opacity: 1, duration: .4, ease: 'none' }, w(26.3))
+    .fromTo('#s6 .cta', { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: .45 }, w(26.4))
+    .fromTo('#s6 .links', { opacity: 0 }, { opacity: 1, duration: .4, ease: 'none' }, w(26.7))
+    .fromTo('#s6 .icon', { y: 0 }, { y: -26, duration: .9, yoyo: true, repeat: 1, ease: 'sine.inOut', immediateRender: false }, w(26.6))
+    .to({}, { duration: .01 }, END);
+  fx('shine', w(26.0), .8);
+
+  window.__timelines['film'] = tl;
+</script>
+</body>
+</html>

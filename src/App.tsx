@@ -32,6 +32,9 @@ const loaders = {
   Dictionary: () => import('./screens/Dictionary').then((m) => ({ default: m.Dictionary })),
   Topik: () => import('./screens/Topik').then((m) => ({ default: m.Topik })),
   Admin: () => import('./screens/Admin').then((m) => ({ default: m.Admin })),
+  Books: () => import('./screens/Books').then((m) => ({ default: m.Books })),
+  Scenes: () => import('./screens/Scenes').then((m) => ({ default: m.Scenes })),
+  Games: () => import('./screens/Games').then((m) => ({ default: m.Games })),
   Session: () => import('./screens/Session').then((m) => ({ default: m.Session })),
 };
 const Tutor = lazy(loaders.Tutor);
@@ -42,6 +45,9 @@ const About = lazy(loaders.About);
 const Dictionary = lazy(loaders.Dictionary);
 const Topik = lazy(loaders.Topik);
 const Admin = lazy(loaders.Admin);
+const Books = lazy(loaders.Books);
+const Scenes = lazy(loaders.Scenes);
+const Games = lazy(loaders.Games);
 const Session = lazy(loaders.Session);
 if (typeof window !== 'undefined') {
   const idle = (window as Window & { requestIdleCallback?: (f: () => void) => void }).requestIdleCallback ?? ((f: () => void) => setTimeout(f, 1500));
@@ -64,9 +70,27 @@ function useMedia(q: string): boolean {
 const Loading = () => <div className="page-loading" aria-busy="true" />;
 
 /** Sahifa ichi: faqat id/onStart o'zgarsa chiziladi (ko'rsatish/yashirish uni qayta chizmaydi). */
+/** Pastki menyuda yo'q sahifalar (TOPIK, Lug'at, Ilova haqida, Admin) uchun tepada «Orqaga» — qaysi bo'limga qaytadi. */
+const BACK_TO: Partial<Record<Tab, Tab>> = { dict: 'practice', topik: 'practice', books: 'practice', scenes: 'practice', games: 'practice', about: 'profile', admin: 'profile' };
+const BACK_LABEL: Partial<Record<Tab, string>> = { practice: 'Mashqlar', profile: 'Profil' };
+
 const PaneBody = memo(function PaneBody({ id, onStart, onManageAiConsent }: { id: Tab; onStart: (c: SessionConfig) => void; onManageAiConsent: () => void }) {
+  const backTo = BACK_TO[id];
   return (
     <Suspense fallback={<Loading />}>
+      {backTo && (
+        <button
+          type="button"
+          className="back-pill"
+          onClick={() => {
+            stopSpeaking();
+            location.hash = `#/${backTo}`;
+          }}
+        >
+          <span className="back-pill-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M15 5l-7 7 7 7" /></svg></span>
+          {BACK_LABEL[backTo] ?? 'Orqaga'}
+        </button>
+      )}
       {id === 'learn' && <Learn onStart={onStart} />}
       {id === 'tutor' && <Tutor />}
       {id === 'practice' && <Practice onStart={onStart} />}
@@ -76,6 +100,9 @@ const PaneBody = memo(function PaneBody({ id, onStart, onManageAiConsent }: { id
       {id === 'about' && <About />}
       {id === 'dict' && <Dictionary />}
       {id === 'topik' && <Topik />}
+      {id === 'books' && <Books />}
+      {id === 'scenes' && <Scenes />}
+      {id === 'games' && <Games />}
       {id === 'admin' && <Admin />}
     </Suspense>
   );
@@ -125,8 +152,9 @@ const Pane = memo(function Pane({ id, on, dir, onStart, onManageAiConsent }: { i
 }, (a, b) => a.on === b.on && a.id === b.id && (!b.on || a.dir === b.dir) && a.onStart === b.onStart && a.onManageAiConsent === b.onManageAiConsent);
 
 import { initAds, loadAdsense, maybeInterstitial, setImmersive } from './engine/ads';
+import { stopSpeaking } from './engine/audio';
 
-type Tab = 'learn' | 'tutor' | 'practice' | 'leagues' | 'profile' | 'shop' | 'about' | 'admin' | 'dict' | 'topik';
+type Tab = 'learn' | 'tutor' | 'practice' | 'leagues' | 'profile' | 'shop' | 'about' | 'admin' | 'dict' | 'topik' | 'books' | 'scenes' | 'games';
 
 const TABS: { id: Tab; label: string; icon: string }[] = [
   { id: 'learn', label: 'Darslar', icon: '🚇' },
@@ -141,7 +169,7 @@ const TAB_ITEMS: readonly TabItem<Tab>[] = TABS.map((t) => ({ id: t.id, label: t
 
 function readTab(): Tab {
   const h = location.hash.replace('#/', '').split('?')[0] as Tab;
-  return TABS.some((t) => t.id === h) || h === 'about' || h === 'admin' || h === 'dict' || h === 'topik' ? h : 'learn';
+  return TABS.some((t) => t.id === h) || h === 'about' || h === 'admin' || h === 'dict' || h === 'topik' || h === 'books' || h === 'scenes' || h === 'games' ? h : 'learn';
 }
 
 export function App() {
@@ -200,6 +228,21 @@ export function App() {
     return () => window.removeEventListener('hashchange', on);
   }, []);
 
+  // Boshqa sahifaga o'tilganda o'qilayotgan ovoz (tinglash, lug'at, dialog) to'xtaydi.
+  useEffect(() => stopSpeaking(), [tab]);
+  // Dars/mashq ochiq bo'lsa, telefonning «orqaga» tugmasi ilovadan chiqarmaydi — darsni yopadi.
+  const sessionOpen = useRef(false);
+  useEffect(() => {
+    const on = () => {
+      if (!sessionOpen.current) return;
+      sessionOpen.current = false;
+      stopSpeaking();
+      setSession(null);
+    };
+    window.addEventListener('popstate', on);
+    return () => window.removeEventListener('popstate', on);
+  }, []);
+
   // Reklama: obuna holatiga qarab yoqiladi/o'chiriladi; dars paytida banner yashiriladi.
   useEffect(() => {
     void initAds(premium);
@@ -237,6 +280,11 @@ export function App() {
       setBlocked(true);
       return;
     }
+    stopSpeaking();
+    if (!sessionOpen.current) {
+      sessionOpen.current = true;
+      history.pushState({ session: 1 }, '', location.href);
+    }
     setSession(c);
   };
   startRef.current = start;
@@ -261,7 +309,12 @@ export function App() {
       <Session
         config={session}
         onExit={(completed?: boolean) => {
+          stopSpeaking();
           setSession(null);
+          if (sessionOpen.current) {
+            sessionOpen.current = false;
+            if ((history.state as { session?: number } | null)?.session) history.back();
+          }
           if (completed) void maybeInterstitial();
         }}
       />
@@ -303,7 +356,7 @@ export function App() {
 
       <TabBar
         tabs={TAB_ITEMS}
-        active={tab}
+        active={BACK_TO[tab] ?? tab}
         onSelect={go}
       />
       <PullToRefresh onRefresh={sync} disabled={tab === 'tutor' || !!blocked || aiConsentOpen} />
@@ -356,7 +409,7 @@ function TopBar({ onShop, onProfile }: { onShop: () => void; onProfile: () => vo
   const glass = useLiquidGlassOn();
   return (
     <header className={`topbar ${compact ? 'compact' : ''} ${glass ? 'lg-on' : ''}`}>
-      {glass && <GlassRefraction radius={30} />}
+      {glass && <GlassRefraction radius={30} blur={14} />}
       <button type="button" className="stat flag" title="Koreys tili" aria-label="Koreys tili" onClick={onProfile}>
         <FlagIcon />
       </button>

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { ALL_LESSONS, COURSE } from '../data/course';
-import { buildLesson, buildPractice, clozeOf, makeSentenceExercise } from './exercises';
+import { buildLesson, buildPractice, clozeOf, makeSentenceExercise, withoutNotes } from './exercises';
 import { evaluate } from './evaluate';
 import { checkAnswer, normalize, tokenize } from './text';
 import { rng } from './random';
@@ -11,7 +11,6 @@ import {
   HEART_REGEN_MS,
   initialState,
   leagueStandings,
-  LEAGUE_SIZE,
   loseHeart,
   MAX_HEARTS,
   nodeState,
@@ -51,6 +50,14 @@ describe('text', () => {
   it('accepts alternatives', () => {
     expect(checkAnswer('Ismim Ali', ['Mening ismim Ali.', 'Ismim Ali.']).verdict).toBe('correct');
   });
+  it('accepts any meaning of a multi-meaning answer ("tish; ikki")', () => {
+    expect(checkAnswer('Ikki', ['tish; ikki']).verdict).toBe('correct');
+    expect(checkAnswer('tish', ['tish; ikki']).verdict).toBe('correct');
+    expect(checkAnswer('tish ikki', ['tish; ikki']).verdict).toBe('correct');
+    expect(checkAnswer('ng', ['– / ng']).verdict).toBe('correct');
+    expect(checkAnswer('ikki', ['ikki (2)']).verdict).toBe('correct');
+    expect(checkAnswer('uch', ['tish; ikki']).verdict).toBe('wrong');
+  });
 });
 
 describe('course content', () => {
@@ -72,7 +79,7 @@ describe('course content', () => {
         for (const kind of ['build-fr2uz', 'build-uz2fr', 'listen'] as const) {
           const ex = makeSentenceExercise(kind, s, pool, vocab, r);
           if (ex.kind !== 'build' && ex.kind !== 'listen') throw new Error('kind');
-          const target = ex.kind === 'build' && ex.dir === 'fr2uz' ? s.uz : s.fr;
+          const target = ex.kind === 'build' && ex.dir === 'fr2uz' ? withoutNotes(s.uz) : s.fr;
           const needed = tokenize(target);
           const bank = ex.tokens.slice();
           for (const t of needed) {
@@ -184,7 +191,7 @@ describe('game', () => {
     expect(next.league.tier).toBe(1);
     expect(next.league.lastResult?.rank).toBe(1);
     expect(next.league.weeklyXp).toBe(0);
-    expect(leagueStandings(next.league, new Date(2026, 10, 10, 12))).toHaveLength(LEAGUE_SIZE);
+    expect(leagueStandings(next.league, new Date(2026, 10, 10, 12), 'Siz', '🐯', [{ id: 'u1', name: 'Ali', avatar: '🦊', xp: 5, isMe: false }]).map((r) => r.name)).toEqual(['Ali', 'Siz']);
   });
 
   it('shop purchases spend gems', () => {

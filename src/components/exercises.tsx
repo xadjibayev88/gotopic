@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { ViviPeek } from './ViviPeek';
 import { COURSE, type Word } from '../data/course';
 import type { Exercise } from '../engine/exercises';
+import { hidePickRomanization } from '../engine/exercises';
 import type { Answer } from '../engine/evaluate';
 import { playSfx, speak, ttsSupported } from '../engine/audio';
 import { normalize } from '../engine/text';
@@ -31,7 +32,21 @@ const HINTS: Map<string, string> = (() => {
   return m;
 })();
 
-function hintFor(tokens: string[], i: number): { text: string; span: number } | null {
+/**
+ * Bir xil yoziladigan, lekin gapda boshqa ma'noda keladigan so'zlar: otdan oldin 이 — «bu» (ikki emas),
+ * 새 — «yangi» (qush emas), sanoq so'zi oldida 네 — «to'rtta» (ha emas).
+ */
+const BEFORE_NOUN: Record<string, string> = { 이: 'bu', 그: "o'sha", 새: 'yangi', 네: "to'rtta", 두: 'ikkita', 세: 'uchta', 한: 'bitta' };
+const COUNTERS = /^(권|개|명|시|잔|마리|살|번|층|장|병|대|달|주|시간)/;
+
+export function hintFor(tokens: string[], i: number, raw: string[] = tokens): { text: string; span: number } | null {
+  const t = tokens[i];
+  const next = tokens[i + 1];
+  // Tinish belgisi bilan tugagan so'z («네,») — mustaqil so'z, keyingisiga bog'lanmaydi.
+  const standalone = !next || raw[i] !== t;
+  if (!standalone && BEFORE_NOUN[t] && !(t === '이' && next === '더하기')) {
+    if (t === '이' || t === '그' || t === '새' || COUNTERS.test(next)) return { text: BEFORE_NOUN[t], span: 1 };
+  }
   for (let span = Math.min(3, tokens.length - i); span >= 1; span--) {
     const key = normalize(tokens.slice(i, i + span).join(' '));
     const h = HINTS.get(key);
@@ -47,7 +62,7 @@ export function HintSentence({ text, speakable = true }: { text: string; speakab
   const groups: { start: number; span: number; hint: string | null }[] = [];
   for (let i = 0; i < tokens.length; ) {
     const clean = tokens.map((t) => t.replace(/[.,!?;:«»]/g, ''));
-    const h = hintFor(clean, i);
+    const h = hintFor(clean, i, tokens);
     groups.push({ start: i, span: h?.span ?? 1, hint: h?.text ?? null });
     i += h?.span ?? 1;
   }
@@ -112,6 +127,7 @@ export function PickView({ ex, locked, onAnswer }: ViewProps<'pick'>) {
     window.addEventListener('keydown', h);
     return () => window.removeEventListener('keydown', h);
   });
+  const hideRo = hidePickRomanization(ex);
   return (
     <div className="ex">
       <div className="ex-badge">✨ Yangi so'z</div>
@@ -132,8 +148,9 @@ export function PickView({ ex, locked, onAnswer }: ViewProps<'pick'>) {
                 {w.fr}
               </span>
             )}
-            {/* O'qilishi javobni oshkor qilsa (Hangul harflari) — ko'rsatilmaydi. */}
-            {w.ro && !ex.word.uz.toLowerCase().includes(w.ro.toLowerCase()) && <span className="pick-ro">{w.ro}</span>}
+            {/* O'qilishi javobni oshkor qilsa (Hangul harflari) — hech bir kartada ko'rsatilmaydi,
+                aks holda yozuvsiz qolgan karta to'g'ri javobni bildirib qo'yadi. */}
+            {w.ro && !hideRo && <span className="pick-ro">{w.ro}</span>}
             <span className="kbd">{i + 1}</span>
           </button>
         ))}
@@ -177,7 +194,7 @@ export function BuildView({ ex, locked, onAnswer }: ViewProps<'build'> | ViewPro
   const isListen = ex.kind === 'listen';
   return (
     <div className="ex">
-      <h2 className="ex-title">{isListen ? 'Eshitganingizni yozing' : 'Gapni tarjima qiling'}</h2>
+      <h2 className="ex-title">{isListen ? 'Eshitganingizni yozing' : /\s/.test(ex.sentence.fr.trim()) ? 'Gapni tarjima qiling' : "So'zni tarjima qiling"}</h2>
       {isListen ? (
         <div className="listen-row">
           <SpeakerButton text={ex.sentence.fr} big />
@@ -268,7 +285,8 @@ export function TypeView({ ex, locked, onAnswer }: ViewProps<'type'>) {
   const ref = useRef<HTMLTextAreaElement>(null);
   useEffect(() => {
     setText('');
-    ref.current?.focus();
+    // Telefonda klaviatura o'zi ochilmasin — foydalanuvchi maydonga bosgandagina chiqadi.
+    if (!window.matchMedia?.('(pointer: coarse)').matches) ref.current?.focus();
     if (ex.dir === 'fr2uz' || ex.mode === 'dictation') {
       const t = setTimeout(() => speak(ex.sentence.fr), 300);
       return () => clearTimeout(t);
@@ -286,8 +304,10 @@ export function TypeView({ ex, locked, onAnswer }: ViewProps<'type'>) {
     const e = el.selectionEnd ?? text.length;
     const v = text.slice(0, s) + ch + text.slice(e);
     change(v);
+    // Klaviatura yopiq bo'lsa, tugma bosilganda uni ochmaymiz (faqat kursor joyi yangilanadi).
+    const hadFocus = document.activeElement === el;
     requestAnimationFrame(() => {
-      el.focus();
+      if (hadFocus) el.focus();
       el.setSelectionRange(s + ch.length, s + ch.length);
     });
   };
@@ -341,7 +361,7 @@ export function TypeView({ ex, locked, onAnswer }: ViewProps<'type'>) {
       {ex.dir === 'uz2fr' && (
         <div className="accent-row">
           {ACCENTS.map((a) => (
-            <button key={a} type="button" className="accent-key" onClick={() => insert(a)} disabled={locked}>
+            <button key={a} type="button" className="accent-key" onPointerDown={(e) => e.preventDefault()} onClick={() => insert(a)} disabled={locked}>
               {a}
             </button>
           ))}

@@ -1,7 +1,7 @@
 // Admin statistikasi: kiruvchilar (anonim qurilma ID — mehmonlar ham), ro'yxatdan o'tganlar, faollar, Super, to'lovlar, AI.
 // Telegram botda admin chatiga qadalgan xabar sifatida har 5 daqiqada yangilanadi (bot.ts) va kunlik hisobot yuboriladi.
 // Ikkinchi ilovaning (PEER_STATS_URL) raqamlari ham shu xabarga qo'shiladi — umumiy STATS_TOKEN bilan.
-import { timingSafeEqual } from 'node:crypto';
+import { createPublicKey, timingSafeEqual, verify } from 'node:crypto';
 import { db } from './db.ts';
 
 export const APP_NAME = 'Go Topic';
@@ -19,6 +19,8 @@ function ensure() {
       src TEXT NOT NULL DEFAULT 'web',
       first_at INTEGER NOT NULL,
       last_at INTEGER NOT NULL,
+      secs INTEGER NOT NULL DEFAULT 0,
+      user_secs INTEGER NOT NULL DEFAULT 0,
       PRIMARY KEY (day, device)
     );
     CREATE INDEX IF NOT EXISTS visits_last ON visits(last_at);
@@ -29,23 +31,60 @@ function ensure() {
       report_day TEXT
     );
   `);
+  // Eski bazalarda «secs» ustuni yo'q — qo'shib qo'yamiz (ilovada o'tkazilgan vaqt, soniya).
+  const cols = db().prepare('PRAGMA table_info(visits)').all() as { name: string }[];
+  if (!cols.some((c) => c.name === 'secs')) db().exec('ALTER TABLE visits ADD COLUMN secs INTEGER NOT NULL DEFAULT 0');
+  // user_secs — faqat hisobga kirgan holda o'tkazilgan vaqt (ro'yxatdan oldingi mehmon vaqti odamga yozilmaydi).
+  if (!cols.some((c) => c.name === 'user_secs')) db().exec('ALTER TABLE visits ADD COLUMN user_secs INTEGER NOT NULL DEFAULT 0');
+  // live — oxirgi signal «ilova ochiq va ishlatilyapti» edimi (0 — yopilish signali: «onlayn»ga sanalmaydi).
+  if (!cols.some((c) => c.name === 'live')) db().exec('ALTER TABLE visits ADD COLUMN live INTEGER NOT NULL DEFAULT 1');
   readyFor = db();
 }
+
+/** Ikki signal orasidagi tanaffus shundan oshsa, ilova yopilgan deb hisoblanadi va vaqt qo'shilmaydi. */
+export const VISIT_GAP_MS = 5 * 60_000;
+/** «Onlayn»: so'nggi 10 daqiqada ilovani ishlatgan qurilmalar (yopib chiqqanlar ham). */
+export const ONLINE_MS = 10 * 60_000;
 
 /** Toshkent bo'yicha kun (YYYY-MM-DD). */
 export const dayOf = (t: number) => new Date(t + TZ_MS).toISOString().slice(0, 10);
 const dayStart = (t: number) => Date.parse(`${dayOf(t)}T00:00:00Z`) - TZ_MS;
 
-/** Ilova ochilganda va har 5 daqiqada (ko'rinib turganda) chaqiriladi. Qurilma ID — tasodifiy, shaxsiy ma'lumot emas. */
-export function recordVisit(device: string, userId: string | null, src: VisitSource, now = Date.now()): boolean {
+/** Bitta signalda qabul qilinadigan eng ko'p faol vaqt (mijoz yuborolmagan signallar to'planib kelishi mumkin). */
+export const MAX_SECS_PER_PING = 600;
+/** Mijoz soati va tarmoq kechikishi uchun ruxsat etilgan farq (soniya). */
+const WALL_SLACK_S = 15;
+
+export interface VisitOpts {
+  /** Mijoz o'zi sanagan faol soniyalar (oxirgi qabul qilingan signaldan beri). Yo'q bo'lsa — eski mijoz: signallar orasidagi vaqt. */
+  secs?: number;
+  /** false — ilova yopilyapti/fonga o'tdi: vaqt qo'shiladi, lekin qurilma «onlayn» sanalmaydi. */
+  live?: boolean;
+}
+
+/** Ilova ochilganda, ishlatilayotganda har 1 daqiqada va yopilayotganda chaqiriladi. Qurilma ID — tasodifiy, shaxsiy ma'lumot emas. */
+export function recordVisit(device: string, userId: string | null, src: VisitSource, now = Date.now(), opts: VisitOpts = {}): boolean {
   if (!/^[A-Za-z0-9_-]{12,64}$/.test(device)) return false;
   ensure();
+  const live = opts.live === false ? 0 : 1;
+  const exact = typeof opts.secs === 'number' && Number.isFinite(opts.secs);
+  const add = exact ? Math.max(0, Math.min(MAX_SECS_PER_PING, Math.round(opts.secs as number))) : 0;
+  // Eski mijoz (secs yo'q): ketma-ket signallar orasidagi vaqt, faqat oldingi signal «live» bo'lsa (fonda turgan vaqt sanalmaydi).
+  const gap = `CASE WHEN visits.live = 1 AND excluded.last_at > visits.last_at AND excluded.last_at - visits.last_at <= ${VISIT_GAP_MS}
+                    THEN (excluded.last_at - visits.last_at) / 1000 ELSE 0 END`;
+  // Faol vaqt devor soatidan oshib ketmasin: oxirgi qabul qilingan signaldan beri o'tgan vaqt (+15 s farq) — undan ko'p sanalmaydi.
+  const wall = `MIN(${add}, MAX(0, (excluded.last_at - visits.last_at) / 1000) + ${WALL_SLACK_S})`;
+  const delta = exact ? wall : gap;
   db()
     .prepare(
-      `INSERT INTO visits (day, device, user_id, src, first_at, last_at) VALUES (?, ?, ?, ?, ?, ?)
-       ON CONFLICT(day, device) DO UPDATE SET last_at = excluded.last_at, user_id = COALESCE(excluded.user_id, visits.user_id), src = excluded.src`,
+      `INSERT INTO visits (day, device, user_id, src, first_at, last_at, secs, user_secs, live) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT(day, device) DO UPDATE SET
+         secs = visits.secs + ${delta},
+         user_secs = visits.user_secs + CASE WHEN excluded.user_id IS NOT NULL ${exact ? '' : 'AND visits.user_id IS NOT NULL'} THEN ${delta} ELSE 0 END,
+         last_at = MAX(visits.last_at, excluded.last_at), user_id = COALESCE(excluded.user_id, visits.user_id), src = excluded.src,
+         live = excluded.live`,
     )
-    .run(dayOf(now), device, userId, src, now, now);
+    .run(dayOf(now), device, userId, src, now, now, add, userId ? add : 0, live);
   // 60 kundan eski yozuvlar kerak emas.
   if (Math.random() < 0.01) db().prepare('DELETE FROM visits WHERE last_at < ?').run(now - 60 * 86_400_000);
   return true;
@@ -55,6 +94,8 @@ export interface AppStats {
   app: string;
   at: number;
   online: number;
+  /** So'nggi 1 soatda ilovani ishlatgan qurilmalar. */
+  activeHour: number;
   visitorsToday: number;
   visitorsYesterday: number;
   visitors7d: number;
@@ -71,6 +112,23 @@ export interface AppStats {
   aiUsersToday: number;
   aiRequestsToday: number;
   ttsCharsToday: number;
+  /** Ro'yxatdan o'tish usuli bo'yicha: google | telegram | email | facebook | apple | other. */
+  providers: Record<string, number>;
+  providers7d: Record<string, number>;
+  /** 14 kunlik qatorlar (eskidan yangiga): yangi ro'yxatdan o'tganlar va kirgan qurilmalar. */
+  signups14: number[];
+  visitors14: number[];
+  /** Kamida bir marta dars qilganlar (progress saqlangan) va 7 kunda dars qilganlar. */
+  learners: number;
+  active7d: number;
+  /** Ilovada o'tkazilgan vaqt (daqiqa): bugun jami, bugun bir qurilmaga o'rtacha, 7 kunda jami. */
+  minutesToday: number;
+  avgMinutesToday: number;
+  minutes7d: number;
+  /** Oxirgi ro'yxatdan o'tganlar (faqat ism, usul, vaqt — email yo'q). mins — ro'yxatdan o'tgandan keyin ilovada o'tkazgan daqiqasi (60 kun). */
+  recent: { name: string; provider: string; at: number; mins: number; mins3d: number; days: number }[];
+  /** Eng ko'p vaqt o'tkazganlar (7 kun bo'yicha): bugun, 3 kun, 7 kun, jami daqiqa va faol kunlar soni. */
+  topUsers: { name: string; provider: string; minsToday: number; mins3d: number; mins7d: number; total: number; days: number }[];
 }
 
 const one = (sql: string, ...args: (string | number)[]) => Number((db().prepare(sql).get(...args) as { n: number | null } | undefined)?.n ?? 0);
@@ -91,7 +149,8 @@ export function collectStats(now = Date.now()): AppStats {
   return {
     app: APP_NAME,
     at: now,
-    online: one('SELECT COUNT(DISTINCT device) AS n FROM visits WHERE last_at > ?', now - 5 * 60_000),
+    online: one('SELECT COUNT(DISTINCT device) AS n FROM visits WHERE last_at > ?', now - ONLINE_MS),
+    activeHour: one('SELECT COUNT(DISTINCT device) AS n FROM visits WHERE last_at > ?', now - 3_600_000),
     visitorsToday: one('SELECT COUNT(*) AS n FROM visits WHERE day = ?', today),
     visitorsYesterday: one('SELECT COUNT(*) AS n FROM visits WHERE day = ?', yesterday),
     visitors7d: one('SELECT COUNT(DISTINCT device) AS n FROM visits WHERE day >= ?', week),
@@ -105,9 +164,71 @@ export function collectStats(now = Date.now()): AppStats {
     paidTodayUzs: one("SELECT COALESCE(SUM(amount_uzs), 0) AS n FROM orders WHERE status = 'paid' AND paid_at >= ?", start),
     paidMonthUzs: one("SELECT COALESCE(SUM(amount_uzs), 0) AS n FROM orders WHERE status = 'paid' AND paid_at >= ?", month),
     pending: one("SELECT COUNT(*) AS n FROM orders WHERE status = 'review'"),
+    ...timeStats(today, week),
     aiUsersToday: one("SELECT COUNT(*) AS n FROM ai_quota_usage WHERE day = ? AND scope_type = 'subject'", aiDay),
     aiRequestsToday: aiGlobal?.requests ?? 0,
     ttsCharsToday: aiGlobal?.tts_characters ?? 0,
+    ...dashExtras(start, now),
+  };
+}
+
+function timeStats(today: string, week: string) {
+  const secsToday = one('SELECT COALESCE(SUM(secs), 0) AS n FROM visits WHERE day = ?', today);
+  const devToday = one('SELECT COUNT(*) AS n FROM visits WHERE day = ?', today);
+  return {
+    minutesToday: Math.round(secsToday / 60),
+    avgMinutesToday: devToday ? Math.round((secsToday / 60 / devToday) * 10) / 10 : 0,
+    minutes7d: Math.round(one('SELECT COALESCE(SUM(secs), 0) AS n FROM visits WHERE day >= ?', week) / 60),
+  };
+}
+
+// Foydalanuvchi qaysi usul bilan kirgan: Google → ijtimoiy tarmoq (telegram/facebook/apple) → email/parol.
+const PROVIDER_SQL = `COALESCE(CASE WHEN u.google_sub IS NOT NULL THEN 'google' END,
+  (SELECT i.provider FROM identities i WHERE i.user_id = u.id ORDER BY i.provider LIMIT 1),
+  CASE WHEN u.password_hash IS NOT NULL THEN 'email' END, 'other')`;
+
+function dashExtras(start: number, now = Date.now()) {
+  const byProvider = (since: number) => {
+    const out: Record<string, number> = {};
+    for (const r of db().prepare(`SELECT ${PROVIDER_SQL} AS p, COUNT(*) AS n FROM users u WHERE u.created_at >= ? GROUP BY p`).all(since) as { p: string; n: number }[]) out[r.p] = r.n;
+    return out;
+  };
+  const signups14: number[] = [];
+  const visitors14: number[] = [];
+  for (let i = 13; i >= 0; i--) {
+    const a = start - i * 86_400_000;
+    signups14.push(one('SELECT COUNT(*) AS n FROM users WHERE created_at >= ? AND created_at < ?', a, a + 86_400_000));
+    visitors14.push(one('SELECT COUNT(*) AS n FROM visits WHERE day = ?', dayOf(a)));
+  }
+  const today = dayOf(start), d3 = dayOf(start - 2 * 86_400_000), d7 = dayOf(start - 6 * 86_400_000);
+  const short = (name: string) => (name || 'Foydalanuvchi').split(/\s+/)[0].slice(0, 24);
+  const mins = (secs: unknown) => Math.round(Number(secs ?? 0) / 60);
+  const TIME_SQL = `(SELECT COALESCE(SUM(v.user_secs), 0) FROM visits v WHERE v.user_id = u.id) AS secs,
+      (SELECT COALESCE(SUM(v.user_secs), 0) FROM visits v WHERE v.user_id = u.id AND v.day >= ?) AS secs3,
+      (SELECT COUNT(*) FROM visits v WHERE v.user_id = u.id AND v.user_secs > 0) AS days`;
+  type Row = { name: string; provider: string; at: number; secs: number; secs3: number; days: number };
+  const recent = (db().prepare(`SELECT u.name AS name, ${PROVIDER_SQL} AS provider, u.created_at AS at, ${TIME_SQL}
+      FROM users u ORDER BY u.created_at DESC LIMIT 12`).all(d3) as Row[])
+    .map((r) => {
+      const cap = Math.max(0, Math.floor((now - r.at) / 60_000)); // ro'yxatdan o'tgandan beri o'tgan vaqtdan oshmaydi
+      return { name: short(r.name), provider: r.provider, at: r.at, mins: Math.min(mins(r.secs), cap), mins3d: Math.min(mins(r.secs3), cap), days: Number(r.days) };
+    });
+  const topUsers = (db().prepare(`SELECT u.name AS name, ${PROVIDER_SQL} AS provider, t.s7 AS s7, t.st AS st, t.s3 AS s3, t.days AS days,
+      (SELECT COALESCE(SUM(v.user_secs), 0) FROM visits v WHERE v.user_id = u.id) AS total
+      FROM (SELECT user_id, SUM(user_secs) AS s7, SUM(CASE WHEN day = ? THEN user_secs ELSE 0 END) AS st,
+              SUM(CASE WHEN day >= ? THEN user_secs ELSE 0 END) AS s3, SUM(CASE WHEN user_secs > 0 THEN 1 ELSE 0 END) AS days
+            FROM visits WHERE user_id IS NOT NULL AND day >= ? GROUP BY user_id HAVING s7 >= 60 ORDER BY s7 DESC LIMIT 10) t
+      JOIN users u ON u.id = t.user_id ORDER BY t.s7 DESC`).all(today, d3, d7) as { name: string; provider: string; s7: number; st: number; s3: number; days: number; total: number }[])
+    .map((r) => ({ name: short(r.name), provider: r.provider, minsToday: mins(r.st), mins3d: mins(r.s3), mins7d: mins(r.s7), total: mins(r.total), days: Number(r.days) }));
+  return {
+    providers: byProvider(0),
+    providers7d: byProvider(start - 6 * 86_400_000),
+    signups14,
+    visitors14,
+    learners: one('SELECT COUNT(*) AS n FROM progress'),
+    active7d: one('SELECT COUNT(*) AS n FROM progress WHERE updated_at >= ?', start - 6 * 86_400_000),
+    recent,
+    topUsers,
   };
 }
 
@@ -118,12 +239,13 @@ const trend = (a: number, b: number) => (b ? ` (${a >= b ? '▲' : '▼'} kecha 
 function block(s: AppStats, emoji: string): string {
   return [
     `${emoji} <b>${esc(s.app)}</b>`,
-    `🟢 Hozir ilovada: <b>${n(s.online)}</b>`,
+    `🟢 So'nggi 10 daqiqada: <b>${n(s.online)}</b> · so'nggi 1 soatda: ${n(s.activeHour ?? 0)}`,
     `👥 Bugun kirganlar: <b>${n(s.visitorsToday)}</b>${trend(s.visitorsToday, s.visitorsYesterday)}`,
     `     🌐 sayt ${n(s.bySrc.web)} · 📱 ilova ${n(s.bySrc.app)} · ✈️ Telegram ${n(s.bySrc.tg)}`,
     `📆 7 kunda: <b>${n(s.visitors7d)}</b> qurilma`,
     `👤 Ro'yxatdan o'tganlar: <b>${n(s.users)}</b> (bugun +${n(s.newToday)}, 7 kunda +${n(s.new7d)})`,
     `📚 Bugun dars qilganlar: <b>${n(s.activeToday)}</b>`,
+    `⏱ Ilovada vaqt bugun: <b>${n(s.minutesToday ?? 0)} daq</b> (o'rtacha ${s.avgMinutesToday ?? 0} daq) · 7 kunda ${n(s.minutes7d ?? 0)} daq`,
     `💎 Super: <b>${n(s.supers)}</b> · bugun to'lov: <b>${n(s.paidToday)}</b> (${n(s.paidTodayUzs)} so'm)`,
     `💰 30 kunlik tushum: <b>${n(s.paidMonthUzs)} so'm</b>${s.pending ? ` · ⏳ kutilayotgan chek: <b>${s.pending}</b>` : ''}`,
     `🤖 AI bugun: <b>${n(s.aiUsersToday)}</b> kishi · ${n(s.aiRequestsToday)} so'rov · ovoz ${n(s.ttsCharsToday)} belgi`,
@@ -152,6 +274,24 @@ export function statsTokenOk(header: string | undefined): boolean {
   const given = Buffer.from(header.replace(/^Bearer\s+/i, ''));
   const exp = Buffer.from(want);
   return given.length === exp.length && timingSafeEqual(given, exp);
+}
+
+// ApexTrader admin dashboard'i so'rovni Ed25519 bilan imzolaydi; bu yerda faqat OCHIQ kalit turadi (DASH_PUBLIC_KEY, maxfiy emas —
+// ApexTrader'ning /api/dash-key manzilida ko'rinadi).
+// Sarlavha: x-apex-dash: <unix ms>.<base64 imzo>, imzolangan matn: "<unix ms>:<yo'l>". 2 daqiqadan eski so'rov rad etiladi.
+const dashPublicKey = () => (process.env.DASH_PUBLIC_KEY ?? '').trim();
+const dashKeys = new Map<string, ReturnType<typeof createPublicKey>>();
+export function dashSigOk(header: string | string[] | undefined, path: string, now = Date.now(), pub = dashPublicKey()): boolean {
+  const h = Array.isArray(header) ? header[0] : header;
+  const m = /^(\d{13})\.([A-Za-z0-9+/=]{80,100})$/.exec(h ?? '');
+  if (!m || !pub || Math.abs(now - Number(m[1])) > 120_000) return false;
+  try {
+    let key = dashKeys.get(pub);
+    if (!key) dashKeys.set(pub, (key = createPublicKey({ key: Buffer.concat([Buffer.from('302a300506032b6570032100', 'hex'), Buffer.from(pub, 'base64')]), format: 'der', type: 'spki' })));
+    return verify(null, Buffer.from(`${m[1]}:${path}`), key, Buffer.from(m[2], 'base64'));
+  } catch {
+    return false;
+  }
 }
 
 export async function fetchPeerStats(): Promise<AppStats | null> {

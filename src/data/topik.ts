@@ -1369,8 +1369,8 @@ export const READING: TopikText[] = [
    {
     "q": "Muallif qanday yondashuvni talab qiladi?",
     "options": [
-     "Faqat raqamli xizmatlarni tezlashtirishni",
      "Raqamli o‘tishni yuzma-yuz yordam bilan inklyuziv qilishni",
+     "Faqat raqamli xizmatlarni tezlashtirishni",
      "Keksalar uchun barcha xizmatlarni yopishni",
      "Samaradorlikni baholashdan voz kechishni"
     ]
@@ -1643,8 +1643,8 @@ export const LISTENING: TopikText[] = [
    {
     "q": "Nima o‘zgartirilishi kerak?",
     "options": [
-     "Nazorat guruhini yashirish",
      "Xulosa ifodasini ehtiyotkorroq qilish",
+     "Nazorat guruhini yashirish",
      "Barcha ma’lumotni o‘chirish",
      "Ikki o‘zgaruvchini birlashtirish"
     ]
