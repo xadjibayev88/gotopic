@@ -3,7 +3,7 @@
 // Hisob bog'lash: ilovadagi «Telegram orqali to'lash» → t.me/<bot>?start=pay_<kod> (kod 30 daqiqa amal qiladi).
 // Kodsiz kirgan foydalanuvchi uchun Telegram hisobi ochiladi (ilovaga «Telegram bilan kirish» orqali shu hisob bilan kiradi).
 import { randomBytes } from 'node:crypto';
-import { dueReminders, markBlocked, markSent, setReminderOptOut } from './retention.ts';
+import { broadcastOpen, broadcastTargets, dueReminders, hikeBroadcasts, leftText, markBroadcast, markBlocked, markSent, setReminderOptOut } from './retention.ts';
 import { db } from './db.ts';
 import { decideReview } from './social.ts';
 import { collectStats, dashOf, dayOf, fetchPeerStats, saveDash, statsText } from './stats.ts';
@@ -12,7 +12,7 @@ import { getUser, upsertSocialUser } from './accounts.ts';
 import { loadDictionary, searchDictionary } from './dictionary.ts';
 import { cardBrand, groupCardNumber } from '../src/shared/card.ts';
 import { contestReportDue, contestText, markContestSent } from './contest.ts';
-import { PLANS, activePlan, toUsd, usdRate, createCardOrder, createOrder, decideOrder, grantDays, oldPriceUzs, onGrant, revokeSuper, plansPayload, priceUzs, providers, visiblePlans, type PlanId } from './billing.ts';
+import { PLANS, hikeAt, hikeActive, activePlan, toUsd, usdRate, createCardOrder, createOrder, decideOrder, grantDays, oldPriceUzs, onGrant, revokeSuper, plansPayload, priceUzs, providers, visiblePlans, type PlanId } from './billing.ts';
 
 type Tg = (method: string, body: Record<string, unknown>) => Promise<any>;
 type From = { id: number; first_name?: string; last_name?: string; username?: string };
@@ -219,6 +219,7 @@ function plansText(): string {
     '',
     ...lines,
     '',
+    ...(!hikeActive() && hikeAt() > Date.now() ? [`⏳ <b>18-dekabrdan narxlar 2 barobar oshadi!</b> Hozirgi narxda ulgurib qoling — qoldi: <b>${leftText(hikeAt() - Date.now())}</b>`, ''] : []),
     'Tarifni tanlang:',
   ].join('\n');
 }
@@ -730,7 +731,6 @@ export function startBot(token = env('TELEGRAM_BOT_TOKEN')): Bot | null {
     // Admin chatida qo'shimcha /stats buyrug'i va doimiy «📊 Statistika» tugmasi (boshqalar ko'rmaydi).
     for (const chat of adminChats()) {
       await tg('setMyCommands', { commands: [...[{ command: 'start', description: '🚀 Boshlash va ilovaga kirish' }, { command: 'lugat', description: "📖 Lug'at: so'z qidirish" }, { command: 'plans', description: '💎 Super tariflari' }, { command: 'me', description: '👤 Mening obunam' }, { command: 'menu', description: '⌨️ Menyu' }, { command: 'help', description: '❓ Yordam' }], { command: 'stats', description: '📊 Statistika (admin)' }, { command: 'dashboard', description: '📈 Dashboard (admin)' }], scope: { type: 'chat', chat_id: chat } }).catch(() => {});
-      if (!dashOf(chat)?.message_id) await tg('sendMessage', { chat_id: chat, text: '🔐 Admin paneli: «📈 Dashboard» tugmasi — faqat sizga ko\'rinadi.', reply_markup: menuKb(true) }).catch(() => {});
     }
     let offset = 0;
     for (;;) {
@@ -746,15 +746,15 @@ export function startBot(token = env('TELEGRAM_BOT_TOKEN')): Bot | null {
       }
     }
   })();
-  // Admin statistikasi: ishga tushgandan 20 s keyin, so'ng har 5 daqiqada.
-  setTimeout(() => void b.refreshDashboard().catch(() => {}), 20_000);
-  setInterval(() => void b.refreshDashboard().catch(() => {}), 5 * 60_000).unref?.();
-  // Saqlab qolish eslatmalari: har 30 daqiqada (faqat 10:00–21:00, har odamga kuniga ≤1).
+  // Admin statistikasi avtomatik yuborilmaydi (egasi buyrug'i, 2026-12-11: kuniga 10–15 xabar kelardi).
+  // /stats va «📈 Dashboard» tugmasi so'ralganda ishlaydi. Qayta yoqish: DASH_AUTO=1.
+  if (process.env.DASH_AUTO === '1') setInterval(() => void b.refreshDashboard().catch(() => {}), 5 * 60_000).unref?.();
+  // Saqlab qolish eslatmalari: har 30 daqiqada; har odamga kuniga 2 ta (ertalab 10–13, kechqurun 18–21).
   const remind = async () => {
     if ((process.env.RETENTION_REMINDERS ?? '1') === '0') return;
     for (const r of dueReminders()) {
       try {
-        await tg('sendMessage', { chat_id: r.chat, text: r.text, parse_mode: 'HTML', reply_markup: { inline_keyboard: [[{ text: r.kind === 'streak' ? '🔥 Seriyani saqlash' : "🚀 Darsni boshlash", web_app: { url: appUrl() } }], [{ text: '🔕 Eslatmasin', callback_data: 'rem_off' }]] } });
+        await tg('sendMessage', { chat_id: r.chat, text: r.text, parse_mode: 'HTML', reply_markup: { inline_keyboard: [[{ text: r.kind === 'streak' ? '🔥 Seriyani saqlash' : r.kind === 'hike' ? '💎 Hozirgi narxda olish' : "🚀 Darsni boshlash", ...(r.kind === 'hike' ? { callback_data: 'plans' } : { web_app: { url: appUrl() } }) }], [{ text: '🔕 Eslatmasin', callback_data: 'rem_off' }]] } });
         markSent(r.userId);
       } catch (e) {
         if ((e as { code?: number }).code === 403) markBlocked(r.userId);
@@ -762,6 +762,28 @@ export function startBot(token = env('TELEGRAM_BOT_TOKEN')): Bot | null {
       await new Promise((ok) => setTimeout(ok, 60));
     }
   };
+  // Narx oshishi e'lonlari: har foydalanuvchiga bir marta (qayta ishga tushganda davom etadi).
+  let casting = false;
+  const announce = async () => {
+    if (casting || (process.env.HIKE_BROADCAST ?? '1') === '0') return;
+    casting = true;
+    try {
+      for (const bc of hikeBroadcasts()) {
+        if (!broadcastOpen(bc)) continue;
+        for (const t of broadcastTargets(bc.id, 500)) {
+          markBroadcast(bc.id, t.userId);
+          try {
+            await tg('sendMessage', { chat_id: t.chat, text: bc.text(Date.now()), parse_mode: 'HTML', reply_markup: { inline_keyboard: [[{ text: '💎 Hozirgi narxda obuna bo\'lish', callback_data: 'plans' }], [{ text: '🚀 Ilovani ochish', web_app: { url: appUrl() } }]] } });
+          } catch (e) {
+            if ((e as { code?: number }).code === 403) markBlocked(t.userId);
+          }
+          await new Promise((ok) => setTimeout(ok, 50));
+        }
+      }
+    } finally { casting = false; }
+  };
+  setTimeout(() => void announce().catch(() => {}), 120_000);
+  setInterval(() => void announce().catch(() => {}), 10 * 60_000).unref?.();
   // Turnir konkursi: har kuni 09:00 (Toshkent) dan keyin adminlarga Top 10 alohida xabar.
   const contest = async () => {
     const day = contestReportDue();
