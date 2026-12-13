@@ -1,6 +1,7 @@
 // TOPIK mashqlari: grammatika (186 ta, kategoriyalar bo'yicha), o'qish va tinglash (matn + savollar).
 // To'g'ri javob — +2 XP (turnir, seriya va kunlik maqsadga qo'shiladi). Rasmiy TOPIK savollari emas.
 import { useEffect, useMemo, useState } from 'react';
+import { useScrollTopOn } from '../engine/scrollTop';
 import { GRAM_CATS, GRAMMAR, LISTENING, READING, type GramItemX as GramItem, type TopikTextX as TopikText } from '../data/topikAll';
 import { Glossed } from '../components/Glossed';
 import { useStore } from '../state/store';
@@ -69,6 +70,7 @@ function Question({ prompt, options, answer, why, onDone, index, total }: { prom
   const { state } = useStore();
   const opts = useMemo(() => shuffle(options), [options]);
   const [picked, setPicked] = useState<string | null>(null);
+  useScrollTopOn(picked);
   const ok = picked === answer;
   return (
     <div className="tp-q">
@@ -125,6 +127,7 @@ function Summary({ right, total, onAgain, onBack }: { right: number; total: numb
 function Grammar() {
   const { update } = useStore();
   const [cat, setCat] = useState<string | null>(null);
+  useScrollTopOn(cat);
   const [set, setSet] = useState<GramItem[]>([]);
   const [i, setI] = useState(0);
   const [right, setRight] = useState(0);
@@ -196,6 +199,7 @@ function splitSentences(text: string): string[] {
 function Texts({ items, listen }: { items: TopikText[]; listen: boolean }) {
   const { state, update } = useStore();
   const [open, setOpen] = useState<number | null>(null);
+  useScrollTopOn(open);
   const [qi, setQi] = useState(-1);
   const [right, setRight] = useState(0);
   const [showText, setShowText] = useState(!listen);

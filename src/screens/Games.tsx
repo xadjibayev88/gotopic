@@ -1,6 +1,7 @@
 // O'yinlar: Geo-sayohat (dunyo xaritasi), Tezkor duel, Josus kim?, Yolg'onchini top.
 // Botlar bilan, qurilmaning o'zida: server so'rovi va og'ir grafika yo'q. Har g'alaba XP beradi (kuniga ko'pi 40).
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useScrollTopOn } from '../engine/scrollTop';
 import { playSfx, speak, stopSpeaking, vibrate } from '../engine/audio';
 import {
   applyGameXp, CATS, gameXpLeft, GAME_XP_DAILY_CAP, GAME_XP_MULT, gameXpFor, liarRound, spyRound,
@@ -30,6 +31,7 @@ export function Games() {
   const [duel, setDuel] = useState(false);
   const [geo, setGeo] = useState(false);
   const [ludo, setLudo] = useState(false);
+  useScrollTopOn(game, duel, geo, ludo);
   const { state } = useStore();
   const left = gameXpLeft(state);
   useEffect(() => () => stopSpeaking(), []);

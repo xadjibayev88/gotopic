@@ -1,6 +1,7 @@
 // Lavhalar: qisqa sahna (rasm + ovozli gap) va «eshitganingizni tanlang» savoli — bo'sh joyga so'z tugmasi.
 // Kontent public/content/scenes.json dan faqat shu ekran ochilganda yuklanadi. Sahnada "video" maydoni bo'lsa — o'zimizning video ko'rsatiladi.
 import { useEffect, useMemo, useState } from 'react';
+import { useScrollTopOn } from '../engine/scrollTop';
 import { Glossed } from '../components/Glossed';
 import { onSpeechProgress, playSfx, speak, stopSpeaking, ttsSupported } from '../engine/audio';
 import { grantXp } from '../engine/game';
@@ -51,6 +52,7 @@ export function Scenes() {
   const [order, setOrder] = useState<Scene[]>([]);
   const [i, setI] = useState(0);
   const [picked, setPicked] = useState<string | null>(null);
+  useScrollTopOn(picked);
   const [right, setRight] = useState(0);
   const [slow, setSlow] = useState(false);
   const [say, setSay] = useState(-1); // karaoke: o'qilayotgan so'z

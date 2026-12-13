@@ -1,6 +1,7 @@
 // Koreyscha kitoblar: javon, o'qish rejimi (gapma-gap ovoz, so'zni bosib tarjima, gap tarjimasi), foiz va «davom ettirish».
 // Kontent public/content/stories.json dan faqat shu ekran ochilganda yuklanadi — asosiy ilova tezligiga ta'sir qilmaydi.
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useScrollTopOn } from '../engine/scrollTop';
 import { Glossed } from '../components/Glossed';
 import { onSpeechProgress, speak, speakQueue, stopSpeaking, ttsSupported } from '../engine/audio';
 import { grantXp } from '../engine/game';
@@ -65,6 +66,7 @@ function Cover({ s, size = 'lg', pct }: { s: Story; size?: 'lg' | 'sm'; pct?: nu
 export function Books() {
   const [stories, setStories] = useState<Story[] | null>(null);
   const [open, setOpen] = useState<string | null>(() => new URLSearchParams(location.hash.split('?')[1] ?? '').get('id'));
+  useScrollTopOn(open);
   const [prog, setProg] = useState<Prog>(readProg);
   useEffect(() => {
     void loadStories().then(setStories);
