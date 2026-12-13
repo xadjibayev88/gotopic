@@ -1568,3 +1568,6 @@ html body .lock-screen > * { position: relative; z-index: 1; }
 .tp-sen .gl-now { transition: background .12s ease; }
 .tp-play.is-on { background: var(--au-grad, linear-gradient(135deg, #8B5CF6, #4F7CF7, #14B8C6)) !important; color: #fff !important; border-color: transparent !important; }
 @media (prefers-reduced-motion: reduce) { .tp-sen { transition: none; } }
+
+/* Aurora qatlamlari joy egallamaydi — karta va maskot ekran o'rtasida turadi (egasi 2026-12-13) */
+.lock-screen > .lock-aurora { position: absolute !important; z-index: -1 !important; }

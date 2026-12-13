@@ -201,7 +201,8 @@ export function App() {
   // Har sahifaning o'z joyiga qaytish (yangi sahifa — tepadan).
   const firstPane = useRef(true);
   useLayoutEffect(() => {
-    window.scrollTo(0, scrolls.current[tab] ?? 0);
+    // Ichki sahifalar (o'yinlar, lug'at, TOPIK, kitoblar…) har doim tepadan ochiladi.
+    window.scrollTo(0, BACK_TO[tab] ? 0 : scrolls.current[tab] ?? 0);
     if (firstPane.current) {
       firstPane.current = false;
       return;
@@ -222,8 +223,14 @@ export function App() {
   }, []);
   const openAiConsent = useCallback(() => setAiConsentOpen(true), []);
 
+  const tabNow = useRef(tab);
+  tabNow.current = tab;
   useEffect(() => {
-    const on = () => setTab(readTab());
+    // Havola orqali o'tilganda ham joriy sahifaning joyi eslab qolinadi.
+    const on = () => {
+      scrolls.current[tabNow.current] = window.scrollY;
+      setTab(readTab());
+    };
     window.addEventListener('hashchange', on);
     return () => window.removeEventListener('hashchange', on);
   }, []);
@@ -269,6 +276,7 @@ export function App() {
     const to = TABS.findIndex((x) => x.id === t);
     setDir(to >= from ? 'fwd' : 'back');
     history.replaceState(null, '', `#/${t}`);
+    window.dispatchEvent(new Event('tab:change'));
     setVisited((v) => (v.includes(t) ? v : [...v, t]));
     setTab(t);
   };

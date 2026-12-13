@@ -33,6 +33,16 @@ export function Games() {
   const { state } = useStore();
   const left = gameXpLeft(state);
   useEffect(() => () => stopSpeaking(), []);
+  // Sahifadan chiqilganda o'yin yopiladi: qaytib kirganda o'yinlar ro'yxati ochiladi.
+  useEffect(() => {
+    const on = () => {
+      if (location.hash.startsWith('#/games')) return;
+      setGame(null); setDuel(false); setGeo(false); setLudo(false);
+    };
+    window.addEventListener('hashchange', on);
+    window.addEventListener('tab:change', on);
+    return () => { window.removeEventListener('hashchange', on); window.removeEventListener('tab:change', on); };
+  }, []);
   if (duel) return <Duel onExit={() => setDuel(false)} />;
   if (geo) return <Geo onExit={() => setGeo(false)} />;
   if (ludo) return <Ludo onExit={() => setLudo(false)} api="./api/ludo" name={state.name ?? ''} sound={state.settings.sound} appName="Go Topic" colors={['#7B5CF0', '#E0479E', '#E0A100', '#14B8A6']} bg="#0B0D24" />;
