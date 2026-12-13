@@ -5,7 +5,7 @@ import { GRAM_CATS, GRAMMAR, LISTENING, READING, type GramItemX as GramItem, typ
 import { Glossed } from '../components/Glossed';
 import { useStore } from '../state/store';
 import { grantXp } from '../engine/game';
-import { playSfx, speakQueue, stopSpeaking, ttsSupported } from '../engine/audio';
+import { onSpeechProgress, playSfx, speakQueue, stopSpeaking, ttsSupported, type SpeechProgress } from '../engine/audio';
 import { Ic } from '../components/Icons';
 import { Mascot } from '../components/Mascot';
 
@@ -187,6 +187,12 @@ function Grammar() {
   );
 }
 
+/** Matnni gaplarga ajratadi (. ! ? va koreyscha tugashlar) — har gap alohida o'qiladi va yoritiladi. */
+function splitSentences(text: string): string[] {
+  const out = (text.match(/[^.!?。…]+[.!?。…]*["'”’)]*\s*/g) ?? [text]).map((x) => x.trim()).filter(Boolean);
+  return out.length ? out : [text];
+}
+
 function Texts({ items, listen }: { items: TopikText[]; listen: boolean }) {
   const { state, update } = useStore();
   const [open, setOpen] = useState<number | null>(null);
@@ -195,14 +201,27 @@ function Texts({ items, listen }: { items: TopikText[]; listen: boolean }) {
   const [showText, setShowText] = useState(!listen);
   const [showUz, setShowUz] = useState(false);
 
-  // Server ovozi (har qurilmada chiqadi); qurilma ovozi — faqat zaxira. Ekrandan chiqilganda to'xtaydi.
-  const play = (t: TopikText) => {
+  // O'qib berish gapma-gap: har gap alohida o'qiladi, o'qilayotgan gap va so'z yoritiladi, ekran unga ergashadi.
+  const [now, setNow] = useState<SpeechProgress>(null);
+  useEffect(() => onSpeechProgress(setNow), []);
+  const segs = useMemo(() => (open === null ? [] : items[open].lines.map((l) => splitSentences(l.ko))), [open, items]);
+  const offsets = useMemo(() => segs.reduce<number[]>((a, _s, i) => [...a, i ? a[i - 1] + segs[i - 1].length : 0], []), [segs]);
+  const play = () => {
     if (!ttsSupported()) return;
-    speakQueue(t.lines.map((l) => l.ko), 0.9 * state.settings.ttsRate);
+    if (now) { stopSpeaking(); setNow(null); return; }
+    setShowText(true);
+    setNow({ part: 0, frac: 0 });
+    speakQueue(segs.flat(), 0.9 * state.settings.ttsRate);
   };
+  useEffect(() => {
+    if (!now) return;
+    const el = document.querySelector('.tp-sen.tp-now');
+    if (el) el.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }, [now?.part]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => () => stopSpeaking(), []);
   const close = () => {
     stopSpeaking();
+    setNow(null);
     setOpen(null);
   };
 
@@ -241,17 +260,27 @@ function Texts({ items, listen }: { items: TopikText[]; listen: boolean }) {
         <div className="tp-card-head">
           <h3>{t.title}</h3>
           {ttsSupported() && (
-            <button type="button" className="tp-play" onClick={() => play(t)} aria-label="Tinglash">
-              <Ic name={listen ? 'headphones' : 'speaker'} size={20} /> {listen ? 'Tinglash' : "O'qib berish"}
+            <button type="button" className={`tp-play ${now ? 'is-on' : ''}`} onClick={play} aria-label={now ? "To'xtatish" : 'Tinglash'}>
+              <Ic name={now ? 'close' : listen ? 'headphones' : 'speaker'} size={20} /> {now ? "To'xtatish" : listen ? 'Tinglash' : "O'qib berish"}
             </button>
           )}
         </div>
         {showText ? (
-          <div className="tp-lines" lang="ko">
+          <div className={`tp-lines ${now ? 'is-reading' : ''}`} lang="ko">
             {t.lines.map((l, k) => (
               <p key={k} className={t.lines.length > 1 ? `who-${l.who}` : ''}>
                 {t.lines.length > 1 && <span className="tp-who">{l.who ? 'B' : 'A'}</span>}
-                <Glossed text={l.ko} words={t.words} />
+                {(segs[k] ?? [l.ko]).map((sen, j) => {
+                  const idx = (offsets[k] ?? 0) + j;
+                  const on = now?.part === idx;
+                  const nw = sen.trim().split(/\s+/).length;
+                  const active = on ? Math.min(nw - 1, Math.floor((now?.frac ?? 0) * nw)) : undefined;
+                  return (
+                    <span key={j} className={`tp-sen ${on ? 'tp-now' : ''} ${now && idx < now.part ? 'tp-done' : ''}`}>
+                      <Glossed text={sen} words={t.words} active={active} />{' '}
+                    </span>
+                  );
+                })}
               </p>
             ))}
           </div>

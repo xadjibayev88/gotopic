@@ -1559,3 +1559,12 @@ html body .lock-screen > * { position: relative; z-index: 1; }
 /* Lug'at plitkasi bosilganda bilinsin (egasi 2026-12-13) */
 .vocab { transition: transform .12s ease, background-color .12s ease, border-color .12s ease; }
 .vocab:active { transform: scale(.96); background: rgba(139, 92, 246, .1) !important; border-color: #8B5CF6 !important; }
+
+/* O'qib berish: o'qilayotgan gap yoritiladi, o'qilganlari xiralashadi (egasi 2026-12-13) */
+.tp-sen { border-radius: 8px; padding: 1px 2px; margin: 0 -2px; transition: background-color .25s ease, opacity .25s ease, box-shadow .25s ease; }
+.tp-lines.is-reading .tp-sen { opacity: .55; }
+.tp-lines.is-reading .tp-sen.tp-now { opacity: 1; background: color-mix(in srgb, #8B5CF6 13%, transparent); box-shadow: 0 0 0 3px color-mix(in srgb, #8B5CF6 13%, transparent); }
+.tp-lines.is-reading .tp-sen.tp-done { opacity: .7; }
+.tp-sen .gl-now { transition: background .12s ease; }
+.tp-play.is-on { background: var(--au-grad, linear-gradient(135deg, #8B5CF6, #4F7CF7, #14B8C6)) !important; color: #fff !important; border-color: transparent !important; }
+@media (prefers-reduced-motion: reduce) { .tp-sen { transition: none; } }
