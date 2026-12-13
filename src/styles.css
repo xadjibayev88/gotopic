@@ -3580,7 +3580,7 @@ html.lite .vivi-cue-motion * { animation: none !important; transition: none !imp
 
 /* Orqaga tugmasi: shisha pill, chapda dumaloq strelka (TOPIK, Lug'at, Ilova haqida) */
 .back-pill { display: inline-flex; align-items: center; gap: 10px; margin: 2px 0 14px; padding: 6px 18px 6px 6px; border-radius: 999px;
-  background: var(--surface); border: 1px solid var(--glass-edge); color: var(--text); font: 700 15px/1 'Onest', sans-serif;
+  background: var(--surface); border: 1px solid var(--glass-edge); color: var(--text); font: 700 15px/1 var(--font);
   box-shadow: var(--shadow-1); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); cursor: pointer;
   transition: transform .18s cubic-bezier(.22, 1, .36, 1), background .2s; }
 .back-pill:active { transform: scale(.95); }
@@ -3592,7 +3592,7 @@ html.lite .vivi-cue-motion * { animation: none !important; transition: none !imp
 .gl-word { position: relative; cursor: pointer; border-bottom: 2px dotted color-mix(in srgb, var(--primary) 60%, transparent); border-radius: 4px; transition: background .15s; }
 .gl-word.on, .gl-word:active { background: color-mix(in srgb, var(--primary) 22%, transparent); }
 .gl-tip { position: absolute; left: 50%; bottom: calc(100% + 10px); transform: translateX(-50%); z-index: 20; min-width: 90px; max-width: 240px; width: max-content;
-  padding: 8px 12px; border-radius: 12px; background: linear-gradient(135deg, #7B5CF0, #E0479E); color: #fff; font: 700 15px/1.3 'Onest', sans-serif;
+  padding: 8px 12px; border-radius: 12px; background: linear-gradient(135deg, #7B5CF0, #E0479E); color: #fff; font: 700 15px/1.3 var(--font);
   text-align: center; white-space: normal; box-shadow: 0 10px 26px rgba(0,0,0,.35); animation: gl-in .18s cubic-bezier(.22,1,.36,1); pointer-events: none; }
 .gl-tip::after { content: ''; position: absolute; left: 50%; top: 100%; transform: translateX(-50%); border: 7px solid transparent; border-top-color: #B04FC4; }
 @keyframes gl-in { from { opacity: 0; transform: translate(-50%, 6px) scale(.9); } to { opacity: 1; transform: translateX(-50%); } }
@@ -3604,7 +3604,7 @@ html.lite .vivi-cue-motion * { animation: none !important; transition: none !imp
 .pr-med-ico { flex: none; width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; font-size: 24px; background: linear-gradient(135deg, var(--c), var(--c2)); }
 .pr-med b { display: block; font-size: 15px; } .pr-med small { color: var(--muted); font-size: 12px; }
 /* Kitoblar */
-.bk-shelf h2 { margin: 18px 0 10px; font: 800 20px/1.2 'Unbounded', sans-serif; }
+.bk-shelf h2 { margin: 18px 0 10px; font: 800 20px/1.2 var(--font-display); }
 .bk-row { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .bk-row::-webkit-scrollbar { display: none; }
 .bk-item { flex: none; width: 128px; text-align: left; background: none; border: 0; color: var(--text); scroll-snap-align: start; padding: 0; }
@@ -3621,15 +3621,15 @@ html.lite .vivi-cue-motion * { animation: none !important; transition: none !imp
 .bk-continue em { font-style: normal; font-weight: 800; padding: 10px 16px; border-radius: 14px; color: #0b0d24; background: linear-gradient(135deg, #7FE3FF, #B49CFF); }
 .bk-top { display: flex; align-items: center; gap: 10px; } .bk-top .back-pill { margin: 0; }
 .bk-bar { flex: 1; height: 10px; border-radius: 99px; background: var(--surface); overflow: hidden; } .bk-bar span { display: block; height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); transition: width .4s; }
-.bk-icon { width: 44px; height: 44px; border-radius: 14px; border: 1px solid var(--glass-edge); background: var(--surface); color: var(--primary); font: 800 17px 'Onest', sans-serif; }
-.bk-title { margin: 18px 0 6px; font: 900 26px/1.25 'Noto Sans KR', sans-serif; } .bk-title small { display: block; color: var(--muted); font: 600 14px 'Onest', sans-serif; margin-top: 4px; }
+.bk-icon { width: 44px; height: 44px; border-radius: 14px; border: 1px solid var(--glass-edge); background: var(--surface); color: var(--primary); font: 800 17px var(--font); }
+.bk-title { margin: 18px 0 6px; font: 900 26px/1.25 'Noto Sans KR', sans-serif; } .bk-title small { display: block; color: var(--muted); font: 600 14px var(--font); margin-top: 4px; }
 .bk-text { padding-bottom: 110px; }
 .bk-line { display: grid; grid-template-columns: 34px 1fr 44px; gap: 8px; align-items: start; padding: 12px 0; border-radius: 14px; transition: background .2s; }
 .bk-line.on { background: color-mix(in srgb, var(--primary) 14%, transparent); }
 .bk-line p { margin: 0; font: 600 21px/1.9 'Noto Sans KR', sans-serif; } .bk-reader.big .bk-line p { font-size: 26px; }
 .bk-line .gl-word { border-bottom-width: 2px; }
 .bk-who { color: var(--primary); font-weight: 800; }
-.bk-uz { display: block; margin-top: 4px; color: var(--muted); font: 600 15px/1.45 'Onest', sans-serif; }
+.bk-uz { display: block; margin-top: 4px; color: var(--muted); font: 600 15px/1.45 var(--font); }
 .bk-play { margin-top: 8px; width: 34px; height: 34px; border: 0; background: none; color: #29a8ff; display: grid; place-items: center; }
 .bk-tr { margin-top: 6px; width: 44px; height: 44px; border-radius: 14px; border: 1px solid var(--glass-edge); background: var(--surface); color: #29a8ff; display: grid; place-items: center; }
 .bk-tr.on { background: color-mix(in srgb, #29a8ff 20%, var(--surface)); }
@@ -3667,7 +3667,7 @@ html.lite .vivi-cue-motion * { animation: none !important; transition: none !imp
 .sc-credit { position: absolute; right: 10px; bottom: 6px; color: rgba(255,255,255,.6); font-size: 9px; }
 .sc-tok.say, .sc-slot.say { background: linear-gradient(135deg, #7FE3FF, #B49CFF); color: #0b0d24; box-shadow: 0 0 0 3px color-mix(in srgb, #7FE3FF 35%, transparent); }
 /* Lavhalar: keyingisi tugmasi */
-.sc-skip { display: block; margin: 4px auto 16px; padding: 12px 22px; border-radius: 999px; border: 1px solid var(--glass-edge); background: var(--surface); color: var(--text); font: 800 16px 'Onest', sans-serif; }
+.sc-skip { display: block; margin: 4px auto 16px; padding: 12px 22px; border-radius: 999px; border: 1px solid var(--glass-edge); background: var(--surface); color: var(--text); font: 800 16px var(--font); }
 .sc-skip:active { transform: scale(.96); }
 /* Kitoblar: foto muqova (EWA uslubi — kitob qalinligi, pastda sarlavha) */
 .bk-cover.photo { background: #12153A !important; }
