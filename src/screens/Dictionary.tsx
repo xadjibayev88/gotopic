@@ -5,6 +5,7 @@ import { useStore } from '../state/store';
 import { speak, ttsSupported } from '../engine/audio';
 import { Ic } from '../components/Icons';
 import { SaveMark } from '../components/Micro';
+import { FlipSheet } from '../components/FlipSheet';
 
 interface Entry {
   id: string;
@@ -39,7 +40,7 @@ export function Dictionary() {
   const [pages, setPages] = useState(1);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(false);
-  const [open, setOpen] = useState<string | null>(null);
+  const [open, setOpen] = useState<number | null>(null);
   const ac = useRef<AbortController | null>(null);
 
   const load = (query: string, p: number, part: string, append: boolean) => {
@@ -125,51 +126,50 @@ export function Dictionary() {
       </p>
 
       <ul className="dict-list">
-        {items.map((e) => {
-          const isOpen = open === e.id;
-          return (
-            <li key={e.id} className={`dict-item ${isOpen ? 'open' : ''}`}>
-              <button type="button" className="dict-main" onClick={() => { if (!isOpen && ttsSupported()) speak(e.word, state.settings.ttsRate); setOpen(isOpen ? null : e.id); }} aria-expanded={isOpen}>
-                <span className="dict-word" lang="ko">
-                  {e.word}
-                </span>
-                {e.pos && <span className="dict-pos-chip">{POS_LABEL[e.pos] ?? e.pos}</span>}
-                <span className="dict-uz">{e.uz || e.en.split(';')[0]}</span>
-              </button>
-              <div className="dict-actions">
-                {ttsSupported() && (
-                  <button type="button" className="dict-speak" onClick={() => speak(e.word, state.settings.ttsRate)} aria-label={`${e.word} — tinglash`}>
-                    <Ic name="speaker" size={18} />
-                  </button>
-                )}
-              </div>
-              {isOpen && (
-                <div className="dict-more">
-                  {e.uz && (
-                    <p>
-                      <b>O'zbekcha:</b> {e.uz}
-                      {e.status !== 'source_only' && <span className="dict-ai">AI tarjima</span>}
-                    </p>
-                  )}
-                  {e.en && (
-                    <p className="muted" data-no-i18n>
-                      <b>English:</b> {e.en}
-                    </p>
-                  )}
-                  <div className="dict-more-row">
-                    <SaveMark saved={mine.has(e.word)} count={state.customWords.length} onToggle={() => toggle(e)} label="So'zlarimga" />
-                    {e.url && (
-                      <a href={e.url} target="_blank" rel="noreferrer" className="dict-src">
-                        Wiktionary ›
-                      </a>
-                    )}
-                  </div>
-                </div>
+        {items.map((e, i) => (
+          <li key={e.id} className="dict-item">
+            <button type="button" className="dict-main" onClick={() => setOpen(i)}>
+              <span className="dict-word" lang="ko">
+                {e.word}
+              </span>
+              {e.pos && <span className="dict-pos-chip">{POS_LABEL[e.pos] ?? e.pos}</span>}
+              <span className="dict-uz">{e.uz || e.en.split(';')[0]}</span>
+            </button>
+            <div className="dict-actions">
+              {ttsSupported() && (
+                <button type="button" className="dict-speak" onClick={() => speak(e.word, state.settings.ttsRate)} aria-label={`${e.word} — tinglash`}>
+                  <Ic name="speaker" size={18} />
+                </button>
               )}
-            </li>
-          );
-        })}
+            </div>
+          </li>
+        ))}
       </ul>
+
+      {open != null && items[open] && (
+        <FlipSheet
+          list={items.map((e) => ({ word: e.word, uz: (e.uz || e.en.split(';')[0]).trim(), sub: e.uz && e.en ? e.en.split(';')[0] : undefined, tag: e.pos ? POS_LABEL[e.pos] ?? e.pos : "Lug'at" }))}
+          index={open}
+          onIndex={setOpen}
+          onClose={() => setOpen(null)}
+          say={(w) => { if (ttsSupported()) speak(w, state.settings.ttsRate); }}
+          lang="ko"
+          extra={() => {
+            const e = items[open];
+            return (
+              <>
+                <SaveMark saved={mine.has(e.word)} count={state.customWords.length} onToggle={() => toggle(e)} label="So'zlarimga" />
+                {e.status !== 'source_only' && e.uz && <span className="ws-ai">AI tarjima</span>}
+                {e.url && (
+                  <a href={e.url} target="_blank" rel="noreferrer" className="dict-src">
+                    Wiktionary ›
+                  </a>
+                )}
+              </>
+            );
+          }}
+        />
+      )}
 
       {page < pages && !error && (
         <button type="button" className="btn btn-ghost btn-lg dict-more-btn" disabled={busy} onClick={() => load(q, page + 1, pos, true)}>

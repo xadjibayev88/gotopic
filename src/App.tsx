@@ -32,6 +32,9 @@ const loaders = {
   Dictionary: () => import('./screens/Dictionary').then((m) => ({ default: m.Dictionary })),
   Topik: () => import('./screens/Topik').then((m) => ({ default: m.Topik })),
   Admin: () => import('./screens/Admin').then((m) => ({ default: m.Admin })),
+  Books: () => import('./screens/Books').then((m) => ({ default: m.Books })),
+  Scenes: () => import('./screens/Scenes').then((m) => ({ default: m.Scenes })),
+  Games: () => import('./screens/Games').then((m) => ({ default: m.Games })),
   Session: () => import('./screens/Session').then((m) => ({ default: m.Session })),
 };
 const Tutor = lazy(loaders.Tutor);
@@ -42,6 +45,9 @@ const About = lazy(loaders.About);
 const Dictionary = lazy(loaders.Dictionary);
 const Topik = lazy(loaders.Topik);
 const Admin = lazy(loaders.Admin);
+const Books = lazy(loaders.Books);
+const Scenes = lazy(loaders.Scenes);
+const Games = lazy(loaders.Games);
 const Session = lazy(loaders.Session);
 if (typeof window !== 'undefined') {
   const idle = (window as Window & { requestIdleCallback?: (f: () => void) => void }).requestIdleCallback ?? ((f: () => void) => setTimeout(f, 1500));
@@ -65,7 +71,7 @@ const Loading = () => <div className="page-loading" aria-busy="true" />;
 
 /** Sahifa ichi: faqat id/onStart o'zgarsa chiziladi (ko'rsatish/yashirish uni qayta chizmaydi). */
 /** Pastki menyuda yo'q sahifalar (TOPIK, Lug'at, Ilova haqida, Admin) uchun tepada «Orqaga» — qaysi bo'limga qaytadi. */
-const BACK_TO: Partial<Record<Tab, Tab>> = { dict: 'practice', topik: 'practice', about: 'profile', admin: 'profile' };
+const BACK_TO: Partial<Record<Tab, Tab>> = { dict: 'practice', topik: 'practice', books: 'practice', scenes: 'practice', games: 'practice', about: 'profile', admin: 'profile' };
 const BACK_LABEL: Partial<Record<Tab, string>> = { practice: 'Mashqlar', profile: 'Profil' };
 
 const PaneBody = memo(function PaneBody({ id, onStart, onManageAiConsent }: { id: Tab; onStart: (c: SessionConfig) => void; onManageAiConsent: () => void }) {
@@ -75,13 +81,14 @@ const PaneBody = memo(function PaneBody({ id, onStart, onManageAiConsent }: { id
       {backTo && (
         <button
           type="button"
-          className="page-back"
+          className="back-pill"
           onClick={() => {
             stopSpeaking();
             location.hash = `#/${backTo}`;
           }}
         >
-          <span aria-hidden="true">←</span> {BACK_LABEL[backTo] ?? 'Orqaga'}
+          <span className="back-pill-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M15 5l-7 7 7 7" /></svg></span>
+          {BACK_LABEL[backTo] ?? 'Orqaga'}
         </button>
       )}
       {id === 'learn' && <Learn onStart={onStart} />}
@@ -93,6 +100,9 @@ const PaneBody = memo(function PaneBody({ id, onStart, onManageAiConsent }: { id
       {id === 'about' && <About />}
       {id === 'dict' && <Dictionary />}
       {id === 'topik' && <Topik />}
+      {id === 'books' && <Books />}
+      {id === 'scenes' && <Scenes />}
+      {id === 'games' && <Games />}
       {id === 'admin' && <Admin />}
     </Suspense>
   );
@@ -144,7 +154,7 @@ const Pane = memo(function Pane({ id, on, dir, onStart, onManageAiConsent }: { i
 import { initAds, loadAdsense, maybeInterstitial, setImmersive } from './engine/ads';
 import { stopSpeaking } from './engine/audio';
 
-type Tab = 'learn' | 'tutor' | 'practice' | 'leagues' | 'profile' | 'shop' | 'about' | 'admin' | 'dict' | 'topik';
+type Tab = 'learn' | 'tutor' | 'practice' | 'leagues' | 'profile' | 'shop' | 'about' | 'admin' | 'dict' | 'topik' | 'books' | 'scenes' | 'games';
 
 const TABS: { id: Tab; label: string; icon: string }[] = [
   { id: 'learn', label: 'Darslar', icon: '🚇' },
@@ -159,7 +169,7 @@ const TAB_ITEMS: readonly TabItem<Tab>[] = TABS.map((t) => ({ id: t.id, label: t
 
 function readTab(): Tab {
   const h = location.hash.replace('#/', '').split('?')[0] as Tab;
-  return TABS.some((t) => t.id === h) || h === 'about' || h === 'admin' || h === 'dict' || h === 'topik' ? h : 'learn';
+  return TABS.some((t) => t.id === h) || h === 'about' || h === 'admin' || h === 'dict' || h === 'topik' || h === 'books' || h === 'scenes' || h === 'games' ? h : 'learn';
 }
 
 export function App() {
@@ -191,7 +201,8 @@ export function App() {
   // Har sahifaning o'z joyiga qaytish (yangi sahifa — tepadan).
   const firstPane = useRef(true);
   useLayoutEffect(() => {
-    window.scrollTo(0, scrolls.current[tab] ?? 0);
+    // Ichki sahifalar (o'yinlar, lug'at, TOPIK, kitoblar…) har doim tepadan ochiladi.
+    window.scrollTo(0, BACK_TO[tab] ? 0 : scrolls.current[tab] ?? 0);
     if (firstPane.current) {
       firstPane.current = false;
       return;
@@ -212,8 +223,14 @@ export function App() {
   }, []);
   const openAiConsent = useCallback(() => setAiConsentOpen(true), []);
 
+  const tabNow = useRef(tab);
+  tabNow.current = tab;
   useEffect(() => {
-    const on = () => setTab(readTab());
+    // Havola orqali o'tilganda ham joriy sahifaning joyi eslab qolinadi.
+    const on = () => {
+      scrolls.current[tabNow.current] = window.scrollY;
+      setTab(readTab());
+    };
     window.addEventListener('hashchange', on);
     return () => window.removeEventListener('hashchange', on);
   }, []);
@@ -259,6 +276,7 @@ export function App() {
     const to = TABS.findIndex((x) => x.id === t);
     setDir(to >= from ? 'fwd' : 'back');
     history.replaceState(null, '', `#/${t}`);
+    window.dispatchEvent(new Event('tab:change'));
     setVisited((v) => (v.includes(t) ? v : [...v, t]));
     setTab(t);
   };
@@ -346,7 +364,7 @@ export function App() {
 
       <TabBar
         tabs={TAB_ITEMS}
-        active={tab}
+        active={BACK_TO[tab] ?? tab}
         onSelect={go}
       />
       <PullToRefresh onRefresh={sync} disabled={tab === 'tutor' || !!blocked || aiConsentOpen} />
@@ -399,7 +417,7 @@ function TopBar({ onShop, onProfile }: { onShop: () => void; onProfile: () => vo
   const glass = useLiquidGlassOn();
   return (
     <header className={`topbar ${compact ? 'compact' : ''} ${glass ? 'lg-on' : ''}`}>
-      {glass && <GlassRefraction radius={30} />}
+      {glass && <GlassRefraction radius={30} blur={14} />}
       <button type="button" className="stat flag" title="Koreys tili" aria-label="Koreys tili" onClick={onProfile}>
         <FlagIcon />
       </button>

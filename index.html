@@ -19,10 +19,9 @@
     <link rel="icon" href="./favicon-32.png?v=4" sizes="32x32" type="image/png" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="apple-touch-icon" href="./icon-180.png?v=4" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet" />
-    <script>
+
+
+<script>
       // Telegram Mini App ichida ochilganda — Telegram SDK (avtomatik kirish uchun). Oddiy saytda yuklanmaydi.
       // Skript bloklamasdan (async) yuklanadi — telegram.org sekin bo'lsa ham sahifa darhol ochiladi.
       // initData URL'dan darhol olinadi (avtomatik kirish uchun skriptni kutish shart emas).
@@ -32,6 +31,13 @@
         try {
           var m = /[#&?]tgWebAppData=([^&]*)/.exec(h);
           if (m) window.__tgInitData = decodeURIComponent(m[1]);
+          // Ilova manzilni (#/learn …) almashtirib yuboradi; Telegram skripti kechroq yuklanib, versiya va
+          // platformani topa olmasdi (bosh ekranga qo'shish, to'liq ekran kabi 8.0+ imkoniyatlar ishlamasdi).
+          // Shuning uchun parametrlar skript o'zi o'qiydigan joyga (sessionStorage) oldindan yoziladi.
+          var re = /[#&?](tgWebApp[A-Za-z]+)=([^&]*)/g, k, prm = {};
+          try { prm = JSON.parse(sessionStorage.getItem('__telegram__initParams') || '{}') || {}; } catch (e2) {}
+          while ((k = re.exec(h))) prm[k[1]] = decodeURIComponent(k[2].replace(/\+/g, '%20'));
+          sessionStorage.setItem('__telegram__initParams', JSON.stringify(prm));
         } catch (e) {}
         var s = document.createElement('script');
         s.src = 'https://telegram.org/js/telegram-web-app.js';

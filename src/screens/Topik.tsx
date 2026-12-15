@@ -1,14 +1,21 @@
-// TOPIK mashqlari: grammatika (96 ta, kategoriyalar bo'yicha), o'qish va tinglash (matn + savollar).
+// TOPIK mashqlari: grammatika (186 ta, kategoriyalar bo'yicha), o'qish va tinglash (matn + savollar).
 // To'g'ri javob — +2 XP (turnir, seriya va kunlik maqsadga qo'shiladi). Rasmiy TOPIK savollari emas.
 import { useEffect, useMemo, useState } from 'react';
-import { GRAM_CATS, GRAMMAR, LISTENING, READING, type GramItem, type TopikText } from '../data/topik';
+import { useScrollTopOn } from '../engine/scrollTop';
+import { GRAM_CATS, GRAMMAR, LISTENING, READING, type GramItemX as GramItem, type TopikTextX as TopikText } from '../data/topikAll';
+import { Glossed } from '../components/Glossed';
 import { useStore } from '../state/store';
 import { grantXp } from '../engine/game';
-import { playSfx, speakQueue, stopSpeaking, ttsSupported } from '../engine/audio';
+import { onSpeechProgress, playSfx, speakQueue, stopSpeaking, ttsSupported, type SpeechProgress } from '../engine/audio';
 import { Ic } from '../components/Icons';
 import { Mascot } from '../components/Mascot';
 
 type Tab = 'gram' | 'read' | 'listen';
+const BackIc = () => (
+  <span className="back-pill-ic" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M15 5l-7 7 7 7" /></svg>
+  </span>
+);
 const XP_PER = 2;
 
 function shuffle<T>(a: readonly T[]): T[] {
@@ -63,6 +70,7 @@ function Question({ prompt, options, answer, why, onDone, index, total }: { prom
   const { state } = useStore();
   const opts = useMemo(() => shuffle(options), [options]);
   const [picked, setPicked] = useState<string | null>(null);
+  useScrollTopOn(picked);
   const ok = picked === answer;
   return (
     <div className="tp-q">
@@ -119,6 +127,7 @@ function Summary({ right, total, onAgain, onBack }: { right: number; total: numb
 function Grammar() {
   const { update } = useStore();
   const [cat, setCat] = useState<string | null>(null);
+  useScrollTopOn(cat);
   const [set, setSet] = useState<GramItem[]>([]);
   const [i, setI] = useState(0);
   const [right, setRight] = useState(0);
@@ -149,23 +158,26 @@ function Grammar() {
   const [before, after] = g.q.split('___');
   return (
     <>
-    <button type="button" className="page-back tp-back" onClick={() => setCat(null)}>
-      <span aria-hidden="true">←</span> Ro'yxatga qaytish
+    <button type="button" className="back-pill tp-back" onClick={() => setCat(null)}>
+      <BackIc /> Ro'yxatga qaytish
     </button>
     <Question
       key={`${cat}-${i}`}
       index={i}
       total={set.length}
       prompt={
-        <p className="tp-sentence" lang="ko">
-          {before}
-          <span className="tp-blank">{'＿＿'}</span>
-          {after}
-        </p>
+        <>
+          <p className="tp-sentence" lang="ko">
+            <Glossed text={before} words={g.words} />
+            <span className="tp-blank">{'＿＿'}</span>
+            <Glossed text={after ?? ''} words={g.words} />
+          </p>
+          {g.words && <small className="tp-hint">👆 So'zni bosing — tarjimasi chiqadi</small>}
+        </>
       }
       options={g.options}
       answer={g.a}
-      why={g.why}
+      why={g.uz ? `${g.why} Tarjima: «${g.uz}»` : g.why}
       onDone={(ok) => {
         if (ok) {
           setRight((r) => r + 1);
@@ -178,22 +190,42 @@ function Grammar() {
   );
 }
 
+/** Matnni gaplarga ajratadi (. ! ? va koreyscha tugashlar) — har gap alohida o'qiladi va yoritiladi. */
+function splitSentences(text: string): string[] {
+  const out = (text.match(/[^.!?。…]+[.!?。…]*["'”’)]*\s*/g) ?? [text]).map((x) => x.trim()).filter(Boolean);
+  return out.length ? out : [text];
+}
+
 function Texts({ items, listen }: { items: TopikText[]; listen: boolean }) {
   const { state, update } = useStore();
   const [open, setOpen] = useState<number | null>(null);
+  useScrollTopOn(open);
   const [qi, setQi] = useState(-1);
   const [right, setRight] = useState(0);
   const [showText, setShowText] = useState(!listen);
   const [showUz, setShowUz] = useState(false);
 
-  // Server ovozi (har qurilmada chiqadi); qurilma ovozi — faqat zaxira. Ekrandan chiqilganda to'xtaydi.
-  const play = (t: TopikText) => {
+  // O'qib berish gapma-gap: har gap alohida o'qiladi, o'qilayotgan gap va so'z yoritiladi, ekran unga ergashadi.
+  const [now, setNow] = useState<SpeechProgress>(null);
+  useEffect(() => onSpeechProgress(setNow), []);
+  const segs = useMemo(() => (open === null ? [] : items[open].lines.map((l) => splitSentences(l.ko))), [open, items]);
+  const offsets = useMemo(() => segs.reduce<number[]>((a, _s, i) => [...a, i ? a[i - 1] + segs[i - 1].length : 0], []), [segs]);
+  const play = () => {
     if (!ttsSupported()) return;
-    speakQueue(t.lines.map((l) => l.ko), 0.9 * state.settings.ttsRate);
+    if (now) { stopSpeaking(); setNow(null); return; }
+    setShowText(true);
+    setNow({ part: 0, frac: 0 });
+    speakQueue(segs.flat(), 0.9 * state.settings.ttsRate);
   };
+  useEffect(() => {
+    if (!now) return;
+    const el = document.querySelector('.tp-sen.tp-now');
+    if (el) el.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }, [now?.part]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => () => stopSpeaking(), []);
   const close = () => {
     stopSpeaking();
+    setNow(null);
     setOpen(null);
   };
 
@@ -225,24 +257,34 @@ function Texts({ items, listen }: { items: TopikText[]; listen: boolean }) {
   if (qi >= t.qs.length) return <Summary right={right} total={t.qs.length} onAgain={() => (setQi(-1), setRight(0))} onBack={close} />;
   return (
     <div className="tp-text">
-      <button type="button" className="page-back tp-back" onClick={close}>
-        <span aria-hidden="true">←</span> Ro'yxatga qaytish
+      <button type="button" className="back-pill tp-back" onClick={close}>
+        <BackIc /> Ro'yxatga qaytish
       </button>
       <div className="tp-card">
         <div className="tp-card-head">
           <h3>{t.title}</h3>
           {ttsSupported() && (
-            <button type="button" className="tp-play" onClick={() => play(t)} aria-label="Tinglash">
-              <Ic name={listen ? 'headphones' : 'speaker'} size={20} /> {listen ? 'Tinglash' : "O'qib berish"}
+            <button type="button" className={`tp-play ${now ? 'is-on' : ''}`} onClick={play} aria-label={now ? "To'xtatish" : 'Tinglash'}>
+              <Ic name={now ? 'close' : listen ? 'headphones' : 'speaker'} size={20} /> {now ? "To'xtatish" : listen ? 'Tinglash' : "O'qib berish"}
             </button>
           )}
         </div>
         {showText ? (
-          <div className="tp-lines" lang="ko">
+          <div className={`tp-lines ${now ? 'is-reading' : ''}`} lang="ko">
             {t.lines.map((l, k) => (
               <p key={k} className={t.lines.length > 1 ? `who-${l.who}` : ''}>
                 {t.lines.length > 1 && <span className="tp-who">{l.who ? 'B' : 'A'}</span>}
-                {l.ko}
+                {(segs[k] ?? [l.ko]).map((sen, j) => {
+                  const idx = (offsets[k] ?? 0) + j;
+                  const on = now?.part === idx;
+                  const nw = sen.trim().split(/\s+/).length;
+                  const active = on ? Math.min(nw - 1, Math.floor((now?.frac ?? 0) * nw)) : undefined;
+                  return (
+                    <span key={j} className={`tp-sen ${on ? 'tp-now' : ''} ${now && idx < now.part ? 'tp-done' : ''}`}>
+                      <Glossed text={sen} words={t.words} active={active} />{' '}
+                    </span>
+                  );
+                })}
               </p>
             ))}
           </div>

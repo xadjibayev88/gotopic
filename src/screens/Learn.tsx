@@ -9,6 +9,7 @@ import { Mascot } from '../components/Mascot';
 import { AdSlot } from '../components/AdSlot';
 import { Ic, type IconName } from '../components/Icons';
 import { CoinIcon, FishIcon } from '../components/TopBarIcons';
+import { FlipSheet } from '../components/FlipSheet';
 import type { SessionConfig } from './Session';
 
 // Darslar xaritasi — «Candy Crush» uslubida PASTDAN TEPAGA: 1-dars eng pastda, keyingilari yuqorida.
@@ -36,7 +37,25 @@ export function Learn({ onStart }: { onStart: (c: SessionConfig) => void }) {
     go();
     // Ilova marshrut almashganda tepaga qaytaradi — keyingi kadrda yana joylaymiz.
     const r = requestAnimationFrame(() => requestAnimationFrame(go));
-    return () => cancelAnimationFrame(r);
+    // Telegram Mini App oynani kengaytiradi, shriftlar kech yuklanadi — balandlik o'zgaradi.
+    // Foydalanuvchi o'zi aylantirmaguncha 3 soniya joriy darsda ushlab turamiz (Safar AI'dagi kabi).
+    let touched = false;
+    const stop = () => { touched = true; };
+    const again = () => { if (!touched) go(); };
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(again) : null;
+    ro?.observe(document.body);
+    window.addEventListener('resize', again);
+    for (const e of ['touchstart', 'wheel', 'keydown', 'pointerdown'] as const) window.addEventListener(e, stop, { passive: true, once: true });
+    const t1 = window.setTimeout(again, 400);
+    const t2 = window.setTimeout(again, 1200);
+    const end = window.setTimeout(() => { ro?.disconnect(); window.removeEventListener('resize', again); }, 3000);
+    return () => {
+      cancelAnimationFrame(r);
+      ro?.disconnect();
+      window.removeEventListener('resize', again);
+      for (const e of ['touchstart', 'wheel', 'keydown', 'pointerdown'] as const) window.removeEventListener(e, stop);
+      clearTimeout(t1); clearTimeout(t2); clearTimeout(end);
+    };
   }, []);
 
   // Tepaga chiqib ketganda — o'ng pastda «pastga» tugmasi: bir bosishda hozirgi darsga tushadi.
@@ -448,6 +467,8 @@ function BoxModal({ node, onClose }: { node: PathNode; onClose: () => void }) {
 }
 
 function GuideModal({ unit, onClose }: { unit: Unit; onClose: () => void }) {
+  const vocab = unit.lessons.flatMap((l) => l.words);
+  const [wordSheet, setWordSheet] = useState<number | null>(null);
   return (
     <div className="modal-back" onClick={onClose}>
       <div className="sheet guide" onClick={(e) => e.stopPropagation()} style={{ ['--unit' as string]: unit.color }}>
@@ -478,15 +499,23 @@ function GuideModal({ unit, onClose }: { unit: Unit; onClose: () => void }) {
           ))}
           <h4 className="vocab-h">Lug'at</h4>
           <div className="vocab-grid">
-            {unit.lessons
-              .flatMap((l) => l.words)
-              .map((w) => (
-                <button key={w.fr + w.uz} type="button" className="vocab" onClick={() => speak(w.fr)}>
+            {vocab.map((w, i) => (
+                <button key={w.fr + w.uz} type="button" className="vocab" onClick={() => { speak(w.fr); setWordSheet(i); }}>
                   <b>{w.fr}</b>
                   <small>{w.uz}</small>
                 </button>
               ))}
           </div>
+          {wordSheet != null && vocab[wordSheet] && (
+            <FlipSheet
+              list={vocab.map((w) => ({ word: w.fr, uz: w.uz, tag: "Lug'at" }))}
+              index={wordSheet}
+              onIndex={(i) => { setWordSheet(i); speak(vocab[i].fr); }}
+              onClose={() => setWordSheet(null)}
+              say={(t) => speak(t)}
+              lang="ko"
+            />
+          )}
         </div>
       </div>
     </div>

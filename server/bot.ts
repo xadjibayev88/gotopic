@@ -3,6 +3,7 @@
 // Hisob bog'lash: ilovadagi «Telegram orqali to'lash» → t.me/<bot>?start=pay_<kod> (kod 30 daqiqa amal qiladi).
 // Kodsiz kirgan foydalanuvchi uchun Telegram hisobi ochiladi (ilovaga «Telegram bilan kirish» orqali shu hisob bilan kiradi).
 import { randomBytes } from 'node:crypto';
+import { broadcastOpen, broadcastTargets, dueReminders, hikeBroadcasts, leftText, markBroadcast, markBlocked, markSent, setReminderOptOut } from './retention.ts';
 import { db } from './db.ts';
 import { decideReview } from './social.ts';
 import { collectStats, dashOf, dayOf, fetchPeerStats, saveDash, statsText } from './stats.ts';
@@ -10,7 +11,8 @@ import { confirmTgLogin, tgLoginStatus } from './tglogin.ts';
 import { getUser, upsertSocialUser } from './accounts.ts';
 import { loadDictionary, searchDictionary } from './dictionary.ts';
 import { cardBrand, groupCardNumber } from '../src/shared/card.ts';
-import { PLANS, activePlan, toUsd, usdRate, createCardOrder, createOrder, decideOrder, oldPriceUzs, onGrant, plansPayload, priceUzs, providers, visiblePlans, type PlanId } from './billing.ts';
+import { contestReportDue, contestText, markContestSent } from './contest.ts';
+import { PLANS, hikeAt, hikeActive, activePlan, toUsd, usdRate, createCardOrder, createOrder, decideOrder, oldPriceUzs, onGrant, plansPayload, priceUzs, providers, visiblePlans, type PlanId } from './billing.ts';
 
 type Tg = (method: string, body: Record<string, unknown>) => Promise<any>;
 type From = { id: number; first_name?: string; last_name?: string; username?: string };
@@ -190,6 +192,7 @@ function plansText(): string {
     '',
     ...lines,
     '',
+    ...(!hikeActive() && hikeAt() > Date.now() ? [`⏳ <b>18-dekabrdan narxlar 2 barobar oshadi!</b> Hozirgi narxda ulgurib qoling — qoldi: <b>${leftText(hikeAt() - Date.now())}</b>`, ''] : []),
     'Tarifni tanlang:',
   ].join('\n');
 }
@@ -285,9 +288,10 @@ function menuKb(admin: boolean) {
   const rows: { text: string; web_app?: { url: string } }[][] = [
     [{ text: MENU.app, web_app: { url: appUrl() } }],
     [{ text: MENU.plans }, { text: MENU.me }],
-    HAS_DICT ? [{ text: MENU.dict }, { text: MENU.help }] : [{ text: MENU.help }],
+    ...(HAS_DICT ? [[{ text: MENU.dict }]] : []),
   ];
-  if (admin) rows.push([{ text: ADMIN_STATS_BUTTON }, { text: ADMIN_DASH_BUTTON }]);
+  // Statistika paneli faqat adminga (egasiga) ko'rinadi; «Yordam» va «Statistika» tugmalari olib tashlandi (egasi, 2026-12-03).
+  if (admin) rows.push([{ text: ADMIN_DASH_BUTTON }]);
   return { keyboard: rows, resize_keyboard: true, is_persistent: true, input_field_placeholder: HAS_DICT ? "So'z yozing yoki menyudan tanlang" : 'Menyudan tanlang' };
 }
 
@@ -372,7 +376,7 @@ export function createBot(tg: Tg, download: (fileId: string) => Promise<{ mime: 
         link_preview_options: { url: `${appUrl()}/bot-banner.jpg`, prefer_large_media: true, show_above_text: true },
       }).catch(() => send(chat, welcomeText(name), { reply_markup: mainKb() }));
       const isAdmin = adminChats().includes(chat);
-      await send(chat, isAdmin ? '⌨️ Menyu pastda. 🔐 Admin: «📊 Statistika» — faqat sizga ko\'rinadi.' : '⌨️ Tezkor menyu pastda 👇', { reply_markup: menuKb(isAdmin) });
+      await send(chat, isAdmin ? '⌨️ Menyu pastda. 🔐 Admin: «📈 Dashboard» — faqat sizga ko\'rinadi.' : '⌨️ Tezkor menyu pastda 👇', { reply_markup: menuKb(isAdmin) });
       return;
     }
     if (text === '/plans' || text === '/tariflar') return send(chat, plansText(), { reply_markup: plansKb() });
@@ -384,12 +388,18 @@ export function createBot(tg: Tg, download: (fileId: string) => Promise<{ mime: 
       await send(chat, stats, { reply_markup: menuKb(true) });
       return;
     }
+    if (text === '/turnir' || text === '/turnir50') {
+      if (!adminChats().includes(chat)) return;
+      return send(chat, contestText(Date.now(), text === '/turnir50' ? 50 : 10), { reply_markup: menuKb(true) });
+    }
     if (text === '/dashboard' || text === '/panel' || text === ADMIN_DASH_BUTTON) {
       if (!adminChats().includes(chat)) return;
       return send(chat, "📊 Boshqaruv paneli — onlayn, ro'yxatdan o'tganlar (Google/Telegram), obunalar, dars qilganlar.", { reply_markup: dashboardKb() });
     }
     if (text === '/me' || text === MENU.me) return send(chat, meText(userOf(from)), { reply_markup: mainKb() });
     if (text === MENU.plans) return send(chat, plansText(), { reply_markup: plansKb() });
+    if (text === '/eslatma_off') return send(chat, setReminderOptOut(chat, true) ? "🔕 Eslatmalar o'chirildi. Qayta yoqish: /eslatma_on" : "Avval ilovaga Telegram orqali kiring.", { reply_markup: mainKb() });
+    if (text === '/eslatma_on') return send(chat, setReminderOptOut(chat, false) ? '🔔 Eslatmalar yoqildi.' : "Avval ilovaga Telegram orqali kiring.", { reply_markup: mainKb() });
     if (text === '/menu') return send(chat, '⌨️ Menyu pastda 👇', { reply_markup: menuKb(adminChats().includes(chat)) });
     if (text === '/help' || text === '/yordam' || text === MENU.help) return send(chat, helpText(), { reply_markup: mainKb() });
     if (/^\/(lugat|dict)\b/.test(text) || text === MENU.dict) return send(chat, dictText(text === MENU.dict ? '' : text.replace(/^\/\S+\s*/, '')), { reply_markup: dictKb() });
@@ -431,6 +441,7 @@ export function createBot(tg: Tg, download: (fileId: string) => Promise<{ mime: 
     const data: string = q.data ?? '';
     const ack = (text = '', alert = false) => tg('answerCallbackQuery', { callback_query_id: q.id, text, show_alert: alert }).catch(() => {});
 
+    if (data === 'rem_off') return ack("🔕 Eslatmalar o'chirildi"), void setReminderOptOut(chat, true);
     if (data === 'plans') return ack(), send(chat, plansText(), { reply_markup: plansKb() });
     if (data === 'home') return ack(), send(chat, 'Asosiy menyu 👇', { reply_markup: mainKb() });
     if (data === 'me') return ack(), send(chat, meText(userOf(q.from)), { reply_markup: mainKb() });
@@ -630,7 +641,6 @@ export function startBot(token = env('TELEGRAM_BOT_TOKEN')): Bot | null {
     // Admin chatida qo'shimcha /stats buyrug'i va doimiy «📊 Statistika» tugmasi (boshqalar ko'rmaydi).
     for (const chat of adminChats()) {
       await tg('setMyCommands', { commands: [...[{ command: 'start', description: '🚀 Boshlash va ilovaga kirish' }, { command: 'lugat', description: "📖 Lug'at: so'z qidirish" }, { command: 'plans', description: '💎 Super tariflari' }, { command: 'me', description: '👤 Mening obunam' }, { command: 'menu', description: '⌨️ Menyu' }, { command: 'help', description: '❓ Yordam' }], { command: 'stats', description: '📊 Statistika (admin)' }, { command: 'dashboard', description: '📈 Dashboard (admin)' }], scope: { type: 'chat', chat_id: chat } }).catch(() => {});
-      if (!dashOf(chat)?.message_id) await tg('sendMessage', { chat_id: chat, text: '🔐 Admin paneli: «📊 Statistika» tugmasini bosing — hozirgi statistika keladi.', reply_markup: menuKb(true) }).catch(() => {});
     }
     let offset = 0;
     for (;;) {
@@ -646,9 +656,55 @@ export function startBot(token = env('TELEGRAM_BOT_TOKEN')): Bot | null {
       }
     }
   })();
-  // Admin statistikasi: ishga tushgandan 20 s keyin, so'ng har 5 daqiqada.
-  setTimeout(() => void b.refreshDashboard().catch(() => {}), 20_000);
-  setInterval(() => void b.refreshDashboard().catch(() => {}), 5 * 60_000).unref?.();
+  // Admin statistikasi avtomatik yuborilmaydi (egasi buyrug'i, 2026-12-11: kuniga 10–15 xabar kelardi).
+  // /stats va «📈 Dashboard» tugmasi so'ralganda ishlaydi. Qayta yoqish: DASH_AUTO=1.
+  if (process.env.DASH_AUTO === '1') setInterval(() => void b.refreshDashboard().catch(() => {}), 5 * 60_000).unref?.();
+  // Saqlab qolish eslatmalari: har 30 daqiqada; har odamga kuniga 2 ta (ertalab 10–13, kechqurun 18–21).
+  const remind = async () => {
+    if ((process.env.RETENTION_REMINDERS ?? '1') === '0') return;
+    for (const r of dueReminders()) {
+      try {
+        await tg('sendMessage', { chat_id: r.chat, text: r.text, parse_mode: 'HTML', reply_markup: { inline_keyboard: [[{ text: r.kind === 'streak' ? '🔥 Seriyani saqlash' : r.kind === 'hike' ? '💎 Hozirgi narxda olish' : "🚀 Darsni boshlash", ...(r.kind === 'hike' ? { callback_data: 'plans' } : { web_app: { url: appUrl() } }) }], [{ text: '🔕 Eslatmasin', callback_data: 'rem_off' }]] } });
+        markSent(r.userId);
+      } catch (e) {
+        if ((e as { code?: number }).code === 403) markBlocked(r.userId);
+      }
+      await new Promise((ok) => setTimeout(ok, 60));
+    }
+  };
+  // Narx oshishi e'lonlari: har foydalanuvchiga bir marta (qayta ishga tushganda davom etadi).
+  let casting = false;
+  const announce = async () => {
+    if (casting || (process.env.HIKE_BROADCAST ?? '1') === '0') return;
+    casting = true;
+    try {
+      for (const bc of hikeBroadcasts()) {
+        if (!broadcastOpen(bc)) continue;
+        for (const t of broadcastTargets(bc.id, 500)) {
+          markBroadcast(bc.id, t.userId);
+          try {
+            await tg('sendMessage', { chat_id: t.chat, text: bc.text(Date.now()), parse_mode: 'HTML', reply_markup: { inline_keyboard: [[{ text: '💎 Hozirgi narxda obuna bo\'lish', callback_data: 'plans' }], [{ text: '🚀 Ilovani ochish', web_app: { url: appUrl() } }]] } });
+          } catch (e) {
+            if ((e as { code?: number }).code === 403) markBlocked(t.userId);
+          }
+          await new Promise((ok) => setTimeout(ok, 50));
+        }
+      }
+    } finally { casting = false; }
+  };
+  setTimeout(() => void announce().catch(() => {}), 120_000);
+  setInterval(() => void announce().catch(() => {}), 10 * 60_000).unref?.();
+  // Turnir konkursi: har kuni 09:00 (Toshkent) dan keyin adminlarga Top 10 alohida xabar.
+  const contest = async () => {
+    const day = contestReportDue();
+    if (!day) return;
+    markContestSent(day);
+    await b.notifyAdmins(contestText());
+  };
+  setTimeout(() => void contest().catch(() => {}), 60_000);
+  setInterval(() => void contest().catch(() => {}), 10 * 60_000).unref?.();
+  setTimeout(() => void remind().catch(() => {}), 90_000);
+  setInterval(() => void remind().catch(() => {}), 30 * 60_000).unref?.();
   console.log('Telegram bot ishga tushdi');
   return b;
 }

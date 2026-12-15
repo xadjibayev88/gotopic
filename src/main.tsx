@@ -1,3 +1,9 @@
+// Shriftlar ilovaning o'zidan beriladi (GDPR: foydalanuvchi IP'si Google'ga ketmaydi).
+import '@fontsource/plus-jakarta-sans/400.css';
+import '@fontsource/plus-jakarta-sans/500.css';
+import '@fontsource/plus-jakarta-sans/600.css';
+import '@fontsource/plus-jakarta-sans/700.css';
+import '@fontsource/plus-jakarta-sans/800.css';
 import { StrictMode } from 'react';
 import { installVisitPing } from './engine/visit';
 import { createRoot } from 'react-dom/client';
@@ -9,6 +15,9 @@ import { IconDefs } from './components/Icons';
 import { installSheetDrag } from './engine/sheetDrag';
 import { installLiveTick } from './engine/liveTick';
 import './styles.css';
+// Safar AI dizayn tizimi (Aurora) — egasi 2026-12-13: ranglar va harakat Safar'dan, tugmalar joylashuvi o'zgarmaydi.
+import './theme-aurora.css';
+import './redesign-aurora.css';
 import { initTheme } from './engine/theme';
 import { initI18n } from './i18n';
 

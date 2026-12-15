@@ -7,9 +7,9 @@
 <title>Boshqaruv paneli</title>
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap">
 <style>
   :root {
     --bg:#080915; --panel:rgba(255,255,255,.045); --panel2:rgba(255,255,255,.07); --line:rgba(255,255,255,.09);
@@ -102,6 +102,9 @@
   .av { width:34px; height:34px; border-radius:50%; display:grid; place-items:center; font-weight:800; font-size:14px; color:#120f2b; flex:none; background:linear-gradient(135deg,var(--a1),var(--a2)); }
   .rec .nm { font-weight:700; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .rec .tm { font-size:12px; color:var(--muted); font-weight:600; }
+  .tops { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:8px; }
+  .rec.top .rk { width:34px; text-align:center; font-family:Unbounded; font-weight:800; font-size:18px; flex:none; }
+  .rec.top .nm { display:flex; align-items:center; }
   .badge { margin-left:auto; padding:4px 10px; border-radius:999px; font-size:11px; font-weight:800; color:#0b0c1c; white-space:nowrap; }
   .off { padding:40px 24px; text-align:center; color:var(--muted); font-weight:600; line-height:1.6; }
   .off b { display:block; color:var(--text); font-size:18px; margin-bottom:6px; }
@@ -111,6 +114,25 @@
   @media (max-width:1100px) { .kpis { grid-template-columns:repeat(3, 1fr); } .row { grid-template-columns:1fr 1fr; } .row .card.wide { grid-column:1 / -1; order:-1; } .totals { grid-template-columns:repeat(3, 1fr); } }
   @media (max-width:640px) { main { padding:18px 14px 40px; } .kpis { grid-template-columns:repeat(2, 1fr); } .row { grid-template-columns:1fr; } .totals { grid-template-columns:repeat(2, 1fr); } .tot:first-child { grid-column:1 / -1; } .app-in { padding:16px; } .donut { width:120px; height:120px; } .app-head .on-now { margin-left:0; } }
   @media (prefers-reduced-motion: reduce) { .mesh i, .dot { animation:none; } }
+  /* ===== Safar «Aurora» (egasi 2026-12-13): panel ham ilova bilan bir xil ranglarda ===== */
+  :root { --bg:#070A1E; --panel:rgba(139,92,246,.07); --panel2:rgba(139,92,246,.12); --line:rgba(185,194,255,.14); --text:#F2F3FF; --muted:#A3A9D6;
+          --green:#2BD9A0; --apex1:#8B5CF6; --apex2:#4F7CF7; --voila1:#4F7CF7; --voila2:#14B8C6; --go1:#14B8C6; --go2:#2BD9A0; }
+  html, body { font-family:'Plus Jakarta Sans', Onest, system-ui, sans-serif !important; }
+  h1, .tot .v, .kpi .v, .app-head h2, .logo, .donut text, .srcl strong, .rec.top .rk { font-family:'Plus Jakarta Sans', system-ui, sans-serif !important; letter-spacing:-.02em; }
+  .mesh i:nth-child(1) { background:#8B5CF6 !important; }
+  .mesh i:nth-child(2) { background:#4F7CF7 !important; }
+  .mesh i:nth-child(3) { background:#14B8C6 !important; }
+  .mesh i:nth-child(4) { background:#2BD9A0 !important; opacity:.22 !important; }
+  h1 { background:none !important; color:#fff !important; -webkit-text-fill-color:currentColor; }
+  .btn { color:#fff !important; background:linear-gradient(100deg,#8B5CF6,#4F7CF7 45%,#14B8C6 75%,#2BD9A0) !important; }
+  .tab.on, .seg button.on { background:linear-gradient(100deg,#8B5CF6,#4F7CF7 50%,#14B8C6) !important; color:#fff !important; }
+  .app { --a1:#8B5CF6 !important; --a2:#14B8C6 !important; background:linear-gradient(135deg,#8B5CF6,#4F7CF7 40%,#2BD9A0 70%,rgba(255,255,255,.06) 90%) !important; }
+  .app-in { background:rgba(9,12,36,.9) !important; }
+  .logo, .av { color:#fff !important; background:linear-gradient(135deg,#8B5CF6,#4F7CF7 55%,#2BD9A0) !important; box-shadow:0 14px 40px -12px rgba(79,124,247,.7) !important; }
+  .money .v { background:linear-gradient(100deg,#B9A3FF,#7FD8E8) !important; -webkit-background-clip:text !important; background-clip:text !important; }
+  .tot::before { background:radial-gradient(circle at 100% 0%, rgba(139,92,246,.4), transparent 60%) !important; }
+  .dot { background:#2BD9A0 !important; }
+  .btn, .tab, .seg button, button { font-family:'Plus Jakarta Sans', system-ui, sans-serif !important; }
 </style>
 </head>
 <body>
@@ -131,7 +153,7 @@
   <section class="totals" id="totals"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></section>
   <nav class="tabs" id="tabs"></nav>
   <div id="apps"></div>
-  <footer>Har 30 soniyada yangilanadi · «Onlayn» — so'nggi 5 daqiqada ilovani ochganlar · email va telefon raqamlar ko'rsatilmaydi</footer>
+  <footer>Har 30 soniyada yangilanadi · «Onlayn» — so'nggi 10 daqiqada ilovani ishlatganlar · email va telefon raqamlar ko'rsatilmaydi</footer>
 </main>
 <script>
 (() => {
@@ -201,7 +223,7 @@
 
   function totals() {
     const rows = [
-      { k: 'Hozir onlayn', f: (s) => s.online, c: 'rgba(46,230,166,.45)' },
+      { k: 'Onlayn (10 daq)', f: (s) => s.online, c: 'rgba(46,230,166,.45)' },
       { k: "Ro'yxatdan o'tganlar", f: (s) => s.users, c: 'rgba(155,107,255,.5)' },
       { k: 'Bugun yangi', f: (s) => s.newToday, c: 'rgba(255,143,208,.5)' },
       { k: 'Obunachilar', f: (s) => s.supers, c: 'rgba(252,213,53,.45)' },
@@ -243,6 +265,13 @@
     return `<div class="donut-wrap">${svg}<div class="leg">${leg}</div></div>`;
   }
 
+  function fmtMin(m) {
+    m = Number(m || 0);
+    if (m < 60) return `${m % 1 ? m.toFixed(1) : m} daq`;
+    const h = Math.floor(m / 60), r = Math.round(m % 60);
+    return r ? `${fmt(h)} soat ${r} daq` : `${fmt(h)} soat`;
+  }
+
   function chart(sign, vis, a) {
     const W = 560, H = 190, pad = 24, n = 14, bw = (W - pad * 2) / n;
     const ms = Math.max(1, ...sign), mv = Math.max(1, ...vis);
@@ -256,7 +285,7 @@
   function kpis(s, a) {
     const tr = (x, y) => (y ? `<span class="${x >= y ? 'up' : 'down'}">${x >= y ? '▲' : '▼'} kecha ${fmt(y)}</span>` : '<span>kecha —</span>');
     const base = [
-      { i: '🟢', k: 'Hozir onlayn', v: s.online, h: 'so\'nggi 5 daqiqa' },
+      { i: '🟢', k: 'Onlayn (10 daq)', v: s.online, h: 'so\'nggi 10 daqiqa · 1 soatda: ' + fmt(s.activeHour ?? 0) },
       { i: '👥', k: 'Bugun kirgan', v: s.visitorsToday, h: tr(s.visitorsToday, s.visitorsYesterday) },
       { i: '✍️', k: "Ro'yxatdan o'tgan", v: s.users, h: `bugun <span class="up">+${fmt(s.newToday)}</span> · 7 kun +${fmt(s.new7d)}` },
       { i: '💎', k: `${a.sub} obunachilar`, v: s.supers, h: `bugun to'lov: ${fmt(s.paidToday)}` },
@@ -278,7 +307,8 @@
     const pm = provMode[a.id] || 'all';
     const src = s.bySrc || { web: 0, app: 0, tg: 0 }, st = (src.web || 0) + (src.app || 0) + (src.tg || 0);
     const money = a.money === 'usd' ? `$${fmt(s.paidMonthUsd)}` : `${fmt(s.paidMonthUzs)} so'm`;
-    const recent = (s.recent || []).map((r) => { const p = PROV[r.provider] || PROV.other; return `<div class="rec"><div class="av">${esc((r.name || '?')[0].toUpperCase())}</div><div style="min-width:0"><div class="nm">${esc(r.name)}</div><div class="tm">${ago(r.at)}</div></div><span class="badge" style="background:${p.c}">${p.name}</span></div>`; }).join('') || '<div style="color:#9A9CC2">Hali yo\'q</div>';
+    const top = (s.topUsers || []).map((r, i) => { const p = PROV[r.provider] || PROV.other; return `<div class="rec top"><div class="rk">${i < 3 ? ['🥇','🥈','🥉'][i] : i + 1}</div><div style="min-width:0;flex:1"><div class="nm">${esc(r.name)} <span class="badge" style="background:${p.c};margin-left:6px">${p.name}</span></div><div class="tm">bugun ${fmtMin(r.minsToday)} · 3 kunda ${fmtMin(r.mins3d)} · 7 kunda <b style="color:#fff">${fmtMin(r.mins7d)}</b></div><div class="tm">jami ${fmtMin(r.total)} · ${r.days} kun faol</div></div></div>`; }).join('');
+    const recent = (s.recent || []).map((r) => { const p = PROV[r.provider] || PROV.other; return `<div class="rec"><div class="av">${esc((r.name || '?')[0].toUpperCase())}</div><div style="min-width:0"><div class="nm">${esc(r.name)}</div><div class="tm">${ago(r.at)}${r.mins != null ? ` · ⏱ jami ${fmtMin(r.mins)}` : ''}${r.mins3d != null ? ` · 3 kunda ${fmtMin(r.mins3d)}` : ''}${r.days ? ` · ${r.days} kun faol` : ''}</div></div><span class="badge" style="background:${p.c}">${p.name}</span></div>`; }).join('') || '<div style="color:#9A9CC2">Hali yo\'q</div>';
     return `<section class="app" style="--a1:${a.a1};--a2:${a.a2}"><div class="app-in">
       <div class="app-head"><div class="logo">${a.short}</div><div><h2>${a.name}</h2><div class="meta">${a.tag} · yangilandi ${new Date(s.at).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })}</div></div>
         <div class="on-now"><span class="dot"></span>${fmt(s.online)} onlayn</div></div>
@@ -289,10 +319,12 @@
         <div class="card"><h3>Bugun qayerdan kirdi</h3>
           <div class="src"><b style="width:${st ? (src.web / st) * 100 : 0}%;background:#B49CFF"></b><b style="width:${st ? (src.app / st) * 100 : 0}%;background:${a.a1}"></b><b style="width:${st ? (src.tg / st) * 100 : 0}%;background:#2AABEE"></b></div>
           <div class="srcl"><div><strong>${fmt(src.web)}</strong>🌐 Sayt</div><div><strong>${fmt(src.app)}</strong>📱 Ilova</div><div><strong>${fmt(src.tg)}</strong>✈️ Telegram</div></div>
+          ${s.minutesToday != null ? `<div class="money" style="margin-bottom:10px"><div class="k">⏱ Ilovada o'tkazilgan vaqt (bugun)</div><div class="v">${fmtMin(s.minutesToday)}</div><div class="k" style="margin-top:6px">O'rtacha: <b style="color:#fff">${fmtMin(s.avgMinutesToday)}</b> · 7 kunda ${fmtMin(s.minutes7d)}</div></div>` : ''}
           <div class="money"><div class="k">30 kunlik tushum</div><div class="v">${money}</div><div class="k" style="margin-top:6px">${s.pending ? `⏳ Kutilayotgan chek: <b style="color:#fff">${fmt(s.pending)}</b>` : '✓ Kutilayotgan chek yo\'q'}</div></div>
         </div>
       </div>
       <div class="card" style="margin-top:12px"><h3>Oxirgi ro'yxatdan o'tganlar</h3><div class="recent">${recent}</div></div>
+      ${top ? `<div class="card" style="margin-top:12px"><h3>🏆 Eng ko'p foydalanganlar (7 kun)</h3><div class="tops">${top}</div></div>` : ''}
     </div></section>`;
   }
 

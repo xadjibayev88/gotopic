@@ -285,7 +285,8 @@ export function TypeView({ ex, locked, onAnswer }: ViewProps<'type'>) {
   const ref = useRef<HTMLTextAreaElement>(null);
   useEffect(() => {
     setText('');
-    ref.current?.focus();
+    // Telefonda klaviatura o'zi ochilmasin — foydalanuvchi maydonga bosgandagina chiqadi.
+    if (!window.matchMedia?.('(pointer: coarse)').matches) ref.current?.focus();
     if (ex.dir === 'fr2uz' || ex.mode === 'dictation') {
       const t = setTimeout(() => speak(ex.sentence.fr), 300);
       return () => clearTimeout(t);
@@ -303,8 +304,10 @@ export function TypeView({ ex, locked, onAnswer }: ViewProps<'type'>) {
     const e = el.selectionEnd ?? text.length;
     const v = text.slice(0, s) + ch + text.slice(e);
     change(v);
+    // Klaviatura yopiq bo'lsa, tugma bosilganda uni ochmaymiz (faqat kursor joyi yangilanadi).
+    const hadFocus = document.activeElement === el;
     requestAnimationFrame(() => {
-      el.focus();
+      if (hadFocus) el.focus();
       el.setSelectionRange(s + ch.length, s + ch.length);
     });
   };
@@ -358,7 +361,7 @@ export function TypeView({ ex, locked, onAnswer }: ViewProps<'type'>) {
       {ex.dir === 'uz2fr' && (
         <div className="accent-row">
           {ACCENTS.map((a) => (
-            <button key={a} type="button" className="accent-key" onClick={() => insert(a)} disabled={locked}>
+            <button key={a} type="button" className="accent-key" onPointerDown={(e) => e.preventDefault()} onClick={() => insert(a)} disabled={locked}>
               {a}
             </button>
           ))}

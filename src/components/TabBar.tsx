@@ -351,7 +351,7 @@ export function TabBar<T extends string>({
 
   return (
     <nav className={`bottombar tm-${motion}${change ? ` ss-${change.n % 2}` : ''}${glass ? ' lg-on' : ''}`} style={style}>
-      {glass && <GlassRefraction radius={32} />}
+      {glass && <GlassRefraction radius={32} blur={14} />}
       <span className="tab-clip" aria-hidden="true">
         {motion === 'drop' && <span className="drop-tint" />}
         <span className={`tab-lens ${index >= 0 ? '' : 'hidden'}`} />

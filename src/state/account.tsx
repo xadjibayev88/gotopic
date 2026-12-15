@@ -17,6 +17,8 @@ export interface BillingInfo {
   plans: { id: PlanId; name: string; label?: string; uzs: number; oldUzs?: number; days: number; period: string }[];
   providers: ('payme' | 'click' | 'card' | 'visa')[];
   anchor?: { label: string; uzs: number };
+  /** Narx oshishigacha (ms, epoch) — taymer uchun; oshgandan keyin null. */
+  hike?: { at: number; factor: number } | null;
   card?: { number: string; owner: string; bank: string } | null;
   visa?: { number: string; owner: string; bank: string; usdRate?: number } | null;
   /** Telegram to'lov boti ulangan bo'lsa true. */
@@ -148,6 +150,18 @@ export function AccountProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (me.user) void pull();
     else ready.current = false;
+  }, [me.user, pull]);
+
+  // Boshqa qurilmada dars qilingan bo'lsa ham XP/turnir yangilansin: ilova qayta ochilganda va har 2 daqiqada serverdan olinadi.
+  useEffect(() => {
+    if (!me.user) return;
+    const onShow = () => { if (!document.hidden) void pull(); };
+    document.addEventListener('visibilitychange', onShow);
+    const id = window.setInterval(onShow, 120_000);
+    return () => {
+      document.removeEventListener('visibilitychange', onShow);
+      clearInterval(id);
+    };
   }, [me.user, pull]);
 
   // Progress o'zgarganda (4 s kechikish bilan) serverga yuboriladi.
