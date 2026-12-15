@@ -124,6 +124,9 @@ function Reader({ story, onClose }: { story: Story; onClose: () => void }) {
   const [now, setNow] = useState<{ s: number; w: number } | null>(null); // karaoke: o'qilayotgan gap va so'z
   const playingRef = useRef<number | null>(null);
   playingRef.current = playing;
+  // «Hammasini tinglash» qayerdan boshlanadi: oxirgi bosilgan yoki o'qilgan gap (egasi 2026-12-15: boshiga qaytmasin).
+  const resumeRef = useRef(0);
+  const startRef = useRef(0);
   const [big, setBig] = useState(false);
   const refs = useRef<(HTMLDivElement | null)[]>([]);
   const n = story.sentences.length;
@@ -154,8 +157,9 @@ function Reader({ story, onClose }: { story: Story; onClose: () => void }) {
   // Karaoke: ovoz qancha o'qilganidan (frac) gapdagi so'z topiladi — so'zlar uzunligiga mutanosib.
   useEffect(() => onSpeechProgress((p) => {
     if (!p) { setNow(null); setPlaying(null); return; }
-    const si = playingRef.current === -1 ? p.part : playingRef.current;
+    const si = playingRef.current === -1 ? startRef.current + p.part : playingRef.current;
     if (si === null || si < 0 || !story.sentences[si]) return;
+    resumeRef.current = si;
     if (p.frac >= 0.95) setHeard((h) => (h.has(si) ? h : new Set(h).add(si)));
     const ws = story.sentences[si].ko.split(/\s+/).filter(Boolean);
     const total = ws.reduce((a, x) => a + x.length, 0) || 1;
@@ -169,14 +173,17 @@ function Reader({ story, onClose }: { story: Story; onClose: () => void }) {
 
   const playOne = (i: number) => {
     stopSpeaking();
+    resumeRef.current = i;
     setPlaying(i);
     speak(story.sentences[i].ko, rate);
   };
   const playAll = () => {
     if (playing !== null) return stopSpeaking(), setPlaying(null);
     stopSpeaking();
+    const from = resumeRef.current >= n - 1 && heard.has(n - 1) ? 0 : Math.min(resumeRef.current, n - 1);
+    startRef.current = from;
     setPlaying(-1);
-    speakQueue(story.sentences.map((s) => s.ko), rate);
+    speakQueue(story.sentences.slice(from).map((s) => s.ko), rate);
   };
   const pct = useMemo(() => Math.min(100, Math.round((at / n) * 100)), [at, n]);
 
