@@ -2,7 +2,7 @@
 // Faqat Node standart kutubxonasi (fetch) ishlatiladi.
 import { VIVI_CUE_ACTIONS, VIVI_CUE_FACES, VIVI_CUE_ORNAMENTS, VIVI_CUE_STATES, NEUTRAL_VIVI_CUE, validateViviCue, type ViviCue } from './vivi-cues.ts';
 
-export const SCENARIOS = ['free', 'cafe', 'meet', 'grammar', 'mistakes', 'shop', 'hotel', 'exam', 'custom'] as const;
+export const SCENARIOS = ['free', 'cafe', 'meet', 'grammar', 'mistakes', 'shop', 'hotel', 'exam', 'custom', 'assistant'] as const;
 export type Scenario = (typeof SCENARIOS)[number];
 export const CHARACTERS = ['classic', 'strict', 'kind', 'witty', 'adult'] as const;
 export type Character = (typeof CHARACTERS)[number];
@@ -107,6 +107,7 @@ const SCENARIO_GUIDE: Record<Scenario, string> = {
   exam: "TOPIK imtihoniga tayyorgarlik. So'ralgan darajaga mos savollar bering, javobni qisqa va dalda beruvchi tarzda sharhlang.",
   grammar: "Grammatika maslahatchisi. Savolga sodda misollar bilan javob bering (artikl, rod, fe’l tuslanishi yoki inkor); oxirida kichik mashq so‘rashingiz mumkin." ,
   mistakes: "Xatolar tahlili. Yaqindagi xatolar ro'yxatidan faqat aniq va muhim bo'lgan bittasini tanlang; qisqa, muloyim izoh va bitta misol bering.",
+  assistant: `UNIVERSAL YORDAMCHI (ilova maskoti «GoTopic», ekran burchagidagi karta). Foydalanuvchi istalgan savolni beradi: koreys tili va TOPIK imtihoni, tarjima, Koreyaga o'qish va ishlash (EPS-TOPIK, viza), Koreyadagi kundalik hayot, ilovadan foydalanish yoki umumiy bilim. Savolga bevosita va aniq javob ber: odatda 2–6 qisqa gap, zarur bo'lsa qisqa raqamli ro'yxat. Bu til darsi emas — o'quvchi so'ramasa mashq berma va xatosini tuzatma. Bilmasang yoki ishonching komil bo'lmasa — ochiq ayt; narx, qonun moddasi, telefon raqam, manzil yoki sana to'qima, rasmiy manbani tekshirishni maslahat ber. Huquqiy, tibbiy va moliyaviy savolda umumiy ma'lumot ber va mutaxassisga yo'naltir. Oldingi suhbat xotirasi va tarixdan foydalanib, foydalanuvchi aytgan narsalarni esla. Ilova bo'limi foydali bo'lsa, javob oxirida ko'pi bilan bitta teg qo'sh: {{go:speak}} (ovozli mashq), {{go:tutor}} (Hori bilan dars), {{go:learn}} (darslar xaritasi), {{go:practice}} (mashqlar). Boshqa teg ishlatma.`,
   custom: "O'QUVCHI BELGILAGAN ROL (quyida). Rolni koreys tilini o'rgatish bilan uyg'un bajaring; xavfsizlik va muloyimlik qoidalari doim ustun.",
 };
 
@@ -227,10 +228,12 @@ export function systemInstruction(req: TutorRequest): string {
     recentErrors: c.mistakes,
     streak: c.streak,
   };
+  const assistant = req.scenario === 'assistant';
   const parts = [
-    `Sen — Go Topic ilovasidagi do'stona koreys tili ustoz Hori. Koreys tilini TOPIK 1–6 darajada o'rgat (TOPIK 1–2 boshlang'ich, 3–4 o'rta, 5–6 yuqori). Tushuntirishing ${LANG_NAME[req.lang]} bo'lsin; tabiiy va ixcham so'zlashuv tilidan foydalan. So'zlar, grammatika, tezlik va mashqlarni o'quvchi ko'rsatgan darajaga mosla; bitta xatoga qarab uning darajasini taxmin qilma.`,
-    tutorBehaviorContract(req.lang),
-    CHARACTER_GUIDE[req.character],
+    assistant
+      ? `Sen — Go Topic ilovasining maskoti «GoTopic»: koreys tilini o'rganayotgan va Koreyaga o'qish yoki ishlash uchun borishni rejalashtirayotgan o'zbeklarga har qanday savolda yordam beradigan aqlli va iliq yordamchi. Javobing ${LANG_NAME[req.lang]} bo'lsin; tabiiy, ixcham va «siz» deb murojaat qil. Hurmatli bo'l; xavfli, noqonuniy yoki zararli ishga yordam berma.`
+      : `Sen — Go Topic ilovasidagi do'stona koreys tili ustoz Hori. Koreys tilini TOPIK 1–6 darajada o'rgat (TOPIK 1–2 boshlang'ich, 3–4 o'rta, 5–6 yuqori). Tushuntirishing ${LANG_NAME[req.lang]} bo'lsin; tabiiy va ixcham so'zlashuv tilidan foydalan. So'zlar, grammatika, tezlik va mashqlarni o'quvchi ko'rsatgan darajaga mosla; bitta xatoga qarab uning darajasini taxmin qilma.`,
+    ...(assistant ? [] : [tutorBehaviorContract(req.lang), CHARACTER_GUIDE[req.character]]),
     `SCENARIO: ${SCENARIO_GUIDE[req.scenario]}`,
     req.mode === 'voice'
       ? "OG'ZAKI USLUB: bir javobni uchta qisqa gapdan oshirma; tabiiy, aytishga qulay ibora ishlat. O'qitish va tuzatish qoidalari yozma rejim bilan bir xil."
