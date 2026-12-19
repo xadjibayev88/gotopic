@@ -1,4 +1,5 @@
 import { GlassRefraction, useLiquidGlassOn } from './components/LiquidGlass';
+import { SafeMount } from './components/pal/SafeMount';
 import { PalWatcher } from './components/pal/PalWatcher';
 import { Intro } from './components/Intro';
 import { WelcomeBack } from './components/WelcomeBack';
@@ -382,7 +383,8 @@ export function App() {
         onSelect={go}
       />
       <PullToRefresh onRefresh={sync} disabled={tab === 'tutor' || !!blocked || aiConsentOpen} />
-      <PalWatcher
+      <SafeMount><PalWatcher
+        kind="cat"
         app="gotopic"
         hidden={!!blocked}
         pages={GT_PAL_PAGES}
@@ -393,9 +395,9 @@ export function App() {
           if (state.hearts === 0) return { text: 'Yuraklar tugadi. Takrorlash mashqi bilan qayta to‘ldiramiz!', mood: 'think' };
           return null;
         }}
-      />
-      <WelcomeBack app="gotopic" variant="gotopic" hidden={!!blocked} lost={state.lostStreak} muted={!state.settings.sound} />
-      <GoTopicAssistant hidden={tab === 'tutor' || !!blocked || aiConsentOpen} />
+      /></SafeMount>
+      <SafeMount><WelcomeBack app="gotopic" variant="gotopic" hidden={!!blocked} lost={state.lostStreak} muted={!state.settings.sound} /></SafeMount>
+      <SafeMount><GoTopicAssistant hidden={tab === 'tutor' || !!blocked || aiConsentOpen} /></SafeMount>
 
       {blocked && (
         <div className="modal-back" onClick={() => setBlocked(false)}>
