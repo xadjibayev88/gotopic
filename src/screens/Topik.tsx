@@ -9,6 +9,7 @@ import { grantXp } from '../engine/game';
 import { onSpeechProgress, playSfx, speakQueue, stopSpeaking, ttsSupported, type SpeechProgress } from '../engine/audio';
 import { Ic } from '../components/Icons';
 import { Mascot } from '../components/Mascot';
+import { reducedMotion } from '../engine/reduce-motion';
 
 type Tab = 'gram' | 'read' | 'listen';
 const BackIc = () => (
@@ -220,7 +221,7 @@ function Texts({ items, listen }: { items: TopikText[]; listen: boolean }) {
   useEffect(() => {
     if (!now) return;
     const el = document.querySelector('.tp-sen.tp-now');
-    if (el) el.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    if (el) el.scrollIntoView({ block: 'center', behavior: reducedMotion() ? 'auto' : 'smooth' });
   }, [now?.part]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => () => stopSpeaking(), []);
   const close = () => {
