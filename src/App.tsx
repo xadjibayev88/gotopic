@@ -370,7 +370,7 @@ export function App() {
         onSelect={go}
       />
       <PullToRefresh onRefresh={sync} disabled={tab === 'tutor' || !!blocked || aiConsentOpen} />
-      <WelcomeBack app="gotopic" variant="gotopic" hidden={!!blocked} lost={state.lostStreak} />
+      <WelcomeBack app="gotopic" variant="gotopic" hidden={!!blocked} lost={state.lostStreak} muted={!state.settings.sound} />
       <GoTopicAssistant hidden={tab === 'tutor' || !!blocked || aiConsentOpen} />
 
       {blocked && (
