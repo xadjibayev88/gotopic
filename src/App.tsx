@@ -1,4 +1,5 @@
 import { GlassRefraction, useLiquidGlassOn } from './components/LiquidGlass';
+import { PalWatcher } from './components/pal/PalWatcher';
 import { Intro } from './components/Intro';
 import { WelcomeBack } from './components/WelcomeBack';
 import { motionAllowed } from './engine/motion';
@@ -174,6 +175,16 @@ function readTab(): Tab {
   const h = location.hash.replace('#/', '').split('?')[0] as Tab;
   return TABS.some((t) => t.id === h) || h === 'about' || h === 'admin' || h === 'dict' || h === 'topik' || h === 'books' || h === 'scenes' || h === 'games' ? h : 'learn';
 }
+
+// Maskot har sahifada qanday kayfiyatda va nima deydi (kunda bir marta).
+const GT_PAL_PAGES = {
+  learn: { mood: 'happy', say: 'Bugun qaysi darsni o‘tamiz? Men kuzatib turaman!' },
+  practice: { mood: 'think', say: 'Takrorlash — eng yaxshi xotira mashqi.' },
+  leagues: { mood: 'cheer', say: 'Bu hafta reytingda ko‘tarilamiz!' },
+  shop: { mood: 'wink' },
+  profile: { mood: 'love', say: 'Natijalaringiz bilan faxrlanaman!' },
+  tutor: { mood: 'listen' },
+} as const;
 
 export function App() {
   const { state } = useStore();
@@ -371,6 +382,18 @@ export function App() {
         onSelect={go}
       />
       <PullToRefresh onRefresh={sync} disabled={tab === 'tutor' || !!blocked || aiConsentOpen} />
+      <PalWatcher
+        app="gotopic"
+        hidden={!!blocked}
+        pages={GT_PAL_PAGES}
+        watch={() => {
+          const h = new Date().getHours();
+          if (h >= 19 && state.streak > 0 && !streakActiveToday(state)) return { text: `Bugun hali dars qilmadingiz. ${state.streak} kunlik seriya uzilmasin!`, mood: 'sad' };
+          if (h >= 9 && h < 19 && !streakActiveToday(state)) return { text: 'Bugungi 5 daqiqalik darsni boshlaymizmi?', mood: 'curious' };
+          if (state.hearts === 0) return { text: 'Yuraklar tugadi. Takrorlash mashqi bilan qayta to‘ldiramiz!', mood: 'think' };
+          return null;
+        }}
+      />
       <WelcomeBack app="gotopic" variant="gotopic" hidden={!!blocked} lost={state.lostStreak} muted={!state.settings.sound} />
       <GoTopicAssistant hidden={tab === 'tutor' || !!blocked || aiConsentOpen} />
 

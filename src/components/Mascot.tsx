@@ -1,4 +1,6 @@
 // Hori — ilovaning original maskoti: yoqimtoy seullik yo'lbarscha.
+import { Pal } from './pal/Pal';
+import type { PalMood } from './pal/pal-store';
 import type { CSSProperties } from 'react';
 import { NEUTRAL_VIVI_CUE, validateViviCue, type ViviCue } from '../shared/vivi-cue';
 
@@ -163,6 +165,12 @@ export function Mascot({
     ? `vivi-cue-motion vivi-cue-state-${state} vivi-cue-face-${face}${action ? ` vivi-cue-action-${action}` : ''}${ornament ? ` vivi-cue-ornament-${ornament}` : ''}`
     : `mascot-${mood}`;
   const numericLevel = Number.isFinite(level) ? Math.max(0, Math.min(1, level)) : 0;
+  // Egasining yangi maskoti (2026-12-19): oq mushukcha, hissiyotlar bilan.
+  const pm: PalMood | 'auto' = hasCue
+    ? state === 'speaking' ? 'talk' : state === 'listening' ? 'listen' : state === 'thinking' ? 'think'
+      : face === 'happy' || face === 'proud' ? 'happy' : face === 'surprised' ? 'shock' : face === 'curious' || face === 'confused' ? 'curious' : face === 'amused' ? 'wink' : 'auto'
+    : ({ happy: 'auto', cheer: 'cheer', sad: 'sad', think: 'think', sleep: 'sleep' } as const)[mood];
+  if (pm !== null) return <Pal kind="cat" size={size} mood={pm} level={numericLevel} className={`mascot ${className}`.trim()} />;
   const classes = `mascot vivi ${cueClasses} ${className}`.trim();
 
   const closedEyes = (kind: 'sleep' | 'cheer') => (
