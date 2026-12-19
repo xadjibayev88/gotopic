@@ -1,4 +1,5 @@
 import { GlassRefraction, useLiquidGlassOn } from './components/LiquidGlass';
+import { WelcomeBack } from './components/WelcomeBack';
 import { motionAllowed } from './engine/motion';
 import { BoltIcon, CoinIcon, FishIcon, FlagIcon } from './components/TopBarIcons';
 import { Ic } from './components/Icons';
@@ -369,6 +370,7 @@ export function App() {
         onSelect={go}
       />
       <PullToRefresh onRefresh={sync} disabled={tab === 'tutor' || !!blocked || aiConsentOpen} />
+      <WelcomeBack app="gotopic" variant="gotopic" hidden={!!blocked} />
       <GoTopicAssistant hidden={tab === 'tutor' || !!blocked || aiConsentOpen} />
 
       {blocked && (
