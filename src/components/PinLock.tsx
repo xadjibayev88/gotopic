@@ -1,42 +1,102 @@
-// «OTP Verification V7» uslubidagi PIN ekrani:
-//  4 ta katak (faol katak qizil nur bilan) → to'g'ri kod kiritilsa kataklar 2×2 to'rga ko'chadi →
-//  ular orasida chiziqlar chiziladi → kataklar markazga yig'ilib, yashil zarrachalar portlaydi →
-//  «Muvaffaqiyatli» belgisi. Xato kodda kataklar qizarib silkinadi.
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+// «Sling» uslubidagi PIN ekrani (egasi yuborgan namuna, 2026-12-21):
+//  tepada nishon-shar, pastda ikki qoziq orasidagi arqonda foydalanuvchi avatari. Har raqamda arqon pastga
+//  tortiladi, shar kattalashib nurlanadi, oradagi nuqtali chiziqda yo'l ko'rinadi. To'rtinchi raqamda avatar
+//  sharga «otiladi»: to'g'ri bo'lsa yashil halqa yoyiladi va profil kartasi «Tasdiqlandi» belgisi bilan chiqadi;
+//  xato bo'lsa shar qizil ✕ ga aylanadi, avatar arqonga qaytib tushadi, kataklar qizaradi.
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
 import { uiMotionAllowed as motionAllowed } from '../engine/motion';
 import { PIN_LENGTH } from '../engine/applock';
-import { Mascot } from './Mascot';
+import { useAccount } from '../state/account';
+import '../pin-sling.css';
 
-type Stage = 'input' | 'checking' | 'grid' | 'link' | 'collapse' | 'burst' | 'error';
+type Stage = 'input' | 'launch' | 'error' | 'burst' | 'card';
+
+export interface PinWho {
+  name: string;
+  avatar?: string | null;
+  sub?: string;
+}
+
+/** Sling geometriyasi (px, 300×212 maydon ichida). */
+const G = { w: 300, orbY: 38, anchorY: 118, anchorX: 16, pull: 84, ava: 60, pouch: 66 };
+
+/** Bitta son uchun yengil prujina (rAF). Arqon, xalta va avatar hammasi shu qiymatdan hisoblanadi —
+ *  shuning uchun animatsiya o'rtasida ham arqon uchlari xaltadan ajralib qolmaydi. */
+function useSpring(target: number, k = 240, c = 31): number {
+  const [v, setV] = useState(target);
+  const st = useRef({ x: target, vel: 0, raf: 0, t: 0 });
+  useEffect(() => {
+    const s = st.current;
+    if (!motionAllowed()) {
+      s.x = target;
+      s.vel = 0;
+      setV(target);
+      return;
+    }
+    cancelAnimationFrame(s.raf);
+    s.t = 0;
+    const step = (now: number) => {
+      const dt = s.t ? Math.min(0.032, (now - s.t) / 1000) : 1 / 60;
+      s.t = now;
+      s.vel += (k * (target - s.x) - c * s.vel) * dt;
+      s.x += s.vel * dt;
+      if (Math.abs(target - s.x) < 0.05 && Math.abs(s.vel) < 0.05) {
+        s.x = target;
+        s.vel = 0;
+        setV(target);
+        return;
+      }
+      setV(s.x);
+      s.raf = requestAnimationFrame(step);
+    };
+    s.raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(s.raf);
+  }, [target, k, c]);
+  return v;
+}
+
+function Avatar({ who }: { who?: PinWho }) {
+  const [broken, setBroken] = useState(false);
+  if (who?.avatar && !broken) return <img src={who.avatar} alt="" referrerPolicy="no-referrer" onError={() => setBroken(true)} />;
+  if (who?.name) return <b>{who.name.trim().charAt(0).toUpperCase() || 'S'}</b>;
+  return <img src="./brand/logo-badge-512.png" alt="" />;
+}
 
 export function PinPad({
   title,
   subtitle,
-  successTitle = 'Muvaffaqiyatli tasdiqlandi',
+  successTitle = 'Tasdiqlandi',
   successNote = 'Himoyalangan',
+  errorTitle = 'Mos kelmadi',
   onSubmit,
   onSuccess,
   footer,
   resetKey,
   instant = false,
   onResult,
+  who,
 }: {
   title: string;
   subtitle: string;
   successTitle?: string;
   successNote?: string;
+  errorTitle?: string;
   /** true — to'g'ri (animatsiya va onSuccess); string — xato matni. */
   onSubmit: (pin: string) => Promise<true | string>;
   onSuccess: () => void;
   footer?: React.ReactNode;
   /** O'zgarsa — kiritish tozalanadi (masalan «takrorlang» bosqichiga o'tganda). */
   resetKey?: string | number;
-  /** Oraliq qadam (masalan, yangi PIN birinchi marta): muvaffaqiyat animatsiyasisiz darhol onSuccess. */
+  /** Oraliq qadam (masalan, yangi PIN birinchi marta): yakuniy kartasiz, otilishdan keyin darhol onSuccess. */
   instant?: boolean;
-  /** Natija ma'lum bo'lganda (maskot kayfiyati uchun). */
+  /** Natija ma'lum bo'lganda. */
   onResult?: (ok: boolean) => void;
+  /** Arqondagi avatar va yakuniy kartadagi ism. Berilmasa — hisobdagi foydalanuvchi. */
+  who?: PinWho;
 }) {
+  const { me } = useAccount();
+  const person: PinWho = who ?? (me.user ? { name: me.user.name, avatar: me.user.avatar, sub: me.user.email ?? 'Go Topic' } : { name: 'Go Topic', avatar: './brand/logo-badge-512.png', sub: 'Shaxsiy PIN' });
   const [pin, setPin] = useState('');
   const [stage, setStage] = useState<Stage>('input');
   const [message, setMessage] = useState('');
@@ -52,45 +112,35 @@ export function PinPad({
     input.current?.focus();
   }, [resetKey]);
 
-  const particles = useMemo(
-    () => Array.from({ length: 26 }, (_, i) => {
-      const a = (i / 26) * Math.PI * 2 + Math.random() * 0.4;
-      const d = 70 + Math.random() * 90;
-      return { x: Math.cos(a) * d, y: Math.sin(a) * d, s: 4 + Math.random() * 7, delay: Math.random() * 120, round: i % 3 === 0 };
-    }),
-    [],
-  );
-
   const submit = async (value: string) => {
-    setStage('checking');
+    const live = motionAllowed();
+    setStage('launch');
+    const started = Date.now();
     const res = await onSubmit(value);
-    onResult?.(res === true);
-    if (res !== true) {
-      setMessage(res);
-      setStage('error');
-      if (navigator.vibrate) navigator.vibrate([20, 40, 20]);
-      at(520, () => {
-        setPin('');
-        setStage('input');
-        input.current?.focus();
-      });
-      return;
-    }
-    if (navigator.vibrate) navigator.vibrate(12);
-    if (instant) {
-      onSuccess();
-      return;
-    }
-    if (!motionAllowed()) {
+    // Avatar sharga yetib borsin, keyin natija ko'rinsin.
+    const wait = Math.max(0, (live ? 460 : 0) - (Date.now() - started));
+    at(wait, () => {
+      onResult?.(res === true);
+      if (res !== true) {
+        setMessage(res);
+        setStage('error');
+        if (navigator.vibrate) navigator.vibrate([20, 40, 20]);
+        at(live ? 1300 : 700, () => {
+          setPin('');
+          setStage('input');
+          input.current?.focus();
+        });
+        return;
+      }
+      if (navigator.vibrate) navigator.vibrate(12);
+      if (instant) {
+        onSuccess();
+        return;
+      }
       setStage('burst');
-      at(500, onSuccess);
-      return;
-    }
-    setStage('grid');
-    at(480, () => setStage('link'));
-    at(1020, () => setStage('collapse'));
-    at(1320, () => setStage('burst'));
-    at(2500, onSuccess);
+      at(live ? 620 : 0, () => setStage('card'));
+      at(live ? 2300 : 900, onSuccess);
+    });
   };
 
   // Raqam qo'shish/o'chirish — ekrandagi klaviatura va jismoniy klaviatura uchun umumiy.
@@ -99,7 +149,7 @@ export function PinPad({
     const v = next.replace(/\D/g, '').slice(0, PIN_LENGTH);
     setPin(v);
     if (stage === 'error') setStage('input');
-    if (v.length > 0) setMessage(''); // eski xato matni yangi urinishda qolmasin
+    if (v.length > 0) setMessage('');
     if (v.length === PIN_LENGTH) void submit(v);
   };
   const press = (k: string) => {
@@ -108,15 +158,54 @@ export function PinPad({
     else type(pin + k);
   };
 
-  const done = stage === 'burst';
+  const done = stage === 'card';
   const busy = stage !== 'input' && stage !== 'error';
-  return (
-    <div className={`pin-card pin-st-${stage}`} onClick={() => !busy && input.current?.focus()}>
-      <span className="pin-grabber" aria-hidden="true" />
-      <h2 className="pin-title">{done ? successTitle : title}</h2>
-      <p className="pin-sub">{done ? 'Xush kelibsiz! Ilova ochilmoqda…' : message || subtitle}</p>
+  const filled = stage === 'error' ? 0.35 : pin.length / PIN_LENGTH;
+  const flying = stage === 'launch' || stage === 'burst';
+  // Otilishda arqon tez qaytadi (qattiqroq prujina), oddiy kiritishda yumshoq tortiladi.
+  const pull = useSpring(flying ? -14 : filled * G.pull, flying ? 520 : 240, flying ? 46 : 31);
+  const cy = G.anchorY + pull; // avatar markazi (arqonda)
+  const pouchY = cy + G.ava / 2 - 6;
+  const fly = useSpring(flying ? 1 : 0, 300, 30);
+  const avaY = cy + (G.orbY - cy) * Math.min(1, Math.max(0, fly));
+  const cx = G.w / 2;
+  const half = G.pouch / 2;
 
-      <div className="pin-stage">
+  if (done) {
+    return (
+      <div className="pin-card sling sl-done">
+        <div className="sl-profile">
+          <span className="sl-pava">
+            <Avatar who={person} />
+          </span>
+          <div className="sl-pmeta">
+            <b>{person.name}</b>
+            {person.sub && <small>{person.sub}</small>}
+          </div>
+          <img className="sl-pmark" src="./brand/logo-badge-512.png" alt="" />
+          <p className="sl-pnote">{successNote}</p>
+        </div>
+        <span className="sl-verified">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M5 12.5l4.5 4.5L19 7.5" />
+          </svg>
+          {successTitle}
+        </span>
+      </div>
+    );
+  }
+
+  return (
+    <div
+      className={`pin-card sling sl-${stage}`}
+      style={{ '--fill': filled } as CSSProperties}
+      onClick={() => !busy && input.current?.focus()}
+    >
+      <span className="pin-grabber" aria-hidden="true" />
+      <h2 className="pin-title">{stage === 'error' ? errorTitle : title}</h2>
+      <p className="pin-sub">{stage === 'error' ? message : message || subtitle}</p>
+
+      <div className="sl-stage">
         <input
           ref={input}
           className="pin-input"
@@ -130,55 +219,62 @@ export function PinPad({
           disabled={busy}
           onChange={(e) => type(e.target.value)}
         />
-        <svg className="pin-links" viewBox="-70 -70 140 140" aria-hidden="true">
-          <path d="M-40 -40 H40" />
-          <path d="M40 -40 V40" />
-          <path d="M40 40 H-40" />
-          <path d="M-40 40 V-40" />
-        </svg>
-        {Array.from({ length: PIN_LENGTH }, (_, i) => {
-          const active = stage === 'input' && i === Math.min(pin.length, PIN_LENGTH - 1) && pin.length < PIN_LENGTH;
-          // To'r tartibi: 0 1 / 3 2 — chiziqlar kvadrat bo'ylab aylanib chiziladi.
-          const gx = i === 0 || i === 3 ? -40 : 40;
-          const gy = i < 2 ? -40 : 40;
-          return (
-            <span
-              key={i}
-              className={`pin-box ${pin[i] ? 'filled' : ''} ${active ? 'active' : ''}`}
-              style={{ '--rx': `${(i - (PIN_LENGTH - 1) / 2) * 58}px`, '--gx': `${gx}px`, '--gy': `${gy}px`, '--i': i } as CSSProperties}
-            >
-              {/* PIN hech qachon ochiq ko'rsatilmaydi (yonidagilar ko'rmasin) — faqat nuqta. */}
-              {pin[i] ? <b>•</b> : active ? <i className="pin-caret" /> : null}
-            </span>
-          );
-        })}
-        <span className="pin-core" aria-hidden="true" />
-        <span className="pin-sparks" aria-hidden="true">
-          {particles.map((p, i) => (
-            <i
-              key={i}
-              className={p.round ? 'round' : ''}
-              style={{ '--x': `${p.x}px`, '--y': `${p.y}px`, '--s': `${p.s}px`, '--d': `${p.delay}ms` } as CSSProperties}
+        <div className="sl-field" aria-hidden="true">
+          <span className="sl-ring" />
+          <span className="sl-orb" style={{ left: `${cx}px`, top: `${G.orbY}px` }}>
+            {stage === 'error' ? (
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round">
+                <path d="M7 7l10 10M17 7L7 17" />
+              </svg>
+            ) : (
+              <svg className="sl-ghost" viewBox="0 0 24 24" width="34" height="34" fill="currentColor">
+                <circle cx="12" cy="9" r="4.2" />
+                <path d="M4 21c.8-4.3 4-6.6 8-6.6s7.2 2.3 8 6.6z" />
+              </svg>
+            )}
+          </span>
+          <span className="sl-dots" style={{ left: `${cx}px`, top: `${G.orbY + 34}px`, height: `${Math.max(0, cy - G.ava / 2 - G.orbY - 40)}px` }}>
+            <i />
+          </span>
+          <span className="sl-trail" style={{ left: `${cx}px`, top: `${G.orbY}px`, height: `${G.anchorY - G.orbY}px` }} />
+          <svg className="sl-ropes" viewBox={`0 0 ${G.w} 238`} width={G.w} height="238">
+            <defs>
+              <linearGradient id="sl-rope-g" x1="0" x2="1" y1="0" y2="0">
+                <stop offset="0" stopColor="#B49CFF" />
+                <stop offset=".5" stopColor="#FF8FD0" />
+                <stop offset="1" stopColor="#B49CFF" />
+              </linearGradient>
+            </defs>
+            <path
+              d={`M${G.anchorX} ${G.anchorY} L${cx - half + 2} ${pouchY} Q${cx} ${pouchY + 14} ${cx + half - 2} ${pouchY} L${G.w - G.anchorX} ${G.anchorY}`}
+              fill="none"
+              stroke="url(#sl-rope-g)"
+              strokeWidth="6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
             />
-          ))}
-        </span>
-        <span className="pin-check" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M5 12.5l4.5 4.5L19 7.5" />
           </svg>
-        </span>
+          <span className="sl-anchor" style={{ left: `${G.anchorX}px`, top: `${G.anchorY}px` }} />
+          <span className="sl-anchor" style={{ left: `${G.w - G.anchorX}px`, top: `${G.anchorY}px` }} />
+          <span className="sl-ava" style={{ left: `${cx}px`, top: `${avaY}px` }}>
+            <Avatar who={person} />
+          </span>
+        </div>
+        <div className="sl-boxes" aria-hidden="true">
+          {Array.from({ length: PIN_LENGTH }, (_, i) => {
+            const active = stage === 'input' && i === pin.length;
+            // PIN hech qachon ochiq ko'rsatilmaydi (yonidagilar ko'rmasin) — faqat nuqta.
+            return (
+              <span key={i} className={`sl-box ${pin[i] ? 'filled' : ''} ${active ? 'active' : ''}`} style={{ '--i': i } as CSSProperties}>
+                {pin[i] ? <b>•</b> : active ? <i className="sl-caret" /> : null}
+              </span>
+            );
+          })}
+        </div>
       </div>
 
-      {!done && <Keypad disabled={busy} canDelete={pin.length > 0} onPress={press} />}
-
-      {done ? (
-        <p className="pin-secure">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2"><rect x="5" y="10.5" width="14" height="10" rx="2.5" /><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" /></svg>
-          {successNote}
-        </p>
-      ) : (
-        <div className="pin-foot">{footer}</div>
-      )}
+      <Keypad disabled={busy} canDelete={pin.length > 0} onPress={press} />
+      <div className="pin-foot">{footer}</div>
     </div>
   );
 }
@@ -239,12 +335,9 @@ export function LockScreen({
   /** Barmoq izi / Face ID yoqilgan bo'lsa: ochilishi bilan avtomatik so'raladi, tugma bilan qayta. */
   bio?: { label: string; run: () => Promise<true | string> };
 }) {
-  const [mood, setMood] = useState<'think' | 'sad' | 'cheer'>('think');
   const [bioMsg, setBioMsg] = useState('');
   const [bioBusy, setBioBusy] = useState(false);
-  const moodTimer = useRef(0);
   const asked = useRef(false);
-  useEffect(() => () => clearTimeout(moodTimer.current), []);
   const runBio = async () => {
     if (!bio || bioBusy) return;
     setBioBusy(true);
@@ -252,7 +345,6 @@ export function LockScreen({
     const r = await bio.run();
     setBioBusy(false);
     if (r === true) {
-      setMood('cheer');
       if (navigator.vibrate) navigator.vibrate(12);
       onUnlock();
     } else setBioMsg(r);
@@ -268,25 +360,11 @@ export function LockScreen({
     <div className="lock-screen" role="dialog" aria-modal="true" aria-label="Ilova qulfi">
       <span className="lock-aurora a1" aria-hidden="true" />
       <span className="lock-aurora a2" aria-hidden="true" />
-      <div className={`lock-vivi m-${mood}`} aria-hidden="true">
-        <Mascot mood={mood} size={92} />
-        <span className="lock-badge">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
-            {mood === 'cheer' ? <path d="M7 10.5V8a5 5 0 0 1 9.6-2" /> : <path d="M7.5 10.5V8a4.5 4.5 0 0 1 9 0v2.5" />}
-            <rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor" stroke="none" />
-          </svg>
-        </span>
-      </div>
       <PinPad
         title="PIN kodni kiriting"
         subtitle="Go Topic shaxsiy PIN bilan himoyalangan."
         onSubmit={verify}
         onSuccess={onUnlock}
-        onResult={(ok) => {
-          clearTimeout(moodTimer.current);
-          setMood(ok ? 'cheer' : 'sad');
-          if (!ok) moodTimer.current = window.setTimeout(() => setMood('think'), 1400);
-        }}
         footer={
           <>
             {bio && (

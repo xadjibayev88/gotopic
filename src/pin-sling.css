@@ -1,0 +1,149 @@
+/* «Sling» PIN ekrani (egasi namunasi 2026-12-21; Go Topic: MOTION.md ranglari, sakrovchi easing yo'q; fon theme-aurora.css dan, butun ekran, shisha tugmalar).
+   Fon va tugmalar styles.css dagi eski qulf ekranidan; bu fayl faqat sling animatsiyasini qo'shadi. */
+html body .lock-screen { --sl-violet: #B49CFF; --sl-red: #f87171; --sl-green: #2BD9A0; color: #eef2ff; }
+html body .lock-screen:not(.sheet-mode) { z-index: 2147482000; padding: calc(12px + env(safe-area-inset-top)) 18px calc(14px + env(safe-area-inset-bottom)); }
+
+/* Butun ekran: karta foni yo'q, mazmun ekran bo'ylab taqsimlanadi */
+html body .lock-screen:not(.sheet-mode) .pin-card.sling {
+  width: 100%; max-width: 420px; height: 100%; max-height: 860px; padding: 0; background: none !important; border: 0 !important; box-shadow: none !important;
+  display: flex; flex-direction: column; justify-content: space-evenly; align-items: stretch;
+}
+/* PIN o'rnatish oynasi (Profil) — eski to'q shisha karta */
+html body .lock-screen.sheet-mode .pin-card.sling { max-width: 380px; padding: 22px 20px 20px; }
+html body .lock-screen .pin-card.sling { text-align: center; color: #eef2ff; }
+html body .lock-screen .pin-card.sling .pin-title { color: #fff; font-size: 22px; font-weight: 800; transition: color .25s; }
+html body .lock-screen .pin-card.sling .pin-sub { color: rgba(224, 231, 255, .62); font-size: 13.5px; min-height: 18px; margin-top: 4px; }
+html body .lock-screen .pin-card.sling.sl-error .pin-title, html body .lock-screen .pin-card.sling.sl-error .pin-sub { color: #fca5a5 !important; }
+
+/* ——— sling maydoni ——— */
+.sl-stage { position: relative; margin: 6px 0 4px; }
+.sl-field { position: relative; width: 300px; height: 238px; margin: 0 auto; pointer-events: none; }
+.sl-field > span { position: absolute; }
+
+.sl-orb {
+  width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; display: grid; place-items: center; z-index: 2;
+  color: rgba(214, 208, 255, .55);
+  background: radial-gradient(circle at 34% 28%, #C9B6FF 0%, #7B5CF0 50%, #4B32C8 100%);
+  box-shadow: 0 0 0 calc(4px + var(--fill) * 6px) rgba(123, 92, 240, calc(.06 + var(--fill) * .08)),
+              0 0 calc(18px + var(--fill) * 34px) rgba(123, 92, 240, calc(.35 + var(--fill) * .35));
+  transform: scale(calc(.72 + var(--fill) * .34));
+  transition: transform .45s cubic-bezier(.16, 1, .3, 1), box-shadow .45s, background .25s;
+}
+.sl-orb .sl-ghost { transform: translateY(5px); }
+.sl-error .sl-orb {
+  color: #fff; transform: scale(1);
+  background: radial-gradient(circle at 34% 28%, #ff7a7e 0%, #e5484d 55%, #c22b31 100%);
+  box-shadow: 0 0 0 8px rgba(229, 72, 77, .14), 0 0 40px rgba(229, 72, 77, .55);
+  animation: sl-pop .4s cubic-bezier(.16, 1, .3, 1);
+}
+.sl-launch .sl-orb, .sl-burst .sl-orb { transform: scale(1.12); }
+
+.sl-dots { width: 2px; margin-left: -1px; transition: height .35s cubic-bezier(.16, 1, .3, 1), opacity .2s;
+  background: radial-gradient(circle, rgba(199, 210, 254, .55) 1.1px, transparent 1.4px) 50% 0 / 2px 9px repeat-y; }
+.sl-dots i { position: absolute; left: 50%; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: #FF8FD0; box-shadow: 0 0 8px #FF8FD0; bottom: 0; opacity: 0; }
+.sl-input .sl-dots i { opacity: calc(var(--fill) * 10); animation: sl-climb 1.1s linear infinite; }
+.sl-launch .sl-dots, .sl-burst .sl-dots { opacity: 0; }
+
+.sl-trail { width: 46px; margin-left: -23px; opacity: 0; z-index: 1; transform-origin: 50% 0;
+  background: linear-gradient(180deg, rgba(180, 156, 255, .6), rgba(255, 143, 208, 0));
+  clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%); }
+.sl-launch .sl-trail { animation: sl-trail .5s ease-out both; }
+
+.sl-field > svg.sl-ropes { position: absolute; left: 0; top: 0; z-index: 2; overflow: visible; filter: drop-shadow(0 0 6px rgba(180, 156, 255, .55)); }
+.sl-anchor { width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; z-index: 4; background: #12153A;
+  border: 2.5px solid #B49CFF; box-shadow: 0 0 12px rgba(180, 156, 255, .6); }
+
+.sl-ava { width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%; overflow: hidden; z-index: 3; display: grid; place-items: center;
+  background: linear-gradient(135deg, #7B5CF0, #B49CFF 50%, #FF8FD0); border: 3px solid rgba(255, 255, 255, .9);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .45), 0 0 18px rgba(255, 143, 208, .35);
+  transition: transform .3s; }
+.sl-ava img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sl-ava b { color: #fff; font-size: 26px; font-weight: 800; }
+.sl-launch .sl-ava { transform: scale(.92); }
+.sl-burst .sl-ava { transform: scale(1.05); }
+.sl-error .sl-ava { animation: sl-nod .5s ease-out; }
+
+.sl-ring { left: 50%; top: 38px; width: 70px; height: 70px; margin: -35px 0 0 -35px; border-radius: 50%; z-index: 0; opacity: 0;
+  border: 3px solid #2BD9A0; }
+.sl-burst .sl-ring { animation: sl-ring .62s cubic-bezier(.16, 1, .3, 1) both; }
+
+/* ——— kataklar ——— */
+.sl-boxes { display: flex; justify-content: center; gap: 10px; margin-top: 4px; pointer-events: none; }
+.sl-box { width: 52px; height: 58px; border-radius: 16px; display: grid; place-items: center; background: rgba(10, 10, 32, .55); border: 1.5px solid rgba(165, 180, 252, .22);
+  color: #fff; font-size: 26px; transition: background .2s, border-color .2s, box-shadow .2s, transform .25s cubic-bezier(.16, 1, .3, 1); }
+.sl-box.filled { background: rgba(155, 92, 255, .16); border-color: rgba(165, 180, 252, .55); transform: translateY(-1px); animation: sl-in .28s cubic-bezier(.16, 1, .3, 1); }
+.sl-box b { font-weight: 800; line-height: 1; background: linear-gradient(135deg, #FF8FD0, #B49CFF); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sl-box.active { border: 2px solid #B49CFF; box-shadow: 0 0 0 3px rgba(180, 156, 255, .2), 0 0 20px rgba(180, 156, 255, .45); }
+.sl-caret { width: 2px; height: 24px; border-radius: 1px; background: #a5b4fc; animation: sl-blink 1s steps(1) infinite; }
+.sl-error .sl-box { background: rgba(248, 113, 113, .12); border-color: #f87171; box-shadow: 0 0 16px rgba(248, 113, 113, .35); animation: sl-shake .42s cubic-bezier(.16, 1, .3, 1); }
+.sl-error .sl-box b { background: none; color: #fca5a5; }
+
+/* ——— klaviatura: eski shisha tugmalar, dumaloq ——— */
+html body .lock-screen .pin-card.sling .pin-pad { width: min(100%, 300px); gap: 14px 26px; margin: 6px auto 0; justify-items: center; }
+html body .lock-screen .pin-card.sling .pin-key { width: 72px; height: 72px; border-radius: 50%; }
+html body .lock-screen .pin-card.sling .pin-key b { font-size: 28px; }
+html body .lock-screen .pin-card.sling .pin-foot { margin-top: 2px; }
+
+/* ——— yakuniy profil kartasi ——— */
+html body .lock-screen .pin-card.sling.sl-done { justify-content: center; max-width: 360px; padding: 0; background: none !important; border: 0 !important; box-shadow: none !important; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.sl-profile { position: relative; width: 100%; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 4px 14px; text-align: left;
+  padding: 20px 20px 18px; border-radius: 26px; background: linear-gradient(180deg, rgba(22, 27, 69, .94), rgba(15, 19, 51, .96));
+  border: 1px solid rgba(165, 180, 252, .22); box-shadow: 0 30px 70px -20px rgba(0, 0, 0, .7), inset 0 1px 0 rgba(255, 255, 255, .14);
+  animation: sl-card .5s cubic-bezier(.16, 1, .3, 1) both; }
+.sl-pava { width: 58px; height: 58px; border-radius: 50%; overflow: hidden; display: grid; place-items: center;
+  background: linear-gradient(135deg, #7B5CF0, #B49CFF 50%, #FF8FD0);
+  box-shadow: 0 0 0 3px #12153A, 0 0 0 5.5px #2BD9A0; animation: sl-ringin .6s .1s cubic-bezier(.16, 1, .3, 1) both; }
+.sl-pava img { width: 100%; height: 100%; object-fit: cover; }
+.sl-pava b { color: #fff; font-size: 24px; font-weight: 800; }
+.sl-pmeta b { display: block; font-size: 17px; font-weight: 800; color: #fff; }
+.sl-pmeta small { display: block; font-size: 13px; color: rgba(224, 231, 255, .62); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 210px; }
+.sl-pmark { position: absolute; right: 16px; top: 16px; width: 22px; height: 22px; border-radius: 6px; }
+.sl-pnote { grid-column: 1 / -1; margin: 10px 0 0; font-size: 13px; color: rgba(224, 231, 255, .7); }
+.sl-verified { display: inline-flex; align-items: center; gap: 6px; padding: 9px 18px; border-radius: 999px; color: #fff; font-size: 14px; font-weight: 800;
+  background: linear-gradient(180deg, #3BE3AE, #19B987); box-shadow: 0 10px 26px rgba(43, 217, 160, .42), inset 0 1px 0 rgba(255, 255, 255, .35);
+  animation: sl-pill .5s .35s cubic-bezier(.16, 1, .3, 1) both; }
+
+@keyframes sl-pop { 0% { transform: scale(.6); } 100% { transform: scale(1); } }
+@keyframes sl-climb { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(-60px); opacity: 0; } }
+@keyframes sl-trail { 0% { opacity: .9; transform: scaleY(1); } 100% { opacity: 0; transform: scaleY(.2); } }
+@keyframes sl-ring { 0% { opacity: 1; transform: scale(.6); } 100% { opacity: 0; transform: scale(7); } }
+@keyframes sl-in { 0% { transform: scale(.85); } 100% { transform: scale(1) translateY(-1px); } }
+@keyframes sl-blink { 50% { opacity: 0; } }
+@keyframes sl-shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } }
+@keyframes sl-nod { 0% { transform: translateY(-8px) scale(.94); } 100% { transform: none; } }
+@keyframes sl-card { 0% { opacity: 0; transform: translateY(24px) scale(.96); } 100% { opacity: 1; transform: none; } }
+@keyframes sl-ringin { 0% { box-shadow: 0 0 0 3px #12153A, 0 0 0 3px #2BD9A0; } 100% { box-shadow: 0 0 0 3px #12153A, 0 0 0 5.5px #2BD9A0; } }
+@keyframes sl-pill { 0% { opacity: 0; transform: translateY(10px) scale(.7); } 100% { opacity: 1; transform: none; } }
+
+/* Kichik ekranlar */
+@media (max-width: 345px) { .sl-field { transform: scale(.9); margin: -8px auto -10px; } .sl-box { width: 46px; height: 52px; }
+  html body .lock-screen .pin-card.sling .pin-key { width: 64px; height: 64px; } }
+@media (max-height: 740px) {
+  .sl-field { transform: scale(.82); transform-origin: 50% 0; margin-bottom: -40px; }
+  html body .lock-screen .pin-card.sling .pin-key { width: 64px; height: 64px; }
+  html body .lock-screen .pin-card.sling .pin-pad { gap: 10px 24px; }
+}
+@media (max-height: 640px) { html body .lock-screen .pin-card.sling .pin-key { width: 56px; height: 56px; } .sl-field { transform: scale(.7); margin-bottom: -70px; } }
+@media (prefers-reduced-motion: reduce) {
+  .sl-field *, .sl-field > span, .sl-box, .sl-profile, .sl-verified, .sl-pava { transition-duration: .01s !important; animation: none !important; }
+}
+html[data-motion='reduce'] .sl-field > span, html[data-motion='reduce'] .sl-box, html[data-motion='reduce'] .sl-profile,
+html[data-motion='reduce'] .sl-verified, html[data-motion='reduce'] .sl-pava { transition-duration: .01s !important; animation: none !important; }
+
+/* Profil sozlamasidagi PIN qatori */
+.settings .pin-setting { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 12px; }
+.settings .pin-setting > span:first-child { flex: 1 1 200px; min-width: 0; }
+.settings .pin-setting .pin-actions { display: flex; gap: 8px; flex: none; }
+
+/* Yorug' mavzu (Go Topic sozlamasi) — matn va kataklar to'q */
+html[data-theme='light'] body .lock-screen .pin-card.sling, html[data-theme='light'] body .lock-screen .pin-card.sling .pin-title, html[data-theme='light'] .sl-pmeta b { color: #1A1640; }
+html[data-theme='light'] body .lock-screen .pin-card.sling .pin-sub, html[data-theme='light'] .sl-pmeta small, html[data-theme='light'] .sl-pnote { color: rgba(26, 22, 64, .62); }
+html[data-theme='light'] .sl-box { background: #fff; border-color: rgba(123, 92, 240, .2); }
+html[data-theme='light'] .sl-box.filled { background: rgba(123, 92, 240, .1); border-color: rgba(123, 92, 240, .5); }
+html[data-theme='light'] .sl-box.active { border-color: #7B5CF0; }
+html[data-theme='light'] .sl-caret { background: #7B5CF0; }
+html[data-theme='light'] .sl-anchor { background: #fff; border-color: #7B5CF0; }
+html[data-theme='light'] .sl-dots { background: radial-gradient(circle, rgba(123, 92, 240, .45) 1.1px, transparent 1.4px) 50% 0 / 2px 9px repeat-y; }
+html[data-theme='light'] .sl-profile { background: #fff; border-color: rgba(123, 92, 240, .18); box-shadow: 0 30px 70px -24px rgba(79, 70, 180, .35); }
+html[data-theme='light'] body .lock-screen .pin-card.sling.sl-error .pin-title, html[data-theme='light'] body .lock-screen .pin-card.sling.sl-error .pin-sub { color: #E5484D !important; }
+html body .lock-screen .pin-card.sling .pin-key.del { background: none !important; border-color: transparent !important; box-shadow: none !important; }
