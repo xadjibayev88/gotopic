@@ -6,7 +6,7 @@ import type { CSSProperties, ReactNode } from 'react';
 export type IconName =
   | 'close' | 'check' | 'lock' | 'play' | 'speaker' | 'mic' | 'chat' | 'book' | 'gear' | 'help' | 'trash'
   | 'warning' | 'info' | 'star' | 'trophy' | 'wheel' | 'arrow' | 'back' | 'gift' | 'target' | 'brain' | 'globe'
-  | 'sparkle' | 'crown' | 'medal' | 'calendar' | 'logout' | 'user' | 'card' | 'receipt' | 'palette' | 'sun'
+  | 'sparkle' | 'crown' | 'medal' | 'calendar' | 'share' | 'logout' | 'user' | 'card' | 'receipt' | 'palette' | 'sun'
   | 'moon' | 'headphones' | 'pencil' | 'refresh' | 'mute' | 'history' | 'bolt' | 'heart' | 'flame' | 'puzzle'
   | 'shield' | 'bell' | 'clock' | 'film' | 'leaf' | 'compass' | 'letters';
 
@@ -140,6 +140,9 @@ const P: Record<IconName, ReactNode> = {
       <circle cx="12" cy="14.5" r="6" {...D} stroke="currentColor" strokeWidth={1.8} />
       <path d="M12 11.5l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z" fill="currentColor" />
     </>
+  ),
+  share: (
+    <g fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 15V4M8 7.5 12 3.5l4 4" /><path d="M7 11H6a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a2 2 0 0 0-2-2h-1" /></g>
   ),
   calendar: (
     <>

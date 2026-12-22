@@ -45,7 +45,7 @@ export function About() {
   return (
     <div className="page about">
       <div className="about-hero">
-        <Mascot mood="cheer" size={110} />
+        <Mascot emotion="koreanFlag" size={150} interactive />
         <h1>Go Topic</h1>
         <p className="muted">Koreys tilini o'zbek tilida — qiziqarli, tez va samarali.</p>
       </div>

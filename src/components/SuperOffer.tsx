@@ -32,7 +32,7 @@ export function SuperOfferModal({ reason = 'enter', onClose }: { reason?: 'enter
   return createPortal(
     <div className="modal-back" onClick={onClose}>
       <div className="sheet super-offer" onClick={(e) => e.stopPropagation()}>
-        <Mascot mood={reason === 'limit' ? 'sad' : 'cheer'} size={96} />
+        <Mascot emotion={reason === 'limit' ? 'concerned' : 'crown'} size={120} />
         <div className="super-badge">SUPER</div>
         <h3>{reason === 'limit' ? "Bugungi 5 daqiqa tugadi, jonim 😿" : 'Hori bilan cheklovsiz gaplashing'}</h3>
         <p className="muted">

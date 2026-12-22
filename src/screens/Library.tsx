@@ -7,6 +7,7 @@ import { stopSpeaking } from '../engine/audio';
 import { useStore } from '../state/store';
 import type { Book, Rights } from '../shared/study';
 import { Bar, Chevron, firstHangul, Head } from '../components/gt';
+import { Empty } from '../components/Empty';
 import { FavButton, LevelTag, MiniQuiz, Skeleton, StudyLines, WordList } from '../components/study';
 import { ChapterFilm, FilmBg, YouTubeBox } from '../components/film';
 import { Ic } from '../components/Icons';
@@ -96,8 +97,8 @@ export function LibraryScreen() {
       <label className="lb-sort"><span>Saralash</span>
         <select value={sort} onChange={(e) => setSort(e.target.value as Sort)}>{Object.entries(SORTS).map(([k, t]) => <option key={k} value={k}>{t}</option>)}</select>
       </label>
-      {!list.length ? <div className="gt-empty"><p>Kutubxona yuklanmadi.</p><button type="button" className="gt-btn soft" onClick={retry}>Qayta urinish</button></div>
-        : !shown.length ? <p className="gt-empty">Mos kitob topilmadi.</p>
+      {!list.length ? <Empty mood="confused"><p>Kutubxona yuklanmadi.</p><button type="button" className="gt-btn soft" onClick={retry}>Qayta urinish</button></Empty>
+        : !shown.length ? <Empty mood="detective"><p>Mos kitob topilmadi.</p></Empty>
           : <>{group("To'liq o'qish mumkin", shown.filter((b) => b.chapters.length))}{group('Mashhur kitoblar', shown.filter((b) => !b.chapters.length))}</>}
     </div>
   );

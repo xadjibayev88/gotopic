@@ -1,3 +1,4 @@
+import { seasonal } from '../hori/names';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
 import { CEFR, COURSE, levelLabel, type Cefr, type Lesson, type Unit } from '../data/course';
@@ -157,7 +158,7 @@ export function Learn({ onStart }: { onStart: (c: SessionConfig) => void }) {
       })}
       {!next && (
         <div className="gt-empty">
-          <Mascot mood="cheer" size={110} />
+          <Mascot emotion="graduation" size={150} interactive />
           <p>Go Topic! Siz TOPIK 6 — eng yuqori darajaga yetdingiz. 축하해요!</p>
         </div>
       )}
@@ -192,6 +193,7 @@ function LearnHero({ next, onStart }: { next: Next; onStart: (c: SessionConfig) 
           <h1>{state.name ? `Salom, ${state.name}!` : 'Salom!'}</h1>
           <p>{hit ? 'Bugungi maqsad bajarildi' : `Bugungi maqsadgacha ${goal - today} XP`}</p>
         </div>
+        <Mascot emotion={hit ? 'celebrating' : seasonal() ?? (today > 0 ? 'motivating' : 'greeting')} size={116} className="gt-hello-hori" interactive />
         <Ring value={today / goal} size={62} stroke={6} tone="gold" label={`Kunlik maqsad: ${today} / ${goal} XP`}>
           {hit ? <Ic name="check" size={22} /> : <b>{today}</b>}
         </Ring>
@@ -511,6 +513,7 @@ function GuideModal({ unit, onClose }: { unit: Unit; onClose: () => void }) {
           </button>
         </div>
         <div className="guide-body">
+          <div className="guide-hori"><Mascot emotion="teaching" size={128} /></div>
           {unit.guide.map((g) => (
             <div key={g.title} className="guide-card">
               <h4>{g.title}</h4>

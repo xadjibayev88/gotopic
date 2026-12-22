@@ -3,14 +3,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { Pal, type PalKind } from './Pal';
 import { createPortal } from 'react-dom';
-import { currentMood, palMood, palSay, palHush, startPalEyes, usePal, type PalMood } from './pal-store';
+import { currentMood, palMood, palSay, palHush, startPalEyes, usePal, type Mood } from './pal-store';
 import { reducedMotion } from '../../engine/reduce-motion';
 
-export type PalLine = { text: string; mood?: PalMood };
+export type PalLine = { text: string; mood?: Mood };
 type Props = {
   app: string;
   /** Sahifa (hash) → kirganda kayfiyat va kunda bir marta aytiladigan gap. */
-  pages: Record<string, { mood: PalMood; say?: string }>;
+  pages: Record<string, { mood: Mood; say?: string }>;
   /** Har daqiqada tekshiriladigan vaziyatlar: gap qaytarsa — aytiladi (bir xil gap kunda bir marta). */
   watch?: () => PalLine | null;
   hidden?: boolean;
@@ -67,7 +67,7 @@ export function PalWatcher({ app, pages, watch, hidden, kind }: Props) {
       clearTimeout(t);
       if (asleep.current) {
         asleep.current = false;
-        palMood('happy', 1200);
+        palMood('wakingUp', 1800);
       }
       t = window.setTimeout(() => { asleep.current = true; palMood('sleep'); }, 40_000);
     };
@@ -95,7 +95,7 @@ export function PalWatcher({ app, pages, watch, hidden, kind }: Props) {
 const SIZE = 60;
 /** Ustini yopadigan oynalar: maskot shu paytda yashirinadi. */
 const COVERS = '.zy-card, .cb, .in, .modal-back, .rw, .st-word';
-const FACES: PalMood[] = ['happy', 'curious', 'wink'];
+const FACES: Mood[] = ['smiling', 'curious', 'winking', 'greeting', 'thumbsUp', 'stretching'];
 
 /** Maskot bitta joyda — o'ng pastda, menyu ustida turadi (oldin ekran bo'ylab uchib, matn va tugmalarni to'sardi).
  *  Gapi yonidagi pufakda chiqadi; bosilsa — yordamchi ochiladi. Pastga aylantirilganda chetga chekinadi. */

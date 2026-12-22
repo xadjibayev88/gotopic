@@ -7,12 +7,12 @@ import { join, relative } from 'node:path';
 import ts from 'typescript';
 
 const ROOT = new URL('..', import.meta.url).pathname;
-const DIRS = ['src/App.tsx', 'src/screens', 'src/components', 'src/state', 'src/engine/game.ts', 'src/engine/ads.ts', 'src/engine/applock.ts'];
+const DIRS = ['src/App.tsx', 'src/screens', 'src/components', 'src/state', 'src/engine/game.ts', 'src/engine/ads.ts', 'src/engine/applock.ts', 'src/hori/unlock.ts'];
 const files = [];
 const walk = (p) => {
   const abs = join(ROOT, p);
   if (statSync(abs).isDirectory()) for (const f of readdirSync(abs)) walk(join(p, f));
-  else if (/\.(tsx?|mts)$/.test(p) && !/\.test\.|\.d\.ts$/.test(p)) files.push(p);
+  else if (/\.(tsx?|mts)$/.test(p) && !/\.test\.|\.d\.ts$|HoriStudio/.test(p)) files.push(p);
 };
 DIRS.forEach(walk);
 

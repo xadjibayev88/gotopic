@@ -6,12 +6,12 @@ import { Mascot } from './Mascot';
 export type PeekMode = 'idle' | 'typing' | 'thinking' | 'happy';
 
 export function ViviPeek({ mode, className = '' }: { mode: PeekMode; len?: number; className?: string }) {
-  const mood = mode === 'happy' ? 'cheer' : mode === 'idle' ? 'happy' : 'think';
+  const emotion = mode === 'happy' ? 'happy' : mode === 'idle' ? 'smiling' : mode === 'typing' ? 'curious' : 'thinking';
   return (
     <span className={`vpeek vp-${mode} ${className}`} aria-hidden="true">
       <span className="vpeek-clip">
         <span className="vpeek-cat">
-          <Mascot mood={mood} size={50} />
+          <Mascot emotion={emotion} size={50} />
         </span>
       </span>
       <span className="vpeek-dots">

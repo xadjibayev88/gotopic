@@ -117,7 +117,7 @@ function Question({ prompt, options, answer, why, onDone, index, total }: { prom
 function Summary({ right, total, onAgain, onBack }: { right: number; total: number; onAgain: () => void; onBack: () => void }) {
   return (
     <div className="gq-summary">
-      <Mascot mood={right / total >= 0.7 ? 'cheer' : 'happy'} size={120} />
+      <Mascot emotion={right / total >= 0.7 ? 'graduation' : 'encouraging'} size={150} />
       <h2>{`${right} / ${total} to'g'ri`}</h2>
       <p className="muted">{right / total >= 0.7 ? "Zo'r natija! TOPIKga bir qadam yaqinlashdingiz." : "Yaxshi boshlanish — yana bir marta urinib ko'ring."}</p>
       <b className="gq-xp">{`+${right * XP_PER} XP`}</b>

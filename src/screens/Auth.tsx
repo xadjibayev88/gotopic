@@ -7,6 +7,7 @@ import { uiMotionAllowed as motionAllowed } from '../engine/motion';
 import { createPortal } from 'react-dom';
 import { KruaLive } from '../components/KruaLive';
 import { Ic } from '../components/Icons';
+import type { EmotionName } from '../hori/emotions';
 import type { ViviCue } from '../shared/vivi-cue';
 
 type GoogleId = {
@@ -206,6 +207,9 @@ export function AuthScreen({ initial = 'register', onDone, onSkip, title }: { in
                 ? { state: 'idle', face: 'happy', action: 'tail_wag', ornament: 'heart' }
                 : { state: 'idle', face: 'happy', action: 'wave' };
 
+  const emotion: EmotionName = done ? 'celebrating' : busy ? 'loading' : error ? 'comforting' : switching ? 'surprised'
+    : focus === 'pass' ? (showPass ? 'peek' : 'shy') : focus ? 'writing' : !login && agree ? 'thumbsUp' : 'greeting';
+
   const hasSocial = !!(clientId || me.auth?.facebookAppId || me.auth?.appleClientId || me.auth?.telegramBot);
   const locked = !login && !agree;
   return createPortal(
@@ -219,7 +223,7 @@ export function AuthScreen({ initial = 'register', onDone, onSkip, title }: { in
           </button>
         )}
         <div className="authx-vivi">
-          <KruaLive cue={cue} size={118} />
+          <KruaLive cue={cue} emotion={emotion} size={138} />
         </div>
         <div className="authx-hello">
           <h2>{login ? 'Yana salom!' : '안녕, do\'stim!'}</h2>

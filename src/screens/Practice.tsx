@@ -57,7 +57,7 @@ export function Practice({ onStart }: { onStart: (c: SessionConfig) => void }) {
       <section className="gt-night gt-smart">
         {disabled ? (
           <div className="gt-smart-empty">
-            <Mascot mood="think" size={84} />
+            <Mascot emotion="reading" size={110} />
             <p>Mashq qilish uchun avval kamida bitta darsni tugating.</p>
           </div>
         ) : (

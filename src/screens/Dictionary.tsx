@@ -1,5 +1,6 @@
 // Lug'at: 30 000 koreyscha so'z (Wiktionary/Kaikki.org, CC BY-SA 4.0). Qidiruv serverda, sahifalab —
 // telefon hech qachon butun lug'atni yuklamaydi. So'zni «So'zlarim»ga saqlash mumkin (mashqlarda chiqadi).
+import { Empty } from '../components/Empty';
 import { useEffect, useRef, useState } from 'react';
 import { useStore } from '../state/store';
 import { speak, ttsSupported } from '../engine/audio';
@@ -124,6 +125,8 @@ export function Dictionary() {
         </button>
       )}
       {busy && !items.length && <div className="gt-words gt-skel" aria-hidden="true">{[0, 1, 2, 3, 4, 5].map((i) => <span key={i} />)}</div>}
+
+      {!busy && !items.length && (error || q) && <Empty mood={error ? 'confused' : 'detective'}>{!error && <p>Bunday so'z topilmadi. Boshqacha yozib ko'ring.</p>}</Empty>}
 
       {items.length > 0 && (
         <ul className={`gt-words gt-entries ${busy ? 'busy' : ''}`}>

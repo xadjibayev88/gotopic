@@ -1,9 +1,12 @@
 // Maskotning umumiy kayfiyati va gaplari (egasi 2026-12-19): ilovaning istalgan joyidan o'zgartiriladi,
 // burchakdagi va sahifalardagi maskotlar shu holatni ko'rsatadi.
 import { useSyncExternalStore } from 'react';
+import type { EmotionName } from '../../hori/emotions';
 
 export type PalMood = 'idle' | 'happy' | 'cheer' | 'love' | 'sad' | 'shock' | 'think' | 'sleep' | 'wink' | 'listen' | 'talk' | 'curious'
   | 'angry' | 'proud' | 'laugh' | 'cool' | 'shy' | 'silly' | 'nervous' | 'star' | 'encourage' | 'levelup';
+/** Maskot kayfiyati yoki to'g'ridan-to'g'ri Hori 3D hissiyoti (faqat 'cat'). */
+export type Mood = PalMood | EmotionName;
 /** Hori'ning o'nta asosiy holati va ularga mos kayfiyat — dars, chat, natija va progress shu nomlar bilan boshqaradi. */
 export const HORI = {
   idle: 'idle', happy: 'happy', celebrate: 'cheer', thinking: 'think', listening: 'listen', speaking: 'talk',
@@ -12,7 +15,7 @@ export const HORI = {
 export type HoriState = keyof typeof HORI;
 /** Hori holatini o'zgartiradi (`ms` dan keyin tinch holatga qaytadi). */
 export const horiState = (st: HoriState, ms = 0) => palMood(HORI[st], ms);
-type State = { mood: PalMood; say: string | null; sayId: number };
+type State = { mood: Mood; say: string | null; sayId: number };
 
 let state: State = { mood: 'idle', say: null, sayId: 0 };
 const subs = new Set<() => void>();
@@ -21,7 +24,7 @@ let sayTimer = 0;
 const emit = () => subs.forEach((f) => f());
 
 /** Kayfiyatni o'zgartiradi; `ms` berilsa, shuncha vaqtdan keyin tinch holatga qaytadi. */
-export function palMood(mood: PalMood, ms = 0) {
+export function palMood(mood: Mood, ms = 0) {
   clearTimeout(moodTimer);
   state = { ...state, mood };
   emit();
@@ -29,7 +32,7 @@ export function palMood(mood: PalMood, ms = 0) {
 }
 
 /** Maskot gap yozadi (pufakcha), ixtiyoriy kayfiyat bilan. */
-export function palSay(text: string, mood: PalMood = 'happy', ms = 5200) {
+export function palSay(text: string, mood: Mood = 'happy', ms = 5200) {
   clearTimeout(sayTimer);
   state = { ...state, say: text, sayId: state.sayId + 1 };
   emit();

@@ -107,3 +107,7 @@
 .cb:not(.cb-loss) .cb-stage .cb-hero-m .pal-arm-r { animation: pal-wave-r .45s ease-in-out 6 !important; }
 .cb-burst .pal-arm-l { animation: pal-up-l .25s ease-in-out infinite alternate !important; }
 .cb-burst .pal-arm-r { animation: pal-up-r .25s ease-in-out infinite alternate !important; }
+
+/* Hori 3D: harakat modelning o'zida — ko'tarib-tushiradigan eski «parvoz» kerak emas. */
+.cb .cb-hero-m { animation: cb-arrive 1.12s var(--spring) both !important; }
+.cb.cb-loss .cb-hero-m { animation: cb-peek 1.28s var(--spring) both !important; }

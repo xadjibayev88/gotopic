@@ -121,7 +121,7 @@ export function Onboarding() {
       {step === 0 && (
         <div className="onboard-hero">
           <LangPick />
-          <Mascot mood="cheer" size={200} className="bounce-in" />
+          <Mascot emotion="greeting" size={220} interactive className="bounce-in" />
           <h1 className="brand">Go Topic</h1>
           <p className="lead">Koreys tilini o'zbek tilida — bepul, qiziqarli va samarali.</p>
           <button type="button" className="btn btn-primary btn-lg" onClick={() => { speak('안녕하세요! 환영해요!'); setStep(1); }}>
@@ -138,7 +138,7 @@ export function Onboarding() {
       {step === 1 && (
         <div className="onboard-step ob-intro">
           <div className="say">
-            <Mascot mood="happy" size={90} />
+            <Mascot emotion="pointing" size={112} />
             <div className="bubble">Go Topic da sizni nimalar kutmoqda 👇</div>
           </div>
           <div className="ob-features">
@@ -163,7 +163,7 @@ export function Onboarding() {
       {step === 3 && (
         <div className="onboard-step">
           <div className="say">
-            <Mascot mood="think" size={90} />
+            <Mascot emotion={level ? 'thumbsUp' : 'thinking'} size={112} />
             <div className="bubble">Koreys tilini qanchalik bilasiz?</div>
           </div>
           <div className="options ob-levels">
@@ -195,7 +195,7 @@ export function Onboarding() {
       {step === 2 && (
         <div className="onboard-step">
           <div className="say">
-            <Mascot mood="think" size={90} />
+            <Mascot emotion={reason ? 'heartEyes' : 'curious'} size={112} />
             <div className="bubble">Nima uchun koreys tilini o'rganmoqchisiz?</div>
           </div>
           <div className="options">
@@ -214,7 +214,7 @@ export function Onboarding() {
       {step === 4 && (
         <div className="onboard-step">
           <div className="say">
-            <Mascot mood="happy" size={90} />
+            <Mascot emotion="motivating" size={112} />
             <div className="bubble">Kunlik maqsadingizni tanlang</div>
           </div>
           <div className="options">
@@ -234,7 +234,7 @@ export function Onboarding() {
       {step === 5 && (
         <div className="onboard-step">
           <div className="say">
-            <Mascot mood="cheer" size={90} />
+            <Mascot emotion={name.trim() ? 'happy' : 'writing'} size={112} />
             <div className="bubble">Ismingiz nima? «저는 ...예요»</div>
           </div>
           <input className="text-input" autoFocus value={name} maxLength={24} placeholder="Ismingiz" onChange={(e) => setName(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && name.trim() && (me.user ? finish() : setAuth('register'))} />

@@ -75,6 +75,9 @@ export interface GameState {
   skipped?: string[];
   /** Nishonlangan oxirgi Hori darajasi (xpLevel). Yo'q bo'lsa — eski foydalanuvchi, jim boshlanadi. */
   levelSeen?: number;
+  /** Hori kiygan libos va ko'rsatib bo'lingan yangi liboslar. */
+  outfit?: string;
+  outfitsSeen?: string[];
   /** Tanlangan seriya maqsadi (kun). */
   streakGoal?: number;
   /** Kitob va lavhalar progressi. */

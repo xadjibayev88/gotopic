@@ -6,7 +6,7 @@ import { useEffect, useState, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
 import { type ZiyoVariant } from '../shared/ziyo/ZiyoMascot';
 import { SceneMascot, faceVoice } from './Celebrate';
-import type { PalMood } from './pal/pal-store';
+import type { Mood } from './pal/pal-store';
 import { cbSound } from './Celebrate';
 import './intro.css';
 import { reducedMotion } from '../engine/reduce-motion';
@@ -24,7 +24,7 @@ type Props = {
 
 const reduced = () => reducedMotion();
 
-const INTRO_FACES: PalMood[] = ['cheer', 'wink', 'love', 'laugh', 'star', 'proud'];
+const INTRO_FACES: Mood[] = ['greeting', 'winking', 'koreanFlag', 'laughing', 'sendHeart', 'thumbsUp'];
 function IntroMascot({ variant }: { variant: ZiyoVariant }) {
   const [i, setI] = useState(0);
   useEffect(() => {
@@ -32,7 +32,7 @@ function IntroMascot({ variant }: { variant: ZiyoVariant }) {
     const id = window.setInterval(() => setI((n) => { const k = (n + 1) % INTRO_FACES.length; faceVoice(INTRO_FACES[k]); return k; }), 2600);
     return () => clearInterval(id);
   }, []);
-  return <SceneMascot size={172} face={INTRO_FACES[i]} variant={variant} />;
+  return <SceneMascot size={200} face={INTRO_FACES[i]} variant={variant} />;
 }
 
 export function introSeen(app: string): boolean {

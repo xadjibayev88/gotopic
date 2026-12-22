@@ -1,6 +1,7 @@
 import { createPortal } from 'react-dom';
 // Profil: hisob kartasi (kirish holati, Super, chiqish, hisobni o'chirish).
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
+import { Goodbye } from './Goodbye';
 import { Ic } from './Icons';
 import { HoldButton } from './Micro';
 import { useAccount } from '../state/account';
@@ -12,6 +13,8 @@ export function AccountCard({ onManageAiConsent }: { onManageAiConsent?: () => v
   const [confirm, setConfirm] = useState(false);
   const u = me.user;
 
+  const [bye, setBye] = useState(false);
+  const endBye = useCallback(() => setBye(false), []);
   const [menu, setMenu] = useState(false);
   return (
     <>
@@ -38,6 +41,7 @@ export function AccountCard({ onManageAiConsent }: { onManageAiConsent?: () => v
           </button>
         </div>
       )}
+      {bye && <Goodbye onDone={endBye} />}
       {menu && u && (
         createPortal(
         <div className="modal-back" onClick={() => setMenu(false)}>
@@ -47,7 +51,7 @@ export function AccountCard({ onManageAiConsent }: { onManageAiConsent?: () => v
               {u.name || 'Foydalanuvchi'} {premium && <span className="super-chip">SUPER</span>}
             </h3>
             <p className="muted">{u.email}</p>
-            <button type="button" className="btn btn-ghost btn-lg" onClick={() => { setMenu(false); void signOut(); }}>
+            <button type="button" className="btn btn-ghost btn-lg" onClick={() => { setMenu(false); setBye(true); void signOut(); }}>
               Hisobdan chiqish
             </button>
             {onManageAiConsent && (

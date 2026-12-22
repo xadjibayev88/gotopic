@@ -113,7 +113,7 @@ export function StreakSheet({ onClose }: { onClose: () => void }) {
             <b>kunlik seriya</b>
             <p>{active ? 'Bugungi olov yondi. Ertaga ham davom eting.' : state.streak > 0 ? 'Bugun bitta dars qiling, seriya saqlanib qoladi.' : 'Bitta dars qiling va yangi seriyani boshlang.'}</p>
           </div>
-          <Pal kind="cat" size={116} mood={active ? 'proud' : 'encourage'} />
+          <Pal kind="cat" size={136} mood={active ? 'streakFire' : 'motivating'} />
         </div>
         <div className="st-facts">
           <span><Ic name="flame" size={18} /><b>{state.longestStreak}</b><small>eng uzun seriya</small></span>
@@ -145,7 +145,7 @@ export function WeekRecapScene({ recap, onClose }: { recap: WeekRecap; onClose: 
   return createPortal(
     <div className="rw rw-week" role="dialog" aria-modal="true" aria-label="Hafta yakuni">
       <div className="rw-in">
-        <Pal kind="cat" size={120} mood="cheer" />
+        <Pal kind="cat" size={150} mood="trophy" />
         <small className="rw-kicker">Hafta yakuni</small>
         <h2 className="wk-xp"><CountUp value={recap.xp} from={0} /> XP</h2>
         <p>{line}</p>

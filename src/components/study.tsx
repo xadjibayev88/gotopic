@@ -14,7 +14,8 @@ import { Bar, firstHangul, Jamo } from './gt';
 import { CoinIcon } from './TopBarIcons';
 import { Ic } from './Icons';
 import { Pal } from './pal/Pal';
-import { horiState } from './pal/pal-store';
+import { palMood } from './pal/pal-store';
+import { ON_CORRECT, ON_WRONG, pick as pickMood } from '../hori/names';
 
 export const LevelTag = ({ level }: { level: Level }) => <span className="st-level" data-no-i18n>{level}</span>;
 
@@ -202,14 +203,14 @@ export function MiniQuiz({ lines, words, ask, rewardKey, xp, gems, onPass, next 
     if (ok) setGood((n) => n + 1);
     haptic(ok ? 'light' : 'error');
     playSfx(ok ? 'correct' : 'wrong', state.settings.sound);
-    horiState(ok ? 'happy' : 'sad', 1600);
+    palMood(ok ? pickMood(ON_CORRECT) : pickMood(ON_WRONG), 1800);
     if (at < qs.length - 1) return;
     const score = (good + (ok ? 1 : 0)) / qs.length;
     const pass = score >= PASS;
     const paid = pass && !state.once?.[rewardKey];
     window.setTimeout(() => {
       setEnd({ pass, paid });
-      horiState(pass ? 'celebrate' : 'encourage', 3000);
+      palMood(pass ? 'victory' : 'encouraging', 3000);
       if (!pass) return;
       haptic('success');
       if (paid) {
@@ -226,7 +227,7 @@ export function MiniQuiz({ lines, words, ask, rewardKey, xp, gems, onPass, next 
   if (end) return (
     <section className="gt-card gt-night st-quiz st-end">
       {end.pass && <Confetti count={60} />}
-      <Pal kind="cat" size={104} mood={end.pass ? 'cheer' : 'encourage'} />
+      <Pal kind="cat" size={140} mood={end.pass ? 'victory' : 'secondChance'} />
       <h2>{end.pass ? 'Test topshirildi!' : "Yana bir urinib ko'ramiz"}</h2>
       <p>{`${good} / ${qs.length} to'g'ri`}</p>
       {end.pass && <p className="st-paid">{end.paid ? <span className="gt-pill gold" data-no-i18n>{`+${xp} XP`} <CoinIcon /> {`+${gems}`}</span> : 'Mukofot avval olingan'}</p>}

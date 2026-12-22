@@ -51,10 +51,13 @@
 .wk-stats { grid-template-columns: 1fr 1fr; }
 
 /* Darsda har 5 ta ketma-ket to'g'ri javob */
-.gt-combo { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; pointer-events: none; overflow: hidden; }
-.gt-combo span { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 130%; padding: 16px 0; background: var(--grad); color: #fff; transform: rotate(-6deg); opacity: 0; animation: gt-combo 1300ms var(--ease) both; }
+.gt-combo { position: fixed; inset: 0; z-index: 60; display: grid; grid-template: 1fr / 1fr; place-items: center; pointer-events: none; overflow: hidden; }
+.gt-combo-band { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 130%; padding: 16px 0; background: var(--grad); color: #fff; transform: rotate(-6deg); opacity: 0; animation: gt-combo 1300ms var(--ease) both; }
 .gt-combo b { font: 800 58px/1 var(--font-display); animation: gt-combo-n 600ms var(--ease) 80ms backwards; }
 .gt-combo em { font: 700 17px/1.2 var(--font); }
+.gt-combo > * { grid-area: 1 / 1; }
+.gt-combo > .hori { margin-top: -250px; animation: gt-combo-hori 1300ms var(--ease) both; }
+@keyframes gt-combo-hori { 0%, 12% { opacity: 0; transform: translateY(60px) scale(.7); } 36%, 74% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-20px); } }
 @keyframes gt-combo { 0% { opacity: 1; transform: rotate(-6deg) translate3d(-105%, 0, 0); } 32%, 68% { opacity: 1; transform: rotate(-6deg); } 100% { opacity: 1; transform: rotate(-6deg) translate3d(105%, 0, 0); } }
 @keyframes gt-combo-n { from { opacity: 0; transform: scale(1.7); } }
 html.weak .gt-combo, html[data-motion='reduce'] .gt-combo { display: none; }

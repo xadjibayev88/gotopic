@@ -7,7 +7,8 @@ import { closeTopSheet, onSheetChange, sheetOpen } from './engine/sheetExit';
 import { BoltIcon, CoinIcon, FishIcon } from './components/TopBarIcons';
 import { Ic } from './components/Icons';
 import { ViviWalker } from './components/ViviWalker';
-import { lazy, memo, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { PaneGuard } from './components/Empty';
+import { lazy, memo, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { StreakSheet, WeekRecapScene } from './components/StreakSheet';
 import { grantSuperFreeze, markRecapSeen, pendingRecap, LEAGUES, MAX_HEARTS, msToNextHeart, pendingLevel, streakActiveToday, xpLevel } from './engine/game';
 import { useParams } from './engine/study';
@@ -21,6 +22,9 @@ import { Onboarding } from './screens/Onboarding';
 import type { SessionConfig } from './screens/Session';
 import { WeekStrip } from './screens/Result';
 import { Mascot } from './components/Mascot';
+import { preloadHori } from './hori/HoriMascot';
+import { HoriOutfit } from './hori/outfit-context';
+import { freshOutfits, wornOutfit } from './hori/unlock';
 import { TabIcon } from './components/TabIcons';
 import { RewardedButton } from './components/RewardedButton';
 import { QuestsCard } from './components/Quests';
@@ -57,6 +61,7 @@ const Library = lazy(loaders.Library);
 const Drama = lazy(loaders.Drama);
 const Games = lazy(loaders.Games);
 const Session = lazy(loaders.Session);
+const HoriStudio = lazy(() => import('./screens/HoriStudio').then((m) => ({ default: m.HoriStudio })));
 if (typeof window !== 'undefined') {
   const idle = (window as Window & { requestIdleCallback?: (f: () => void) => void }).requestIdleCallback ?? ((f: () => void) => setTimeout(f, 1500));
   idle(() => Object.values(loaders).forEach((l) => void l().catch(() => undefined)));
@@ -79,7 +84,7 @@ const Loading = () => <div className="gt-page gt-skel gt-pageskel" aria-busy="tr
 
 /** Sahifa ichi: faqat id/onStart o'zgarsa chiziladi (ko'rsatish/yashirish uni qayta chizmaydi). */
 /** Pastki menyuda yo'q sahifalar (TOPIK, Lug'at, Ilova haqida, Admin) uchun tepada «Orqaga» — qaysi bo'limga qaytadi. */
-const BACK_TO: Partial<Record<Tab, Tab>> = { dict: 'practice', topik: 'practice', books: 'practice', drama: 'practice', games: 'practice', about: 'profile', admin: 'profile' };
+const BACK_TO: Partial<Record<Tab, Tab>> = { dict: 'practice', topik: 'practice', books: 'practice', drama: 'practice', games: 'practice', about: 'profile', admin: 'profile', hori: 'profile' };
 const BACK_LABEL: Partial<Record<Tab, string>> = { practice: 'Mashqlar', profile: 'Profil' };
 
 /** «Orqaga»: ochiq kitob yoki lavhadan katalogga, katalogdan bo'limga. */
@@ -103,7 +108,7 @@ function BackPill({ id, to }: { id: Tab; to: Tab }) {
 const PaneBody = memo(function PaneBody({ id, onStart, onManageAiConsent }: { id: Tab; onStart: (c: SessionConfig) => void; onManageAiConsent: () => void }) {
   const backTo = BACK_TO[id];
   return (
-    <Suspense fallback={<Loading />}>
+    <PaneGuard><Suspense fallback={<Loading />}>
       {backTo && <BackPill id={id} to={backTo} />}
       {id === 'learn' && <Learn onStart={onStart} />}
       {id === 'tutor' && <Tutor />}
@@ -118,7 +123,8 @@ const PaneBody = memo(function PaneBody({ id, onStart, onManageAiConsent }: { id
       {id === 'drama' && <Drama />}
       {id === 'games' && <Games />}
       {id === 'admin' && <Admin />}
-    </Suspense>
+      {id === 'hori' && <HoriStudio />}
+    </Suspense></PaneGuard>
   );
 });
 
@@ -142,7 +148,7 @@ const Pane = memo(function Pane({ id, on, first, dir, onStart, onManageAiConsent
 import { initAds, loadAdsense, maybeInterstitial, setImmersive } from './engine/ads';
 import { stopSpeaking } from './engine/audio';
 
-type Tab = 'learn' | 'tutor' | 'practice' | 'leagues' | 'profile' | 'shop' | 'about' | 'admin' | 'dict' | 'topik' | 'books' | 'drama' | 'games';
+type Tab = 'learn' | 'tutor' | 'practice' | 'leagues' | 'profile' | 'shop' | 'about' | 'admin' | 'dict' | 'topik' | 'books' | 'drama' | 'games' | 'hori';
 
 const TABS: { id: Tab; label: string; icon: string }[] = [
   { id: 'learn', label: 'Darslar', icon: '🚇' },
@@ -159,17 +165,17 @@ function readTab(): Tab {
   const raw = location.hash.replace('#/', '').split('?')[0];
   if (raw === 'scenes') return 'drama'; // eski havola: Lavhalar o'rnida K-Drama bo'limi
   const h = raw as Tab;
-  return TABS.some((t) => t.id === h) || h === 'about' || h === 'admin' || h === 'dict' || h === 'topik' || h === 'books' || h === 'drama' || h === 'games' ? h : 'learn';
+  return TABS.some((t) => t.id === h) || h === 'about' || h === 'admin' || h === 'dict' || h === 'topik' || h === 'books' || h === 'drama' || h === 'games' || h === 'hori' ? h : 'learn';
 }
 
 // Maskot har sahifada qanday kayfiyatda va nima deydi (kunda bir marta).
 const GT_PAL_PAGES = {
-  learn: { mood: 'happy', say: 'Bugun qaysi darsni o‘tamiz? Men kuzatib turaman!' },
-  practice: { mood: 'think', say: 'Takrorlash — eng yaxshi xotira mashqi.' },
-  leagues: { mood: 'cheer', say: 'Bu hafta reytingda ko‘tarilamiz!' },
-  shop: { mood: 'wink' },
-  profile: { mood: 'love', say: 'Natijalaringiz bilan faxrlanaman!' },
-  tutor: { mood: 'listen' },
+  learn: { mood: 'greeting', say: 'Bugun qaysi darsni o‘tamiz? Men kuzatib turaman!' },
+  practice: { mood: 'reading', say: 'Takrorlash — eng yaxshi xotira mashqi.' },
+  leagues: { mood: 'trophy', say: 'Bu hafta reytingda ko‘tarilamiz!' },
+  shop: { mood: 'reward' },
+  profile: { mood: 'proud', say: 'Natijalaringiz bilan faxrlanaman!' },
+  tutor: { mood: 'listenClose' },
 } as const;
 
 /** Yangi Hori darajasi: XP qayerdan kelganidan qat'i nazar (dars, suhbat, lavha, kitob) bir marta nishonlanadi. */
@@ -190,6 +196,17 @@ function RecapWatcher({ hold }: { hold: boolean }) {
   return <WeekRecapScene recap={recap} onClose={() => update((s) => markRecapSeen(s, recap.id))} />;
 }
 
+/** Yangi ochilgan libos: bir marta ko'rsatiladi. Yangilanishgacha to'plangan natijalar uchun ham bitta sahna chiqadi. */
+function OutfitWatcher({ hold }: { hold: boolean }) {
+  const { state, update } = useStore();
+  const fresh = freshOutfits(state);
+  const ids = fresh.map((r) => r.id).join();
+  const scene = useMemo(() => ({ kind: 'outfit' as const, outfits: fresh.slice(-1) }), [ids]); // eslint-disable-line react-hooks/exhaustive-deps
+  const close = useCallback(() => update((s) => ({ ...s, outfitsSeen: [...new Set([...(s.outfitsSeen ?? []), ...freshOutfits(s).map((r) => r.id)])] })), [update]);
+  if (hold || !fresh.length || pendingLevel(state) !== null) return null;
+  return <RewardScene scene={scene} onClose={close} onWear={(id) => update((s) => ({ ...s, outfit: id }))} />;
+}
+
 function LevelWatcher({ hold }: { hold: boolean }) {
   const { state, update } = useStore();
   const { level } = xpLevel(state.xp);
@@ -202,6 +219,15 @@ function LevelWatcher({ hold }: { hold: boolean }) {
 }
 
 export function App() {
+  const { state } = useStore();
+  useEffect(() => {
+    const t = window.setTimeout(preloadHori, 1800);
+    return () => clearTimeout(t);
+  }, []);
+  return <HoriOutfit.Provider value={wornOutfit(state)}><AppBody /></HoriOutfit.Provider>;
+}
+
+function AppBody() {
   const { state } = useStore();
   const { premium, sync } = useAccount();
   const [tab, setTab] = useState<Tab>(readTab);
@@ -428,13 +454,13 @@ export function App() {
       <SafeMount><PalWatcher
         kind="cat"
         app="gotopic"
-        hidden={!!blocked || tab === 'tutor' || tab === 'dict' || tab === 'topik'}
+        hidden={!!blocked || tab === 'tutor' || tab === 'dict' || tab === 'hori' || tab === 'topik'}
         pages={GT_PAL_PAGES}
         watch={() => {
           const h = new Date().getHours();
-          if (h >= 19 && state.streak > 0 && !streakActiveToday(state)) return { text: `Bugun hali dars qilmadingiz. ${state.streak} kunlik seriya uzilmasin!`, mood: 'sad' };
-          if (h >= 9 && h < 19 && !streakActiveToday(state)) return { text: 'Bugungi 5 daqiqalik darsni boshlaymizmi?', mood: 'curious' };
-          if (state.hearts === 0) return { text: 'Yuraklar tugadi. Takrorlash mashqi bilan qayta to‘ldiramiz!', mood: 'think' };
+          if (h >= 19 && state.streak > 0 && !streakActiveToday(state)) return { text: `Bugun hali dars qilmadingiz. ${state.streak} kunlik seriya uzilmasin!`, mood: 'worried' };
+          if (h >= 9 && h < 19 && !streakActiveToday(state)) return { text: 'Bugungi 5 daqiqalik darsni boshlaymizmi?', mood: 'motivating' };
+          if (state.hearts === 0) return { text: 'Yuraklar tugadi. Takrorlash mashqi bilan qayta to‘ldiramiz!', mood: 'eating' };
           return null;
         }}
       /></SafeMount>
@@ -444,7 +470,7 @@ export function App() {
       {blocked && (
         <div className="modal-back" onClick={() => setBlocked(false)}>
           <div className="sheet" onClick={(e) => e.stopPropagation()}>
-            <div className="big-emoji">💔</div>
+            <Mascot emotion="eating" size={130} />
             <h3>Baliqchalar tugadi</h3>
             <p className="muted">Keyingi baliqcha {Math.ceil((msToNextHeart(state) ?? 0) / 60000)} daqiqada tayyor bo'ladi. Mashq qilib baliqcha ishlab oling yoki do'kondan to'ldiring.</p>
             <RewardedButton compact onGranted={() => setBlocked(false)} />
@@ -459,6 +485,7 @@ export function App() {
       )}
       <SafeMount><RecapWatcher hold={tab !== 'learn' || !!blocked || aiConsentOpen} /></SafeMount>
       <SafeMount><LevelWatcher hold={tab === 'games' || tab === 'tutor' || tab === 'books' || tab === 'drama' || !!blocked || aiConsentOpen} /></SafeMount>
+      <SafeMount><OutfitWatcher hold={tab !== 'learn' || !!blocked || aiConsentOpen} /></SafeMount>
       <AiConsentDialog open={aiConsentOpen} preselectAll={aiConsentNeeded} onClose={() => (setAiConsentOpen(false), setAiConsentNeeded(false))} />
     </div>
   );
@@ -570,7 +597,7 @@ function SidePanels({ onGo }: { onGo: (t: Tab) => void }) {
         <QuestsCard />
       </div>
       <div className="panel tip">
-        <Mascot mood="happy" size={64} />
+        <Mascot emotion="smiling" size={96} />
         <p>
           <b>Maslahat:</b> so'zning ustiga bosing — tarjimasi va talaffuzi chiqadi.
         </p>

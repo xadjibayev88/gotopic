@@ -9,6 +9,7 @@ import { haptic } from '../engine/haptic';
 import { useStore } from '../state/store';
 import { LEVELS, type Clip } from '../shared/study';
 import { firstHangul, Head, Ring, Seg } from '../components/gt';
+import { Empty } from '../components/Empty';
 import { FavButton, LevelTag, MiniQuiz, Skeleton, StudyLines, WordList } from '../components/study';
 import { YouTubeBox, YtThumb } from '../components/film';
 import { Ic } from '../components/Icons';
@@ -66,8 +67,8 @@ export function Drama() {
         {(['all', 'fav', ...LEVELS.slice(0, 4)] as Filter[]).map((x) => <button key={x} type="button" className={f === x ? 'on' : ''} onClick={() => setF(x)}>{x === 'all' ? 'Barcha daraja' : x === 'fav' ? 'Sevimlilar' : x}</button>)}
       </div>
       {!list.length ? (
-        <div className="gt-empty"><p>Lavhalar yuklanmadi.</p><button type="button" className="gt-btn soft" onClick={retry}>Qayta urinish</button></div>
-      ) : !shown.length ? <p className="gt-empty">Bu filtrda lavha yo'q.</p> : (
+        <Empty mood="confused"><p>Lavhalar yuklanmadi.</p><button type="button" className="gt-btn soft" onClick={retry}>Qayta urinish</button></Empty>
+      ) : !shown.length ? <Empty mood="detective"><p>Bu filtrda lavha yo'q.</p></Empty> : (
         <div className="st-grid gt-swap" key={`${f}-${kind}`}>
           {shown.map((c) => {
             const v = clipPart(c, lib[c.id]);
@@ -128,7 +129,7 @@ function ClipPage({ clip: c }: { clip: Clip }) {
               <button key={e.ko} type="button" onClick={() => speak(e.ko, state.settings.ttsRate)}><Ic name="speaker" size={20} /><span><b lang="ko">{e.ko}</b><small>{e.uz}</small></span></button>
             ))}
           </section>
-        ) : <p className="gt-empty">Bu lavhada grammatika izohi yo'q.</p>)}
+        ) : <Empty mood="glasses"><p>Bu lavhada grammatika izohi yo'q.</p></Empty>)}
         {tab === 3 && <MiniQuiz lines={c.lines} words={c.words} rewardKey={`clip:${c.id}`} xp={15} gems={5} onPass={(score) => patch((x) => ({ quiz: Math.max(x.quiz ?? 0, score) }))} next={{ label: 'Katalogga qaytish', go: () => { location.hash = '#/drama'; } }} />}
       </div>
     </div>

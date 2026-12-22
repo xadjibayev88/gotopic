@@ -4,6 +4,7 @@ import { VideoShelf } from '../components/VideoShelf';
 import { Ic } from '../components/Icons';
 import { HoldButton } from '../components/Micro';
 import { chooseLanguage } from '../i18n/choose';
+import { Wardrobe } from '../components/Wardrobe';
 import { StreakSheet } from '../components/StreakSheet';
 import { ReviewForm } from '../components/SocialProof';
 import { FingerIcon, PinSetupSheet } from '../components/PinLock';
@@ -81,6 +82,10 @@ export function Profile({ onManageAiConsent }: { onManageAiConsent: () => void }
           Admin: to'lov cheklari
         </a>
       )}
+      {me.admin && <a className="gt-btn soft admin-link" href="#/hori" data-no-i18n>Hori Animation Studio</a>}
+
+      <h2 className="gt-h2">Hori liboslari</h2>
+      <Wardrobe />
 
       <h2 className="gt-h2">Statistika</h2>
       <div className="gt-bento">

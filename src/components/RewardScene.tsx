@@ -1,6 +1,6 @@
 // Maxsus mukofot sahnalari: mukammal dars, yangi Hori darajasi, kunlik seriya olovi, yutuq oynasi.
 // Bitta tungi sahna, to'rt xil markaz. Harakat: 350–600 ms, eksponensial tugash (MOTION.md). Uslub: design/reward.css.
-import { useEffect, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { Pal } from './pal/Pal';
 import { Confetti } from './Confetti';
@@ -8,13 +8,22 @@ import { CountUp } from './CountUp';
 import { CoinIcon } from './TopBarIcons';
 import { Ic } from './Icons';
 import { cbSound } from './Celebrate';
+import { HoriMascot, stillUrl } from '../hori/HoriMascot';
+import type { OutfitName } from '../hori/outfits';
+import type { OutfitRule } from '../hori/unlock';
+import { shareStreak } from '../engine/streak-card';
+import { translateText } from '../i18n';
 import { haptic } from '../engine/haptic';
 
 export type RewardSceneProps =
   | { kind: 'perfect'; xp: number; gems: number; accuracy: number }
   | { kind: 'level'; level: number }
   | { kind: 'streak'; days: number; week?: ReactNode }
-  | { kind: 'award'; icon: string; title: string; desc: string };
+  | { kind: 'award'; icon: string; title: string; desc: string }
+  | { kind: 'outfit'; outfits: OutfitRule[] };
+
+/** Seriya bosqichlari: shu kunlarda alohida sahna va ulashish rasmi chiqadi. */
+export const STREAK_MILESTONES = [3, 7, 14, 30, 50, 100, 200, 365, 500, 1000];
 
 /** Olov: tashqi va ichki til alohida, sekin tebranadi. */
 function Flame() {
@@ -26,7 +35,7 @@ function Flame() {
   );
 }
 
-export function RewardScene({ scene, onClose }: { scene: RewardSceneProps; onClose: () => void }) {
+export function RewardScene({ scene, onClose, onWear }: { scene: RewardSceneProps; onClose: () => void; onWear?: (id: OutfitName) => void }) {
   useEffect(() => {
     haptic('success');
     cbSound(scene.kind === 'level' ? 'fanfare' : 'chime', 0.6);
@@ -40,45 +49,58 @@ export function RewardScene({ scene, onClose }: { scene: RewardSceneProps; onClo
     };
   }, [scene, onClose]);
 
+  const big = scene.kind === 'streak' && STREAK_MILESTONES.includes(scene.days);
+  const [sharing, setSharing] = useState(false);
+  const share = async () => {
+    if (scene.kind !== 'streak') return;
+    setSharing(true);
+    await shareStreak(scene.days, translateText('kun ketma-ket koreys tili') ?? 'kun ketma-ket koreys tili', stillUrl('streakFire')).catch(() => undefined);
+    setSharing(false);
+  };
   const title =
-    scene.kind === 'perfect' ? 'Mukammal dars!' : scene.kind === 'level' ? `${scene.level}-daraja!` : scene.kind === 'streak' ? 'Kunlik seriya' : scene.title;
+    scene.kind === 'perfect' ? 'Mukammal dars!' : scene.kind === 'level' ? `${scene.level}-daraja!` : scene.kind === 'streak' ? (big ? `${scene.days} kun ketma-ket!` : 'Kunlik seriya') : scene.kind === 'outfit' ? scene.outfits[0].title : scene.title;
   const sub =
     scene.kind === 'perfect' ? "Barcha javoblar birinchi urinishda to'g'ri."
       : scene.kind === 'level' ? "Hori siz bilan birga o'sdi. Keyingi bosqich ochildi."
+        : scene.kind === 'outfit' ? "Yangi libos ochildi. Profilda istalgan payt almashtirasiz."
+        : big ? "Bu bosqichga har kungi mehnat bilan yetdingiz. Do'stlaringizga ham ko'rsating!"
         : scene.kind === 'streak' ? (scene.days === 1 ? 'Olov yondi. Ertaga ham qaytib keling.' : "Olov o'chmasin — ertaga ham davom etamiz.")
           : scene.desc;
 
   return createPortal(
     <div className={`rw rw-${scene.kind}`} role="dialog" aria-modal="true" aria-label={title}>
-      {(scene.kind === 'perfect' || scene.kind === 'level') && <Confetti count={80} />}
+      {(scene.kind === 'perfect' || scene.kind === 'level' || scene.kind === 'outfit' || big) && <Confetti count={80} />}
       <div className="rw-in">
         <div className="rw-hero">
           {scene.kind === 'perfect' && (
             <>
               <svg className="rw-ring" viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="100" className="bg" /><circle cx="110" cy="110" r="100" className="fg" pathLength={100} /></svg>
-              <Pal kind="cat" size={156} mood="cheer" />
+              <Pal kind="cat" size={190} mood="legendary" />
             </>
           )}
           {scene.kind === 'level' && (
             <>
               <span className="rw-jamo" lang="ko" aria-hidden="true">{['ㅇ', 'ㅁ', 'ㅅ'].map((c, i) => <i key={c} style={{ '--i': i } as CSSProperties}>{c}</i>)}</span>
-              <Pal kind="cat" size={176} mood="levelup" />
+              <Pal kind="cat" size={210} mood="levelUp" />
             </>
           )}
           {scene.kind === 'streak' && (
             <>
-              <Flame />
-              <b className="rw-days">{scene.days}</b>
+              <span className="rw-flameback"><Flame /></span>
+              <Pal kind="cat" size={big ? 220 : 190} mood="streakFire" />
+              <b className="rw-days"><CountUp value={scene.days} from={Math.max(0, scene.days - 1)} /></b>
             </>
           )}
+          {scene.kind === 'outfit' && <HoriMascot emotion="proud" outfit={scene.outfits[0].id} size={230} react={{ emotion: 'jumping', ms: 1700, key: 'new' }} interactive />}
           {scene.kind === 'award' && (
             <>
               <span className="rw-medal"><i>{scene.icon}</i></span>
-              <span className="rw-side"><Pal kind="cat" size={84} mood="proud" /></span>
+              <span className="rw-side"><Pal kind="cat" size={130} mood="trophy" /></span>
             </>
           )}
         </div>
         {scene.kind === 'award' && <small className="rw-kicker">Yangi yutuq</small>}
+        {scene.kind === 'outfit' && <small className="rw-kicker">Yangi libos</small>}
         {scene.kind === 'level' && <small className="rw-kicker">Yangi daraja</small>}
         <h2>{title}</h2>
         <p>{sub}</p>
@@ -90,6 +112,8 @@ export function RewardScene({ scene, onClose }: { scene: RewardSceneProps; onClo
           </div>
         )}
         {scene.kind === 'streak' && scene.week}
+        {big && <button type="button" className="gt-btn soft lg" disabled={sharing} onClick={() => void share()}><Ic name="share" size={20} /> Rasmni ulashish</button>}
+        {scene.kind === 'outfit' && <button type="button" className="gt-btn soft lg" onClick={() => { onWear?.(scene.outfits[0].id); onClose(); }}>Hozir kiydirish</button>}
         <button type="button" className="gt-btn main lg" onClick={onClose}>Davom etish</button>
       </div>
     </div>,

@@ -6,7 +6,7 @@ import { canRepairStreak, claimQuest, dailyQuests, QUESTS_BONUS, repairStreak, S
 import { playSfx } from '../engine/audio';
 import { flyCoins } from '../engine/fly';
 import { haptic } from '../engine/haptic';
-import { horiState } from './pal/pal-store';
+import { palMood } from './pal/pal-store';
 import { useStore } from '../state/store';
 import { useAccount } from '../state/account';
 
@@ -24,7 +24,7 @@ export function QuestsCard({ compact = false }: { compact?: boolean }) {
     playSfx('chest', state.settings.sound);
     haptic('success');
     flyCoins(r.gems, from);
-    horiState('celebrate', 2400);
+    palMood('reward', 2600);
     setToast(`+${r.gems} Hori 🐯`);
     setTimeout(() => setToast(null), 1600);
   };

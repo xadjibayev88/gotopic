@@ -9,7 +9,10 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
 import { ZiyoMascot, type ZiyoVariant } from '../shared/ziyo/ZiyoMascot';
 import { Pal, type PalKind } from './pal/Pal';
-import type { PalMood } from './pal/pal-store';
+import type { Mood, PalMood } from './pal/pal-store';
+import type { EmotionName } from '../hori/emotions';
+import { HoriMascot } from '../hori/HoriMascot';
+import { emotionOf } from '../hori/names';
 import './celebrate.css';
 import { reducedMotion } from '../engine/reduce-motion';
 import { Confetti } from './Confetti';
@@ -18,18 +21,19 @@ import { flyCoins, flyXp } from '../engine/fly';
 // Sahnadagi maskot: egasining maskoti bo'lsa (mushukcha, tomchi, uchuvchi, beretli) — har bosqichda
 // o'z hissiyoti bilan (yulduz ko'z, qah-qah, faxr, jahl-qat'iyat, uyqu, cho'chish...).
 const PAL_OF: Partial<Record<string, PalKind>> = { gotopic: 'cat', apex: 'blob', safar: 'pilot', voila: 'beret' };
-export function SceneMascot({ variant, size, face, fallback = 'happy' }: { variant: ZiyoVariant; size: number; face: PalMood; fallback?: 'idle' | 'happy' | 'oops' }) {
+export function SceneMascot({ variant, size, face, fallback = 'happy', xp }: { xp?: number; variant: ZiyoVariant; size: number; face: Mood; fallback?: 'idle' | 'happy' | 'oops' }) {
   const k = PAL_OF[variant as string];
+  if (k === 'cat') return <HoriMascot emotion={emotionOf(face)} size={size} xp={xp} interactive />;
   if (k) return <Pal kind={k} size={size} mood={face} />;
   return <ZiyoMascot size={size} mood={fallback} variant={variant} />;
 }
-const START: Record<string, PalMood> = { lesson: 'star', win: 'star', league: 'angry', welcome: 'sleep', loss: 'shock' };
-const STAGE_FACES: Record<string, PalMood[]> = {
-  loss: ['nervous', 'shy', 'think'],
-  welcome: ['love', 'laugh', 'wink', 'cheer'],
-  league: ['star', 'cheer', 'proud', 'laugh'],
-  lesson: ['proud', 'cheer', 'love', 'laugh', 'wink'],
-  win: ['proud', 'cool', 'cheer', 'laugh'],
+const START: Record<string, Mood> = { lesson: 'jumping', win: 'jumping', league: 'determined', welcome: 'sleeping', loss: 'surprised' };
+const STAGE_FACES: Record<string, Mood[]> = {
+  loss: ['comforting', 'motivating', 'sendHeart'],
+  welcome: ['greeting', 'heartEyes', 'happy', 'sendHeart'],
+  league: ['trophy', 'dancing', 'proud', 'victory'],
+  lesson: ['celebrating', 'xpSign', 'clapping', 'thumbsUp', 'dancing'],
+  win: ['victory', 'celebrating', 'coolShades', 'dancing'],
 };
 
 export type CelebrateKind = 'lesson' | 'league' | 'win' | 'loss' | 'welcome';
@@ -135,9 +139,14 @@ const VOICE: Partial<Record<PalMood, Syl[]>> = {
   curious: [[400, 760, 0.16, 0]],
   happy: [[620, 860, 0.1, 0.08], [860, 1000, 0.12, 0]],
 };
+const VOICE_OF: Partial<Record<EmotionName, PalMood>> = {
+  laughing: 'laugh', giggling: 'laugh', celebrating: 'cheer', jumping: 'cheer', victory: 'cheer', excited: 'cheer', dancing: 'cheer', legendary: 'star', xpSign: 'star', trophy: 'proud', thumbsUp: 'proud', clapping: 'proud',
+  heartEyes: 'love', sendHeart: 'love', kiss: 'love', winking: 'wink', greeting: 'happy', koreanFlag: 'happy', coolShades: 'cool', surprised: 'shock', worried: 'nervous', comforting: 'shy', motivating: 'proud', determined: 'angry', sleeping: 'sleep', wakingUp: 'curious',
+};
 /** Maskot hissiyoti almashganda qisqa «gap». */
-export function faceVoice(face: PalMood) {
+export function faceVoice(raw: Mood) {
   if (muted) return;
+  const face = VOICE_OF[raw as EmotionName] ?? (raw as PalMood);
   const v = VOICE[face];
   if (!v) return;
   let t = 0;
@@ -178,7 +187,7 @@ export function Celebrate({ kind, variant, badge, title, sub, stats = [], cta = 
   useEffect(() => { void preloadCelebrateSounds(); }, []);
   const [phase, setPhase] = useState<Phase>(quick || kind === 'loss' ? 'stage' : 'intro');
   const timers = useRef<number[]>([]);
-  const [face, setFace] = useState<PalMood>(START[kind] ?? 'happy');
+  const [face, setFace] = useState<Mood>(START[kind] ?? 'happy');
   const firstFace = useRef(true);
   useEffect(() => {
     if (firstFace.current) { firstFace.current = false; if (kind === 'welcome' || kind === 'loss') return; }
@@ -190,23 +199,23 @@ export function Celebrate({ kind, variant, badge, title, sub, stats = [], cta = 
     if (quick) return;
     if (kind === 'loss') {
       sound.oops();
-      at(1500, () => { sound.chime(); setFace('nervous'); });
+      at(1500, () => { sound.chime(); setFace('worried'); });
     } else if (kind === 'welcome') {
       sound.snore();
-      at(1450, () => { sound.wake(); setFace('shock'); });
-      at(2000, () => { sound.boing(); setFace('laugh'); });
-      at(3280, () => { sound.land(); setFace('cheer'); });
+      at(1450, () => { sound.wake(); setFace('wakingUp'); });
+      at(2000, () => { sound.boing(); setFace('jumping'); });
+      at(3280, () => { sound.land(); setFace('greeting'); });
       at(3360, () => setPhase('stage'));
       at(3600, sound.win);
     } else if (kind === 'league') {
-      at(720, () => { sound.boing(); setFace('cheer'); });
+      at(720, () => { sound.boing(); setFace('jumping'); });
       at(2000, sound.land);
       at(2080, () => setPhase('stage'));
       at(2320, sound.win);
     } else {
       sound.whoosh();
       at(260, sound.slam);
-      at(1312, () => { setPhase('burst'); setFace('laugh'); sound.rise(); });
+      at(1312, () => { setPhase('burst'); setFace('celebrating'); sound.rise(); });
       at(2640, () => setPhase('stage'));
       at(2800, sound.win);
     }
@@ -281,7 +290,7 @@ export function Celebrate({ kind, variant, badge, title, sub, stats = [], cta = 
           {confetti && <Confetti />}
           <div className="cb-hero" ref={hero}>
             {kind === 'loss' && <div className="cb-wall" />}
-            <div className="cb-hero-m"><SceneMascot size={kind === 'loss' ? 150 : 168} face={face} fallback={mood} variant={variant} /></div>
+            <div className="cb-hero-m"><SceneMascot size={kind === 'loss' ? 170 : 210} xp={Number(stats.find((s) => s.label === 'XP')?.value.replace(/\D/g, '')) || undefined} face={face} fallback={mood} variant={variant} /></div>
           </div>
           <div className="cb-titlebox">
             <h2 className="cb-title">{title}</h2>

@@ -1,6 +1,7 @@
 // Hori — ilovaning original maskoti: yoqimtoy seullik yo'lbarscha.
 import { Pal } from './pal/Pal';
 import type { PalMood } from './pal/pal-store';
+import type { EmotionName } from '../hori/emotions';
 import type { CSSProperties } from 'react';
 import { NEUTRAL_VIVI_CUE, validateViviCue, type ViviCue } from '../shared/vivi-cue';
 
@@ -147,7 +148,12 @@ export function Mascot({
   className = '',
   cue,
   level = 0,
+  emotion,
+  interactive,
 }: {
+  /** Aniq Hori 3D hissiyoti: berilsa `mood` va `cue` dan ustun. */
+  emotion?: EmotionName;
+  interactive?: boolean;
   mood?: Mood;
   size?: number;
   className?: string;
@@ -170,7 +176,7 @@ export function Mascot({
     ? state === 'speaking' ? 'talk' : state === 'listening' ? 'listen' : state === 'thinking' ? 'think'
       : face === 'happy' || face === 'proud' ? 'happy' : face === 'surprised' ? 'shock' : face === 'curious' || face === 'confused' ? 'curious' : face === 'amused' ? 'wink' : 'auto'
     : ({ happy: 'auto', cheer: 'cheer', sad: 'sad', think: 'think', sleep: 'sleep' } as const)[mood];
-  if (pm !== null) return <Pal kind="cat" size={size} mood={pm} level={numericLevel} className={`mascot ${className}`.trim()} />;
+  if (pm !== null) return <Pal kind="cat" size={size} mood={emotion ?? pm} interactive={interactive} level={numericLevel} className={`mascot ${className}`.trim()} />;
   const classes = `mascot vivi ${cueClasses} ${className}`.trim();
 
   const closedEyes = (kind: 'sleep' | 'cheer') => (

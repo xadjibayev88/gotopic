@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 import { NEUTRAL_VIVI_CUE, validateViviCue, type ViviCueState } from '../shared/vivi-cue';
+import type { EmotionName } from '../hori/emotions';
 import { Mascot } from './Mascot';
 
 export type LiveState = ViviCueState;
@@ -10,7 +11,9 @@ export function KruaLive({
   size = 240,
   pressed = false,
   className = '',
+  emotion,
 }: {
+  emotion?: EmotionName;
   /** Untrusted input is revalidated here even when a caller already validated it. */
   cue?: unknown;
   level?: number;
@@ -34,7 +37,7 @@ export function KruaLive({
     >
       <div className="krua-orb" aria-hidden="true"><i /><i /><i /></div>
       <div className="krua-glow" aria-hidden="true" />
-      <Mascot cue={safeCue} level={safeLevel} size={size} className="krua-mascot" />
+      <Mascot cue={safeCue} emotion={emotion} level={safeLevel} size={size} className="krua-mascot" />
       {safeCue.state === 'thinking' && safeCue.ornament !== 'thought_dots' && (
         <div className="krua-thinking" aria-hidden="true"><i /><i /><i /></div>
       )}

@@ -20,7 +20,9 @@ import { useStore } from '../state/store';
 import { useAccount } from '../state/account';
 import { BuildView, ChooseView, explain, MatchView, PickView, TypeView } from '../components/exercises';
 import { Pal } from '../components/pal/Pal';
-import { HORI, horiState, usePal, type HoriState } from '../components/pal/pal-store';
+import { HoriMascot } from '../hori/HoriMascot';
+import { ON_COMBO, ON_CORRECT, ON_WRONG, ON_WRONG_AGAIN, pick } from '../hori/names';
+import { palMood, usePal, type Mood } from '../components/pal/pal-store';
 import { haptic } from '../engine/haptic';
 import { Mascot } from '../components/Mascot';
 import { Result } from './Result';
@@ -152,16 +154,15 @@ export function Session({ config, onExit }: { config: SessionConfig; onExit: (co
 
   // Hori darsni kuzatadi: javobga munosabat, tinglash/o'ylash mashqqa qarab, uzoq jimlikda uxlaydi.
   const { mood } = usePal();
-  const react = (st: HoriState) => horiState(st);
-  const rest: HoriState = ex?.kind === 'listen' ? 'listening' : ex?.kind === 'type' || ex?.kind === 'build' ? 'thinking' : 'idle';
+  const rest: Mood = ex?.kind === 'listen' || (ex?.kind === 'type' && ex.mode === 'dictation') ? 'listening' : ex?.kind === 'type' ? 'writing' : ex?.kind === 'build' ? 'thinking' : ex?.kind === 'choose' ? 'curious' : 'idle';
   useEffect(() => {
     if (evaluation || finished) return;
-    horiState(rest);
-    let t = window.setTimeout(() => horiState('sleep'), 40_000);
+    palMood(rest);
+    let t = window.setTimeout(() => palMood('yawning'), 40_000);
     const wake = () => {
       clearTimeout(t);
-      horiState(rest);
-      t = window.setTimeout(() => horiState('sleep'), 40_000);
+      palMood(rest);
+      t = window.setTimeout(() => palMood('yawning'), 40_000);
     };
     window.addEventListener('pointerdown', wake, { passive: true });
     return () => {
@@ -169,7 +170,7 @@ export function Session({ config, onExit }: { config: SessionConfig; onExit: (co
       window.removeEventListener('pointerdown', wake);
     };
   }, [pos, rest, evaluation, finished]);
-  useEffect(() => () => horiState('idle'), []);
+  useEffect(() => () => palMood('idle'), []);
 
   const check = useCallback(
     (forced?: Answer) => {
@@ -189,7 +190,7 @@ export function Session({ config, onExit }: { config: SessionConfig; onExit: (co
         const c = combo + 1;
         misses.current = 0;
         haptic('light');
-        react(c >= 5 && c % 5 === 0 ? 'celebrate' : 'happy');
+        palMood(c % 10 === 0 ? 'legendary' : c % 5 === 0 ? pick(ON_COMBO) : pick(ON_CORRECT));
         setCombo(c);
         st.bestCombo = Math.max(st.bestCombo, c);
         setSolved((n) => n + 1);
@@ -203,7 +204,7 @@ export function Session({ config, onExit }: { config: SessionConfig; onExit: (co
         playSfx('wrong', state.settings.sound);
         haptic('error');
         misses.current++;
-        react(misses.current > 1 ? 'encourage' : 'sad');
+        palMood(misses.current > 1 ? pick(ON_WRONG_AGAIN) : pick(ON_WRONG));
         if (config.kind === 'jump') {
           if (st.mistakes > JUMP_MAX_MISTAKES) setJumpFailed(true);
         } else {
@@ -281,7 +282,7 @@ export function Session({ config, onExit }: { config: SessionConfig; onExit: (co
       </header>
 
       {evaluation?.correct && combo >= 5 && combo % 5 === 0 && (
-        <div className="gt-combo" key={`c-${combo}`} aria-hidden="true"><span><b>{combo}</b><em>ketma-ket to'g'ri!</em></span></div>
+        <div className="gt-combo" key={`c-${combo}`} aria-hidden="true"><span className="gt-combo-band"><b>{combo}</b><em>ketma-ket to'g'ri!</em></span><HoriMascot emotion={combo % 10 === 0 ? 'legendary' : 'jumping'} size={170} /></div>
       )}
 
       <main className={`session-body ${evaluation ? (evaluation.correct ? 'is-ok' : 'is-bad') : ''}`} key={ex.id}>
@@ -297,7 +298,8 @@ export function Session({ config, onExit }: { config: SessionConfig; onExit: (co
         {evaluation && (
           <>
             {evaluation.correct && <i className="gt-okglow" key={`g-${pos}`} aria-hidden="true" />}
-            <span className="gt-foot-hori" key={`h-${pos}`} aria-hidden="true"><Pal kind="cat" size={76} mood={mood === 'idle' ? (evaluation.correct ? HORI.happy : HORI.sad) : mood} /></span>
+            {/* Savol yonida Hori turgan mashqlarda javobga o'sha munosabat bildiradi. */}
+            {(ex.kind === 'pick' || ex.kind === 'match') && <span className="gt-foot-hori" key={`h-${pos}`} aria-hidden="true"><Pal kind="cat" size={104} mood={mood === 'idle' ? (evaluation.correct ? 'clapping' : 'encouraging') : mood} /></span>}
           </>
         )}
         <div className="foot-inner">
@@ -305,7 +307,7 @@ export function Session({ config, onExit }: { config: SessionConfig; onExit: (co
             <div className="feedback">
               <div className="fb-icon"><Ic name={evaluation.correct ? 'check' : 'close'} size={22} /></div>
               <div className="fb-text">
-                <div className="fb-title">{evaluation.correct ? praise : "Noto'g'ri"}</div>
+                <div className="fb-title">{evaluation.correct ? praise : misses.current > 1 ? "Shoshilmang, birga ko'ramiz" : "Hali to'g'ri emas"}</div>
                 {!evaluation.correct && evaluation.solution && (
                   <div className="fb-sol">
                     <span>To'g'ri javob:</span> {evaluation.solution}
@@ -353,7 +355,7 @@ export function Session({ config, onExit }: { config: SessionConfig; onExit: (co
       {showQuit && (
         <div className="modal-back" onClick={() => setShowQuit(false)}>
           <div className="sheet" onClick={(e) => e.stopPropagation()}>
-            <Mascot mood="sad" size={110} />
+            <Mascot emotion="worried" size={130} />
             <h3>Rostdan chiqmoqchimisiz?</h3>
             <p className="muted">Chiqsangiz, bu darsdagi natijalar saqlanmaydi.</p>
             <button type="button" className="btn btn-primary btn-lg" onClick={() => setShowQuit(false)}>
@@ -369,7 +371,7 @@ export function Session({ config, onExit }: { config: SessionConfig; onExit: (co
       {jumpFailed && evaluation && (
         <div className="modal-back">
           <div className="sheet">
-            <Mascot mood="sad" size={96} />
+            <Mascot emotion="motivating" size={130} />
             <h3>Hozircha yetmadi</h3>
             <p className="muted">{`Testda ${JUMP_MAX_MISTAKES} tadan ko'p xato bo'ldi. Darslarni ketma-ket o'tib, keyinroq yana urinib ko'ring — Hori sizga ishonadi!`}</p>
             <button type="button" className="btn btn-primary btn-lg" onClick={() => onExit()}>
@@ -381,7 +383,7 @@ export function Session({ config, onExit }: { config: SessionConfig; onExit: (co
       {outOfHearts && (
         <div className="modal-back">
           <div className="sheet">
-            <div className="big-emoji">💔</div>
+            <Mascot emotion="eating" size={130} />
             <h3>Baliqchalar tugadi!</h3>
             <p className="muted">Har 30 daqiqada bitta baliqcha qaytadi. Yoki mashq qilib baliqcha ishlab oling — Hori och qolmasin!</p>
             <button

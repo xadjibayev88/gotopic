@@ -216,12 +216,13 @@ export function BuildView({ ex, locked, onAnswer }: ViewProps<'build'> | ViewPro
       <h2 className="ex-title">{isListen ? 'Eshitganingizni yozing' : /\s/.test(ex.sentence.fr.trim()) ? 'Gapni tarjima qiling' : "So'zni tarjima qiling"}</h2>
       {isListen ? (
         <div className="listen-row">
+          <div className="prompt-mascot"><Mascot size={112} /></div>
           <SpeakerButton text={ex.sentence.fr} big />
           <SpeakerButton text={ex.sentence.fr} slow />
         </div>
       ) : (
         <div className="prompt-row">
-          <div className="prompt-mascot"><Mascot size={78} /></div>
+          <div className="prompt-mascot"><Mascot size={112} /></div>
           <div className="bubble">
             {ex.dir === 'fr2uz' && <SpeakerButton text={ex.sentence.fr} />}
             {ex.dir === 'fr2uz' ? <HintSentence text={ex.prompt} /> : <span>{ex.prompt}</span>}
@@ -276,7 +277,7 @@ export function ChooseView({ ex, locked, onAnswer }: ViewProps<'choose'>) {
     <div className="ex">
       <h2 className="ex-title">Ma'nosini tanlang</h2>
       <div className="prompt-row">
-        <div className="prompt-mascot"><Mascot size={78} /></div>
+        <div className="prompt-mascot"><Mascot size={112} /></div>
         <div className="bubble">
           <SpeakerButton text={ex.sentence.fr} />
           <HintSentence text={ex.prompt} />
@@ -337,12 +338,13 @@ export function TypeView({ ex, locked, onAnswer }: ViewProps<'type'>) {
       </h2>
       {mode === 'dictation' ? (
         <div className="listen-row">
+          <div className="prompt-mascot"><Mascot size={112} /></div>
           <SpeakerButton text={ex.sentence.fr} big />
           <SpeakerButton text={ex.sentence.fr} slow />
         </div>
       ) : (
         <div className="prompt-row">
-          <div className="prompt-mascot"><Mascot size={78} /></div>
+          <div className="prompt-mascot"><Mascot size={112} /></div>
           <div className="bubble">
             {ex.dir === 'fr2uz' && <SpeakerButton text={ex.sentence.fr} />}
             {mode === 'cloze' ? (

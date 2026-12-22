@@ -1,0 +1,11 @@
+.hori { position: relative; display: inline-block; flex: none; line-height: 0; vertical-align: middle; user-select: none; -webkit-user-select: none; }
+.hori-still, .hori-cv { position: absolute; max-width: none; pointer-events: none; }
+.hori-still { transition: opacity .25s ease-out; transform-origin: 50% 87%; animation: hori-breathe 3.2s ease-in-out infinite; }
+.hori-cv { opacity: 0; }
+.hori.is-live .hori-cv { opacity: 1; }
+.hori.is-live .hori-still { opacity: 0; animation: none; }
+.hori-tap { position: absolute; inset: 0 8%; padding: 0; border: 0; background: none; border-radius: 40%; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.hori-tap:focus-visible { outline: 3px solid #B49CFF; outline-offset: 2px; }
+@keyframes hori-breathe { 50% { transform: scale(1.008, .992); } }
+:root[data-motion='reduce'] .hori-still { animation: none; }
+@media (prefers-reduced-motion: reduce) { .hori-still { animation: none; } }
