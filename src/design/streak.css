@@ -56,7 +56,7 @@
 .gt-combo b { font: 800 58px/1 var(--font-display); animation: gt-combo-n 600ms var(--ease) 80ms backwards; }
 .gt-combo em { font: 700 17px/1.2 var(--font); }
 .gt-combo > * { grid-area: 1 / 1; }
-.gt-combo > .hori { margin-top: -250px; animation: gt-combo-hori 1300ms var(--ease) both; }
+.gt-combo > .mk { margin-top: -250px; animation: gt-combo-hori 1300ms var(--ease) both; }
 @keyframes gt-combo-hori { 0%, 12% { opacity: 0; transform: translateY(60px) scale(.7); } 36%, 74% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-20px); } }
 @keyframes gt-combo { 0% { opacity: 1; transform: rotate(-6deg) translate3d(-105%, 0, 0); } 32%, 68% { opacity: 1; transform: rotate(-6deg); } 100% { opacity: 1; transform: rotate(-6deg) translate3d(105%, 0, 0); } }
 @keyframes gt-combo-n { from { opacity: 0; transform: scale(1.7); } }

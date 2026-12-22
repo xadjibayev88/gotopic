@@ -1,5 +1,6 @@
 // Liboslar qanday ochiladi: hammasi foydalanuvchining haqiqiy natijasidan (dars, XP, seriya, mashq).
 import type { GameState } from '../engine/game';
+import type { ClipName } from '../mascot/emotions';
 import type { OutfitName } from './outfits';
 
 export type OutfitRule = { id: OutfitName; title: string; how: string; goal: number; progress: (s: GameState) => number };
@@ -21,3 +22,9 @@ export const outfitOpen = (s: GameState, id: OutfitName) => { const r = OUTFIT_R
 export const wornOutfit = (s: GameState): OutfitName => { const o = s.outfit as OutfitName | undefined; return o && outfitOpen(s, o) ? o : 'default'; };
 /** Yangi ochilgan, hali ko'rsatilmagan liboslar. */
 export const freshOutfits = (s: GameState): OutfitRule[] => OUTFIT_RULES.filter((r) => r.goal > 0 && r.progress(s) >= r.goal && !(s.outfitsSeen ?? []).includes(r.id));
+/** Bayram ko'rinishi: Yangi yil (20-dekabr – 5-yanvar) — qizil qalpoq, Chuseok (sentabr oxiri) — hanbok. */
+export function seasonal(d = new Date()): ClipName | undefined {
+  const m = d.getMonth() + 1, k = d.getDate();
+  if ((m === 12 && k >= 20) || (m === 1 && k <= 5)) return 'w_newyear';
+  return m === 9 && k >= 20 ? 'w_hanbok' : undefined;
+}

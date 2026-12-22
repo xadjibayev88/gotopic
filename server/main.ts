@@ -62,6 +62,7 @@ const MIME: Record<string, string> = {
   '.glb': 'model/gltf-binary',
   '.apk': 'application/vnd.android.package-archive',
   '.mp4': 'video/mp4',
+  '.webm': 'video/webm',
   '.jpg': 'image/jpeg',
 };
 

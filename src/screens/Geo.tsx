@@ -1,5 +1,7 @@
 // Geo-sayohat: dunyo xaritasi o'yinlari. Xarita va bayroq o'yinlari (jonlar, taymer, kombo), kunlik sayohat,
 // pin qo'yib masofa bo'yicha ochko va jonli geo-duel. Davlat nomlari koreyscha ham ko'rsatiladi.
+import { mascot } from '../mascot/controller';
+import { GotopicMascot } from '../mascot/GotopicMascot';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { playSfx, vibrate } from '../engine/audio';
 import { applyGameXp, GAME_XP_MULT, gameXpFor } from '../engine/minigames';
@@ -117,6 +119,7 @@ function PinGame({ daily, onExit }: { daily: boolean; onExit: () => void }) {
     const pts = pinPoints(d, MAX);
     setRes([...res, { d, pts }]);
     playSfx(pts >= 600 ? 'correct' : 'wrong', sound);
+    mascot.emit(pts >= 600 ? 'correct' : 'wrong', { quiet: true });
     if (pts < 300) vibrate(40);
   };
   const next = () => {
@@ -250,6 +253,7 @@ function Quiz({ kind, onExit }: { kind: QuizId; onExit: () => void }) {
     setScore(s); setRight(r); setLives(l); setCombo(ok ? combo + 1 : 0);
     if (sprint && !ok) setDeadline((d) => d - 3000);
     playSfx(ok ? 'correct' : 'wrong', sound);
+    mascot.emit(ok ? 'correct' : 'wrong', { quiet: true });
     if (!ok) vibrate(60);
     if (ok || sprint) auto.current = setTimeout(() => next(l, s, r), sprint ? 450 : 900);
   };
@@ -266,7 +270,7 @@ function Quiz({ kind, onExit }: { kind: QuizId; onExit: () => void }) {
       <div className="gm gm-play geo" style={{ ['--c' as string]: meta.c, ['--c2' as string]: meta.c2 }}>
         {over.best && <Confetti count={60} />}
         <div className="gm-end">
-          <span className="gm-end-ico">{over.best ? '🏆' : meta.icon}</span>
+          <GotopicMascot className="gt-end-hori" size={168} emotion={over.best ? 'victory' : right >= 10 ? 'happy' : 'motivation'} />
           <h2>{over.best ? 'Yangi rekord!' : right >= 10 ? "Zo'r natija!" : 'Yana urinib ko\'ring'}</h2>
           <p className="gm-end-score">{score.toLocaleString('ru-RU')}</p>
           <p className="gm-end-xp">✅ {right} ta to'g'ri · 🏆 rekord {Math.max(score, over.prev).toLocaleString('ru-RU')}</p>

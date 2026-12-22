@@ -9,6 +9,7 @@ import { CoinIcon } from './TopBarIcons';
 import { Ic } from './Icons';
 import { cbSound } from './Celebrate';
 import { HoriMascot, stillUrl } from '../hori/HoriMascot';
+import { mascot } from '../mascot/controller';
 import type { OutfitName } from '../hori/outfits';
 import type { OutfitRule } from '../hori/unlock';
 import { shareStreak } from '../engine/streak-card';
@@ -38,6 +39,7 @@ function Flame() {
 export function RewardScene({ scene, onClose, onWear }: { scene: RewardSceneProps; onClose: () => void; onWear?: (id: OutfitName) => void }) {
   useEffect(() => {
     haptic('success');
+    mascot.emit(scene.kind === 'level' ? 'levelUp' : scene.kind === 'perfect' ? 'lessonComplete' : 'achievement', { quiet: true });
     cbSound(scene.kind === 'level' ? 'fanfare' : 'chime', 0.6);
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -75,7 +77,7 @@ export function RewardScene({ scene, onClose, onWear }: { scene: RewardSceneProp
           {scene.kind === 'perfect' && (
             <>
               <svg className="rw-ring" viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="100" className="bg" /><circle cx="110" cy="110" r="100" className="fg" pathLength={100} /></svg>
-              <Pal kind="cat" size={190} mood="legendary" />
+              <Pal kind="cat" size={190} mood="victory" />
             </>
           )}
           {scene.kind === 'level' && (
@@ -87,15 +89,15 @@ export function RewardScene({ scene, onClose, onWear }: { scene: RewardSceneProp
           {scene.kind === 'streak' && (
             <>
               <span className="rw-flameback"><Flame /></span>
-              <Pal kind="cat" size={big ? 220 : 190} mood="streakFire" />
+              <Pal kind="cat" size={big ? 220 : 190} mood="excited" />
               <b className="rw-days"><CountUp value={scene.days} from={Math.max(0, scene.days - 1)} /></b>
             </>
           )}
-          {scene.kind === 'outfit' && <HoriMascot emotion="proud" outfit={scene.outfits[0].id} size={230} react={{ emotion: 'jumping', ms: 1700, key: 'new' }} interactive />}
+          {scene.kind === 'outfit' && <HoriMascot outfit={scene.outfits[0].id} size={230} />}
           {scene.kind === 'award' && (
             <>
               <span className="rw-medal"><i>{scene.icon}</i></span>
-              <span className="rw-side"><Pal kind="cat" size={130} mood="trophy" /></span>
+              <span className="rw-side"><Pal kind="cat" size={130} mood="excited" /></span>
             </>
           )}
         </div>

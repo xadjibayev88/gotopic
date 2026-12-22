@@ -2,6 +2,7 @@
 // Taxta SVG'da chiziladi va har o'yinchiga o'z rangi pastki chap burchakda ko'rinadigan qilib buriladi.
 // Toshlar katakma-katak sakrab yuradi, urilgan tosh uyiga uchadi; tovushlar WebAudio'da sintez qilinadi.
 // Bu fayl uchala ilovada bir xil: farqi faqat props (API manzili, ranglar, fon).
+import { GotopicMascot } from '../mascot/GotopicMascot';
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
 import { BASE, FINISH, LAST_TRACK, legalMoves, SAFE_CELLS, type LudoEvent, type LudoState } from '../shared/ludo';
@@ -860,7 +861,7 @@ function Finish({ snap, colors, onAgain, onLeave, sfx }: { snap: Snap; colors: s
   return (
     <div className="ld-finish">
       {won && <Confetti colors={colors} />}
-      <div className="ld-trophy" aria-hidden="true">{won ? '🏆' : places.indexOf(snap.you) === 1 ? '🥈' : '🎲'}</div>
+      <GotopicMascot className="gt-end-hori" size={168} emotion={won ? 'victory' : places.indexOf(snap.you) === 1 ? 'happy' : 'motivation'} />
       <h2>{won ? "G'alaba!" : `${snap.seats[places[0]]?.name ?? ''} g'olib`}</h2>
       <p className="ld-lead">{won ? 'Barcha 4 toshingiz birinchi bo‘lib markazda.' : `Siz ${places.indexOf(snap.you) + 1}-o'rin.`}</p>
       <ol className="ld-places">

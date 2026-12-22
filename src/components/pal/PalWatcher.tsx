@@ -3,14 +3,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { Pal, type PalKind } from './Pal';
 import { createPortal } from 'react-dom';
-import { currentMood, palMood, palSay, palHush, startPalEyes, usePal, type Mood } from './pal-store';
-import { reducedMotion } from '../../engine/reduce-motion';
+import { palMood, palSay, palHush, startPalEyes, usePal, type Mood } from './pal-store';
+import { mascot } from '../../mascot/controller';
+import type { MascotEvent } from '../../mascot/events';
 
 export type PalLine = { text: string; mood?: Mood };
 type Props = {
   app: string;
-  /** Sahifa (hash) → kirganda kayfiyat va kunda bir marta aytiladigan gap. */
-  pages: Record<string, { mood: Mood; say?: string }>;
+  /** Sahifa (hash) → kirgandagi reaksiya, sahifaning turg'un holati va kunda bir marta aytiladigan gap. */
+  pages: Record<string, { mood: Mood; say?: string; rest?: MascotEvent }>;
   /** Har daqiqada tekshiriladigan vaziyatlar: gap qaytarsa — aytiladi (bir xil gap kunda bir marta). */
   watch?: () => PalLine | null;
   hidden?: boolean;
@@ -29,7 +30,6 @@ function once(key: string): boolean {
 }
 
 export function PalWatcher({ app, pages, watch, hidden, kind }: Props) {
-  const pal = usePal();
   const asleep = useRef(false);
   const watchRef = useRef(watch);
   watchRef.current = watch;
@@ -49,6 +49,7 @@ export function PalWatcher({ app, pages, watch, hidden, kind }: Props) {
       palHush();
       const id = location.hash.replace('#/', '').split(/[/?]/)[0] || Object.keys(pages)[0];
       const pg = pages[id];
+      mascot.emit(pg?.rest ?? 'browse', { quiet: true });
       if (!pg) return;
       if (pg.say && once(`${app}.page.${id}`)) t = window.setTimeout(() => palSay(pg.say!, pg.mood), 900);
       else palMood(pg.mood, 2600);
@@ -60,16 +61,18 @@ export function PalWatcher({ app, pages, watch, hidden, kind }: Props) {
     return () => { clearTimeout(t); evs.forEach((e) => window.removeEventListener(e, onRoute)); };
   }, [app, pages]);
 
-  // 40 soniya hech narsa qilinmasa — uxlaydi; tegilganda cho'chib uyg'onadi.
+  // 40 soniya hech narsa qilinmasa — uxlaydi; tegilganda uyg'onib salom beradi.
   useEffect(() => {
     let t = 0;
+    let before = mascot.current();
     const arm = () => {
       clearTimeout(t);
       if (asleep.current) {
         asleep.current = false;
-        palMood('wakingUp', 1800);
+        mascot.setContext(before);
+        mascot.emit('returned');
       }
-      t = window.setTimeout(() => { asleep.current = true; palMood('sleep'); }, 40_000);
+      t = window.setTimeout(() => { asleep.current = true; before = mascot.current(); mascot.emit('inactive'); }, 40_000);
     };
     arm();
     const evs = ['pointerdown', 'keydown', 'scroll'] as const;
@@ -89,18 +92,17 @@ export function PalWatcher({ app, pages, watch, hidden, kind }: Props) {
     return () => { clearTimeout(first); clearInterval(t); };
   }, [app]);
 
-  return hidden ? null : <PalDock kind={kind} say={pal.say} sayId={pal.sayId} />;
+  return hidden ? null : <PalDock kind={kind} />;
 }
 
 const SIZE = 60;
 /** Ustini yopadigan oynalar: maskot shu paytda yashirinadi. */
 const COVERS = '.zy-card, .cb, .in, .modal-back, .rw, .st-word';
-const FACES: Mood[] = ['smiling', 'curious', 'winking', 'greeting', 'thumbsUp', 'stretching'];
 
 /** Maskot bitta joyda — o'ng pastda, menyu ustida turadi (oldin ekran bo'ylab uchib, matn va tugmalarni to'sardi).
- *  Gapi yonidagi pufakda chiqadi; bosilsa — yordamchi ochiladi. Pastga aylantirilganda chetga chekinadi. */
-function PalDock({ kind, say, sayId }: { kind: PalKind; say: string | null; sayId: number }) {
-  const still = reducedMotion();
+ *  Gapi yonidagi pufakda chiqadi (pufak bosishlarni to'smaydi); Hori bosilsa — yordamchi ochiladi. Pastga aylantirilganda chetga chekinadi. */
+function PalDock({ kind }: { kind: PalKind }) {
+  const { say, sayId } = usePal();
   const [covered, setCovered] = useState(false);
   const [away, setAway] = useState(false);
 
@@ -129,21 +131,11 @@ function PalDock({ kind, say, sayId }: { kind: PalKind; say: string | null; sayI
   }, []);
   useEffect(() => { if (say) setAway(false); }, [say, sayId]);
 
-  // Vaqti-vaqti bilan yuz ifodasi o'zgaradi — joyidan siljimaydi.
-  useEffect(() => {
-    if (still) return;
-    const id = window.setInterval(() => {
-      if (!document.hidden && currentMood() === 'idle') palMood(FACES[Math.floor(Math.random() * FACES.length)], 2200);
-    }, 14_000);
-    return () => clearInterval(id);
-  }, [still]);
-
   const open = () => { palHush(); (document.querySelector('.zy-launch') as HTMLElement | null)?.click(); };
   return createPortal(
     <div className={`gt-pal ${covered ? 'covered' : ''} ${away ? 'away' : ''}`}>
-      {say && <button key={sayId} type="button" className="gt-pal-say" onClick={open}>{say}</button>}
       <button type="button" className="gt-pal-btn" onClick={open} aria-label="Yordamchini ochish">
-        <Pal kind={kind} size={SIZE} />
+        <Pal kind={kind} size={SIZE} talks="left" />
       </button>
     </div>,
     document.body,

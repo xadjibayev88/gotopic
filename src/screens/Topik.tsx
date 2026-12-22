@@ -1,5 +1,6 @@
 // TOPIK mashqlari: grammatika (186 ta, kategoriyalar bo'yicha), o'qish va tinglash (matn + savollar).
 // To'g'ri javob — +2 XP (turnir, seriya va kunlik maqsadga qo'shiladi). Rasmiy TOPIK savollari emas.
+import { mascot } from '../mascot/controller';
 import { useEffect, useMemo, useState } from 'react';
 import { useScrollTopOn } from '../engine/scrollTop';
 import { GRAM_CATS, GRAMMAR, LISTENING, READING, type GramItemX as GramItem, type TopikTextX as TopikText } from '../data/topikAll';
@@ -94,6 +95,7 @@ function Question({ prompt, options, answer, why, onDone, index, total }: { prom
             onClick={() => {
               setPicked(o);
               playSfx(o === answer ? 'correct' : 'wrong', state.settings.sound);
+              mascot.emit(o === answer ? 'correct' : 'wrong');
             }}
           >
             <i aria-hidden="true">{picked && o === answer ? <Ic name="check" size={16} /> : picked === o ? <Ic name="close" size={16} /> : '①②③④⑤⑥'[n]}</i>
@@ -105,6 +107,7 @@ function Question({ prompt, options, answer, why, onDone, index, total }: { prom
         <div className={`gq-feedback ${ok ? 'ok' : 'bad'}`}>
           <b>{ok ? `To'g'ri! +${XP_PER} XP` : `To'g'ri javob: ${answer}`}</b>
           {why && <p>{why}</p>}
+          <span className="gq-hori"><Mascot size={104} talks="left" /></span>
           <button type="button" className="gt-btn main lg" onClick={() => onDone(ok)}>
             Davom etish
           </button>
@@ -115,9 +118,10 @@ function Question({ prompt, options, answer, why, onDone, index, total }: { prom
 }
 
 function Summary({ right, total, onAgain, onBack }: { right: number; total: number; onAgain: () => void; onBack: () => void }) {
+  useEffect(() => { mascot.emit(right / total >= 0.7 ? 'testPassed' : 'testFailed', { quiet: true }); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <div className="gq-summary">
-      <Mascot emotion={right / total >= 0.7 ? 'graduation' : 'encouraging'} size={150} />
+      <Mascot emotion={right / total >= 0.7 ? 'victory' : 'motivation'} size={150} />
       <h2>{`${right} / ${total} to'g'ri`}</h2>
       <p className="muted">{right / total >= 0.7 ? "Zo'r natija! TOPIKga bir qadam yaqinlashdingiz." : "Yaxshi boshlanish — yana bir marta urinib ko'ring."}</p>
       <b className="gq-xp">{`+${right * XP_PER} XP`}</b>

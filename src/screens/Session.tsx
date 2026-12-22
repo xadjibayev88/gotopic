@@ -21,8 +21,8 @@ import { useAccount } from '../state/account';
 import { BuildView, ChooseView, explain, MatchView, PickView, TypeView } from '../components/exercises';
 import { Pal } from '../components/pal/Pal';
 import { HoriMascot } from '../hori/HoriMascot';
-import { ON_COMBO, ON_CORRECT, ON_WRONG, ON_WRONG_AGAIN, pick } from '../hori/names';
-import { palMood, usePal, type Mood } from '../components/pal/pal-store';
+import { mascot } from '../mascot/controller';
+import { COMBO_STEP, type MascotEvent } from '../mascot/events';
 import { haptic } from '../engine/haptic';
 import { Mascot } from '../components/Mascot';
 import { Result } from './Result';
@@ -149,20 +149,27 @@ export function Session({ config, onExit }: { config: SessionConfig; onExit: (co
     }
     update(() => r.state);
     playSfx('complete', state.settings.sound);
+    mascot.emit('lessonComplete', { quiet: true });
     setFinished(r.reward);
   }, [config, total, update, state]);
 
-  // Hori darsni kuzatadi: javobga munosabat, tinglash/o'ylash mashqqa qarab, uzoq jimlikda uxlaydi.
-  const { mood } = usePal();
-  const rest: Mood = ex?.kind === 'listen' || (ex?.kind === 'type' && ex.mode === 'dictation') ? 'listening' : ex?.kind === 'type' ? 'writing' : ex?.kind === 'build' ? 'thinking' : ex?.kind === 'choose' ? 'curious' : 'idle';
+  // Hori darsni kuzatadi: holat mashq turidan, uzoq jimlikda uxlaydi, tegilganda uyg'onadi.
+  const listens = ex?.kind === 'listen' || (ex?.kind === 'type' && ex.mode === 'dictation');
+  const rest: MascotEvent = listens ? 'listenStart' : ex?.kind === 'type' || ex?.kind === 'build' ? 'hardQuestion' : 'browse';
+  const heardTip = useRef(false);
   useEffect(() => {
     if (evaluation || finished) return;
-    palMood(rest);
-    let t = window.setTimeout(() => palMood('yawning'), 40_000);
+    mascot.reset();
+    // «Quloq sol!» maslahati darsda bir marta aytiladi — har tinglash mashqida emas.
+    mascot.emit(rest, { quiet: heardTip.current });
+    if (rest === 'listenStart') heardTip.current = true;
+    let asleep = false;
+    const nap = () => window.setTimeout(() => { asleep = true; mascot.emit('inactive'); }, 40_000);
+    let t = nap();
     const wake = () => {
       clearTimeout(t);
-      palMood(rest);
-      t = window.setTimeout(() => palMood('yawning'), 40_000);
+      if (asleep) { asleep = false; mascot.emit(rest, { quiet: true }); mascot.emit('returned'); }
+      t = nap();
     };
     window.addEventListener('pointerdown', wake, { passive: true });
     return () => {
@@ -170,7 +177,7 @@ export function Session({ config, onExit }: { config: SessionConfig; onExit: (co
       window.removeEventListener('pointerdown', wake);
     };
   }, [pos, rest, evaluation, finished]);
-  useEffect(() => () => palMood('idle'), []);
+  useEffect(() => () => mascot.reset(), []);
 
   const check = useCallback(
     (forced?: Answer) => {
@@ -190,7 +197,7 @@ export function Session({ config, onExit }: { config: SessionConfig; onExit: (co
         const c = combo + 1;
         misses.current = 0;
         haptic('light');
-        palMood(c % 10 === 0 ? 'legendary' : c % 5 === 0 ? pick(ON_COMBO) : pick(ON_CORRECT));
+        mascot.emit(c % COMBO_STEP === 0 ? 'combo' : 'correct');
         setCombo(c);
         st.bestCombo = Math.max(st.bestCombo, c);
         setSolved((n) => n + 1);
@@ -204,7 +211,7 @@ export function Session({ config, onExit }: { config: SessionConfig; onExit: (co
         playSfx('wrong', state.settings.sound);
         haptic('error');
         misses.current++;
-        palMood(misses.current > 1 ? pick(ON_WRONG_AGAIN) : pick(ON_WRONG));
+        mascot.emit(misses.current > 1 ? 'struggle' : 'wrong');
         if (config.kind === 'jump') {
           if (st.mistakes > JUMP_MAX_MISTAKES) setJumpFailed(true);
         } else {
@@ -281,8 +288,8 @@ export function Session({ config, onExit }: { config: SessionConfig; onExit: (co
         )}
       </header>
 
-      {evaluation?.correct && combo >= 5 && combo % 5 === 0 && (
-        <div className="gt-combo" key={`c-${combo}`} aria-hidden="true"><span className="gt-combo-band"><b>{combo}</b><em>ketma-ket to'g'ri!</em></span><HoriMascot emotion={combo % 10 === 0 ? 'legendary' : 'jumping'} size={170} /></div>
+      {evaluation?.correct && combo >= COMBO_STEP && combo % COMBO_STEP === 0 && (
+        <div className="gt-combo" key={`c-${combo}`} aria-hidden="true"><span className="gt-combo-band"><b>{combo}</b><em>ketma-ket to'g'ri!</em></span><HoriMascot emotion="excited" size={170} /></div>
       )}
 
       <main className={`session-body ${evaluation ? (evaluation.correct ? 'is-ok' : 'is-bad') : ''}`} key={ex.id}>
@@ -299,7 +306,7 @@ export function Session({ config, onExit }: { config: SessionConfig; onExit: (co
           <>
             {evaluation.correct && <i className="gt-okglow" key={`g-${pos}`} aria-hidden="true" />}
             {/* Savol yonida Hori turgan mashqlarda javobga o'sha munosabat bildiradi. */}
-            {(ex.kind === 'pick' || ex.kind === 'match') && <span className="gt-foot-hori" key={`h-${pos}`} aria-hidden="true"><Pal kind="cat" size={104} mood={mood === 'idle' ? (evaluation.correct ? 'clapping' : 'encouraging') : mood} /></span>}
+            {(ex.kind === 'pick' || ex.kind === 'match') && <span className="gt-foot-hori" key={`h-${pos}`} aria-hidden="true"><Pal kind="cat" size={104} mood="auto" talks="left" /></span>}
           </>
         )}
         <div className="foot-inner">
@@ -355,7 +362,7 @@ export function Session({ config, onExit }: { config: SessionConfig; onExit: (co
       {showQuit && (
         <div className="modal-back" onClick={() => setShowQuit(false)}>
           <div className="sheet" onClick={(e) => e.stopPropagation()}>
-            <Mascot emotion="worried" size={130} />
+            <Mascot emotion="sad" size={130} />
             <h3>Rostdan chiqmoqchimisiz?</h3>
             <p className="muted">Chiqsangiz, bu darsdagi natijalar saqlanmaydi.</p>
             <button type="button" className="btn btn-primary btn-lg" onClick={() => setShowQuit(false)}>

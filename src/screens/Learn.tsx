@@ -1,4 +1,5 @@
-import { seasonal } from '../hori/names';
+import { seasonal, wornOutfit } from '../hori/unlock';
+import { GotopicMascot } from '../mascot/GotopicMascot';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
 import { CEFR, COURSE, levelLabel, type Cefr, type Lesson, type Unit } from '../data/course';
@@ -186,6 +187,9 @@ function LearnHero({ next, onStart }: { next: Next; onStart: (c: SessionConfig) 
   const today = state.xpByDay[dayKey()] ?? 0;
   const goal = state.dailyGoal;
   const hit = today >= goal;
+  const worn = wornOutfit(state);
+  // Kirganda bir marta: salom; maqsad bajarilganda — kubok. Keyin tinch turadi, e'tiborni tortavermaydi.
+  const hello = { emotion: hit ? 'victory' : today > 0 ? 'motivation' : 'greeting', key: hit ? 'hit' : 'in' } as const;
   return (
     <section className="gt-learn-top">
       <div className="gt-hello">
@@ -193,7 +197,7 @@ function LearnHero({ next, onStart }: { next: Next; onStart: (c: SessionConfig) 
           <h1>{state.name ? `Salom, ${state.name}!` : 'Salom!'}</h1>
           <p>{hit ? 'Bugungi maqsad bajarildi' : `Bugungi maqsadgacha ${goal - today} XP`}</p>
         </div>
-        <Mascot emotion={hit ? 'celebrating' : seasonal() ?? (today > 0 ? 'motivating' : 'greeting')} size={116} className="gt-hello-hori" interactive />
+        <GotopicMascot outfit={worn} clip={worn === 'default' ? seasonal() : undefined} react={hello} size={116} className="gt-hello-hori" interactive />
         <Ring value={today / goal} size={62} stroke={6} tone="gold" label={`Kunlik maqsad: ${today} / ${goal} XP`}>
           {hit ? <Ic name="check" size={22} /> : <b>{today}</b>}
         </Ring>

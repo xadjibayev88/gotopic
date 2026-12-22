@@ -84,8 +84,11 @@ def c_dars(t):
 def c_kubok(t):
     T=2.4;d=base(t,T);u=float(K(t,(0,0),(.22,-.15),(.58,1,'back'),(2.0,1),(2.35,0)));b=S(t,.6)*u;d['aR']=unit(np.array((-.45,-.45,.75))*(1-u)+np.array((-.86,.52,.40))*u);d['tR']=30*(1-u);d['aL']=unit(np.array(DL)*(1-u)+np.array((.60,-.40,.45))*u);d['air'][:]=[0,.05*max(0,np.sin(np.pi*np.clip((t-.26)/.36,0,1))),0];d['sq']*=float(K(t,(0,1),(.22,.93),(.42,1.07,'out'),(.62,.97),(.8,1)));d['hd']+=[-5*u,-6*u,-6*u+3*b];d['mouth']=mm(SMILE,BIG,np.clip(u,0,1));d['cheek']=.9*u;d['op']=blink(t,1.35);d['tl']=22*S(t,.6)
     v,f=PR.trophy();d['items']+=[('tr',lambda s:E(8,20*S(t,2.4),-6+4*b).apply(v*1.0)+s['bodyrigid']('wrR',PALM_R*1.0)+np.array([0,.055,.05]),f,'gold')];return d
+def c_yur(t):
+    T=1.;d=base(t,T);a=S(t,T);b=abs(S(t,T,.25));d['hips']=E(0,56,0);d['hcomp']=E(-2+2*b,46,3*a);d['hd'][:]=0;d['lg']=(E(-30*a,0,0),E(30*a,0,0));d['lgY']=0;d['ft']=0
+    d['aR']=unit((-.42,-.80,.24+.50*a));d['aL']=unit((.42,-.80,.24-.50*a));d['air'][:]=[0,.035*b,0];d['sq']=1+.03*(b-.5);d['op']=1;d['mouth']=dict(SMILE,w=.105);d['cheek']=.4;d['tl']=16*S(t,T);return d
 PALM_R=B[part==1].mean(0)+np.array([-.03,.03,.09]);PALM_L=PALM_R*[-1,1,1]+[.02,0,0]
-CL=dict(salom=(c_salom,2.5,'Salom!'),idle=(c_idle,3.,'Kutish'),xursand=(c_xursand,1.5,'Xursand'),hayajon=(c_hayajon,2.,'Hayajon'),oylash=(c_oylash,3.,"O'ylash"),kozqis=(c_kozqis,2.,"Ko'z qisish"),xafa=(c_xafa,3.,'Xafa'),hayrat=(c_hayrat,2.,'Hayrat'),dalda=(c_dalda,2.4,'Dalda berish'),uyqu=(c_uyqu,3.,'Uyqu'),tingla=(c_tingla,2.,'Tinglash'),gapir=(c_gapir,2.4,'Gapirish'),galaba=(c_galaba,2.,"G'alaba"),dars=(c_dars,3.,'Dars rejimi'),kubok=(c_kubok,2.4,'Kubok'))
+CL=dict(salom=(c_salom,2.5,'Salom!'),idle=(c_idle,3.,'Kutish'),xursand=(c_xursand,1.5,'Xursand'),hayajon=(c_hayajon,2.,'Hayajon'),oylash=(c_oylash,3.,"O'ylash"),kozqis=(c_kozqis,2.,"Ko'z qisish"),xafa=(c_xafa,3.,'Xafa'),hayrat=(c_hayrat,2.,'Hayrat'),dalda=(c_dalda,2.4,'Dalda berish'),uyqu=(c_uyqu,3.,'Uyqu'),tingla=(c_tingla,2.,'Tinglash'),gapir=(c_gapir,2.4,'Gapirish'),galaba=(c_galaba,2.,"G'alaba"),dars=(c_dars,3.,'Dars rejimi'),kubok=(c_kubok,2.4,'Kubok'),yur=(c_yur,1.,'Yurish'))
 def soles():
     out=[]
     for s_ in(-1,1):

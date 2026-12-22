@@ -1,5 +1,7 @@
 // Tezkor duel 1v1 — jonli raqib (yoki ochiq «bot» belgisi bilan Hori bot) bilan 10 ta so'z poygasi.
 // Server: server/duel.ts (POST /api/duel/join → GET /api/duel/events [SSE] → POST /api/duel/answer).
+import { mascot } from '../mascot/controller';
+import { GotopicMascot } from '../mascot/GotopicMascot';
 import { useEffect, useRef, useState } from 'react';
 import { playSfx, speak, vibrate } from '../engine/audio';
 import { applyGameXp, GAME_XP_MULT } from '../engine/minigames';
@@ -85,6 +87,7 @@ export function Duel({ onExit, mode: kind = 'words' }: { onExit: () => void; mod
     if (snap.phase === 'reveal' && p?.phase === 'question' && (snap.me.choice !== null || snap.me.guess)) {
       const ok = snap.target && snap.me.guess ? km(snap.me.guess, snap.target) < 1000 : snap.me.choice === snap.answer;
       playSfx(ok ? 'correct' : 'wrong', sound);
+      mascot.emit(ok ? 'correct' : 'wrong', { quiet: true });
       if (!ok) vibrate(60);
     }
     if (snap.phase === 'done' && snap.result && xp === null) {
@@ -170,7 +173,7 @@ export function Duel({ onExit, mode: kind = 'words' }: { onExit: () => void; mod
       <div className="gm gm-play duel" style={theme}>
         {o === 'win' && <Confetti count={60} />}
         <div className="gm-end">
-          <span className="gm-end-ico">{o === 'win' ? '🏆' : o === 'draw' ? '🤝' : '💪'}</span>
+          <GotopicMascot className="gt-end-hori" size={168} emotion={o === 'win' ? 'victory' : o === 'draw' ? 'happy' : 'motivation'} />
           <h2>{o === 'win' ? 'Siz yutdingiz!' : o === 'draw' ? 'Durang!' : 'Bu safar raqib kuchli chiqdi'}</h2>
           {snap.result.forfeit && <p className="gm-end-xp">{o === 'win' ? 'Raqib o\'yinni tark etdi.' : "Siz o'yinni tark etdingiz."}</p>}
           <div className="duel-final">

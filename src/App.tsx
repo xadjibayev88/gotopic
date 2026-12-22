@@ -23,6 +23,9 @@ import type { SessionConfig } from './screens/Session';
 import { WeekStrip } from './screens/Result';
 import { Mascot } from './components/Mascot';
 import { preloadHori } from './hori/HoriMascot';
+import { GotopicMascot } from './mascot/GotopicMascot';
+import { bindMascot } from './mascot/bindings';
+import { SAY } from './mascot/events';
 import { HoriOutfit } from './hori/outfit-context';
 import { freshOutfits, wornOutfit } from './hori/unlock';
 import { TabIcon } from './components/TabIcons';
@@ -80,7 +83,7 @@ function useMedia(q: string): boolean {
   );
 }
 
-const Loading = () => <div className="gt-page gt-skel gt-pageskel" aria-busy="true"><span /><span /><span /><span /></div>;
+const Loading = () => <div className="gt-page gt-skel gt-pageskel" aria-busy="true"><span /><span /><span /><span /><div className="gt-load-hori"><GotopicMascot emotion="reading" size={132} /></div></div>;
 
 /** Sahifa ichi: faqat id/onStart o'zgarsa chiziladi (ko'rsatish/yashirish uni qayta chizmaydi). */
 /** Pastki menyuda yo'q sahifalar (TOPIK, Lug'at, Ilova haqida, Admin) uchun tepada «Orqaga» — qaysi bo'limga qaytadi. */
@@ -170,13 +173,17 @@ function readTab(): Tab {
 
 // Maskot har sahifada qanday kayfiyatda va nima deydi (kunda bir marta).
 const GT_PAL_PAGES = {
-  learn: { mood: 'greeting', say: 'Bugun qaysi darsni o‘tamiz? Men kuzatib turaman!' },
+  learn: { mood: 'greeting', say: SAY.greeting },
   practice: { mood: 'reading', say: 'Takrorlash — eng yaxshi xotira mashqi.' },
-  leagues: { mood: 'trophy', say: 'Bu hafta reytingda ko‘tarilamiz!' },
-  shop: { mood: 'reward' },
-  profile: { mood: 'proud', say: 'Natijalaringiz bilan faxrlanaman!' },
-  tutor: { mood: 'listenClose' },
-} as const;
+  leagues: { mood: 'victory', say: 'Bu hafta reytingda ko‘tarilamiz!' },
+  shop: { mood: 'happy' },
+  profile: { mood: 'happy', say: 'Natijalaringiz bilan faxrlanaman!' },
+  tutor: { mood: 'listening' },
+  books: { mood: 'reading', rest: 'readStart' },
+  drama: { mood: 'listening', rest: 'listenStart' },
+  games: { mood: 'excited' },
+  about: { mood: 'greeting' },
+} satisfies Parameters<typeof PalWatcher>[0]['pages'];
 
 /** Yangi Hori darajasi: XP qayerdan kelganidan qat'i nazar (dars, suhbat, lavha, kitob) bir marta nishonlanadi. */
 /** O'tgan hafta yakuni: haftada bir marta, boshqa oyna ochiq bo'lmaganda. */
@@ -224,6 +231,7 @@ export function App() {
     const t = window.setTimeout(preloadHori, 1800);
     return () => clearTimeout(t);
   }, []);
+  useEffect(bindMascot, []);
   return <HoriOutfit.Provider value={wornOutfit(state)}><AppBody /></HoriOutfit.Provider>;
 }
 
@@ -458,9 +466,9 @@ function AppBody() {
         pages={GT_PAL_PAGES}
         watch={() => {
           const h = new Date().getHours();
-          if (h >= 19 && state.streak > 0 && !streakActiveToday(state)) return { text: `Bugun hali dars qilmadingiz. ${state.streak} kunlik seriya uzilmasin!`, mood: 'worried' };
-          if (h >= 9 && h < 19 && !streakActiveToday(state)) return { text: 'Bugungi 5 daqiqalik darsni boshlaymizmi?', mood: 'motivating' };
-          if (state.hearts === 0) return { text: 'Yuraklar tugadi. Takrorlash mashqi bilan qayta to‘ldiramiz!', mood: 'eating' };
+          if (h >= 19 && state.streak > 0 && !streakActiveToday(state)) return { text: `Bugun hali dars qilmadingiz. ${state.streak} kunlik seriya uzilmasin!`, mood: 'motivation' };
+          if (h >= 9 && h < 19 && !streakActiveToday(state)) return { text: 'Bugungi 5 daqiqalik darsni boshlaymizmi?', mood: 'motivation' };
+          if (state.hearts === 0) return { text: 'Yuraklar tugadi. Takrorlash mashqi bilan qayta to‘ldiramiz!', mood: 'sad' };
           return null;
         }}
       /></SafeMount>

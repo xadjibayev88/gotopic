@@ -4,15 +4,15 @@
 // bir marta holatni almashtiradi. Sahifa yashirin bo'lsa yoki «kam harakat» yoqilgan bo'lsa — to'xtaydi.
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { motionAllowed } from '../engine/motion';
-import { HoriMascot } from '../hori/HoriMascot';
+import { GotopicMascot } from '../mascot/GotopicMascot';
+import { MascotEmotion, useMascot } from '../mascot';
 
 type Mode = 'walk' | 'sit' | 'sleep' | 'jump';
 
 const CAT_W = 40; // px, ekrandagi kenglik
 const HORI = 46;
-const EMO = { walk: 'walking', sit: 'smiling', sleep: 'sleeping', jump: 'jumping' } as const;
+const EMO = { walk: MascotEmotion.Blinking, sit: MascotEmotion.Blinking, sleep: MascotEmotion.Sleeping, jump: MascotEmotion.Excited };
 const SPEED = 26; // px/soniya
-const SITS_BEFORE_SLEEP = 4;
 
 const rand = (a: number, b: number) => a + Math.random() * (b - a);
 
@@ -26,10 +26,13 @@ export function ViviWalker({ cheerKey }: { cheerKey: number }) {
   const timer = useRef(0);
   const width = useRef(0);
   const xRef = useRef(0);
-  const sits = useRef(0);
   const modeRef = useRef<Mode>('sit');
   const firstCheer = useRef(true);
 
+  // Foydalanuvchi uzoq tegmasa Hori uxlaydi — bu yerdagisi ham (umumiy holatdan).
+  const asleep = useMascot().emotion === MascotEmotion.Sleeping;
+  const nap = useRef(false);
+  nap.current = asleep;
   const set = (m: Mode) => {
     modeRef.current = m;
     setMode(m);
@@ -39,18 +42,17 @@ export function ViviWalker({ cheerKey }: { cheerKey: number }) {
   const next = () => {
     clearTimeout(timer.current);
     if (!motionAllowed() || document.hidden) return;
+    if (nap.current && modeRef.current !== 'walk') {
+      set('sleep');
+      timer.current = window.setTimeout(next, 2500);
+      return;
+    }
     const free = Math.max(0, width.current - CAT_W);
     if (free < 12) {
       set('sit');
       return;
     }
     if (modeRef.current === 'walk') {
-      sits.current++;
-      if (sits.current >= SITS_BEFORE_SLEEP && Math.random() < 0.55) {
-        set('sleep');
-        timer.current = window.setTimeout(() => ((sits.current = 0), next()), rand(9000, 16000));
-        return;
-      }
       set('sit');
       timer.current = window.setTimeout(next, rand(6000, 12000));
       return;
@@ -111,7 +113,6 @@ export function ViviWalker({ cheerKey }: { cheerKey: number }) {
       setDur(0);
       setX(m.m41);
     }
-    sits.current = 0;
     set('jump');
     setHeart((h) => h + 1);
     timer.current = window.setTimeout(() => {
@@ -146,7 +147,7 @@ export function ViviWalker({ cheerKey }: { cheerKey: number }) {
         )}
         <span className="vw-flip" style={{ transform: `scaleX(${dir})` }}>
           <span className="vw-wad">
-            <HoriMascot emotion={EMO[mode]} size={HORI} frame="full" look={mode === 'sit'} />
+            <GotopicMascot emotion={EMO[mode]} clip={mode === 'walk' ? 'walk' : undefined} size={HORI} frame="full" showShadow={false} />
           </span>
         </span>
       </button>

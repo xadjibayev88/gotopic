@@ -47,3 +47,15 @@
 .vw-flip { width: 46px; height: 46px; left: -3px; }
 .vw-walk .vw-wad { animation: none !important; }
 .gt-pal { bottom: calc(var(--dock-all) - 6px); }
+
+/* Savol yonidagi Hori gapirganda pufak sarlavhani yopmasin — ustida joy qoldiriladi; past ekranda pufak chiqmaydi. */
+:is(.prompt-row, .listen-row):has(.prompt-mascot) { margin-top: 44px; }
+.prompt-mascot .mk-say { max-width: min(280px, 74vw); }
+@media (max-height: 640px) { :is(.prompt-row, .listen-row):has(.prompt-mascot) { margin-top: 0; } .prompt-mascot .mk-say { display: none; } }
+
+/* TOPIK javobidagi Hori, o'yin natijasi va yuklanish ekrani. */
+.gq-hori { align-self: flex-end; margin: -6px 0 -14px; }
+.gt-end-hori { margin: -8px auto 4px; }
+.gm-end .gt-end-hori, .ld-finish .gt-end-hori { display: block; }
+.gt-load-hori { position: fixed; left: 50%; top: 46%; transform: translate(-50%, -50%); animation: gt-load 320ms var(--ease) 300ms backwards; }
+@keyframes gt-load { from { opacity: 0; } }

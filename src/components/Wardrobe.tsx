@@ -9,20 +9,16 @@ import { cbSound } from './Celebrate';
 import { Bar } from './gt';
 import { Ic } from './Icons';
 
-const TRY_MS = 1800;
-
 export function Wardrobe() {
   const { state, update } = useStore();
   const worn = wornOutfit(state);
   const [view, setView] = useState<OutfitName | null>(null);
-  const [turn, setTurn] = useState(0);
   const shown = view ?? worn;
   const rule = OUTFIT_RULES.find((r) => r.id === shown)!;
   const open = outfitOpen(state, shown);
   const done = OUTFIT_RULES.filter((r) => outfitOpen(state, r.id)).length;
   const choose = (id: OutfitName) => {
     setView(id);
-    setTurn((n) => n + 1);
     if (!outfitOpen(state, id)) return haptic('light');
     haptic('success');
     cbSound('pop', 0.4, 1.2);
@@ -32,7 +28,7 @@ export function Wardrobe() {
   return (
     <section className="gt-card wd-card">
       <div className="wd-stage">
-        <HoriMascot emotion="smiling" outfit={shown} size={176} interactive react={turn ? { emotion: open ? 'excited' : 'curious', ms: TRY_MS, key: turn } : undefined} />
+        <HoriMascot outfit={shown} size={176} interactive />
         <div className="wd-info" aria-live="polite">
           <b>{rule.title}</b>
           {open ? <small>{shown === worn ? 'Hozir kiygan' : 'Ochilgan'}</small> : (

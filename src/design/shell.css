@@ -100,7 +100,6 @@ html[data-theme='light'] .sheet { background: #F3F1FB; }
 .gt-pal { position: fixed; right: 12px; bottom: calc(var(--dock-all) - 24px); z-index: 34; display: flex; align-items: flex-end; gap: 6px; pointer-events: none; }
 .gt-pal button { pointer-events: auto; border: 0; cursor: pointer; }
 .gt-pal-btn { padding: 0; background: none; line-height: 0; }
-.gt-pal-say { max-width: min(230px, 62vw); margin-bottom: 40px; padding: 11px 15px; border-radius: 24px 24px 6px 24px; background: var(--pop-bg); color: var(--pop-text); font: 600 14px/1.35 var(--font); text-align: left; box-shadow: var(--shadow-2); }
 .gt-pal.covered { visibility: hidden; opacity: 0; }
 .gt-pal.away { transform: translateX(84px); opacity: 0; }
 .gt-pal.away button { pointer-events: none; }

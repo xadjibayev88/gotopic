@@ -79,7 +79,7 @@ button.gt-card:active:not(:disabled), a.gt-card:active, .gt-word:active, .gq-cat
 .gt-suggest button { animation: gt-rise 320ms var(--ease) 200ms backwards; }
 .toast, .xp-toast { animation: gt-toast 300ms var(--ease) backwards; }
 @keyframes gt-toast { from { opacity: 0; transform: translate(-50%, 14px); } }
-.gt-alert, .gt-pal-say { animation: gt-rise 280ms var(--ease) backwards; }
+.gt-alert { animation: gt-rise 280ms var(--ease) backwards; }
 .gq-feedback { animation: gt-rise 280ms var(--ease) backwards; }
 .gt-pal { transition: transform 320ms var(--ease), opacity var(--t-fast); }
 .gt-tocur { transition: transform 260ms var(--ease), opacity var(--t-fast), visibility var(--t-fast); }

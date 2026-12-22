@@ -24,7 +24,7 @@ type Props = {
 
 const reduced = () => reducedMotion();
 
-const INTRO_FACES: Mood[] = ['greeting', 'winking', 'koreanFlag', 'laughing', 'sendHeart', 'thumbsUp'];
+const INTRO_FACES: Mood[] = ['greeting', 'speaking', 'listening', 'reading', 'motivation', 'happy'];
 function IntroMascot({ variant }: { variant: ZiyoVariant }) {
   const [i, setI] = useState(0);
   useEffect(() => {

@@ -1,5 +1,7 @@
 // O'yinlar: Geo-sayohat (dunyo xaritasi), Tezkor duel, Josus kim?, Yolg'onchini top.
 // Botlar bilan, qurilmaning o'zida: server so'rovi va og'ir grafika yo'q. Har g'alaba XP beradi (kuniga ko'pi 40).
+import { mascot } from '../mascot/controller';
+import { GotopicMascot } from '../mascot/GotopicMascot';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useScrollTopOn } from '../engine/scrollTop';
 import { playSfx, speak, stopSpeaking, vibrate } from '../engine/audio';
@@ -110,7 +112,7 @@ function Play({ id, onExit }: { id: GameId; onExit: () => void }) {
       <div className="gm gm-play" style={{ ['--c' as string]: meta.c, ['--c2' as string]: meta.c2 }}>
         {score >= ROUNDS * 0.75 && <Confetti count={50} />}
         <div className="gm-end">
-          <span className="gm-end-ico">{meta.icon}</span>
+          <GotopicMascot className="gt-end-hori" size={168} emotion={score >= ROUNDS * 0.75 ? 'victory' : score >= ROUNDS / 2 ? 'happy' : 'motivation'} />
           <h2>{score >= ROUNDS * 0.75 ? "Zo'r o'yin!" : score >= ROUNDS / 2 ? 'Yaxshi!' : 'Yana urinib ko\'ring'}</h2>
           <p className="gm-end-score">{score} / {ROUNDS}</p>
           <p className="gm-end-xp">{done.xp > 0 ? `+${done.xp} XP (${GAME_XP_MULT}x)` : "Bugungi o'yin XP chegarasi to'ldi — ertaga yana!"}</p>
@@ -143,6 +145,7 @@ const demo = (v: unknown) => (import.meta.env.DEV ? { 'data-demo': JSON.stringif
 
 function feedback(ok: boolean, sound: boolean) {
   playSfx(ok ? 'correct' : 'wrong', sound);
+  mascot.emit(ok ? 'correct' : 'wrong', { quiet: true });
   if (!ok) vibrate(60);
 }
 
