@@ -4,6 +4,7 @@ import { VideoShelf } from '../components/VideoShelf';
 import { Ic } from '../components/Icons';
 import { HoldButton } from '../components/Micro';
 import { chooseLanguage } from '../i18n/choose';
+import { StreakSheet } from '../components/StreakSheet';
 import { ReviewForm } from '../components/SocialProof';
 import { FingerIcon, PinSetupSheet } from '../components/PinLock';
 import { bioAvailable, bioEnabled, bioLabel, disableBio, enableBio } from '../engine/biometric';
@@ -24,6 +25,7 @@ import { MotionSetting } from '../components/MotionSetting';
 export function Profile({ onManageAiConsent }: { onManageAiConsent: () => void }) {
   const { state, update, reset } = useStore();
   const [name, setName] = useState(state.name);
+  const [streakOpen, setStreakOpen] = useState(false);
   const [picking, setPicking] = useState(false);
   const [accOpen, setAccOpen] = useState(false);
   const { me, premium } = useAccount();
@@ -71,6 +73,7 @@ export function Profile({ onManageAiConsent }: { onManageAiConsent: () => void }
         </button>
       </section>
 
+      {streakOpen && <StreakSheet onClose={() => setStreakOpen(false)} />}
       {picking && <AvatarPicker value={state.avatar} googlePhoto={me.user?.avatar} onPick={(v) => update((s) => ({ ...s, avatar: v }))} onClose={() => setPicking(false)} />}
 
       {me.admin && (
@@ -81,12 +84,12 @@ export function Profile({ onManageAiConsent }: { onManageAiConsent: () => void }
 
       <h2 className="gt-h2">Statistika</h2>
       <div className="gt-bento">
-        <div className="gt-card streak">
+        <button type="button" className="gt-card streak" onClick={() => setStreakOpen(true)}>
           <span className="gt-ico gold"><Ic name="flame" size={26} /></span>
           <b>{state.streak}</b>
           <small>Kunlik seriya</small>
           <em>{`Eng uzuni — ${state.longestStreak}`}</em>
-        </div>
+        </button>
         <div className="gt-card">
           <span className="gt-ico gold"><Ic name="star" size={20} /></span>
           <b>{state.xp}</b>
@@ -292,13 +295,13 @@ function PinSetting() {
 
 /** Barmoq izi / Face ID: PIN yoqilgan bo'lsa, qulfni bir tegishda ochish (PIN zaxira bo'lib qoladi). */
 function BioSetting() {
-  const [can, setCan] = useState(false);
+  const [can, setCan] = useState<boolean | null>(null);
   const [bio, setBio] = useState(bioEnabled);
   const [msg, setMsg] = useState('');
   useEffect(() => {
     void bioAvailable().then(setCan);
   }, []);
-  if (!can) return null;
+  if (can === null) return null;
   const label = bioLabel();
   const toggle = async () => {
     setMsg('');
@@ -316,11 +319,13 @@ function BioSetting() {
       <span>
         <FingerIcon size={18} /> {label} bilan ochish
         <br />
-        <small className="muted">{msg || (bio ? 'Yoqilgan — ilova ochilganda bir tegishda ochiladi.' : 'PIN o‘rniga barmoq izi yoki yuz bilan oching.')}</small>
+        <small className="muted">{msg || (!can ? 'Bu qurilma yoki brauzer barmoq izi / Face ID ni qo‘llamaydi.' : bio ? 'Yoqilgan — ilova ochilganda bir tegishda ochiladi.' : 'PIN o‘rniga barmoq izi yoki yuz bilan oching.')}</small>
       </span>
-      <button type="button" className={`gt-btn sm ${bio ? 'text' : 'main'}`} onClick={() => void toggle()}>
-        {bio ? "O'chirish" : 'Yoqish'}
-      </button>
+      {(can || bio) && (
+        <button type="button" className={`gt-btn sm ${bio ? 'text' : 'main'}`} onClick={() => void toggle()}>
+          {bio ? "O'chirish" : 'Yoqish'}
+        </button>
+      )}
     </div>
   );
 }

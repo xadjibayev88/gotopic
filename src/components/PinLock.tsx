@@ -9,6 +9,7 @@ import { uiMotionAllowed as motionAllowed } from '../engine/motion';
 import { PIN_LENGTH } from '../engine/applock';
 import { useAccount } from '../state/account';
 import '../pin-sling.css';
+import '../pin-apex.css';
 
 type Stage = 'input' | 'launch' | 'error' | 'burst' | 'card';
 
@@ -76,6 +77,8 @@ export function PinPad({
   instant = false,
   onResult,
   who,
+  orb = false,
+  bio,
 }: {
   title: string;
   subtitle: string;
@@ -94,6 +97,10 @@ export function PinPad({
   onResult?: (ok: boolean) => void;
   /** Arqondagi avatar va yakuniy kartadagi ism. Berilmasa — hisobdagi foydalanuvchi. */
   who?: PinWho;
+  /** Kirish ekrani: arqon o'rnida qulf shari, tasdiqdan keyin kartasiz darhol ochiladi. */
+  orb?: boolean;
+  /** Klaviaturaning chap pastidagi barmoq izi / Face ID tugmasi. */
+  bio?: BioKey;
 }) {
   const { me } = useAccount();
   const person: PinWho = who ?? (me.user ? { name: me.user.name, avatar: me.user.avatar, sub: me.user.email ?? 'Go Topic' } : { name: 'Go Topic', avatar: './brand/logo-badge-512.png', sub: 'Shaxsiy PIN' });
@@ -118,7 +125,7 @@ export function PinPad({
     const started = Date.now();
     const res = await onSubmit(value);
     // Avatar sharga yetib borsin, keyin natija ko'rinsin.
-    const wait = Math.max(0, (live ? 460 : 0) - (Date.now() - started));
+    const wait = Math.max(0, (live ? (orb ? 160 : 460) : 0) - (Date.now() - started));
     at(wait, () => {
       onResult?.(res === true);
       if (res !== true) {
@@ -138,6 +145,10 @@ export function PinPad({
         return;
       }
       setStage('burst');
+      if (orb) {
+        at(live ? 420 : 0, onSuccess);
+        return;
+      }
       at(live ? 620 : 0, () => setStage('card'));
       at(live ? 2300 : 900, onSuccess);
     });
@@ -163,10 +174,10 @@ export function PinPad({
   const filled = stage === 'error' ? 0.35 : pin.length / PIN_LENGTH;
   const flying = stage === 'launch' || stage === 'burst';
   // Otilishda arqon tez qaytadi (qattiqroq prujina), oddiy kiritishda yumshoq tortiladi.
-  const pull = useSpring(flying ? -14 : filled * G.pull, flying ? 520 : 240, flying ? 46 : 31);
+  const pull = useSpring(orb ? 0 : flying ? -14 : filled * G.pull, flying ? 520 : 240, flying ? 46 : 31);
   const cy = G.anchorY + pull; // avatar markazi (arqonda)
   const pouchY = cy + G.ava / 2 - 6;
-  const fly = useSpring(flying ? 1 : 0, 300, 30);
+  const fly = useSpring(!orb && flying ? 1 : 0, 300, 30);
   const avaY = cy + (G.orbY - cy) * Math.min(1, Math.max(0, fly));
   const cx = G.w / 2;
   const half = G.pouch / 2;
@@ -197,7 +208,7 @@ export function PinPad({
 
   return (
     <div
-      className={`pin-card sling sl-${stage}`}
+      className={`pin-card sling sl-${stage} ${orb ? 'orb-mode' : ''}`}
       style={{ '--fill': filled } as CSSProperties}
       onClick={() => !busy && input.current?.focus()}
     >
@@ -219,7 +230,7 @@ export function PinPad({
           disabled={busy}
           onChange={(e) => type(e.target.value)}
         />
-        <div className="sl-field" aria-hidden="true">
+        {orb ? <LockOrb stage={stage} filled={pin.length} /> : <div className="sl-field" aria-hidden="true">
           <span className="sl-ring" />
           <span className="sl-orb" style={{ left: `${cx}px`, top: `${G.orbY}px` }}>
             {stage === 'error' ? (
@@ -259,7 +270,7 @@ export function PinPad({
           <span className="sl-ava" style={{ left: `${cx}px`, top: `${avaY}px` }}>
             <Avatar who={person} />
           </span>
-        </div>
+        </div>}
         <div className="sl-boxes" aria-hidden="true">
           {Array.from({ length: PIN_LENGTH }, (_, i) => {
             const active = stage === 'input' && i === pin.length;
@@ -273,8 +284,32 @@ export function PinPad({
         </div>
       </div>
 
-      <Keypad disabled={busy} canDelete={pin.length > 0} onPress={press} />
+      <Keypad disabled={busy} canDelete={pin.length > 0} onPress={press} bio={bio} />
       <div className="pin-foot">{footer}</div>
+    </div>
+  );
+}
+
+interface BioKey { label: string; busy: boolean; run: () => void }
+
+/** Qulf shari: har raqamda halqa choragi to'ladi, to'g'ri PINda qulf ochiladi. */
+function LockOrb({ stage, filled }: { stage: Stage; filled: number }) {
+  return (
+    <div className="pa-orb" aria-hidden="true">
+      <span className="pa-halo" />
+      <span className="pa-orbit" />
+      <svg className="pa-ring" viewBox="0 0 132 132">
+        <circle cx="66" cy="66" r="61" />
+        <circle cx="66" cy="66" r="61" className="fg" pathLength={100} style={{ strokeDashoffset: 100 - (stage === 'error' ? 100 : (filled / PIN_LENGTH) * 100) }} />
+      </svg>
+      <span className="pa-ball">
+        <svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path className="pa-shackle" d="M8 11V8a4 4 0 0 1 8 0v3" />
+          <rect x="5" y="11" width="14" height="9.5" rx="2.6" />
+          <path d="M12 14.6v2.2" />
+        </svg>
+      </span>
+      <span className="pa-wave" />
     </div>
   );
 }
@@ -282,13 +317,19 @@ export function PinPad({
 const KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', 'del'] as const;
 
 /** Ekrandagi raqamli klaviatura: telefon klaviaturasi ochilishini kutmasdan bir bosishda kiritiladi. */
-function Keypad({ onPress, disabled, canDelete }: { onPress: (k: string) => void; disabled: boolean; canDelete: boolean }) {
+function Keypad({ onPress, disabled, canDelete, bio }: { onPress: (k: string) => void; disabled: boolean; canDelete: boolean; bio?: BioKey }) {
   const [hit, setHit] = useState<{ k: string; n: number } | null>(null);
   return (
     <div className="pin-pad" role="group" aria-label="Raqamlar">
       {KEYS.map((k, i) =>
         k === '' ? (
-          <span key={i} aria-hidden="true" />
+          bio ? (
+            <button key="bio" type="button" className={`pin-key bio ${bio.busy ? 'busy' : ''}`} disabled={disabled || bio.busy} aria-label={`${bio.label} bilan ochish`} onClick={bio.run}>
+              {/face/i.test(bio.label) && !/barmoq/i.test(bio.label) ? <FaceIcon size={32} /> : <FingerIcon size={34} />}
+            </button>
+          ) : (
+            <span key={i} aria-hidden="true" />
+          )
         ) : (
           <button
             key={k}
@@ -358,21 +399,16 @@ export function LockScreen({
   }, []);
   return (
     <div className="lock-screen" role="dialog" aria-modal="true" aria-label="Ilova qulfi">
-      <span className="lock-aurora a1" aria-hidden="true" />
-      <span className="lock-aurora a2" aria-hidden="true" />
+      <span className="pa-planet" aria-hidden="true" />
       <PinPad
         title="PIN kodni kiriting"
         subtitle="Go Topic shaxsiy PIN bilan himoyalangan."
         onSubmit={verify}
         onSuccess={onUnlock}
+        orb
+        bio={bio && { label: bio.label, busy: bioBusy, run: () => void runBio() }}
         footer={
           <>
-            {bio && (
-              <button type="button" className="pin-bio" onClick={() => void runBio()} disabled={bioBusy}>
-                <FingerIcon />
-                {bio.label} bilan ochish
-              </button>
-            )}
             {bioMsg && <small className="pin-bio-msg">{bioMsg}</small>}
             <button type="button" className="pin-forgot" onClick={onForgot}>
               PINni unutdingizmi?
@@ -381,6 +417,15 @@ export function LockScreen({
         }
       />
     </div>
+  );
+}
+
+export function FaceIcon({ size = 20 }: { size?: number }) {
+  return (
+    <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M4 8V6.5A2.5 2.5 0 0 1 6.500 4H8M16 4h1.500A2.500 2.500 0 0 1 20 6.500V8M20 16v1.500a2.500 2.500 0 0 1-2.500 2.500H16M8 20H6.500A2.500 2.500 0 0 1 4 17.500V16" />
+      <path d="M9 9.500v1M15 9.500v1M12 9.500v3.500h-.8M9.300 15.500c1.600 1.300 3.800 1.300 5.400 0" />
+    </svg>
   );
 }
 

@@ -268,7 +268,7 @@ describe('daily quests, boost and streak repair', () => {
   });
 });
 
-import { grantSuperFreeze, MAX_FREEZES } from './game';
+import { claimStreakGoal, grantSuperFreeze, markRecapSeen, MAX_FREEZES, pendingRecap, setStreakGoal } from './game';
 describe('super monthly freeze', () => {
   it('grants one freeze per month, capped', () => {
     const s = initialState();
@@ -352,5 +352,24 @@ describe('kutubxona', () => {
     expect(libraryOf(s).clips.c.fav).toBe(true);
     s = saveWord(saveWord(s, '별', 'yulduz'), '별', 'yulduz');
     expect(s.customWords).toHaveLength(1);
+  });
+});
+
+describe('streak goals and weekly recap', () => {
+  const now = new Date(2026, 11, 22, 12);
+  it('pays a streak goal once', () => {
+    const base = { ...initialState(), streak: 7, gems: 0 };
+    expect(claimStreakGoal(setStreakGoal({ ...base, streak: 6 }, 7), now).gems).toBe(0);
+    const paid = claimStreakGoal(setStreakGoal(base, 7), now);
+    expect(paid.gems).toBe(40);
+    expect(paid.streakGoal).toBeUndefined();
+    expect(claimStreakGoal(setStreakGoal(paid, 7), now).gems).toBe(40);
+  });
+  it('summarises the previous Monday-Sunday week once', () => {
+    const s = { ...initialState(), xpByDay: { '2026-12-14': 20, '2026-12-20': 50, '2026-12-21': 99, '2026-12-10': 30 } };
+    const r = pendingRecap(s, now);
+    expect(r).toMatchObject({ id: '2026-12-14', xp: 70, prevXp: 30, activeDays: 2, best: { day: '2026-12-20', xp: 50 } });
+    expect(pendingRecap(markRecapSeen(s, r!.id), now)).toBeNull();
+    expect(pendingRecap(initialState(), now)).toBeNull();
   });
 });

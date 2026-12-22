@@ -65,7 +65,7 @@ export function Result({ reward, config, onDone }: { reward: Reward; config: Ses
 }
 
 /** Hafta kunlari qisqa nomi: o'zbekcha — o'zimizniki, boshqa tillar — brauzer Intl (dushanbadan). */
-function weekdayLabels(): string[] {
+export function weekdayLabels(): string[] {
   const lang = currentLang();
   if (lang === 'uz') return WEEKDAYS_SHORT;
   const f = new Intl.DateTimeFormat(lang, { weekday: 'short' });

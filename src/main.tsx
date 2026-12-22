@@ -29,6 +29,7 @@ import './design/study.css';
 import './design/film.css';
 import './design/motion.css';
 import './design/reward.css';
+import './design/streak.css';
 import './reduce-motion.css';
 import { initPerf } from './engine/perf';
 import { initTelegramChrome } from './engine/telegram';

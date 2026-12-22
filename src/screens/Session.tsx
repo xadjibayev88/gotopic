@@ -280,6 +280,10 @@ export function Session({ config, onExit }: { config: SessionConfig; onExit: (co
         )}
       </header>
 
+      {evaluation?.correct && combo >= 5 && combo % 5 === 0 && (
+        <div className="gt-combo" key={`c-${combo}`} aria-hidden="true"><span><b>{combo}</b><em>ketma-ket to'g'ri!</em></span></div>
+      )}
+
       <main className={`session-body ${evaluation ? (evaluation.correct ? 'is-ok' : 'is-bad') : ''}`} key={ex.id}>
         {ex.retry && <div className="retry-tag">↺ Oldingi xato</div>}
         {ex.kind === 'pick' && <PickView ex={ex} locked={!!evaluation} onAnswer={setAnswer} />}

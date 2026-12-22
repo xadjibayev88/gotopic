@@ -9,7 +9,8 @@ import { BoltIcon, CoinIcon, FishIcon } from './components/TopBarIcons';
 import { Ic } from './components/Icons';
 import { ViviWalker } from './components/ViviWalker';
 import { lazy, memo, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { grantSuperFreeze, LEAGUES, MAX_HEARTS, msToNextHeart, pendingLevel, streakActiveToday, xpLevel } from './engine/game';
+import { StreakSheet, WeekRecapScene } from './components/StreakSheet';
+import { grantSuperFreeze, markRecapSeen, pendingRecap, LEAGUES, MAX_HEARTS, msToNextHeart, pendingLevel, streakActiveToday, xpLevel } from './engine/game';
 import { useParams } from './engine/study';
 import { RewardScene } from './components/RewardScene';
 import { dayKey } from './engine/time';
@@ -175,6 +176,23 @@ const GT_PAL_PAGES = {
 } as const;
 
 /** Yangi Hori darajasi: XP qayerdan kelganidan qat'i nazar (dars, suhbat, lavha, kitob) bir marta nishonlanadi. */
+/** O'tgan hafta yakuni: haftada bir marta, boshqa oyna ochiq bo'lmaganda. */
+function RecapWatcher({ hold }: { hold: boolean }) {
+  const { state, update } = useStore();
+  const [free, setFree] = useState(false);
+  const recap = pendingRecap(state);
+  const waiting = !hold && !!recap && !free;
+  useEffect(() => {
+    if (!waiting) return;
+    const id = window.setInterval(() => {
+      if (!document.querySelector('.modal-back, .rw, .cb, .in, .zy-card, .lock-screen')) setFree(true);
+    }, 1800);
+    return () => window.clearInterval(id);
+  }, [waiting]);
+  if (hold || !free || !recap) return null;
+  return <WeekRecapScene recap={recap} onClose={() => update((s) => markRecapSeen(s, recap.id))} />;
+}
+
 function LevelWatcher({ hold }: { hold: boolean }) {
   const { state, update } = useStore();
   const { level } = xpLevel(state.xp);
@@ -435,6 +453,7 @@ export function App() {
           </div>
         </div>
       )}
+      <SafeMount><RecapWatcher hold={tab !== 'learn' || !!blocked || aiConsentOpen} /></SafeMount>
       <SafeMount><LevelWatcher hold={tab === 'games' || tab === 'tutor' || tab === 'books' || tab === 'drama' || !!blocked || aiConsentOpen} /></SafeMount>
       <AiConsentDialog open={aiConsentOpen} preselectAll={aiConsentNeeded} onClose={() => (setAiConsentOpen(false), setAiConsentNeeded(false))} />
     </div>
@@ -462,6 +481,7 @@ function useScrolledPast(px: number): boolean {
 
 function TopBar({ onShop, onProfile }: { onShop: () => void; onProfile: () => void }) {
   const { state } = useStore();
+  const [streakOpen, setStreakOpen] = useState(false);
   const { premium } = useAccount();
   const active = streakActiveToday(state);
   const compact = useScrolledPast(28);
@@ -479,7 +499,7 @@ function TopBar({ onShop, onProfile }: { onShop: () => void; onProfile: () => vo
             <BoltIcon /> <b>2x</b>
           </span>
         )}
-        <button type="button" className={`gt-w streak ${active ? 'on' : ''}`} title="Kunlik seriya" onClick={onProfile}>
+        <button type="button" className={`gt-w streak ${active ? 'on' : ''}`} title="Kunlik seriya" onClick={() => setStreakOpen(true)}>
           <StreakFlame on={active} /> <b><TearDay value={state.streak}><CountUp value={state.streak} /></TearDay></b>
         </button>
         <button type="button" className="gt-w gems" data-coins title="Horilar" onClick={onShop}>
@@ -489,6 +509,7 @@ function TopBar({ onShop, onProfile }: { onShop: () => void; onProfile: () => vo
           <FishIcon full={full} /> <b>{state.unlimitedHearts || premium ? '∞' : state.hearts}</b>
         </button>
       </div>
+      {streakOpen && <StreakSheet onClose={() => setStreakOpen(false)} />}
     </header>
   );
 }
