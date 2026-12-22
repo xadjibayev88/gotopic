@@ -81,16 +81,20 @@ export function PalWatcher({ app, pages, watch, hidden, kind }: Props) {
   }, []);
 
   // Vaziyatlarni kuzatish (eslatmalar, yangi signallar va h.k.).
+  const home = Object.keys(pages)[0];
   useEffect(() => {
     const check = () => {
-      if (document.hidden) return;
+      // Eslatma faqat bosh sahifada va Hori band bo'lmaganda: mashq yoki o'yin o'rtasida xalaqit bermaydi.
+      const id = location.hash.replace('#/', '').split(/[/?]/)[0] || home;
+      const now = mascot.get();
+      if (document.hidden || id !== home || now.reacting || now.say) return;
       const line = watchRef.current?.();
       if (line && once(`${app}.say.${line.text}`)) palSay(line.text, line.mood ?? 'curious', 6500);
     };
     const first = window.setTimeout(check, 6000);
     const t = window.setInterval(check, 60_000);
     return () => { clearTimeout(first); clearInterval(t); };
-  }, [app]);
+  }, [app, home]);
 
   return hidden ? null : <PalDock kind={kind} />;
 }
