@@ -2,7 +2,7 @@
 import sys,os,subprocess,numpy as np
 from PIL import Image,ImageDraw,ImageFont,ImageFilter,ImageChops
 W,H,FP=1080,1920,24
-CL=[('salom','Salom!',60),('xursand','Xursand',36),('hayajon','Hayajon',48),('oylash',"O‘ylash",72),('kozqis',"Ko‘z qisish",48),('xafa','Xafa',72),('hayrat','Hayrat',48),('dalda','Ruhlantirish',58),('uyqu','Uyqu',72),('tingla','Tinglash',48),('gapir','Gapirish',58),('galaba',"G‘alaba",48),('dars','Dars',72),('kubok','G‘alaba',58),('idle','Kutish',72)]
+CL=[('salom','Salom!',60),('xursand','Xursand',36),('hayajon','Hayajon',48),('oylash',"O‘ylash",72),('kozqis',"Ko‘z qisish",48),('xafa','Xafa',72),('hayrat','Hayrat',48),('dalda','Ruhlantirish',58),('uyqu','Uyqu',72),('tingla','Tinglash',48),('gapir','Gapirish',58),('galaba','Yangi daraja',48),('dars','Dars',72),('kubok','G‘alaba',58),('idle','Kutish',72)]
 def _f(p,w):
     c={}
     def g(s):
