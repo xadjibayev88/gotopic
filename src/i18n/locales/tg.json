@@ -1637,7 +1637,6 @@
  "Test": "Тест",
  "Test topshirildi!": "Тест супорида шуд!",
  "To'liq o'qish mumkin": "Пурра хондан мумкин",
- "Treylerni ko'rish": "Тамошои трейлер",
  "Video manbasi:": "Манбаи видео:",
  "Xatcho'p": "Хатчӯб",
  "Xatcho'p qo'yilgan": "Хатчӯб гузошта шуд",
@@ -1649,5 +1648,9 @@
  "Yuklanmoqda": "Бор шуда истодааст",
  "Bu so'z nimani anglatadi?": "Ин калима чӣ маъно дорад?",
  "Gapning tarjimasini tanlang": "Тарҷумаи ҷумларо интихоб кунед",
- "Bo'sh joyni to'ldiring: {0}": "Ҷойи холиро пур кунед: {0}"
+ "Bo'sh joyni to'ldiring: {0}": "Ҷойи холиро пур кунед: {0}",
+ "Filmni ko'rish": "Тамошои филм",
+ "Yana ko'rish": "Аз нав дидан",
+ "Videoni ko'rish": "Тамошои видео",
+ "(YouTube)": "(YouTube)"
 }

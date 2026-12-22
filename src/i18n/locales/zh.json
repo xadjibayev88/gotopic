@@ -1645,7 +1645,6 @@
  "Test": "测验",
  "Test topshirildi!": "测验通过！",
  "To'liq o'qish mumkin": "可完整阅读",
- "Treylerni ko'rish": "观看预告片",
  "Video manbasi:": "视频来源：",
  "Xatcho'p": "书签",
  "Xatcho'p qo'yilgan": "已加书签",
@@ -1657,5 +1656,9 @@
  "Yuklanmoqda": "加载中",
  "Bu so'z nimani anglatadi?": "这个词是什么意思？",
  "Gapning tarjimasini tanlang": "选择句子的翻译",
- "Bo'sh joyni to'ldiring: {0}": "填空：{0}"
+ "Bo'sh joyni to'ldiring: {0}": "填空：{0}",
+ "Filmni ko'rish": "观看短片",
+ "Yana ko'rish": "再看一遍",
+ "Videoni ko'rish": "观看视频",
+ "(YouTube)": "(YouTube)"
 }

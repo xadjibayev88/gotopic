@@ -1632,7 +1632,6 @@
  "Test": "Quiz",
  "Test topshirildi!": "Quiz passed!",
  "To'liq o'qish mumkin": "Full text available",
- "Treylerni ko'rish": "Watch the trailer",
  "Video manbasi:": "Video source:",
  "Xatcho'p": "Bookmark",
  "Xatcho'p qo'yilgan": "Bookmarked",
@@ -1644,5 +1643,9 @@
  "Yuklanmoqda": "Loading",
  "Bu so'z nimani anglatadi?": "What does this word mean?",
  "Gapning tarjimasini tanlang": "Choose the translation",
- "Bo'sh joyni to'ldiring: {0}": "Fill in the blank: {0}"
+ "Bo'sh joyni to'ldiring: {0}": "Fill in the blank: {0}",
+ "Filmni ko'rish": "Watch the film",
+ "Yana ko'rish": "Watch again",
+ "Videoni ko'rish": "Watch the video",
+ "(YouTube)": "(YouTube)"
 }

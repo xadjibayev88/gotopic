@@ -1639,7 +1639,6 @@
  "Test": "Тест",
  "Test topshirildi!": "Тест тапсырылды!",
  "To'liq o'qish mumkin": "Толық оқуға болады",
- "Treylerni ko'rish": "Трейлерді көру",
  "Video manbasi:": "Бейне көзі:",
  "Xatcho'p": "Бетбелгі",
  "Xatcho'p qo'yilgan": "Бетбелгі қойылды",
@@ -1651,5 +1650,9 @@
  "Yuklanmoqda": "Жүктелуде",
  "Bu so'z nimani anglatadi?": "Бұл сөз нені білдіреді?",
  "Gapning tarjimasini tanlang": "Сөйлем аудармасын таңдаңыз",
- "Bo'sh joyni to'ldiring: {0}": "Бос орынды толтырыңыз: {0}"
+ "Bo'sh joyni to'ldiring: {0}": "Бос орынды толтырыңыз: {0}",
+ "Filmni ko'rish": "Фильмді көру",
+ "Yana ko'rish": "Қайта көру",
+ "Videoni ko'rish": "Бейнені көру",
+ "(YouTube)": "(YouTube)"
 }

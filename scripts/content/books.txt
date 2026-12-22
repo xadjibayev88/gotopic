@@ -111,9 +111,13 @@
 > 죽어도 아니 눈물 흘리오리다. | o'lsam ham ko'z yosh to'kmayman. | o'lsa ham; aslo; ko'z yoshi; to'kaman
 ? Shoir ketayotgan yorning yo'liga nima sochadi? | Jindalle gullari | Qor | Barglar
 # Faqat katalog: to'liq matn yo'q (mualliflik huquqi himoyasida). $ id | nomi | koreyscha nomi | muallif | koreyscha muallif | yil | turkum | daraja | izoh
+# v youtube | rasmiy kanal | video nomi (ixtiyoriy)
 $ vegetarian | Vegetarian ayol | 채식주의자 | Han Kang | 한강 | 2007 | Zamonaviy roman | C1 | Xalqaro Buker mukofoti (2016) olgan roman; muallif 2024-yil Nobel mukofoti sohibi.
+v sVX_cOgCz5Q | The Booker Prizes | Xalqaro Buker mukofoti marosimi, 2016
 $ human-acts | Bola keladi | 소년이 온다 | Han Kang | 한강 | 2014 | Zamonaviy roman | C1 | 1980-yilgi Kvanju voqealari haqidagi roman.
+v ks72L8_HXTM | Changbi (nashriyot) | Rasmiy kitob treyleri
 $ kim-jiyoung | 82-yilda tug'ilgan Kim Ji-yong | 82년생 김지영 | Cho Nam-ju | 조남주 | 2016 | Zamonaviy roman | B2 | Oddiy koreys ayolining hayoti orqali jamiyatga nazar.
+v rK21wq8Y4Xw | Lotte Entertainment | Kitob asosidagi film treyleri (2019)
 $ almond | Bodom | 아몬드 | Sohn Won-pyung | 손원평 | 2017 | Zamonaviy roman | B2 | His-tuyg'ularni seza olmaydigan o'smir haqida roman.
 $ dallergut | Dallergutning tushlar do'koni | 달러구트 꿈 백화점 | Lee Mi-ye | 이미예 | 2020 | Fantastika | B1 | Tushlar sotiladigan sehrli do'kon haqida iliq fantastika.
 $ convenience-store | Noqulay do'kon | 불편한 편의점 | Kim Ho-yeon | 김호연 | 2021 | Zamonaviy roman | B1 | Tungi do'kon sotuvchisi va mahalla odamlari haqida.

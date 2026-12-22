@@ -1643,7 +1643,6 @@
  "Test": "テスト",
  "Test topshirildi!": "テスト合格！",
  "To'liq o'qish mumkin": "全文を読める",
- "Treylerni ko'rish": "予告編を見る",
  "Video manbasi:": "動画の出典：",
  "Xatcho'p": "しおり",
  "Xatcho'p qo'yilgan": "しおり済み",
@@ -1655,5 +1654,9 @@
  "Yuklanmoqda": "読み込み中",
  "Bu so'z nimani anglatadi?": "この単語の意味は？",
  "Gapning tarjimasini tanlang": "文の訳を選んでください",
- "Bo'sh joyni to'ldiring: {0}": "空欄を埋めてください：{0}"
+ "Bo'sh joyni to'ldiring: {0}": "空欄を埋めてください：{0}",
+ "Filmni ko'rish": "フィルムを見る",
+ "Yana ko'rish": "もう一度見る",
+ "Videoni ko'rish": "動画を見る",
+ "(YouTube)": "(YouTube)"
 }

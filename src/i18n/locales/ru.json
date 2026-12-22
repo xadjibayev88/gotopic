@@ -1644,7 +1644,6 @@
  "Test": "Тест",
  "Test topshirildi!": "Тест сдан!",
  "To'liq o'qish mumkin": "Можно читать полностью",
- "Treylerni ko'rish": "Смотреть трейлер",
  "Video manbasi:": "Источник видео:",
  "Xatcho'p": "Закладка",
  "Xatcho'p qo'yilgan": "Закладка стоит",
@@ -1656,5 +1655,9 @@
  "Yuklanmoqda": "Загрузка",
  "Bu so'z nimani anglatadi?": "Что значит это слово?",
  "Gapning tarjimasini tanlang": "Выберите перевод фразы",
- "Bo'sh joyni to'ldiring: {0}": "Заполните пропуск: {0}"
+ "Bo'sh joyni to'ldiring: {0}": "Заполните пропуск: {0}",
+ "Filmni ko'rish": "Смотреть фильм",
+ "Yana ko'rish": "Смотреть ещё раз",
+ "Videoni ko'rish": "Смотреть видео",
+ "(YouTube)": "(YouTube)"
 }

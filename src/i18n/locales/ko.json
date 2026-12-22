@@ -1645,7 +1645,6 @@
  "Test": "테스트",
  "Test topshirildi!": "테스트 통과!",
  "To'liq o'qish mumkin": "전문 읽기 가능",
- "Treylerni ko'rish": "예고편 보기",
  "Video manbasi:": "영상 출처:",
  "Xatcho'p": "책갈피",
  "Xatcho'p qo'yilgan": "책갈피 꽂음",
@@ -1657,5 +1656,9 @@
  "Yuklanmoqda": "불러오는 중",
  "Bu so'z nimani anglatadi?": "이 단어는 무슨 뜻일까요?",
  "Gapning tarjimasini tanlang": "문장의 번역을 고르세요",
- "Bo'sh joyni to'ldiring: {0}": "빈칸을 채우세요: {0}"
+ "Bo'sh joyni to'ldiring: {0}": "빈칸을 채우세요: {0}",
+ "Filmni ko'rish": "영상 보기",
+ "Yana ko'rish": "다시 보기",
+ "Videoni ko'rish": "동영상 보기",
+ "(YouTube)": "(YouTube)"
 }

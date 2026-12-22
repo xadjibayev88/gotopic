@@ -83,6 +83,7 @@ export function StudyLines({ lines, heard = [], onHeard, mark, onMark, about }: 
 
   const play = (from: number, all: boolean) => {
     if (base !== null && (all || now?.line === from)) { stopSpeaking(); setBase(null); setNow(null); return; }
+    stopSpeaking(); // boshqa joydagi ovoz (masalan, bob filmi) to'xtaydi
     setBase(from);
     onHeard?.(from);
     speakQueue(all ? lines.map((l) => l.ko) : [lines[from].ko], state.settings.ttsRate);

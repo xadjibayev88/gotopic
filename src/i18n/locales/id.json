@@ -1637,7 +1637,6 @@
  "Test": "Kuis",
  "Test topshirildi!": "Kuis lulus!",
  "To'liq o'qish mumkin": "Teks lengkap tersedia",
- "Treylerni ko'rish": "Tonton trailer",
  "Video manbasi:": "Sumber video:",
  "Xatcho'p": "Penanda",
  "Xatcho'p qo'yilgan": "Ditandai",
@@ -1649,5 +1648,9 @@
  "Yuklanmoqda": "Memuat",
  "Bu so'z nimani anglatadi?": "Apa arti kata ini?",
  "Gapning tarjimasini tanlang": "Pilih terjemahan kalimat",
- "Bo'sh joyni to'ldiring: {0}": "Isi bagian kosong: {0}"
+ "Bo'sh joyni to'ldiring: {0}": "Isi bagian kosong: {0}",
+ "Filmni ko'rish": "Tonton film",
+ "Yana ko'rish": "Tonton lagi",
+ "Videoni ko'rish": "Tonton video",
+ "(YouTube)": "(YouTube)"
 }

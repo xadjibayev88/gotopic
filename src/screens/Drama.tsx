@@ -10,17 +10,19 @@ import { useStore } from '../state/store';
 import { LEVELS, type Clip } from '../shared/study';
 import { firstHangul, Head, Jamo, Ring } from '../components/gt';
 import { FavButton, LevelTag, MiniQuiz, Skeleton, StudyLines } from '../components/study';
+import { YouTubeBox, YtThumb } from '../components/film';
 import { Ic } from '../components/Icons';
 
 const open = (id: string) => { location.hash = `#/drama?id=${encodeURIComponent(id)}`; };
 type Filter = 'all' | 'fav' | (typeof LEVELS)[number];
 
-/** Dizayn muqovasi: film kadri yoki posteri ishlatilmaydi, faqat koreyscha nom. */
+/** Fon — rasmiy treylerning YouTube'dagi rasmi; yuklanguncha yoki internet bo'lmasa koreyscha nomli dizayn muqova. */
 function Poster({ c, big }: { c: Clip; big?: boolean }) {
   return (
-    <span className={`dr-poster ${big ? 'big' : ''} ${c.kind}`} aria-hidden="true">
+    <span className={`dr-poster wide ${big ? 'big' : ''} ${c.kind}`} aria-hidden="true">
       <i lang="ko">{firstHangul(c.titleKo)}</i>
       <b lang="ko" data-no-i18n>{c.titleKo}</b>
+      <YtThumb yt={c.video.yt} eager={big} />
     </span>
   );
 }
@@ -51,6 +53,7 @@ export function Drama() {
           <span className="dr-heroin">
             <small>{last ? 'Davom ettiring' : 'Bugungi tanlov'}</small>
             <b data-no-i18n>{hero.title}</b>
+            <em lang="ko" data-no-i18n>{hero.titleKo}</em>
             <span className="dr-meta" data-no-i18n><LevelTag level={hero.level} /> {hero.year} · {hero.genre}</span>
           </span>
           <span className="dr-go"><Ic name="play" size={24} /></span>
@@ -90,27 +93,19 @@ function ClipPage({ clip: c }: { clip: Clip }) {
   const { state, update } = useStore();
   const p = libraryOf(state).clips[c.id];
   const [tab, setTab] = useState(0);
-  const [play, setPlay] = useState(false);
   const tabs = useRef<HTMLDivElement>(null);
   const patch = (fn: Parameters<typeof patchClip>[2]) => update((s) => patchClip(s, c.id, fn));
   const saved = useMemo(() => new Set(state.customWords.map((w) => w.fr)), [state.customWords]);
   const watch = `https://www.youtube.com/watch?v=${c.video.yt}`;
   return (
     <div className="gt-page dr-page">
-      <div className="dr-video">
-        {play ? (
-          <iframe src={`https://www.youtube-nocookie.com/embed/${c.video.yt}?autoplay=1&playsinline=1&rel=0`} title={c.title} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
-        ) : (
-          <button type="button" onClick={() => { stopSpeaking(); haptic(); setPlay(true); }} aria-label="Treylerni ko'rish">
-            <Poster c={c} big />
-            <span className="dr-go"><Ic name="play" size={30} /></span>
-          </button>
-        )}
-      </div>
+      <YouTubeBox yt={c.video.yt} title={c.title}>
+        <span className={`dr-poster big ${c.kind}`} aria-hidden="true"><i lang="ko">{firstHangul(c.titleKo)}</i><b lang="ko" data-no-i18n>{c.titleKo}</b></span>
+      </YouTubeBox>
       <header className="dr-title">
         <div className="gt-grow" data-no-i18n>
           <h1>{c.title}</h1>
-          <span className="dr-meta"><LevelTag level={c.level} /> {c.year} · {c.genre}</span>
+          <span className="dr-meta"><LevelTag level={c.level} /> <span lang="ko">{c.titleKo}</span> · {c.year} · {c.genre}</span>
         </div>
         <FavButton on={!!p?.fav} onClick={() => patch((x) => ({ fav: !x.fav }))} />
       </header>

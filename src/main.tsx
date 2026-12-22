@@ -26,6 +26,7 @@ import './design/learn.css';
 import './design/screens.css';
 import './design/tutor.css';
 import './design/study.css';
+import './design/film.css';
 import './design/motion.css';
 import './design/reward.css';
 import './reduce-motion.css';

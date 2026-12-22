@@ -1643,7 +1643,6 @@
  "Test": "टेस्ट",
  "Test topshirildi!": "टेस्ट पास!",
  "To'liq o'qish mumkin": "पूरा पाठ उपलब्ध",
- "Treylerni ko'rish": "ट्रेलर देखें",
  "Video manbasi:": "वीडियो स्रोत:",
  "Xatcho'p": "बुकमार्क",
  "Xatcho'p qo'yilgan": "बुकमार्क लगा",
@@ -1655,5 +1654,9 @@
  "Yuklanmoqda": "लोड हो रहा है",
  "Bu so'z nimani anglatadi?": "इस शब्द का अर्थ क्या है?",
  "Gapning tarjimasini tanlang": "वाक्य का अनुवाद चुनें",
- "Bo'sh joyni to'ldiring: {0}": "खाली जगह भरें: {0}"
+ "Bo'sh joyni to'ldiring: {0}": "खाली जगह भरें: {0}",
+ "Filmni ko'rish": "फ़िल्म देखें",
+ "Yana ko'rish": "फिर से देखें",
+ "Videoni ko'rish": "वीडियो देखें",
+ "(YouTube)": "(YouTube)"
 }

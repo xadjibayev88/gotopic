@@ -12,12 +12,13 @@ export interface Clip {
   video: { yt: string; channel: string }; lines: StudyLine[]; words: Vocab[]; grammar: Grammar | null;
 }
 export interface Ask { q: string; /** Birinchisi — to'g'ri javob. */ options: string[] }
-export interface Chapter { id: string; title: string; titleKo: string; lines: StudyLine[]; ask: Ask[] }
+/** film — `./content/library/x` (kengaytmasiz): x.mp4 va x.jpg. */
+export interface Chapter { id: string; title: string; titleKo: string; lines: StudyLine[]; ask: Ask[]; film?: string }
 /** original — GoTopic asari, adapted — jamoat mulki asosida qayta hikoya, public — jamoat mulki, licensed — ruxsat bilan, catalog — matnsiz. */
 export type Rights = 'original' | 'adapted' | 'public' | 'licensed' | 'catalog';
 export interface Book {
   id: string; title: string; titleKo: string; author: string; authorKo: string; year: number; category: string; level: Level; rights: Rights;
-  source?: string; sourceUrl?: string; about: string; chapters: Chapter[]; buy?: { name: string; url: string }[];
+  source?: string; sourceUrl?: string; about: string; chapters: Chapter[]; cover?: string; /** Jonli fon. */ film?: string; /** Rasmiy video (nashriyot, mukofot yoki studiya kanali). */ video?: { yt: string; channel: string; title: string }; buy?: { name: string; url: string }[];
 }
 
 const cut = (s: string) => s.split('|').map((x) => x.trim());

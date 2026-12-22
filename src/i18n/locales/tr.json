@@ -1635,7 +1635,6 @@
  "Test": "Test",
  "Test topshirildi!": "Test geçildi!",
  "To'liq o'qish mumkin": "Tam metin var",
- "Treylerni ko'rish": "Fragmanı izle",
  "Video manbasi:": "Video kaynağı:",
  "Xatcho'p": "Yer imi",
  "Xatcho'p qo'yilgan": "Yer imi kondu",
@@ -1647,5 +1646,9 @@
  "Yuklanmoqda": "Yükleniyor",
  "Bu so'z nimani anglatadi?": "Bu kelime ne demek?",
  "Gapning tarjimasini tanlang": "Cümlenin çevirisini seçin",
- "Bo'sh joyni to'ldiring: {0}": "Boşluğu doldurun: {0}"
+ "Bo'sh joyni to'ldiring: {0}": "Boşluğu doldurun: {0}",
+ "Filmni ko'rish": "Filmi izle",
+ "Yana ko'rish": "Tekrar izle",
+ "Videoni ko'rish": "Videoyu izle",
+ "(YouTube)": "(YouTube)"
 }

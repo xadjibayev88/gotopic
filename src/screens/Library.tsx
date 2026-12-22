@@ -8,6 +8,7 @@ import { useStore } from '../state/store';
 import type { Book, Rights } from '../shared/study';
 import { Bar, Chevron, firstHangul, Head } from '../components/gt';
 import { FavButton, LevelTag, MiniQuiz, Skeleton, StudyLines } from '../components/study';
+import { ChapterFilm, FilmBg, YouTubeBox } from '../components/film';
 import { Ic } from '../components/Icons';
 
 const go = (id: string, ch?: number) => { location.hash = `#/books?id=${encodeURIComponent(id)}${ch === undefined ? '' : `&ch=${ch}`}`; };
@@ -24,11 +25,13 @@ function backupOld() {
 }
 
 function Cover({ b, big }: { b: Book; big?: boolean }) {
+  const film = b.video || b.chapters.some((c) => c.film);
   return (
-    <span className={`lb-cover r-${b.rights} ${big ? 'big' : ''}`} aria-hidden="true">
-      <i lang="ko">{firstHangul(b.titleKo)}</i>
+    <span className={`lb-cover r-${b.rights} ${big ? 'big' : ''} ${b.cover ? 'art' : ''}`} aria-hidden="true">
+      {b.cover ? <img className="fm-cov" src={b.cover} alt="" loading="lazy" decoding="async" /> : <i lang="ko">{firstHangul(b.titleKo)}</i>}
       <b lang="ko" data-no-i18n>{b.titleKo}</b>
       <small lang="ko" data-no-i18n>{b.authorKo}</small>
+      {film && !big && <span className="lb-film"><Ic name="play" size={18} /></span>}
     </span>
   );
 }
@@ -107,8 +110,9 @@ function BookPage({ book: b }: { book: Book }) {
   const at = p?.mark?.chapter ?? Math.min(p?.chapter ?? 0, Math.max(0, b.chapters.length - 1));
   return (
     <div className="gt-page gt-stagger">
-      <section className="gt-card gt-night lb-hero">
-        <Cover b={b} big />
+      <section className={`gt-card gt-night lb-hero ${b.film ? 'live' : ''}`}>
+        {b.film && <FilmBg src={b.film} />}
+        {!b.film && <Cover b={b} big />}
         <div data-no-i18n>
           <h1>{b.title}</h1>
           <p>{b.author} · {b.year}</p>
@@ -128,8 +132,9 @@ function BookPage({ book: b }: { book: Book }) {
               const done = p?.done.includes(c.id);
               return (
                 <button key={c.id} type="button" className="gt-word lb-ch" onClick={() => go(b.id, i)}>
-                  <span className={`gt-ico ${done ? '' : 'pink'}`}>{done ? <Ic name="check" size={22} /> : <b data-no-i18n>{i + 1}</b>}</span>
-                  <span className="gt-grow" data-no-i18n><b>{c.title}</b><small lang="ko">{c.titleKo}</small></span>
+                  {c.film ? <span className="lb-shot"><img src={`${c.film}.jpg`} alt="" loading="lazy" /><span className={done ? 'ok' : ''}><Ic name={done ? 'check' : 'play'} size={16} /></span></span>
+                    : <span className={`gt-ico ${done ? '' : 'pink'}`}>{done ? <Ic name="check" size={22} /> : <b data-no-i18n>{i + 1}</b>}</span>}
+                  <span className="gt-grow" data-no-i18n><b>{i + 1}. {c.title}</b><small lang="ko">{c.titleKo}</small></span>
                   <Chevron />
                 </button>
               );
@@ -138,6 +143,12 @@ function BookPage({ book: b }: { book: Book }) {
         </>
       ) : (
         <>
+          {b.video && (
+            <>
+              <YouTubeBox yt={b.video.yt} title={b.video.title} />
+              <p className="gt-note" data-no-i18n>{b.video.title} · {b.video.channel} (YouTube)</p>
+            </>
+          )}
           <p className="gt-note">Bu kitob mualliflik huquqi bilan himoyalangan, shuning uchun matni GoTopic'da yo'q. Uni rasmiy do'kondan olishingiz mumkin.</p>
           <div className="gt-duo">{b.buy?.map((s) => <a key={s.name} className="gt-btn soft lg" href={s.url} target="_blank" rel="noopener noreferrer" data-no-i18n>{s.name}</a>)}</div>
         </>
@@ -173,6 +184,7 @@ function Reader({ book: b, at }: { book: Book; at: number }) {
           next={more ? { label: 'Keyingi bob', go: () => go(b.id, at + 1) } : { label: 'Kitobga qaytish', go: () => go(b.id) }} />
       ) : (
         <>
+          {c.film && <ChapterFilm src={c.film} lines={c.lines} title={c.title} />}
           <StudyLines lines={c.lines} about={`${b.titleKo}, ${b.authorKo}`} mark={mark} onMark={(line) => update((s) => patchBook(s, b.id, () => ({ mark: mark === line ? undefined : { chapter: at, line } })))} />
           <button type="button" className="gt-btn main lg" onClick={() => { stopSpeaking(); setQuiz(true); window.scrollTo(0, 0); }}>Bob bo'yicha mini test</button>
         </>
