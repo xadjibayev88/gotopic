@@ -1,0 +1,50 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@900&family=Unbounded:wght@800&family=Onest:wght@600"><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script type="module">
+import { SCENES } from '/film/scenes.js'; import { cam, ease, use, C, TAU, al, cl, lin, mix, rnd } from '/film/art.js'; import { REELS } from './reels.js';
+const W = 1080, H = 1920, FPS = 30, BEAT = 16, SHOT = 64; // 112,5 BPM: zarb = 16 kadr, sahna = 4 zarb
+const c = document.getElementById('c'), g = c.getContext('2d'); const off = document.createElement('canvas'); off.width = W; off.height = H; const o = off.getContext('2d');
+const logo = new Image(); logo.src = '/public/icon-512.png';
+const X0 = 70, X1 = 950, TOP = 372; // Reels xavfsiz zonasi
+const scene = (x, [n, i, t0, f0, f1, , , , v = {}], t) => { const sc = SCENES[n][i]; const e = ease(t / 1.5); const z = 1.16 - 0.16 * ease(t / 0.9) + t * 0.022; const k = (H / 540) * 1.03 * z * (v.z ?? 1); const f = f0 + (f1 - f0) * e + t * 4;
+  x.save(); x.setTransform(k, 0, 0, k, W / 2 - f * k, 1060 - (345 - (v.y ?? 0)) * k); use(x); cam(0.3 + t / 10); sc.d(t0 + t); x.restore(); };
+/** Hangul shakllari: ㅇ doira, ㅁ kvadrat, ㅅ uchburchak — o'tish niqobi. */
+const shape = (x, kind, r, rot) => { x.beginPath(); if (kind === 0) x.arc(0, 0, r, 0, TAU); else { const n = kind === 1 ? 4 : 3; const R = r * (kind === 1 ? 1.42 : 2); for (let i = 0; i < n; i++) { const a = rot + (i / n) * TAU - Math.PI / 2 + (kind === 1 ? Math.PI / 4 : 0); x[i ? 'lineTo' : 'moveTo'](Math.cos(a) * R, Math.sin(a) * R); } x.closePath(); } };
+const grad = (x) => { const l = x.createLinearGradient(-W / 2, -H / 2, W / 2, H / 2); l.addColorStop(0, C.vio2); l.addColorStop(1, C.pink2); return l; };
+const rich = (s) => s.split(' ').map((w) => ({ t: w.replace(/\*/g, ''), hot: w.includes('*') }));
+/** Niqobli matn: so'z o'z chizig'i ortidan ko'tariladi, chiqishda tezroq yuqoriga ketadi. */
+const rise = (txt, x, y, size, font, col, a, b) => { if (a <= 0 || b >= 1) return; g.save(); g.font = `${font.w} ${size}px ${font.f}`; const w = g.measureText(txt).width; g.beginPath(); g.rect(x - 12, y - size * 0.98, w + 24, size * 1.26); g.clip(); g.fillStyle = col; g.fillText(txt, x, y + (1 - ease(a)) * size * 1.3 - ease(b) * size * 1.3); g.restore(); };
+const UN = { w: 800, f: 'Unbounded' }, KR = { w: 900, f: '"Noto Sans KR"' }, ON = { w: 600, f: 'Onest' };
+const width = (t, s, f) => { g.font = `${f.w} ${s}px ${f.f}`; return g.measureText(t).width; };
+const fit = (t, s, f, max) => Math.min(s, (s * max) / width(t, s, f));
+const veil = (light, y0, y1, a) => { const l = g.createLinearGradient(0, y0, 0, y1); const k = light ? C.day : C.night; l.addColorStop(0, al(k, a)); l.addColorStop(0.62, al(k, a * 0.75)); l.addColorStop(1, al(k, 0)); g.fillStyle = l; g.fillRect(0, 0, W, y1); };
+const wrap = (ws, s, max) => { const L = [[]]; let x = 0; const sp = s * 0.3; for (const w of ws) { const q = width(w.t, s, UN); if (x && x + q > max) { L.push([]); x = 0; } L.at(-1).push({ ...w, x }); x += q + sp; } return L; };
+const bars = (i, q, light) => { const n = 8, gap = 10, w = (X1 - X0 - gap * (n - 1)) / n; for (let k = 0; k < n; k++) { const x = X0 + k * (w + gap); g.fillStyle = al(light ? C.ink : C.white, 0.24); g.beginPath(); g.roundRect(x, TOP, w, 10, 5); g.fill(); const f = k < i ? 1 : k === i ? q : 0; if (f > 0) { g.fillStyle = light ? C.pink2 : C.pink; g.beginPath(); g.roundRect(x, TOP, Math.max(10, w * f), 10, 5); g.fill(); } } };
+const words = (s, t, i) => { const [, , , , , ko, uz, light] = s; const D = SHOT / FPS; const out = i === 7 ? 0 : (t - (D - 0.26)) / 0.26; veil(light, 330, 1130, light ? 0.72 : 0.62); bars(i, t / D, light);
+  const size = fit(ko, 300, KR, 840); const y = TOP + 60 + size * 0.92; let x = X0 - size * 0.04; const main = light ? C.ink : C.white, hot = light ? C.pink2 : C.pink;
+  [...ko].forEach((ch, k) => { rise(ch, x, y, size, KR, light ? C.vio2 : C.vio, (t - 0.1 - k * 0.055) / 0.55, out - k * 0.08); x += width(ch, size, KR); });
+  const us = 88; wrap(rich(uz), us, X1 - X0).forEach((ln, r) => ln.forEach((w, k) => rise(w.t, X0 + w.x, y + size * 0.2 + 100 + r * 108, us, UN, w.hot ? hot : main, (t - 0.32 - (r * 2 + k) * 0.07) / 0.55, out)));
+};
+const jamo = (t, R, a, light, front) => { const L = ['ㅇ', 'ㅁ', 'ㅅ', 'ㄱ', 'ㅎ', 'ㅂ', 'ㅈ', 'ㄹ']; L.forEach((ch, i) => { const q = t * 0.9 + (i / L.length) * TAU; const z = Math.sin(q); if (front) return; const s = (0.72 + 0.28 * z) * 150; g.save(); g.globalAlpha = a * (0.4 + 0.5 * (z + 1) / 2); g.translate(W / 2 + Math.cos(q) * R, 910 + z * R * 1.25); g.rotate(Math.cos(q) * 0.2); g.font = `900 ${s}px "Noto Sans KR"`; g.textAlign = 'center'; g.fillStyle = [C.vio2, C.pink2, light ? C.vio2 : C.vio][i % 3]; g.fillText(ch, 0, s * 0.36); g.restore(); }); };
+const hook = (r, t, still) => { scene(g, r.bg, t); const D = SHOT / FPS; const k = r.light ? C.day : C.night; const v = g.createRadialGradient(W / 2, 860, 0, W / 2, 860, 1000); v.addColorStop(0, al(k, 0.8)); v.addColorStop(0.42, al(k, 0.64)); v.addColorStop(0.8, al(k, 0.12)); v.addColorStop(1, al(k, 0.05)); g.fillStyle = v; g.fillRect(0, 0, W, H); const e = ease((t + 0.12) / 0.8); const out = still ? 0 : (t - (D - 0.26)) / 0.26; const R = 780 - 350 * e + ease(out) * 700; jamo(t, R, e, r.light, false);
+  const sz = Math.min(150, ...r.hook.map((w) => fit(w.replace(/\*/g, ''), 150, UN, 850))); const lh = sz * 1.16; const y0 = 880 - (r.hook.length * lh) / 2;
+  r.hook.forEach((w, i) => { const s = w.replace(/\*/g, ''); rise(s, (W - width(s, sz, UN)) / 2 - 20, y0 + (i + 0.8) * lh, sz, UN, w.includes('*') ? (r.light ? C.pink2 : C.pink) : r.light ? C.ink : C.white, still ? 1 : (t + 0.2 - i * 0.08) / 0.5, out); });
+  const ks = 120; rise(r.ko, (W - width(r.ko, ks, KR)) / 2 - 20, y0 + r.hook.length * lh + 160, ks, KR, r.light ? C.vio2 : C.vio, still ? 1 : (t - 0.25) / 0.5, out); jamo(t, R, e, r.light, true); };
+const end = (t) => { g.fillStyle = C.night; g.fillRect(0, 0, W, H); for (const [x, y, r, k, a] of [[250, 1500, 900, C.vio2, 0.6], [900, 1750, 800, C.pink2, 0.5], [820, 260, 620, C.vio2, 0.32]]) { const X = x + Math.sin(t * 0.7 + y) * 70; const q = g.createRadialGradient(X, y, 0, X, y, r); q.addColorStop(0, al(k, a)); q.addColorStop(1, al(k, 0)); g.fillStyle = q; g.fillRect(0, 0, W, H); }
+  // ㅇ ㅁ ㅅ markazga yig'ilib, logoga aylanadi
+  const e = ease(t / 0.7); for (let i = 0; i < 3; i++) { const a = (i / 3) * TAU - 1.2 + e * 2; const d = 560 * (1 - e); g.save(); g.translate(W / 2 + Math.cos(a) * d, 720 + Math.sin(a) * d); shape(g, i, 90 + 40 * e, e * 2); g.strokeStyle = [C.vio, C.pink, C.vio2][i]; g.lineWidth = 26; g.globalAlpha = 1 - ease((t - 0.3) / 0.35); g.stroke(); g.restore(); }
+  const q = ease((t - 0.28) / 0.6); if (q > 0) { const s = 340 * (0.4 + 0.6 * q) * (1 + t * 0.012); g.save(); g.shadowColor = al(C.vio2, 0.7); g.shadowBlur = 90; g.beginPath(); g.arc(W / 2, 720, (s / 2) * q, 0, TAU); g.fillStyle = C.card; g.fill(); g.shadowBlur = 0; g.clip(); g.drawImage(logo, W / 2 - s / 2, 720 - s / 2, s, s); g.restore(); }
+  const l = (txt, y, s, f, k, d) => rise(txt, (W - width(txt, s, f)) / 2, y, s, f, k, (t - d) / 0.5, 0);
+  l('Go Topic', 1060, 128, UN, C.white, 0.42); l("To'liq hikoya ilovada", 1160, 58, ON, C.vio, 0.55);
+  const p = ease((t - 0.68) / 0.5); if (p > 0) { g.save(); g.translate(W / 2, 1290); g.scale(0.86 + 0.14 * p, 0.86 + 0.14 * p); g.globalAlpha = p; g.beginPath(); g.roundRect(-350, -54, 700, 108, 54); const b = g.createLinearGradient(-350, 0, 350, 0); b.addColorStop(0, C.vio2); b.addColorStop(1, C.pink2); g.fillStyle = b; g.fill(); g.font = '600 46px Onest'; g.textAlign = 'center'; g.fillStyle = '#FFFFFF'; g.fillText('gotopic.up.railway.app', 0, 16); g.restore(); } };
+const part = (r, i, t) => { if (i === 0) hook(r, t); else if (i <= 8) { scene(g, r.shots[i - 1], t); words(r.shots[i - 1], t, i - 1); } else end(t); };
+window.total = SHOT * 10; window.names = Object.keys(REELS);
+window.frame = (n, f) => { const r = REELS[n]; const i = Math.min(9, Math.floor(f / SHOT)); const t = (f - i * SHOT) / FPS; g.setTransform(1, 0, 0, 1, 0, 0); g.textAlign = 'left';
+  if (i && t < 0.5) { part(r, i - 1, SHOT / FPS + t * 0.5); o.globalCompositeOperation = 'source-over'; o.clearRect(0, 0, W, H); o.drawImage(c, 0, 0); }
+  part(r, i, t);
+  if (i && t < 0.5) { const q = 1 - (1 - t / 0.5) ** 3; const k = i === 9 ? 0 : i % 3; const R = q * 1230; const rot = (1 - q) * 1.4; const cy = 1060;
+    o.save(); o.globalCompositeOperation = 'destination-out'; o.translate(W / 2, cy); shape(o, k, R, rot); o.fill(); o.restore(); g.drawImage(off, 0, 0);
+    g.save(); g.translate(W / 2, cy); shape(g, k, R, rot); g.strokeStyle = grad(g); g.lineWidth = 120 * (1 - q) + 2; g.lineJoin = 'round'; g.stroke(); g.restore(); } };
+window.cover = (n) => { g.setTransform(1, 0, 0, 1, 0, 0); g.textAlign = 'left'; hook(REELS[n], 1.3, true); };
+window.jpg = (q = 0.95) => c.toDataURL('image/jpeg', q);
+const all = JSON.stringify(REELS) + 'ㅇㅁㅅㄱㅎㅂㅈㄹ';
+window.ready = Promise.all([document.fonts.load('900 40px "Noto Sans KR"', all), document.fonts.load('800 40px Unbounded', all + 'Go Topic'), document.fonts.load('600 40px Onest', 'Abcgotopic'), logo.decode()]).then((x) => x.slice(0, 3).map((y) => y.length));
+</script>

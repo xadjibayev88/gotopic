@@ -1,0 +1,15 @@
+// Reels mazmuni. Kadr: [bob, sahna, sahna soniyasi, fokus boshi, fokus oxiri, koreyscha so'z, o'zbekcha satr (*urg'u*), yorug'mi, { y: pastga surish, z: yaqinlik }]
+export const REELS = {
+  'quyosh-va-oy': { hook: ['Eshikni', '*ochma!*'], ko: '해와 달', bg: ['sun-moon-2', 0, 2, 470, 500], light: 0, shots: [
+    ['sun-moon-1', 0, 1, 380, 470, '떡', 'Ona *kulcha* sotardi', 0, { y: 30 }], ['sun-moon-1', 1, 1, 300, 640, '호랑이', "*Yo'lbars* yo'lini to'sdi"], ['sun-moon-1', 2, 2, 300, 420, '옷', 'Uning *kiyimini* kiydi'], ['sun-moon-2', 0, 2, 330, 480, '목소리', "*Ovozi* g'alati edi", 0, { y: 70 }],
+    ['sun-moon-2', 1, 0.7, 260, 470, '손', "*Qo'li* serjun edi", 0, { y: 80 }], ['sun-moon-2', 2, 1, 260, 640, '나무', '*Daraxtga* chiqib ketishdi', 0, { y: 150 }], ['sun-moon-3', 1, 2, 560, 490, '줄', 'Osmondan *arqon* tushdi', 0, { y: 150 }], ['sun-moon-3', 2, 1, 270, 700, '해와 달', 'Quyosh va *oy* tug\'ildi', 1, { y: 140 }]] },
+  'hinbu-va-nolbu': { hook: ['Boy', 'qilgan', "*qaldirg'och*"], ko: '제비', bg: ['heungbu-2', 0, 1, 440, 470], light: 1, shots: [
+    ['heungbu-1', 0, 1, 400, 560, '형제', 'Ikki *aka-uka* yashardi', 1], ['heungbu-1', 1, 2, 560, 330, '가족', 'Ukaning *oilasi* och'], ['heungbu-1', 2, 1, 560, 430, '문', "Akasi *eshikni* ochmadi"], ['heungbu-2', 1, 0.7, 420, 500, '제비', "*Qaldirg'ochni* davoladi", 1],
+    ['heungbu-2', 2, 0.6, 340, 500, '박', "*Qovoq* o'sib chiqdi", 1, { y: 110, z: 0.9 }], ['heungbu-3', 0, 3, 480, 480, '금', 'Ichidan *oltin* chiqdi', 1, { y: 60, z: 0.85 }], ['heungbu-3', 1, 0.2, 800, 470, '도깨비', "Ochko'zga *tokkebi* chiqdi", 0, { y: 140, z: 0.96 }], ['heungbu-3', 2, 1, 640, 390, '형', '*Akasini* kechirdi', 0, { y: 20 }]] },
+  'kafedagi-ish': { hook: ['Seulda', 'birinchi', '*ish*'], ko: '첫날', bg: ['cafe-job-1', 0, 1, 520, 450], light: 1, shots: [
+    ['cafe-job-1', 1, 0.6, 340, 560, '앞치마', '*Fartuk* berishdi', 1, { y: 100 }], ['cafe-job-1', 2, 1, 300, 660, '메뉴', '*Menyuni* yozib oldim', 1], ['cafe-job-2', 0, 1, 260, 560, '손님', "*Mijozlar* juda ko'p", 1], ['cafe-job-2', 1, 1.2, 500, 620, '실수', 'Men *xato* qildim', 1, { y: 40, z: 0.9 }],
+    ['cafe-job-2', 2, -2.2, 480, 480, '괜찮아요', "*Hechqisi* yo'q!", 1, { y: 30 }], ['cafe-job-3', 0, 0.6, 330, 480, '커피', "Endi *qahvam* zo'r", 1, { y: 70 }], ['cafe-job-3', 1, 0.2, 640, 340, '월급', 'Birinchi *maoshim!*', 1, { y: 70 }], ['cafe-job-3', 2, 1, 640, 440, '엄마', "*Onamga* qo'ng'iroq qildim", 0, { y: 40 }]] },
+  'bosh-soz': { hook: ['Yulduzlar', 'haqida', "*she'r*"], ko: '서시', bg: ['seosi-1', 0, 1, 420, 480], light: 0, calm: 1, shots: [
+    ['seosi-1', 0, 2, 560, 480, '하늘', '*Osmonga* boqib', 0, { y: 40 }], ['seosi-1', 2, 1, 420, 510, '부끄럼', "zarra *uyat* bo'lmasin"], ['seosi-1', 1, 1, 300, 460, '잎새', '*Bargdagi* shabadadan ham', 0, { y: 110 }], ['seosi-1', 1, 4, 700, 520, '나', '*men* iztirob chekdim', 0, { y: 110 }],
+    ['seosi-1', 0, 5, 300, 470, '별', '*Yulduzlarni* kuylagan ko\'ngil', 0, { y: 60 }], ['seosi-1', 1, 7, 420, 640, '사랑', 'hammani *sevishim* kerak', 0, { y: 110 }], ['seosi-1', 2, 3, 640, 530, '길', 'Menga berilgan *yo\'l*'], ['seosi-1', 2, 6, 480, 560, '바람', 'Yulduz *shamolga* tegadi']] },
+};
