@@ -34,6 +34,25 @@
 .super-fine { font-size: 13px; line-height: 1.5; text-align: center; color: rgba(238, 240, 255, .8); }
 .super .vh-note { padding: 12px 16px; border: 0; border-radius: 24px; background: rgba(255, 255, 255, .12); color: #fff; }
 .super .btn-ghost, .super .btn-text { color: #fff; background: rgba(255, 255, 255, .12); }
+/* Izohlar: bo'lim ikkala mavzuda ham tungi, shuning uchun kartalar shisha, matn och. */
+.super .rv-section { gap: 14px; margin-top: 10px; }
+.super .rv-head { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px 12px; }
+.super .rv-head h3 { margin: 0; font: 800 19px/1.25 var(--font-display); letter-spacing: 0; text-transform: none; }
+.rv-avg { display: grid; justify-items: end; gap: 3px; }
+.rv-avg b { font: 800 26px/1 var(--font-display); }
+.super .rv-badge { grid-column: 1 / -1; justify-self: start; display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border: 0; border-radius: 16px; background: rgba(255, 255, 255, .14); color: #EEF0FF; font: 600 13.5px/1.2 var(--font); }
+.super .rv-stars { color: #FF8FD0; }
+.super .rv-stars i { color: rgba(238, 240, 255, .28); }
+.super :is(.rv-card, .rv-card.verified, .rv-form, .rv-thanks) { padding: 16px; border: 1px solid rgba(255, 255, 255, .14); border-radius: 26px; background: rgba(255, 255, 255, .09); box-shadow: none; color: #EEF0FF; }
+.super .rv-card.verified { border-color: rgba(255, 143, 208, .5); }
+.super .rv-ava, .super .rv-card.verified .rv-ava { background: var(--grad); font-size: 15px; }
+.rv-who b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.super .rv-who small { color: #FF8FD0; }
+.super .rv-card p { margin: 0; color: #EEF0FF; font-style: normal; font-size: 15.5px; line-height: 1.55; overflow-wrap: anywhere; }
+.super .rv-pick button { color: rgba(238, 240, 255, .28); }
+.super .rv-pick button.on { color: #FF8FD0; }
+.super .rv-form .text-input { border: 1px solid rgba(255, 255, 255, .18); background: rgba(255, 255, 255, .08); color: #EEF0FF; }
+.super .rv-form .text-input::placeholder { color: rgba(238, 240, 255, .6); }
 .super-chip { padding: 3px 9px; border-radius: 10px; background: var(--grad); color: #fff; font-size: 11px; font-weight: 700; }
 .super-banner { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 68px; padding: 12px 16px; border: 0; border-radius: 26px; background: var(--grad); color: #fff; text-align: left; font: inherit; }
 .super-banner .sb-badge { padding: 6px 10px; border-radius: 13px; background: #fff; color: #1A1640; font: 800 11px var(--font-display); }

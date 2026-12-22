@@ -292,22 +292,23 @@ export function AuthScreen({ initial = 'register', onDone, onSkip, title }: { in
                 {errCode && <small translate="no" style={{ display: 'block', opacity: 0.7 }}>{errCode}</small>}
               </p>
             )}
-            <button type="submit" className="authx-submit" disabled={busy || locked}>
-              {busy ? 'Kuting…' : login ? 'Kirish' : 'Profil yaratish'} {!busy && Icon.arrow}
-            </button>
-          </form>
-
-          <p className="authx-legal">
-            <a href="./terms.html" target="_blank" rel="noreferrer">Foydalanish shartlari</a>
-            <i aria-hidden="true">·</i>
-            <a href="./privacy.html" target="_blank" rel="noreferrer">Maxfiylik siyosati</a>
-            {onSkip && (
-              <>
+            <div className="authx-foot">
+              <button type="submit" className="authx-submit" disabled={busy || locked}>
+                {busy ? 'Kuting…' : login ? 'Kirish' : 'Profil yaratish'} {!busy && Icon.arrow}
+              </button>
+              <p className="authx-legal">
+                <a href="./terms.html" target="_blank" rel="noreferrer">Foydalanish shartlari</a>
                 <i aria-hidden="true">·</i>
-                <button type="button" onClick={onSkip}>Keyinroq</button>
-              </>
-            )}
-          </p>
+                <a href="./privacy.html" target="_blank" rel="noreferrer">Maxfiylik siyosati</a>
+                {onSkip && (
+                  <>
+                    <i aria-hidden="true">·</i>
+                    <button type="button" onClick={onSkip}>Keyinroq</button>
+                  </>
+                )}
+              </p>
+            </div>
+          </form>
         </div>
       </section>
     </div>,

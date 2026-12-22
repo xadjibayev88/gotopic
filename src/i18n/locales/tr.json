@@ -116,7 +116,6 @@
  "✓ Nusxa olindi": "✓ Kopyalandı",
  "✓ Olindi": "✓ Alındı",
  "✓ Saytga chiqarish": "✓ Sitede yayınla",
- "✓ Super obunachi": "✓ Super abonesi",
  "✓ Tasdiqlash": "✓ Onayla",
  "✦ Hori AI": "✦ Hori AI",
  "✨ Yangi so'z": "✨ Yeni kelime",
@@ -136,7 +135,6 @@
  "🏆 Uchalasini bajarsangiz — +{0} Hori": "🏆 Üçünü de tamamlarsan — +{0} Hori",
  "💡 Shunchaki qiziq": "💡 Sadece ilginç",
  "💥 Qasos rejimi": "💥 İntikam modu",
- "💬 O'quvchilar izohlari": "💬 Öğrenci yorumları",
  "💬 Yangi izohlar": "💬 Yeni yorumlar",
  "💼 Ish": "💼 İş",
  "📎 Chekni ochish": "📎 Fişi aç",
@@ -1650,5 +1648,6 @@
  "Filmni ko'rish": "Filmi izle",
  "Yana ko'rish": "Tekrar izle",
  "Videoni ko'rish": "Videoyu izle",
- "(YouTube)": "(YouTube)"
+ "(YouTube)": "(YouTube)",
+ "O'quvchilar izohlari": "Öğrenci yorumları"
 }

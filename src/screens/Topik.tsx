@@ -8,7 +8,7 @@ import { useStore } from '../state/store';
 import { grantXp } from '../engine/game';
 import { onSpeechProgress, playSfx, speakQueue, stopSpeaking, ttsSupported, type SpeechProgress } from '../engine/audio';
 import { Ic, type IconName } from '../components/Icons';
-import { Bar, Chevron, Head, Jamo } from '../components/gt';
+import { Bar, Chevron, Head, Jamo, Seg } from '../components/gt';
 import { Mascot } from '../components/Mascot';
 import { reducedMotion } from '../engine/reduce-motion';
 
@@ -54,14 +54,13 @@ export function Topik() {
   return (
     <div className="page gt-page gt-stagger gt-topik">
       <Head title="TOPIK mashqlari" sub="Grammatika, o'qish va tinglash — har to'g'ri javob +2 XP" />
-      <div className="gt-seg" role="tablist" style={{ ['--n' as string]: 3, ['--at' as string]: at }}>
-        <i aria-hidden="true" />
+      <Seg role="tablist" at={at}>
         {TABS.map(([id, label, icon]) => (
           <button key={id} type="button" role="tab" aria-selected={tab === id} className={tab === id ? 'on' : ''} onClick={() => (stopSpeaking(), setTab(id))}>
             <Ic name={icon} size={18} /> {label}
           </button>
         ))}
-      </div>
+      </Seg>
       <div key={tab} className="gt-swap">
         {tab === 'gram' && <Grammar />}
         {tab === 'read' && <Texts items={READING} listen={false} />}

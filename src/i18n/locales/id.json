@@ -116,7 +116,6 @@
  "✓ Nusxa olindi": "✓ Disalin",
  "✓ Olindi": "✓ Diambil",
  "✓ Saytga chiqarish": "✓ Tampilkan di situs",
- "✓ Super obunachi": "✓ Pelanggan Super",
  "✓ Tasdiqlash": "✓ Konfirmasi",
  "✦ Hori AI": "✦ Hori AI",
  "✨ Yangi so'z": "✨ Kata baru",
@@ -136,7 +135,6 @@
  "🏆 Uchalasini bajarsangiz — +{0} Hori": "🏆 Selesaikan ketiganya — +{0} Hori",
  "💡 Shunchaki qiziq": "💡 Sekadar info",
  "💥 Qasos rejimi": "💥 Mode balas dendam",
- "💬 O'quvchilar izohlari": "💬 Komentar siswa",
  "💬 Yangi izohlar": "💬 Komentar baru",
  "💼 Ish": "💼 Pekerjaan",
  "📎 Chekni ochish": "📎 Buka struk",
@@ -1652,5 +1650,6 @@
  "Filmni ko'rish": "Tonton film",
  "Yana ko'rish": "Tonton lagi",
  "Videoni ko'rish": "Tonton video",
- "(YouTube)": "(YouTube)"
+ "(YouTube)": "(YouTube)",
+ "O'quvchilar izohlari": "Komentar siswa"
 }

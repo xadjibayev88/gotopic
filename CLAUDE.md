@@ -14,3 +14,4 @@ When you have finished, check your own frames against MOTION.md, fix what fails,
 - **Hori**: 10 holat `pal-store.ts` dagi `HORI`/`horiState` orqali. Mukofot faqat `applySession` va `grantOnce` dan (bir dars/bob/lavha — bir marta).
 - **O'quv kontenti**: matn `scripts/content/*.txt` → `node scripts/content/build.mjs`; format va tekshiruv `src/shared/study.ts`. Faqat huquqi aniq matn va embed ochiq rasmiy video; admin qo'shgani `content_items` jadvalida.
 - **Hikoya filmlari**: har bob uchun chizilgan animatsiya `scripts/content/film/` (`art.js` chizmalar, `scenes.js` sahnalar) → `node scripts/content/film/render.mjs [bob-id]` → `public/content/library/`, keyin `build.mjs`. Ko'rsatish: `src/components/film.tsx`, `design/film.css`. K-Drama foni — rasmiy videoning YouTube'dagi rasmi (nusxalanmaydi).
+- **Segment va liga nishoni**: tablar faqat `<Seg at={…}>` (`components/gt.tsx`) orqali — ramka faol tugmani o'lchab oladi. Liga nishonlari `components/LeagueBadge.tsx` da.

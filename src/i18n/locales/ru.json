@@ -116,7 +116,6 @@
  "✓ Nusxa olindi": "✓ Скопировано",
  "✓ Olindi": "✓ Получено",
  "✓ Saytga chiqarish": "✓ Опубликовать на сайте",
- "✓ Super obunachi": "✓ Super-подписчик",
  "✓ Tasdiqlash": "✓ Подтвердить",
  "✦ Hori AI": "✦ Hori AI",
  "✨ Yangi so'z": "✨ Новое слово",
@@ -136,7 +135,6 @@
  "🏆 Uchalasini bajarsangiz — +{0} Hori": "🏆 Если выполните все три — +{0} Хори",
  "💡 Shunchaki qiziq": "💡 Просто интересно",
  "💥 Qasos rejimi": "💥 Режим мести",
- "💬 O'quvchilar izohlari": "💬 Комментарии учеников",
  "💬 Yangi izohlar": "💬 Новые комментарии",
  "💼 Ish": "💼 Работа",
  "📎 Chekni ochish": "📎 Открыть чек",
@@ -1659,5 +1657,6 @@
  "Filmni ko'rish": "Смотреть фильм",
  "Yana ko'rish": "Смотреть ещё раз",
  "Videoni ko'rish": "Смотреть видео",
- "(YouTube)": "(YouTube)"
+ "(YouTube)": "(YouTube)",
+ "O'quvchilar izohlari": "Комментарии учеников"
 }

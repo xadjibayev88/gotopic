@@ -116,7 +116,6 @@
  "✓ Nusxa olindi": "✓ コピーしました",
  "✓ Olindi": "✓ 獲得済み",
  "✓ Saytga chiqarish": "✓ サイトに公開",
- "✓ Super obunachi": "✓ Super購読者",
  "✓ Tasdiqlash": "✓ 確認",
  "✦ Hori AI": "✦ Hori AI",
  "✨ Yangi so'z": "✨ 新しい単語",
@@ -136,7 +135,6 @@
  "🏆 Uchalasini bajarsangiz — +{0} Hori": "🏆 3つすべてクリアすると — +{0} 宝石",
  "💡 Shunchaki qiziq": "💡 ちょっとした豆知識",
  "💥 Qasos rejimi": "💥 リベンジモード",
- "💬 O'quvchilar izohlari": "💬 学習者のコメント",
  "💬 Yangi izohlar": "💬 新しいコメント",
  "💼 Ish": "💼 仕事",
  "📎 Chekni ochish": "📎 レシートを開く",
@@ -1658,5 +1656,6 @@
  "Filmni ko'rish": "フィルムを見る",
  "Yana ko'rish": "もう一度見る",
  "Videoni ko'rish": "動画を見る",
- "(YouTube)": "(YouTube)"
+ "(YouTube)": "(YouTube)",
+ "O'quvchilar izohlari": "学習者のコメント"
 }

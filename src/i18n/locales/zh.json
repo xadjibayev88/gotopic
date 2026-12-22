@@ -116,7 +116,6 @@
  "✓ Nusxa olindi": "✓ 已复制",
  "✓ Olindi": "✓ 已领取",
  "✓ Saytga chiqarish": "✓ 发布到网站",
- "✓ Super obunachi": "✓ Super 订阅者",
  "✓ Tasdiqlash": "✓ 确认",
  "✦ Hori AI": "✦ Hori AI",
  "✨ Yangi so'z": "✨ 新单词",
@@ -136,7 +135,6 @@
  "🏆 Uchalasini bajarsangiz — +{0} Hori": "🏆 完成全部三个任务 — +{0} 宝石",
  "💡 Shunchaki qiziq": "💡 纯属好奇",
  "💥 Qasos rejimi": "💥 复仇模式",
- "💬 O'quvchilar izohlari": "💬 学员评价",
  "💬 Yangi izohlar": "💬 新评价",
  "💼 Ish": "💼 工作",
  "📎 Chekni ochish": "📎 打开收据",
@@ -1660,5 +1658,6 @@
  "Filmni ko'rish": "观看短片",
  "Yana ko'rish": "再看一遍",
  "Videoni ko'rish": "观看视频",
- "(YouTube)": "(YouTube)"
+ "(YouTube)": "(YouTube)",
+ "O'quvchilar izohlari": "学员评价"
 }

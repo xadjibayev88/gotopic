@@ -1,6 +1,7 @@
 // Ijtimoiy isbot — faqat HAQIQIY ma'lumot: tasdiqlangan izohlar, haqiqiy xaridlar, haqiqiy statistika.
 import { useEffect, useState } from 'react';
 import { accountApi, useAccount } from '../state/account';
+import { Ic } from './Icons';
 
 export interface SocialData {
   reviews: { id: number; name: string; rating: number; text: string; verified: boolean; createdAt: number }[];
@@ -39,7 +40,8 @@ const ago = (t: number) => {
   const h = Math.round(m / 60);
   return h < 24 ? `${h} soat oldin` : `${Math.round(h / 24)} kun oldin`;
 };
-const initials = (n: string) => n.split(/\s+/).map((x) => x[0]).join('').slice(0, 2).toUpperCase();
+/** Bosh harflar; ismda harf bo'lmasa (faqat emoji yoki nuqta) — bo'sh, o'rniga belgi chiqadi. */
+const initials = (n: string) => n.split(/\s+/).map((x) => /\p{L}/u.exec(x)?.[0] ?? '').join('').slice(0, 2).toUpperCase();
 const Stars = ({ n }: { n: number }) => (
   <span className="rv-stars" aria-label={`${n} / 5`}>
     {'★★★★★'.slice(0, Math.round(n))}
@@ -54,15 +56,15 @@ export function Reviews({ data }: { data: SocialData | null }) {
     <section className="rv-section">
       <div className="rv-head">
         <h3>
-          💬 O'quvchilar izohlari
-          {data.avg !== null && (
-            <>
-              {' '}
-              ({data.avg.toFixed(1)}/5 ⭐)
-            </>
-          )}
+          O'quvchilar izohlari
         </h3>
-        {data.count > 0 && <span className="rv-badge">Haqiqiy foydalanuvchilar</span>}
+        {data.avg !== null && (
+          <div className="rv-avg">
+            <b>{data.avg.toFixed(1)}</b>
+            <Stars n={data.avg} />
+          </div>
+        )}
+        {data.count > 0 && <span className="rv-badge"><Ic name="check" size={15} /> <span>Haqiqiy foydalanuvchilar</span></span>}
       </div>
       {data.reviews.length === 0 ? (
         <p className="muted rv-empty">Hozircha izohlar yo'q — birinchi bo'lib fikringizni qoldiring 👇</p>
@@ -71,10 +73,10 @@ export function Reviews({ data }: { data: SocialData | null }) {
           {data.reviews.map((r) => (
             <article key={r.id} className={`rv-card ${r.verified ? 'verified' : ''}`}>
               <div className="rv-top">
-                <span className="rv-ava">{r.verified ? '💎' : initials(r.name)}</span>
+                <span className="rv-ava">{r.verified ? <Ic name="crown" size={20} /> : initials(r.name) || <Ic name="user" size={20} />}</span>
                 <div className="rv-who">
                   <b>{r.name}</b>
-                  {r.verified && <small>✓ Super obunachi</small>}
+                  {r.verified && <small>Super obunachi</small>}
                 </div>
                 <Stars n={r.rating} />
               </div>

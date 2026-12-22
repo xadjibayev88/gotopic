@@ -116,7 +116,6 @@
  "✓ Nusxa olindi": "✓ Нусхабардорӣ шуд",
  "✓ Olindi": "✓ Гирифта шуд",
  "✓ Saytga chiqarish": "✓ Дар сайт нашр кардан",
- "✓ Super obunachi": "✓ Обуначии Super",
  "✓ Tasdiqlash": "✓ Тасдиқ кардан",
  "✦ Hori AI": "✦ Hori AI",
  "✨ Yangi so'z": "✨ Калимаи нав",
@@ -136,7 +135,6 @@
  "🏆 Uchalasini bajarsangiz — +{0} Hori": "🏆 Сетоашро иҷро кунед — +{0} Тilla",
  "💡 Shunchaki qiziq": "💡 Танҳо барои маълумот",
  "💥 Qasos rejimi": "💥 Режими қасос",
- "💬 O'quvchilar izohlari": "💬 Шарҳҳои хонандагон",
  "💬 Yangi izohlar": "💬 Шарҳҳои нав",
  "💼 Ish": "💼 Кор",
  "📎 Chekni ochish": "📎 Кушодани чек",
@@ -1652,5 +1650,6 @@
  "Filmni ko'rish": "Тамошои филм",
  "Yana ko'rish": "Аз нав дидан",
  "Videoni ko'rish": "Тамошои видео",
- "(YouTube)": "(YouTube)"
+ "(YouTube)": "(YouTube)",
+ "O'quvchilar izohlari": "Шарҳҳои хонандагон"
 }

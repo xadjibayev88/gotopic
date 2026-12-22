@@ -1,6 +1,6 @@
 // K-Drama & Movie Clips: rasmiy treylerlar (YouTube, faqat embed — fayl saqlanmaydi) va mavzuga oid o'quv gaplari.
 // Gaplar GoTopic tomonidan yozilgan; film subtitri emas — bu har lavhada ochiq aytiladi.
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { clipPart, useClips, useParams } from '../engine/study';
 import { libraryOf, patchClip, saveWord } from '../engine/game';
 import { speak, stopSpeaking } from '../engine/audio';
@@ -8,7 +8,7 @@ import { uiMotionAllowed } from '../engine/motion';
 import { haptic } from '../engine/haptic';
 import { useStore } from '../state/store';
 import { LEVELS, type Clip } from '../shared/study';
-import { firstHangul, Head, Jamo, Ring } from '../components/gt';
+import { firstHangul, Head, Jamo, Ring, Seg } from '../components/gt';
 import { FavButton, LevelTag, MiniQuiz, Skeleton, StudyLines } from '../components/study';
 import { YouTubeBox, YtThumb } from '../components/film';
 import { Ic } from '../components/Icons';
@@ -59,10 +59,9 @@ export function Drama() {
           <span className="dr-go"><Ic name="play" size={24} /></span>
         </button>
       )}
-      <div className="gt-seg" style={{ '--n': 3, '--at': kind } as CSSProperties}>
-        <i />
+      <Seg at={kind}>
         {['Hammasi', 'Filmlar', 'Seriallar'].map((t, i) => <button key={t} type="button" className={kind === i ? 'on' : ''} onClick={() => setKind(i)}>{t}</button>)}
-      </div>
+      </Seg>
       <div className="gt-chips">
         {(['all', 'fav', ...LEVELS.slice(0, 4)] as Filter[]).map((x) => <button key={x} type="button" className={f === x ? 'on' : ''} onClick={() => setF(x)}>{x === 'all' ? 'Barcha daraja' : x === 'fav' ? 'Sevimlilar' : x}</button>)}
       </div>
@@ -116,10 +115,9 @@ function ClipPage({ clip: c }: { clip: Clip }) {
       </div>
       <p className="gt-note">Video manbasi: <span data-no-i18n>{c.video.channel}</span> (YouTube). Quyidagi gaplar — GoTopic yozgan o'quv matni, film subtitri emas.</p>
 
-      <div className="gt-seg dr-tabs" ref={tabs} style={{ '--n': 4, '--at': tab } as CSSProperties}>
-        <i />
+      <Seg className="dr-tabs" innerRef={tabs} at={tab}>
         {TABS.map((t, i) => <button key={t} type="button" className={tab === i ? 'on' : ''} onClick={() => { stopSpeaking(); setTab(i); tabs.current?.scrollIntoView({ block: 'start', behavior: uiMotionAllowed() ? 'smooth' : 'auto' }); }}>{t}</button>)}
-      </div>
+      </Seg>
       <div className="gt-swap st-tab" key={tab}>
         {tab === 0 && <StudyLines lines={c.lines} about={c.title} heard={p?.lines} onHeard={(i) => { if (!p?.lines.includes(i)) patch((x) => ({ lines: x.lines.includes(i) ? x.lines : [...x.lines, i] })); }} />}
         {tab === 1 && (
