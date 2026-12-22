@@ -116,7 +116,6 @@
  "✓ Nusxa olindi": "✓ Көчүрүлдү",
  "✓ Olindi": "✓ Алынды",
  "✓ Saytga chiqarish": "✓ Сайтка чыгаруу",
- "✓ Super obunachi": "✓ Super жазылуучусу",
  "✓ Tasdiqlash": "✓ Тастыктоо",
  "✦ Hori AI": "✦ Hori AI",
  "✨ Yangi so'z": "✨ Жаңы сөз",
@@ -136,7 +135,6 @@
  "🏆 Uchalasini bajarsangiz — +{0} Hori": "🏆 Үчөөнү аткаксаңыз — +{0} Хори",
  "💡 Shunchaki qiziq": "💡 Жөн гана кызыктуу",
  "💥 Qasos rejimi": "💥 Өч алуу режими",
- "💬 O'quvchilar izohlari": "💬 Окуучулардын пикирлери",
  "💬 Yangi izohlar": "💬 Жаңы пикирлер",
  "💼 Ish": "💼 Жумуш",
  "📎 Chekni ochish": "📎 Чекти ачуу",
@@ -1654,5 +1652,6 @@
  "Filmni ko'rish": "Фильмди көрүү",
  "Yana ko'rish": "Кайра көрүү",
  "Videoni ko'rish": "Видеону көрүү",
- "(YouTube)": "(YouTube)"
+ "(YouTube)": "(YouTube)",
+ "O'quvchilar izohlari": "Окуучулардын пикирлери"
 }

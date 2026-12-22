@@ -116,7 +116,6 @@
  "✓ Nusxa olindi": "✓ Copied",
  "✓ Olindi": "✓ Claimed",
  "✓ Saytga chiqarish": "✓ Publish to site",
- "✓ Super obunachi": "✓ Super subscriber",
  "✓ Tasdiqlash": "✓ Confirm",
  "✦ Hori AI": "✦ Hori AI",
  "✨ Yangi so'z": "✨ New word",
@@ -136,7 +135,6 @@
  "🏆 Uchalasini bajarsangiz — +{0} Hori": "🏆 Complete all 3 — +{0} Hori",
  "💡 Shunchaki qiziq": "💡 Just for fun",
  "💥 Qasos rejimi": "💥 Revenge mode",
- "💬 O'quvchilar izohlari": "💬 Student comments",
  "💬 Yangi izohlar": "💬 New comments",
  "💼 Ish": "💼 Work",
  "📎 Chekni ochish": "📎 Open receipt",
@@ -1647,5 +1645,6 @@
  "Filmni ko'rish": "Watch the film",
  "Yana ko'rish": "Watch again",
  "Videoni ko'rish": "Watch the video",
- "(YouTube)": "(YouTube)"
+ "(YouTube)": "(YouTube)",
+ "O'quvchilar izohlari": "Student comments"
 }

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Ic } from '../components/Icons';
+import { Seg } from '../components/gt';
 import { applyChatTurn } from '../engine/game';
 import { uiMotionAllowed } from '../engine/motion';
 import { playSfx } from '../engine/audio';
@@ -513,15 +514,14 @@ export function Tutor() {
   }, []);
   return (
     <div className="page gt-page gt-tutor">
-      <div className="gt-seg" role="tablist" style={{ ['--n' as string]: 2, ['--at' as string]: mode === 'voice' ? 0 : 1 }}>
-        <i aria-hidden="true" />
+      <Seg role="tablist" at={mode === 'voice' ? 0 : 1}>
         <button type="button" role="tab" aria-selected={mode === 'voice'} className={mode === 'voice' ? 'on' : ''} onClick={() => pick('voice')}>
           <Ic name="mic" size={18} /> Ovozli
         </button>
         <button type="button" role="tab" aria-selected={mode === 'text'} className={mode === 'text' ? 'on' : ''} onClick={() => pick('text')}>
           <Ic name="chat" size={18} /> Matn
         </button>
-      </div>
+      </Seg>
       <div key={mode} className="gt-swap">{mode === 'voice' ? <VoiceHub /> : <TextChat handoff={handoff} />}</div>
     </div>
   );

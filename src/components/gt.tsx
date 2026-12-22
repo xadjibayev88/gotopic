@@ -1,5 +1,5 @@
 // Yangi dizayn tizimining umumiy qismlari (design/base.css → .gt-*).
-import type { CSSProperties, ReactNode } from 'react';
+import { useLayoutEffect, useRef, type CSSProperties, type HTMLAttributes, type ReactNode, type RefObject } from 'react';
 
 const vars = (v: Record<string, string | number>) => v as CSSProperties;
 
@@ -59,3 +59,35 @@ export const Chevron = () => (
     <path d="M9 5.5l6.5 6.5L9 18.5" />
   </svg>
 );
+
+/** Segment: ichida tugmalar, `at` — faol tugma. Tabletka faol tugmaning haqiqiy o'lchamini oladi, shuning uchun
+ *  so'z uzunligi, til yoki shrift qanday bo'lsa ham matn ramkadan chiqmaydi. */
+export function Seg({ at, className = '', innerRef, children, ...rest }: { at: number; innerRef?: RefObject<HTMLDivElement> } & HTMLAttributes<HTMLDivElement>) {
+  const own = useRef<HTMLDivElement>(null);
+  const box = innerRef ?? own;
+  useLayoutEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const buttons = [...el.querySelectorAll<HTMLElement>(':scope > button')];
+    const fit = () => {
+      const b = buttons[at];
+      if (!b || !b.offsetWidth) return;
+      // Uzun so'zli tilda sig'masa — ikonkalar yashirinadi, matn to'liq qoladi.
+      el.classList.remove('tight');
+      if (el.scrollWidth > el.clientWidth) el.classList.add('tight');
+      el.style.setProperty('--x', `${b.offsetLeft}px`);
+      el.style.setProperty('--w', `${b.offsetWidth}px`);
+      if (el.scrollWidth > el.clientWidth) el.scrollLeft = b.offsetLeft - (el.clientWidth - b.offsetWidth) / 2;
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    buttons.forEach((b) => ro.observe(b));
+    return () => ro.disconnect();
+  }, [at, box]);
+  return (
+    <div {...rest} ref={box} className={`gt-seg ${className}`}>
+      <i aria-hidden="true" />
+      {children}
+    </div>
+  );
+}

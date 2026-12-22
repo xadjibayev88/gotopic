@@ -2059,16 +2059,21 @@ html:not([data-theme='light']) .save-mark.on { color: #B49CFF; }
    Endi: xavfsiz markazlash (sig'masa tepadan boshlanadi, aylantirsa bo'ladi), asosiy tugma pastga yopishadi — doim ko'rinadi. */
 .authx-inner { justify-content: flex-start; }
 .authx-inner > :first-child { margin-top: auto; }
-.authx-inner > :last-child { margin-bottom: auto; }
+.authx-inner > form.authx-fields > :last-child { margin-bottom: auto; }
 .authx-inner > form.authx-fields { display: contents; } /* tugma butun oyna bo'ylab yopishishi uchun */
 .authx-inner > *, .authx-inner > form.authx-fields > * { flex-shrink: 0; }
 /* nofaol tugma shaffof emas — ostidan matn ko'rinmasin; xira ko'rinish filtr bilan */
-html body .authx .authx-submit:disabled { opacity: 1 !important; filter: none !important;
-  box-shadow: inset 0 0 0 999px rgba(244, 246, 250, .5), 0 -12px 18px 6px var(--authx-bg, var(--bg)), 0 10px 0 10px var(--authx-bg, var(--bg)) !important; }
-.authx-submit { position: sticky; bottom: 0; z-index: 2; flex: none; }
-/* tugma ostidan o'tayotgan maydonlar tugma atrofida ko'rinmasin — fon rangidagi yumshoq parda */
-html body .authx .authx-submit { box-shadow: 0 -12px 18px 6px var(--authx-bg, var(--bg)), 0 10px 0 10px var(--authx-bg, var(--bg)) !important; }
-.authx { --ph: clamp(150px, 24dvh, 240px); --authx-bg: #F4F6FA; }
+html body .authx .authx-submit:disabled { opacity: 1 !important; filter: none !important; box-shadow: inset 0 0 0 999px rgba(244, 246, 250, .5) !important; }
+/* Tugma va uning ostidagi havolalar bitta yopishqoq taglikda: tugma hech qachon havolalarni yopmaydi, maydonlar esa taglik ortidan o'tadi. */
+.authx-foot { position: sticky; bottom: 0; z-index: 2; display: flex; flex-direction: column; gap: 12px; margin-inline: -22px; padding: 6px 22px 0; background: var(--authx-bg); box-shadow: 0 -10px 14px 2px var(--authx-bg), 0 14px 0 var(--authx-bg); }
+.authx-foot .authx-submit { width: 100%; }
+.authx.is-down { --authx-low: rgba(224, 71, 158, .18); }
+.authx-foot .authx-legal { margin: 0; gap: 0 6px; }
+@media (max-width: 400px) { .authx-foot .authx-legal { font-size: 12px; gap: 0 4px; } }
+@media (max-width: 345px) { .authx-foot .authx-legal i:last-of-type { display: none; } .authx-foot .authx-legal button { flex-basis: 100%; justify-content: center; } }
+.authx-foot .authx-legal :is(a, button) { min-height: 28px; display: inline-flex; align-items: center; }
+.authx-foot .authx-legal i { align-self: center; }
+.authx { --ph: clamp(150px, 24dvh, 240px); --authx-bg: #F3F1FB; }
 @media (max-height: 720px) { .authx { --ph: 128px; } }
 /* ==== theme-aurora ==== */
 /* ==========================================================
@@ -2394,8 +2399,8 @@ html[data-vt='back']::view-transition-new(root) { animation-name: vt-arrive-back
   background:
     radial-gradient(60% 34% at 18% 6%, rgba(255, 143, 208, .30), transparent 70%),
     radial-gradient(55% 32% at 82% 4%, rgba(139, 92, 246, .30), transparent 70%),
-    radial-gradient(70% 30% at 50% 100%, rgba(224, 71, 158, .18), transparent 70%),
-    #F6F7FB !important;
+    radial-gradient(70% 30% at 50% 100%, var(--authx-low, transparent), transparent 70%),
+    var(--authx-bg) !important;
   color: #1A1640 !important;
 }
 .authx-panel, html[data-theme] .authx-panel {
@@ -2510,7 +2515,7 @@ html[data-theme='light'] input[type='checkbox']:checked { background: var(--grad
 .authx-input:focus-within { color: var(--primary) !important; }
 .authx-submit { background: var(--grad) !important; }
 .authx-legal a, .authx-legal button { color: var(--primary) !important; }
-html:not([data-theme='light']) .authx-legal a, html:not([data-theme='light']) .authx-legal button { color: var(--primary) !important; }
+html:not([data-theme='light']) .authx-legal a, html:not([data-theme='light']) .authx-legal button { color: #6243DB !important; }
 .hb-fill { background: var(--grad) !important; }
 .save-mark.on { color: var(--primary) !important; }
 .rv-bubble { background: var(--grad) !important; }

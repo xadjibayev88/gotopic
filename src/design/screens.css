@@ -85,9 +85,12 @@ html[data-theme='dark'] .gt-topiklink > div a { background: rgba(238, 240, 255, 
 .gq-uz { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; line-height: 1.55; }
 
 /* ---------- Turnir ---------- */
-.gt-shield { position: relative; flex: none; display: inline-grid; place-items: center; }
-.gt-shield svg { position: absolute; inset: 0; }
-.gt-shield b { position: relative; margin-top: -4%; color: #fff; font-family: var(--font-ko); font-weight: 700; line-height: 1; }
+.gt-crest { position: relative; flex: none; display: inline-block; }
+.gt-crest svg { display: block; overflow: visible; }
+.gt-crest text { font-family: var(--font-ko); font-weight: 800; }
+.gt-crest-shine { transform: translateX(-80px); }
+.gt-crest > i { position: absolute; right: 2px; bottom: 2px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--surface); color: var(--muted); box-shadow: var(--shadow-1); }
+.gt-league .gt-crest { margin: -6px -4px -6px -8px; }
 .gt-league-top { display: flex; align-items: center; gap: 16px; }
 .gt-league h1 { margin: 4px 0 10px; font-size: 21px; line-height: 1.2; }
 .gt-stats3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 18px; }
@@ -120,10 +123,10 @@ html[data-theme='dark'] .gt-topiklink > div a { background: rgba(238, 240, 255, 
 .v-cards .gt-brow b { width: 100%; }
 .gt-ladder { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 calc(var(--side) * -1); padding: 4px var(--side); }
 .gt-ladder::-webkit-scrollbar { display: none; }
-.gt-ladder > div { flex: none; display: flex; flex-direction: column; align-items: center; gap: 8px; width: 88px; padding: 14px 6px 11px; border: 1px solid var(--edge); border-radius: 26px; background: var(--card); }
+.gt-ladder > div { flex: none; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 104px; padding: 12px 6px 13px; border: 1px solid var(--edge); border-radius: 28px; background: var(--card); }
 .gt-ladder small { font-size: 13px; font-weight: 600; }
-.gt-ladder .cur { border-color: var(--primary); background: var(--primary-tint); }
-.gt-ladder .locked .gt-shield { opacity: .35; }
+.gt-ladder .cur { border: 2px solid var(--primary); background: var(--primary-tint); }
+.gt-ladder .cur small { color: var(--primary-ink); font-weight: 700; }
 .gt-ladder .locked small { color: var(--muted); }
 .gt-how summary { display: flex; align-items: center; gap: 10px; min-height: 28px; font-weight: 700; cursor: pointer; list-style: none; }
 .gt-how summary::-webkit-details-marker { display: none; }

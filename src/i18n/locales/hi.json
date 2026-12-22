@@ -116,7 +116,6 @@
  "✓ Nusxa olindi": "✓ कॉपी किया गया",
  "✓ Olindi": "✓ प्राप्त किया",
  "✓ Saytga chiqarish": "✓ साइट पर प्रकाशित करें",
- "✓ Super obunachi": "✓ Super सब्सक्राइबर",
  "✓ Tasdiqlash": "✓ पुष्टि करें",
  "✦ Hori AI": "✦ Hori AI",
  "✨ Yangi so'z": "✨ नया शब्द",
@@ -136,7 +135,6 @@
  "🏆 Uchalasini bajarsangiz — +{0} Hori": "🏆 तीनों पूरे करने पर — +{0} Hori",
  "💡 Shunchaki qiziq": "💡 बस एक दिलचस्प बात",
  "💥 Qasos rejimi": "💥 रिवेंज मोड",
- "💬 O'quvchilar izohlari": "💬 छात्रों की टिप्पणियाँ",
  "💬 Yangi izohlar": "💬 नई टिप्पणियाँ",
  "💼 Ish": "💼 काम",
  "📎 Chekni ochish": "📎 रसीद खोलें",
@@ -1658,5 +1656,6 @@
  "Filmni ko'rish": "फ़िल्म देखें",
  "Yana ko'rish": "फिर से देखें",
  "Videoni ko'rish": "वीडियो देखें",
- "(YouTube)": "(YouTube)"
+ "(YouTube)": "(YouTube)",
+ "O'quvchilar izohlari": "छात्रों की टिप्पणियाँ"
 }

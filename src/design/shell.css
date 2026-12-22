@@ -31,6 +31,7 @@
 .gt-tab small { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 11px/1.2 var(--font); }
 .gt-tab.on { color: #fff; }
 .gt-tab-ico { display: grid; place-items: center; height: 26px; }
+@media (max-width: 380px) { .gt-dock-pill > i { margin: 0; border-radius: 24px; } .gt-tab small { font-size: 10.5px; } }
 html.kb-open .gt-dock { visibility: hidden; }
 
 .back-pill { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: 6px 0 0; padding: 4px 16px 4px 4px; border: 0; border-radius: 22px; background: none; color: var(--text); font: 700 15px var(--font); }

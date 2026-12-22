@@ -114,12 +114,15 @@ html[data-theme='dark'] .gt-badge { color: #0B0D24; }
 .gt-bar.light > i { background: #fff; }
 
 /* Segment: faol tabletka sirpanadi */
-.gt-seg { position: relative; display: grid; grid-template-columns: repeat(var(--n), 1fr); padding: 4px; border-radius: 26px; background: var(--surface-2); }
-.gt-seg > i { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / var(--n)); border-radius: 22px; background: var(--surface); box-shadow: var(--shadow-1); transform: translateX(calc(var(--at) * 100%)); }
+.gt-seg { position: relative; display: flex; padding: 4px; border-radius: 26px; background: var(--surface-2); overflow-x: auto; scrollbar-width: none; }
+.gt-seg::-webkit-scrollbar { display: none; }
+.gt-seg > i { position: absolute; top: 4px; bottom: 4px; left: 0; width: var(--w, 0); border-radius: 22px; background: var(--surface); box-shadow: var(--shadow-1); transform: translateX(var(--x, 4px)); }
 html[data-theme='dark'] .gt-seg { background: rgba(238, 240, 255, .07); }
 html[data-theme='dark'] .gt-seg > i { background: #2C2A59; }
-.gt-seg button { position: relative; display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 6px 8px; border: 0; background: none; color: var(--muted); font: 600 14.5px/1.15 var(--font); }
+.gt-seg button { position: relative; flex: 1 0 auto; white-space: nowrap; display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 6px 8px; border: 0; background: none; color: var(--muted); font: 600 14.5px/1.15 var(--font); }
 .gt-seg button.on { color: var(--primary-ink); font-weight: 700; }
+.gt-seg.tight button { padding-inline: 5px; font-size: 13.5px; }
+.gt-seg.tight button svg { display: none; }
 .gt-seg.sm button { min-height: 36px; font-size: 13.5px; padding: 4px 14px; }
 
 .seg { display: flex; padding: 4px; border-radius: 24px; background: var(--surface-2); }

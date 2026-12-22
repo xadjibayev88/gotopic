@@ -116,7 +116,6 @@
  "✓ Nusxa olindi": "✓ 복사됨",
  "✓ Olindi": "✓ 획득 완료",
  "✓ Saytga chiqarish": "✓ 사이트에 게시",
- "✓ Super obunachi": "✓ Super 구독자",
  "✓ Tasdiqlash": "✓ 확인",
  "✦ Hori AI": "✦ Hori AI",
  "✨ Yangi so'z": "✨ 새로운 단어",
@@ -136,7 +135,6 @@
  "🏆 Uchalasini bajarsangiz — +{0} Hori": "🏆 3개 모두 완료 시 — +{0} Hori",
  "💡 Shunchaki qiziq": "💡 흥미로운 사실",
  "💥 Qasos rejimi": "💥 복수 모드",
- "💬 O'quvchilar izohlari": "💬 학습자 리뷰",
  "💬 Yangi izohlar": "💬 새로운 리뷰",
  "💼 Ish": "💼 직장",
  "📎 Chekni ochish": "📎 영수증 열기",
@@ -1660,5 +1658,6 @@
  "Filmni ko'rish": "영상 보기",
  "Yana ko'rish": "다시 보기",
  "Videoni ko'rish": "동영상 보기",
- "(YouTube)": "(YouTube)"
+ "(YouTube)": "(YouTube)",
+ "O'quvchilar izohlari": "학습자 리뷰"
 }

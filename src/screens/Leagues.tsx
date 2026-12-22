@@ -11,6 +11,8 @@ import { uiMotionAllowed as motionAllowed } from '../engine/motion';
 import { DEMOTE, LEAGUE_PRIZE_XP, LEAGUE_SIZE, LEAGUES, leagueStandings, PROMOTE, setLeagueBoard, type LeagueRow } from '../engine/game';
 import { weekStart } from '../engine/time';
 import { useStore } from '../state/store';
+import { LeagueBadge } from '../components/LeagueBadge';
+import { Seg } from '../components/gt';
 import { Folder } from '../components/Folder';
 import { QuestsCard, StreakRepair, useQuestSummary } from '../components/Quests';
 
@@ -20,31 +22,6 @@ function timeLeft(wid: string): string {
   const d = Math.floor(ms / 86_400_000);
   const h = Math.floor((ms % 86_400_000) / 3_600_000);
   return d > 0 ? `${d} kun ${h} soat` : `${h} soat`;
-}
-
-// Har liganing belgisi — Hangul undoshi, alifbo tartibida.
-const TIER_JAMO = ['ㄱ', 'ㄴ', 'ㄷ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅅ', 'ㅇ', 'ㅈ', 'ㅊ'];
-
-/** Liga qalqoni: gradient qalqon, ichida liga harfi. */
-function LeagueShield({ tier, size }: { tier: number; size: number }) {
-  const l = LEAGUES[tier];
-  const id = `lgs-${tier}-${size}`;
-  return (
-    <span className="gt-shield" style={{ width: size, height: size * 1.12 }}>
-      <svg viewBox="0 0 100 112" width={size} height={size * 1.12} aria-hidden="true">
-        <defs>
-          <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor={l.color2} />
-            <stop offset="1" stopColor={l.color} />
-          </linearGradient>
-        </defs>
-        <path d="M50 4 L92 18 V54 C92 80 74 98 50 108 C26 98 8 80 8 54 V18 Z" fill={`url(#${id})`} stroke="rgba(255,255,255,.75)" strokeWidth="3" />
-        <path d="M50 12 L84 23.5 V54 C84 75 70 90 50 99 C30 90 16 75 16 54 V23.5 Z" fill="none" stroke="rgba(255,255,255,.35)" strokeWidth="2" />
-        <path d="M14 22 L50 10 L86 22 V36 C64 30 36 30 14 40 Z" fill="#fff" opacity=".22" />
-      </svg>
-      <b lang="ko" data-no-i18n style={{ fontSize: size * 0.42 }}>{TIER_JAMO[tier] ?? 'ㅎ'}</b>
-    </span>
-  );
 }
 
 export function Leagues() {
@@ -159,7 +136,7 @@ export function Leagues() {
       )}
       <section className="gt-night gt-league" style={{ ['--c' as string]: LEAGUES[lg.tier].color, ['--c2' as string]: LEAGUES[lg.tier].color2 }}>
         <div className="gt-league-top">
-          <LeagueShield tier={lg.tier} size={92} />
+          <LeagueBadge tier={lg.tier} size={116} live />
           <div>
             <small>{`${lg.tier + 1}-daraja / ${LEAGUES.length}`}</small>
             <h1>{`${LEAGUES[lg.tier].name} liga`}</h1>
@@ -193,15 +170,14 @@ export function Leagues() {
       )}
       <div className="gt-row-between">
         <h2 className="gt-h2">Reyting <span>{rows.length}</span></h2>
-        <div className="gt-seg sm" role="tablist" aria-label="Ko'rinish" style={{ ['--n' as string]: 2, ['--at' as string]: view === 'list' ? 0 : 1 }}>
-          <i aria-hidden="true" />
+        <Seg className="sm" role="tablist" aria-label="Ko'rinish" at={view === 'list' ? 0 : 1}>
           <button type="button" role="tab" aria-selected={view === 'list'} className={view === 'list' ? 'on' : ''} onClick={() => switchView('list')}>
             Ro'yxat
           </button>
           <button type="button" role="tab" aria-selected={view === 'cards'} className={view === 'cards' ? 'on' : ''} onClick={() => switchView('cards')}>
             Kartalar
           </button>
-        </div>
+        </Seg>
       </div>
       <ol className={`gt-board v-${view}`} ref={board}>
         {rows.map((r, i) => {
@@ -243,7 +219,7 @@ export function Leagues() {
       <div className="gt-ladder" ref={badges}>
         {LEAGUES.map((l, i) => (
           <div key={l.name} className={i === lg.tier ? 'cur' : i > lg.tier ? 'locked' : 'passed'} title={`${i + 1}. ${l.name} liga`}>
-            <LeagueShield tier={i} size={46} />
+            <LeagueBadge tier={i} size={76} locked={i > lg.tier} />
             <small>{l.name}</small>
           </div>
         ))}
@@ -270,7 +246,7 @@ export function Leagues() {
       {res && res.toTier <= res.fromTier && createPortal(
         <div className="modal-back">
           <div className="sheet">
-            <LeagueShield tier={res.toTier} size={84} />
+            <LeagueBadge tier={res.toTier} size={128} live />
             <h3>O'tgan hafta: {res.rank}-o'rin</h3>
             <p className="muted">
               {res.toTier < res.fromTier
