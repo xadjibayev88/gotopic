@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 process.env.SALUT_DB = ':memory:';
 import { db } from './db.ts';
 import { listContent, publishedContent, saveContent, setContent } from './content.ts';
+import { clipPart } from '../src/engine/study.ts';
 import { makeQuiz, youtubeId, type Book, type Clip, type ContentInput } from '../src/shared/study.ts';
 
 const body = `> 물 주세요. | Suv bering. | suv; bering
@@ -51,18 +52,34 @@ describe('tayyor katalog', () => {
   const clips = load<Clip[]>('drama');
   const books = load<Book[]>('library');
   it('lavhalar 2010-yildan keyingi, identifikatorlar takrorlanmaydi', () => {
-    expect(clips).toHaveLength(10);
+    expect(clips).toHaveLength(30);
     expect(clips.every((c) => c.year >= 2010 && c.video.channel)).toBe(true);
     expect(new Set([...clips, ...books].map((x) => x.id)).size).toBe(clips.length + books.length);
   });
   it('huquqi yo‘q kitobda matn yo‘q, faqat havola', () => {
     for (const b of books) expect(b.rights === 'catalog' ? b.chapters.length === 0 && !!b.buy?.length : b.chapters.length > 0 && !!b.source).toBe(true);
   });
-  it('mini test: har savolda uchta har xil variant va to‘g‘ri javob bor', () => {
-    const sets = [...clips.map((c) => makeQuiz(c.lines, c.words)), ...books.flatMap((b) => b.chapters.map((c) => makeQuiz(c.lines, [], c.ask)))];
-    for (const qs of sets) {
-      expect(qs.length).toBeGreaterThanOrEqual(4);
-      for (const q of qs) { expect(new Set(q.options).size).toBe(3); expect(q.options).toContain(q.answer); }
+  it("har lavhada kamida 10 gap va 8 so'z, har bobda 8 gap (she'rda 6) va 6 so'z", () => {
+    for (const c of clips) { expect(c.lines.length).toBeGreaterThanOrEqual(10); expect(c.words.length).toBeGreaterThanOrEqual(8); }
+    for (const b of books) for (const c of b.chapters) { expect(c.lines.length).toBeGreaterThanOrEqual(b.rights === 'public' ? 6 : 8); expect(c.words?.length).toBeGreaterThanOrEqual(6); }
+  });
+  it('mini test: variantlar takrorlanmaydi, to‘g‘ri javob bor, har turdagi mashq chiqadi', () => {
+    for (let i = 0; i < 20; i++) {
+      const sets = [...clips.map((c) => makeQuiz(c.lines, c.words)), ...books.flatMap((b) => b.chapters.map((c) => makeQuiz(c.lines, c.words ?? [], c.ask)))];
+      for (const qs of sets) {
+        expect(qs.length).toBeGreaterThanOrEqual(9);
+        expect(qs.some((q) => q.kind === 'listen') && qs.some((q) => q.kind === 'build')).toBe(true);
+        for (const q of qs) {
+          if (q.kind === 'build') {
+            expect([...q.options].sort()).toEqual(q.answer.split(' ').sort());
+            expect(q.options.join(' ')).not.toBe(q.answer);
+          } else { expect(new Set(q.options).size).toBe(3); expect(q.options).toContain(q.answer); }
+          if (q.ask === "Bo'sh joyni to'ldiring") expect(q.ko).toContain('____');
+        }
+      }
     }
+  });
+  it("gap qo'shilganda oldin tugatilgan lavha 100% ligicha qoladi", () => {
+    expect(clipPart(clips[0], { lines: [0, 1, 2, 3, 4, 5], watched: true, quiz: 1, at: 1 })).toBe(1);
   });
 });

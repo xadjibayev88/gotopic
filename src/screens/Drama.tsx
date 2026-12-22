@@ -1,15 +1,15 @@
 // K-Drama & Movie Clips: rasmiy treylerlar (YouTube, faqat embed — fayl saqlanmaydi) va mavzuga oid o'quv gaplari.
 // Gaplar GoTopic tomonidan yozilgan; film subtitri emas — bu har lavhada ochiq aytiladi.
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { clipPart, useClips, useParams } from '../engine/study';
-import { libraryOf, patchClip, saveWord } from '../engine/game';
+import { libraryOf, patchClip } from '../engine/game';
 import { speak, stopSpeaking } from '../engine/audio';
 import { uiMotionAllowed } from '../engine/motion';
 import { haptic } from '../engine/haptic';
 import { useStore } from '../state/store';
 import { LEVELS, type Clip } from '../shared/study';
-import { firstHangul, Head, Jamo, Ring, Seg } from '../components/gt';
-import { FavButton, LevelTag, MiniQuiz, Skeleton, StudyLines } from '../components/study';
+import { firstHangul, Head, Ring, Seg } from '../components/gt';
+import { FavButton, LevelTag, MiniQuiz, Skeleton, StudyLines, WordList } from '../components/study';
 import { YouTubeBox, YtThumb } from '../components/film';
 import { Ic } from '../components/Icons';
 
@@ -94,7 +94,6 @@ function ClipPage({ clip: c }: { clip: Clip }) {
   const [tab, setTab] = useState(0);
   const tabs = useRef<HTMLDivElement>(null);
   const patch = (fn: Parameters<typeof patchClip>[2]) => update((s) => patchClip(s, c.id, fn));
-  const saved = useMemo(() => new Set(state.customWords.map((w) => w.fr)), [state.customWords]);
   const watch = `https://www.youtube.com/watch?v=${c.video.yt}`;
   return (
     <div className="gt-page dr-page">
@@ -120,17 +119,7 @@ function ClipPage({ clip: c }: { clip: Clip }) {
       </Seg>
       <div className="gt-swap st-tab" key={tab}>
         {tab === 0 && <StudyLines lines={c.lines} about={c.title} heard={p?.lines} onHeard={(i) => { if (!p?.lines.includes(i)) patch((x) => ({ lines: x.lines.includes(i) ? x.lines : [...x.lines, i] })); }} />}
-        {tab === 1 && (
-          <div className="gt-words" data-no-i18n>
-            {c.words.map((w, i) => (
-              <div key={w.ko} className="gt-word" role="button" tabIndex={0} onClick={() => speak(w.ko, state.settings.ttsRate)}>
-                <Jamo size={42} shape={i % 2 ? 'circle' : 'square'}>{firstHangul(w.ko)}</Jamo>
-                <span className="gt-grow"><b lang="ko">{w.ko}</b><small>{w.uz}</small></span>
-                <button type="button" className={`gt-ibtn ${saved.has(w.ko) ? 'on' : ''}`} disabled={saved.has(w.ko)} aria-label="Lug'atga saqlash" onClick={(e) => { e.stopPropagation(); haptic('success'); update((s) => saveWord(s, w.ko, w.uz)); }}><Ic name={saved.has(w.ko) ? 'check' : 'book'} size={20} /></button>
-              </div>
-            ))}
-          </div>
-        )}
+        {tab === 1 && <WordList words={c.words} />}
         {tab === 2 && (c.grammar ? (
           <section className="gt-card st-gram" data-no-i18n>
             <h2>{c.grammar.title}</h2>

@@ -9,11 +9,18 @@
 > 손님이 아주 많아요. | Mijozlar juda ko'p. | mijoz; juda; ko'p
 > 저는 경찰이에요. | Men politsiyachiman. | men; politsiyachiman
 > 오늘은 일이 많아서 바빠요. | Bugun ish ko'pligi uchun bandman. | bugun; ish; ko'pligi uchun; bandman
+> 양념치킨도 있어요? | Ziravorli tovuq ham bormi? | ziravorli tovuq ham; bormi
+> 잠깐만 기다려 주세요. | Bir oz kutib turing. | bir oz; kutib; bering
+> 주방이 너무 더워요. | Oshxona juda issiq. | oshxona; juda; issiq
+> 전부 얼마예요? | Hammasi qancha? | hammasi; qancha
 w 치킨 | qovurilgan tovuq
 w 손님 | mijoz
 w 경찰 | politsiyachi
 w 맛있다 | mazali bo'lmoq
 w 바쁘다 | band bo'lmoq
+w 주방 | oshxona
+w 기다리다 | kutmoq
+w 덥다 | issiq bo'lmoq
 g N + 주세요 | Biror narsani xushmuomala so'rash: ot + 주세요 — «... bering». | 물 주세요. = Suv bering. ; 메뉴 주세요. = Menyuni bering.
 @ reply-1988 | Reply 1988 | 응답하라 1988 | 2015 | serial | Oila, do'stlik | A1 | HIhjLnNjBXY | tvN DRAMA | 1988-yil, Seuldagi bitta ko'cha: besh oila va birga katta bo'lgan do'stlar.
 > 우리는 같은 동네에 살아요. | Biz bitta mahallada yashaymiz. | biz; bir xil; mahallada; yashaymiz
@@ -22,11 +29,18 @@ g N + 주세요 | Biror narsani xushmuomala so'rash: ot + 주세요 — «... be
 > 아빠는 매일 늦게 와요. | Dadam har kuni kech keladi. | dadam; har kuni; kech; keladi
 > 옛날 사진을 보고 웃었어요. | Eski rasmlarni ko'rib kuldim. | eski, qadimgi; rasmni; ko'rib; kuldim
 > 가족이 제일 소중해요. | Oila eng qadrli. | oila; eng; qadrli
+> 텔레비전 소리가 너무 커요. | Televizor ovozi juda baland. | televizor; ovozi; juda; baland
+> 언니하고 방을 같이 써요. | Opam bilan bitta xonada turamiz. | opa bilan (qiz aytadi); xonani; birga; ishlatamiz
+> 옆집에서 반찬을 줬어요. | Qo'shnilar gazak berishdi. | qo'shni uydan; gazakni; berishdi
+> 생일에 케이크를 먹었어요. | Tug'ilgan kunda tort yedik. | tug'ilgan kunda; tortni; yedik
 w 동네 | mahalla
 w 친구 | do'st
 w 가족 | oila
 w 옛날 | qadim, eski payt
 w 소중하다 | qadrli bo'lmoq
+w 소리 | ovoz
+w 방 | xona
+w 반찬 | gazak (guruch yoniga)
 g N + 에서 | Harakat sodir bo'layotgan joy: «...da». Yashash (살다) bilan ko'pincha 에 ishlatiladi. | 학교에서 공부해요. = Maktabda o'qiyman. ; 집에서 쉬어요. = Uyda dam olaman.
 @ crash-landing | Crash Landing on You | 사랑의 불시착 | 2019 | serial | Romantika | A2 | eXMjTXL2Vks | Netflix K-Content | Shamol janubiy merosxo'rni chegaraning narigi tomoniga olib ketadi.
 > 바람이 너무 세게 불었어요. | Shamol juda qattiq esdi. | shamol; haddan tashqari; kuchli; esdi
@@ -35,11 +49,18 @@ g N + 에서 | Harakat sodir bo'layotgan joy: «...da». Yashash (살다) bilan 
 > 걱정하지 마세요. 제가 지켜 줄게요. | Xavotir olmang. Men sizni himoya qilaman. | xavotir olish; qilmang; men; himoya qilib; beraman
 > 우리는 다시 만날 수 있을까요? | Biz yana ko'risha olarmikanmiz? | biz; yana; ko'rishish; imkoni; bormikan
 > 언제나 당신을 기다릴게요. | Sizni doim kutaman. | doim; sizni; kutaman
+> 국경을 넘으면 안 돼요. | Chegaradan o'tish mumkin emas. | chegaradan; o'tsa; -mas; bo'ladi
+> 배가 고프면 이거 드세요. | Qorningiz och bo'lsa, buni yeng. | qorin; och bo'lsa; buni; yeng
+> 이 마을 사람들은 정이 많아요. | Bu qishloq odamlari mehribon. | bu; qishloq; odamlari; mehri; ko'p
+> 헤어질 때 눈물이 났어요. | Ayrilayotganda ko'zimga yosh keldi. | ayriladigan; payt; ko'z yoshi; chiqdi
 w 바람 | shamol
 w 길 | yo'l
 w 걱정하다 | xavotir olmoq
 w 지키다 | himoya qilmoq
 w 기다리다 | kutmoq
+w 국경 | davlat chegarasi
+w 마을 | qishloq
+w 헤어지다 | ayrilmoq
 g V + (으)ㄹ 수 있다 | Imkoniyat yoki qobiliyat: «...a olaman». | 한국어를 읽을 수 있어요. = Koreyscha o'qiy olaman. ; 내일 갈 수 있어요. = Ertaga bora olaman.
 @ business-proposal | Business Proposal | 사내맞선 | 2022 | serial | Romantik komediya | A2 | M-PHcxPyasA | Netflix K-Content | Dugonasi o'rniga uchrashuvga borgan xodima ro'parasida o'z rahbarini ko'radi.
 > 친구 대신 맞선에 나갔어요. | Do'stimning o'rniga tanishuvga chiqdim. | do'st; o'rniga; tanishuvga; chiqdim
@@ -48,11 +69,18 @@ g V + (으)ㄹ 수 있다 | Imkoniyat yoki qobiliyat: «...a olaman». | 한국�
 > 이 보고서를 오늘까지 끝내야 해요. | Bu hisobotni bugungacha tugatishim kerak. | bu; hisobotni; bugungacha; tugatish; kerak
 > 비밀을 꼭 지켜 주세요. | Sirni albatta saqlang. | sirni; albatta; saqlab; bering
 > 퇴근하고 같이 저녁 먹을래요? | Ishdan keyin birga kechki ovqat yeymizmi? | ishdan chiqib; birga; kechki ovqat; yeysizmi
+> 저는 음식 개발팀에서 일해요. | Men taom ishlab chiqish bo'limida ishlayman. | men; taom; ishlab chiqish bo'limida; ishlayman
+> 이름을 잘못 말했어요. | Ismni noto'g'ri aytdim. | ismni; noto'g'ri; aytdim
+> 솔직하게 말해도 돼요? | Ochig'ini aytsam bo'ladimi? | ochiq, samimiy; aytsa ham; bo'ladimi
+> 다음 주에 신제품을 발표할 거예요. | Kelasi hafta yangi mahsulotni taqdim etamiz. | keyingi; haftada; yangi mahsulotni; taqdim etadigan; bo'lamiz
 w 회사 | kompaniya
 w 회의 | majlis
 w 보고서 | hisobot
 w 비밀 | sir
 w 퇴근하다 | ishdan qaytmoq
+w 솔직하다 | samimiy, ochiq bo'lmoq
+w 신제품 | yangi mahsulot
+w 발표하다 | taqdim etmoq, e'lon qilmoq
 g V + 아/어야 하다 | Majburiyat: «...ish kerak». | 지금 가야 해요. = Hozir ketishim kerak. ; 약을 먹어야 해요. = Dori ichish kerak.
 @ miracle-cell-7 | Miracle in Cell No. 7 | 7번방의 선물 | 2013 | film | Drama, oila | A2 | o4Nw4YWhCbs | Viu Singapore | Ota va qizning mehri qamoqxona devorlaridan ham kuchli bo'lib chiqadi.
 > 아빠는 딸을 아주 사랑해요. | Ota qizini juda sevadi. | ota; qizini; juda; sevadi
@@ -61,11 +89,18 @@ g V + 아/어야 하다 | Majburiyat: «...ish kerak». | 지금 가야 해요. 
 > 아빠, 생일 축하해요! | Dada, tug'ilgan kuningiz bilan! | dada; tug'ilgan kun; tabriklayman
 > 저는 잘못한 것이 없어요. | Men hech qanday xato qilmaganman. | men; xato qilgan; narsa; yo'q
 > 우리 매일 편지를 쓰자. | Kel, har kuni xat yozaylik. | biz; har kuni; xat; yozaylik
+> 여기는 창문이 작아서 어두워요. | Bu yer derazasi kichikligi uchun qorong'i. | bu yer; deraza; kichikligi uchun; qorong'i
+> 노래를 들으면 기분이 좋아져요. | Qo'shiq eshitsam, kayfiyatim ko'tariladi. | qo'shiqni; eshitsa; kayfiyat; yaxshilanadi
+> 판사님, 제 말을 들어 주세요. | Sudya janoblari, gapimga quloq soling. | sudya janoblari; mening; gapimni; eshitib; bering
+> 보고 싶을 때 하늘을 봐요. | Sog'inganda osmonga qarayman. | ko'rgisi; kelgan; paytda; osmonga; qarayman
 w 딸 | qiz farzand
 w 선물 | sovg'a
 w 생일 | tug'ilgan kun
 w 편지 | xat
 w 사랑하다 | sevmoq
+w 어둡다 | qorong'i bo'lmoq
+w 기분 | kayfiyat
+w 하늘 | osmon
 g V + 고 싶다 | Istak: «...gim keladi». | 집에 가고 싶어요. = Uyga ketgim keladi. ; 쉬고 싶어요. = Dam olgim keladi.
 @ train-to-busan | Train to Busan | 부산행 | 2016 | film | Triller | B1 | 97bcFB4VnEk | Well Go USA Entertainment | Seuldan Busanga ketayotgan poyezdda omon qolish uchun kurash.
 > 기차가 곧 출발하니까 서두르세요. | Poyezd hozir jo'naydi, shoshiling. | poyezd; tez orada; jo'nagani uchun; shoshiling
@@ -74,11 +109,18 @@ g V + 고 싶다 | Istak: «...gim keladi». | 집에 가고 싶어요. = Uyga k
 > 아이를 먼저 구해야 합니다. | Avval bolani qutqarish kerak. | bolani; avval; qutqarish; kerak
 > 다음 역까지 얼마나 남았어요? | Keyingi bekatgacha qancha qoldi? | keyingi; bekatgacha; qancha; qoldi
 > 서로 도우면 살 수 있어요. | Bir-birimizga yordam bersak, omon qolamiz. | bir-biriga; yordam bersa; yashash; imkoni; bor
+> 열차 안에 이상한 사람이 있어요. | Poyezd ichida g'alati odam bor. | poyezd; ichida; g'alati; odam; bor
+> 뒤를 돌아보지 말고 뛰세요! | Orqaga qaramay yuguring! | orqaga; qaramoq; -masdan; yuguring
+> 전화가 안 돼서 걱정이에요. | Telefon ishlamayotgani uchun xavotirdaman. | telefon; -mas; bo'lgani uchun; xavotirdaman
+> 아빠가 끝까지 옆에 있을게. | Dadang oxirigacha yoningda bo'ladi. | dadang; oxirigacha; yonda; bo'ladi
 w 기차 | poyezd
 w 출발하다 | jo'namoq
 w 위험하다 | xavfli bo'lmoq
 w 구하다 | qutqarmoq
 w 서로 | bir-biri
+w 열차 | poyezd (rasmiyroq)
+w 이상하다 | g'alati bo'lmoq
+w 뛰다 | yugurmoq
 g V/A + (으)면 | Shart: «agar ...sa». | 비가 오면 집에 있어요. = Yomg'ir yog'sa, uyda bo'laman. ; 시간이 있으면 오세요. = Vaqtingiz bo'lsa, keling.
 @ itaewon-class | Itaewon Class | 이태원 클라쓰 | 2020 | serial | Drama, biznes | B1 | uxJzM7ssZJU | Netflix K-Content | Kichik pab ochgan yigit yirik korporatsiyaga qarshi o'z yo'lini boshlaydi.
 > 제 가게를 여는 것이 꿈이었어요. | O'z do'konimni ochish orzuim edi. | mening; do'konimni; ochish; narsa; orzu edi
@@ -87,11 +129,18 @@ g V/A + (으)면 | Shart: «agar ...sa». | 비가 오면 집에 있어요. = Yo
 > 좋은 동료가 있어서 힘이 나요. | Yaxshi hamkasblarim borligi uchun kuch olaman. | yaxshi; hamkasb; borligi uchun; kuch; paydo bo'ladi
 > 돈보다 사람이 더 중요해요. | Puldan ko'ra odam muhimroq. | puldan ko'ra; odam; ko'proq; muhim
 > 십 년 동안 준비한 계획이에요. | Bu o'n yil tayyorlagan rejam. | o'n; yil; davomida; tayyorlangan; reja
+> 손님이 없어도 포기하지 않았어요. | Mijoz bo'lmasa ham taslim bo'lmadim. | mijoz; bo'lmasa ham; taslim bo'lish; -madim
+> 메뉴를 바꾸니까 손님이 늘었어요. | Menyuni o'zgartirgach, mijoz ko'paydi. | menyuni; o'zgartirgach; mijoz; ko'paydi
+> 직원들에게 월급을 제때 줘야 해요. | Xodimlarga maoshni vaqtida berish kerak. | xodimlarga; maoshni; o'z vaqtida; berish; kerak
+> 작은 가게가 큰 회사로 성장했어요. | Kichik do'kon katta kompaniyaga aylandi. | kichik; do'kon; katta; kompaniya bo'lib; o'sdi
 w 가게 | do'kon
 w 꿈 | orzu, tush
 w 실패하다 | muvaffaqiyatsiz bo'lmoq
 w 동료 | hamkasb
 w 계획 | reja
+w 포기하다 | taslim bo'lmoq, voz kechmoq
+w 직원 | xodim
+w 월급 | oylik maosh
 g N + 보다 (더) | Taqqoslash: «...dan ko'ra (ko'proq)». | 버스보다 지하철이 빨라요. = Avtobusdan metro tezroq. ; 어제보다 더 추워요. = Kechagidan sovuqroq.
 @ squid-game | Squid Game | 오징어 게임 | 2021 | serial | Triller | B1 | oqxAJKy0ii4 | Netflix | Qarzga botgan odamlar bolalar o'yinlarida katta mukofot uchun qatnashadi.
 > 게임의 규칙을 잘 들으세요. | O'yin qoidalarini yaxshilab tinglang. | o'yinning; qoidalarini; yaxshilab; tinglang
@@ -100,11 +149,18 @@ g N + 보다 (더) | Taqqoslash: «...dan ko'ra (ko'proq)». | 버스보다 지�
 > 어렸을 때 친구들과 이 놀이를 했어요. | Bolaligimda do'stlarim bilan bu o'yinni o'ynaganman. | yosh bo'lgan; payt; do'stlar bilan; bu; o'yinni; qilganman
 > 빚 때문에 잠을 잘 수 없어요. | Qarz tufayli uxlay olmayapman. | qarz; tufayli; uyquni; uxlash; imkoni; yo'q
 > 이제 그만하고 집에 가고 싶어요. | Endi bas qilib, uyga ketgim keladi. | endi; to'xtatib; uyga; borgisi; keladi
+> 같은 편끼리 힘을 합쳐야 해요. | Bir jamoadagilar kuchni birlashtirishi kerak. | bir xil; tomondagilar; kuchni; birlashtirish; kerak
+> 시간이 얼마 남지 않았습니다. | Vaqt oz qoldi. | vaqt; qancha; qolish; -madi
+> 상금이 많을수록 욕심이 커져요. | Mukofot ko'paygani sari ochko'zlik ortadi. | mukofot puli; ko'paygan sari; ochko'zlik; kattalashadi
+> 약속을 어기면 믿을 수 없어요. | Va'dani buzsa, unga ishonib bo'lmaydi. | va'dani; buzsa; ishonish; imkoni; yo'q
 w 규칙 | qoida
 w 움직이다 | qimirlamoq
 w 참가자 | ishtirokchi
 w 놀이 | (bolalar) o'yini
 w 빚 | qarz
+w 상금 | mukofot puli
+w 욕심 | ochko'zlik
+w 약속 | va'da
 g N + 때문에 | Sabab (ko'pincha salbiy): «... tufayli». | 비 때문에 늦었어요. = Yomg'ir tufayli kechikdim. ; 일 때문에 바빠요. = Ish tufayli bandman.
 @ parasite | Parasite | 기생충 | 2019 | film | Drama, triller | B2 | hb1iOVvkykY | CJ ENM | Ikki oila — bir uy: boylik va kambag'allik orasidagi ko'rinmas chiziq.
 > 그 가족은 반지하 집에서 살고 있었다. | O'sha oila yarim yerto'la uyda yashardi. | o'sha; oila; yarim yerto'la; uyda; yashab; turardi
@@ -113,11 +169,18 @@ g N + 때문에 | Sabab (ko'pincha salbiy): «... tufayli». | 비 때문에 늦
 > 비가 많이 와서 집이 물에 잠겼다. | Yomg'ir ko'p yog'ib, uyni suv bosdi. | yomg'ir; ko'p; yog'ib; uy; suvga; botdi
 > 거짓말은 결국 드러나기 마련이다. | Yolg'on oxir-oqibat fosh bo'lishi tabiiy. | yolg'on; oxir-oqibat; fosh bo'lish; muqarrar
 > 계단을 내려갈수록 세상이 달라 보였다. | Zinadan tushgan sari dunyo boshqacha ko'rindi. | zinadan; tushgan sari; dunyo; boshqacha; ko'rindi
+> 겉으로는 친절해 보였지만 속마음은 달랐다. | Tashqaridan mehribon ko'ringan, lekin ichi boshqa edi. | tashqaridan; mehribon; ko'rindi, lekin; ichki niyati; boshqa edi
+> 온 가족이 같은 집에 취직하게 되었다. | Butun oila bitta uyga ishga joylashdi. | butun; oila; bir xil; uyga; ishga kiradigan; bo'ldi
+> 냄새는 숨기려고 해도 숨길 수 없었다. | Hidni yashirmoqchi bo'lsa ham, yashirib bo'lmadi. | hid; yashirishga; harakat qilsa ham; yashirish; imkoni; yo'q edi
+> 계획이 없으면 실패할 일도 없다고 했다. | Reja bo'lmasa, muvaffaqiyatsizlik ham bo'lmaydi, dedi. | reja; bo'lmasa; yutqazadigan; ish ham; yo'q deb; dedi
 w 반지하 | yarim yerto'la
 w 과외 | repetitorlik darsi
 w 부자 | boy odam
 w 거짓말 | yolg'on
 w 계단 | zina
+w 친절하다 | mehribon, xushmuomala bo'lmoq
+w 냄새 | hid
+w 숨기다 | yashirmoq
 g V + (으)ㄹ수록 | «...gan sari»: bir holat kuchaysa, ikkinchisi ham o'zgaradi. | 읽을수록 재미있어요. = O'qigan sari qiziq. ; 생각할수록 어려워요. = O'ylagan sari qiyin.
 @ vincenzo | Vincenzo | 빈센조 | 2021 | serial | Jinoyat, komediya | B2 | S12-4mXCNj4 | Netflix K-Content | Italiyadan qaytgan advokat adolatsiz korporatsiyaga o'z usuli bilan qarshi chiqadi.
 > 변호사는 의뢰인을 끝까지 지켜야 한다. | Advokat mijozini oxirigacha himoya qilishi kerak. | advokat; mijozni; oxirigacha; himoya qilish; kerak
@@ -126,9 +189,416 @@ g V + (으)ㄹ수록 | «...gan sari»: bir holat kuchaysa, ikkinchisi ham o'zga
 > 그 회사는 법을 무시한 채 공장을 지었다. | O'sha kompaniya qonunni mensimay zavod qurdi. | o'sha; kompaniya; qonunni; mensimagan; holda; zavodni; qurdi
 > 상대방이 방심한 틈을 타서 움직였다. | Raqib bo'shashgan paytdan foydalanib harakat qildi. | raqib; bo'shashgan; fursatdan; foydalanib; harakat qildi
 > 정의는 저절로 이루어지지 않는다. | Adolat o'z-o'zidan qaror topmaydi. | adolat; o'z-o'zidan; amalga oshish; -maydi
+> 악당에게는 악당의 방식으로 맞서야 한다. | Yovuzga yovuzning usuli bilan qarshi turish kerak. | yovuzga; yovuzning; usuli bilan; qarshi turish; kerak
+> 그는 지하에 숨겨진 금을 찾고 있었다. | U yer ostiga yashirilgan oltinni qidirayotgan edi. | u; yer ostida; yashirilgan; oltinni; qidirib; turardi
+> 증인이 갑자기 말을 바꾸는 바람에 불리해졌다. | Guvoh birdan so'zini o'zgartirgani uchun ahvol og'irlashdi. | guvoh; birdan; gapini; o'zgartirgani; sababli; noqulay bo'lib qoldi
+> 이웃들은 처음에 그를 믿지 않았다. | Qo'shnilar avvaliga unga ishonmadi. | qo'shnilar; avvaliga; unga; ishonish; -madi
 w 변호사 | advokat
 w 증거 | dalil
 w 재판 | sud jarayoni
 w 건물 | bino
 w 정의 | adolat
+w 악당 | yovuz odam
+w 금 | oltin
+w 증인 | guvoh
 g V + (으)려고 | Maqsad: «...ish uchun». | 한국에 가려고 공부해요. = Koreyaga borish uchun o'qiyapman. ; 사려고 돈을 모아요. = Sotib olish uchun pul yig'yapman.
+@ hometown-cha-cha-cha | Hometown Cha-Cha-Cha | 갯마을 차차차 | 2021 | serial | Romantika | A1 | z66fazyp3-M | Netflix K-Content | Seullik tish shifokori dengiz bo'yidagi qishloqqa ko'chib boradi va hamma ishni biladigan yigitni uchratadi.
+> 저는 치과 의사예요. | Men tish shifokoriman. | men; tish klinikasi; shifokoriman
+> 여기는 바다가 아주 예뻐요. | Bu yerda dengiz juda chiroyli. | bu yer; dengiz; juda; chiroyli
+> 이가 아파요. | Tishim og'riyapti. | tish; og'riyapti
+> 입을 크게 벌리세요. | Og'zingizni katta oching. | og'izni; katta; oching
+> 이 집은 월세가 싸요. | Bu uyning ijarasi arzon. | bu; uy; oylik ijara; arzon
+> 할머니가 옥수수를 주셨어요. | Buvi makkajo'xori berdi. | buvi; makkajo'xorini; berdi
+> 신발이 바다에 빠졌어요. | Oyoq kiyimim dengizga tushib ketdi. | oyoq kiyim; dengizga; tushib ketdi
+> 커피 한 잔 마실까요? | Bir piyola qahva ichamizmi? | qahva; bir; piyola; ichamizmi
+> 이웃들이 정말 친절해요. | Qo'shnilar juda mehribon. | qo'shnilar; juda; mehribon
+> 내일 같이 시장에 가요. | Ertaga birga bozorga boramiz. | ertaga; birga; bozorga; boramiz
+w 치과 | tish klinikasi
+w 바다 | dengiz
+w 이웃 | qo'shni
+w 시장 | bozor
+w 신발 | oyoq kiyim
+w 싸다 | arzon bo'lmoq
+w 아프다 | og'rimoq
+w 예쁘다 | chiroyli bo'lmoq
+g V + (으)ㄹ까요? | Taklif yoki maslahat so'rash: «...amizmi?». | 같이 갈까요? = Birga boramizmi? ; 여기 앉을까요? = Shu yerga o'tiramizmi?
+@ king-the-land | King the Land | 킹더랜드 | 2023 | serial | Romantik komediya | A1 | AGF16szMOmo | Netflix K-Content | Soxta tabassumni yomon ko'radigan merosxo'r va doim kulib turishi shart bo'lgan mehmonxona xodimi.
+> 킹호텔에 오신 것을 환영합니다. | King mehmonxonasiga xush kelibsiz. | King mehmonxonasiga; kelgan; narsani; qutlaymiz
+> 방은 몇 층이에요? | Xona nechanchi qavatda? | xona; nechanchi; qavat
+> 아침은 일곱 시부터예요. | Nonushta soat yettidan. | nonushta; yetti; soatdan
+> 가방을 들어 드릴까요? | Sumkangizni ko'tarib beraymi? | sumkani; ko'tarib; beraymi
+> 여권을 보여 주세요. | Pasportingizni ko'rsating. | pasportni; ko'rsatib; bering
+> 수건이 더 필요해요. | Yana sochiq kerak. | sochiq; yana; kerak
+> 저는 매일 웃어요. | Men har kuni kulib turaman. | men; har kuni; kulaman
+> 다리가 조금 아파요. | Oyog'im biroz og'riyapti. | oyoq; biroz; og'riyapti
+> 이 케이크는 선물이에요. | Bu tort sovg'a. | bu; tort; sovg'a
+> 또 오세요. 감사합니다. | Yana keling. Rahmat. | yana; keling; rahmat
+w 호텔 | mehmonxona
+w 층 | qavat
+w 여권 | pasport
+w 수건 | sochiq
+w 가방 | sumka
+w 아침 | ertalab, nonushta
+w 웃다 | kulmoq
+w 필요하다 | kerak bo'lmoq
+g N + 부터 N + 까지 | Boshlanish va tugash: «...dan ...gacha». | 아홉 시부터 여섯 시까지 일해요. = To'qqizdan oltigacha ishlayman. ; 월요일부터 금요일까지예요. = Dushanbadan jumagacha.
+@ true-beauty | True Beauty | 여신강림 | 2020 | serial | Maktab, romantika | A1 | Rq3Afp1XGm0 | Viki Global TV | Tashqi ko'rinishidan uyalgan maktab o'quvchisi bo'yanishni o'rganib, yangi maktabda yangi hayot boshlaydi.
+> 오늘 새 학교에 가요. | Bugun yangi maktabga boraman. | bugun; yangi; maktabga; boraman
+> 반갑습니다. 저는 전학생이에요. | Tanishganimdan xursandman. Men yangi o'quvchiman. | xursandman; men; ko'chib kelgan o'quvchiman
+> 거울을 보고 화장을 해요. | Oynaga qarab bo'yanaman. | oynaga; qarab; bo'yanishni; qilaman
+> 눈이 크고 예뻐요. | Ko'zlari katta va chiroyli. | ko'z; katta va; chiroyli
+> 만화책을 좋아해요? | Komiks kitoblarni yoqtirasizmi? | komiks kitobni; yoqtirasizmi
+> 네, 무서운 만화를 좋아해요. | Ha, qo'rqinchli komikslarni yoqtiraman. | ha; qo'rqinchli; komiksni; yoqtiraman
+> 점심시간에 친구하고 밥을 먹어요. | Tushlikda do'stim bilan ovqatlanaman. | tushlik vaqtida; do'st bilan; ovqatni; yeyman
+> 시험이 너무 어려워요. | Imtihon juda qiyin. | imtihon; juda; qiyin
+> 비밀이에요. 말하지 마세요. | Bu sir. Aytmang. | sir; aytish; qilmang
+> 지금 그대로 예뻐요. | Shu holingda ham chiroylisan. | hozir; o'z holicha; chiroyli
+w 학교 | maktab
+w 거울 | oyna, ko'zgu
+w 화장 | bo'yanish, pardoz
+w 만화 | komiks, multfilm
+w 시험 | imtihon
+w 점심시간 | tushlik vaqti
+w 무섭다 | qo'rqinchli bo'lmoq
+w 어렵다 | qiyin bo'lmoq
+g V + 지 마세요 | Biror ishni qilmaslikni so'rash: «...mang». | 울지 마세요. = Yig'lamang. ; 여기서 사진을 찍지 마세요. = Bu yerda rasmga olmang.
+@ weightlifting-fairy | Weightlifting Fairy Kim Bok-joo | 역도요정 김복주 | 2016 | serial | Sport, yoshlik | A1 | ESiZXLp8u4M | MBCdrama | Sport universitetida o'qiydigan shtangachi qiz: mashg'ulot, do'stlik va birinchi muhabbat.
+> 저는 역도 선수예요. | Men shtangachiman. | men; og'ir atletika; sportchisiman
+> 매일 아침 운동해요. | Har kuni ertalab mashq qilaman. | har kuni; ertalab; mashq qilaman
+> 배가 고파요. 고기를 먹어요. | Qornim och. Go'sht yeymiz. | qorin; och; go'shtni; yeymiz
+> 친구들이 저를 응원해요. | Do'stlarim meni qo'llab-quvvatlaydi. | do'stlar; meni; qo'llaydi
+> 이거 정말 무거워요. | Bu juda og'ir. | bu; juda; og'ir
+> 수영을 할 수 있어요? | Suza olasizmi? | suzishni; qilish; imkoni; bormi
+> 오늘은 좀 쉬고 싶어요. | Bugun biroz dam olgim keladi. | bugun; biroz; dam olgisi; keladi
+> 다음 주에 대회가 있어요. | Kelasi hafta musobaqa bor. | keyingi; haftada; musobaqa; bor
+> 우리 팀이 이겼어요! | Bizning jamoa yutdi! | bizning; jamoa; yutdi
+> 힘들지만 재미있어요. | Qiyin, lekin qiziqarli. | qiyin, lekin; qiziqarli
+w 선수 | sportchi
+w 운동하다 | mashq qilmoq
+w 고기 | go'sht
+w 수영 | suzish
+w 대회 | musobaqa
+w 이기다 | yutmoq
+w 무겁다 | og'ir bo'lmoq
+w 쉬다 | dam olmoq
+g V/A + 지만 | Qarama-qarshilik: «..., lekin ...». | 비싸지만 좋아요. = Qimmat, lekin yaxshi. ; 작지만 예뻐요. = Kichkina, lekin chiroyli.
+@ tangerines | When Life Gives You Tangerines | 폭싹 속았수다 | 2025 | serial | Oila, hayot | A2 | 4ECAaQkNAbc | Netflix | Jeju orolida tug'ilgan qiz va unga umr bo'yi sodiq yigitning bolalikdan qarilikkacha hikoyasi.
+> 저는 제주도에서 태어났어요. | Men Jeju orolida tug'ilganman. | men; Jeju orolida; tug'ilganman
+> 어머니는 바다에서 일하는 해녀예요. | Onam dengizda ishlaydigan g'avvos ayol. | onam; dengizda; ishlaydigan; g'avvos ayol
+> 귤을 까서 나눠 먹었어요. | Mandarinni archib, bo'lishib yedik. | mandarinni; archib; bo'lishib; yedik
+> 저는 시인이 되고 싶었어요. | Men shoir bo'lishni xohlardim. | men; shoir; bo'lgisi; kelardi
+> 집이 가난해서 학교에 못 갔어요. | Oilamiz kambag'al bo'lgani uchun maktabga bora olmadim. | uy; kambag'al bo'lgani uchun; maktabga; -olmay; bordim
+> 그 사람은 언제나 제 편이에요. | U har doim men tarafda. | o'sha; odam; har doim; mening; tarafim
+> 봄이 되면 유채꽃이 펴요. | Bahor kelsa, sariq raps gullari ochiladi. | bahor; bo'lsa; raps guli; ochiladi
+> 딸은 엄마처럼 살지 않을 거예요. | Qizim men kabi yashamaydi. | qizi; onasidek; yashash; -maydigan; bo'ladi
+> 힘들 때마다 어머니가 생각나요. | Qiynalgan har safar onam esimga tushadi. | qiyin; har safar; onam; esga tushadi
+> 정말 수고 많으셨어요. | Chindan ham ko'p mehnat qildingiz. | chindan; mehnat; ko'p bo'ldi
+w 제주도 | Jeju oroli
+w 귤 | mandarin
+w 시인 | shoir
+w 해녀 | dengizga sho'ng'iydigan ayol
+w 봄 | bahor
+w 꽃이 피다 | gul ochilmoq
+w 가난하다 | kambag'al bo'lmoq
+w 태어나다 | tug'ilmoq
+g N + 처럼 | O'xshatish: «... kabi, ...dek». | 새처럼 날고 싶어요. = Qushdek uchgim keladi. ; 한국 사람처럼 말해요. = Koreysdek gapiradi.
+@ hospital-playlist | Hospital Playlist | 슬기로운 의사생활 | 2020 | serial | Do'stlik, shifoxona | A2 | ulf9PtJjVjc | Netflix K-Content | Tibbiyot institutidan beri do'st bo'lgan besh shifokor: navbatchilik, bemorlar va birga chaladigan musiqa guruhi.
+> 우리 다섯 명은 대학교 친구예요. | Biz besh kishi universitetdagi do'stlarmiz. | biz; besh; kishi; universitet; do'stlari
+> 수술이 여섯 시간 걸렸어요. | Operatsiya olti soat davom etdi. | operatsiya; olti; soat; ketdi
+> 환자가 많이 좋아졌어요. | Bemor ancha tuzaldi. | bemor; ancha; yaxshilandi
+> 하루에 세 번 약을 드세요. | Kuniga uch mahal dori iching. | bir kunda; uch; marta; dorini; iching
+> 어디가 불편하세요? | Qayeringiz bezovta qilyapti? | qayer; noqulay
+> 열이 나고 기침을 해요. | Isitmam bor va yo'talyapman. | isitma; chiqib; yo'talni; qilaman
+> 주말마다 같이 음악을 연습해요. | Har dam olish kuni birga musiqa mashq qilamiz. | har dam olish kuni; birga; musiqani; mashq qilamiz
+> 저는 기타를 치고 친구는 드럼을 쳐요. | Men gitara chalaman, do'stim baraban chaladi. | men; gitarani; chalaman va; do'stim; barabanni; chaladi
+> 바빠도 밥은 꼭 먹어야 해요. | Band bo'lsangiz ham, ovqatni albatta yeyish kerak. | band bo'lsa ham; ovqat; albatta; yeyish; kerak
+> 걱정하지 마세요. 수술은 잘 끝났어요. | Xavotir olmang. Operatsiya yaxshi tugadi. | xavotir olish; qilmang; operatsiya; yaxshi; tugadi
+w 의사 | shifokor
+w 환자 | bemor
+w 수술 | jarrohlik operatsiyasi
+w 약 | dori
+w 열 | isitma
+w 기침 | yo'tal
+w 연습하다 | mashq qilmoq
+w 불편하다 | noqulay bo'lmoq
+g V/A + 아/어도 | «...sa ham»: to'siqqa qaramay. | 비가 와도 가요. = Yomg'ir yog'sa ham boraman. ; 비싸도 사고 싶어요. = Qimmat bo'lsa ham olgim keladi.
+@ twenty-five-twenty-one | Twenty-Five Twenty-One | 스물다섯 스물하나 | 2022 | serial | Yoshlik, sport | A2 | gYp4cKumTwU | Netflix K-Content | 1998-yil, iqtisodiy inqiroz davri: qilichbozlik ustasi bo'lishni istagan qiz va hammasini noldan boshlagan yigit.
+> 저는 펜싱 국가대표가 될 거예요. | Men qilichbozlik terma jamoasiga kiraman. | men; qilichbozlik; terma jamoa a'zosi; bo'ladigan; bo'laman
+> 비가 와도 신문을 배달해요. | Yomg'ir yog'sa ham gazeta tarqataman. | yomg'ir; yog'sa ham; gazetani; yetkazaman
+> 만화책을 빌리러 왔어요. | Komiks kitob ijaraga olgani keldim. | komiks kitobni; ijaraga olgani; keldim
+> 아버지 회사가 문을 닫았어요. | Otamning kompaniyasi yopildi. | otam; kompaniyasi; eshikni; yopdi
+> 그때 우리는 정말 젊었어요. | O'shanda biz juda yosh edik. | o'sha payt; biz; juda; yosh edik
+> 라이벌이지만 가장 친한 친구예요. | Raqib bo'lsak ham, eng yaqin do'stmiz. | raqib, lekin; eng; yaqin; do'st
+> 여름이 끝나기 전에 바다에 가자. | Yoz tugamasdan dengizga boraylik. | yoz; tugashidan; oldin; dengizga; boraylik
+> 일기를 읽으니까 옛날 생각이 나요. | Kundalikni o'qisam, eski kunlar esga tushadi. | kundalikni; o'qigach; eski; o'y; keladi
+> 네가 이길 줄 알았어. | Yutishingni bilgandim. | sen; yutadigan; deb; bilgandim
+> 멀리 있어도 너를 응원할게. | Uzoqda bo'lsam ham seni qo'llayman. | uzoqda; bo'lsa ham; seni; qo'llayman
+w 신문 | gazeta
+w 배달하다 | yetkazib bermoq
+w 일기 | kundalik daftar
+w 여름 | yoz
+w 젊다 | yosh bo'lmoq
+w 친하다 | yaqin (do'st) bo'lmoq
+w 빌리다 | vaqtincha olmoq
+w 응원하다 | qo'llab-quvvatlamoq
+g V + (으)러 가다/오다 | Borish-kelish maqsadi: «...gani». | 책을 사러 가요. = Kitob olgani boryapman. ; 밥 먹으러 왔어요. = Ovqatlangani keldim.
+@ samdal-ri | Welcome to Samdal-ri | 웰컴투 삼달리 | 2023 | serial | Romantika, oila | A2 | aY8QmExZrlY | Netflix K-Content | Seulda ishi yurishmay qolgan fotograf Jejudagi tug'ilgan qishlog'iga qaytadi va bolalikdagi do'stini uchratadi.
+> 저는 서울에서 사진작가로 일했어요. | Men Seulda fotograf bo'lib ishlaganman. | men; Seulda; fotograf bo'lib; ishlaganman
+> 일이 잘 안돼서 고향에 돌아왔어요. | Ishim yurishmay, tug'ilgan joyimga qaytdim. | ish; yaxshi; yurishmagani uchun; vatanga; qaytib keldim
+> 내일은 바람이 많이 불겠습니다. | Ertaga kuchli shamol esadi. | ertaga; shamol; ko'p; esadi
+> 우리는 어릴 때부터 친구였어요. | Biz bolaligimizdan do'st edik. | biz; yosh; paytdan; do'st edik
+> 파도가 높으니까 바다에 들어가지 마세요. | To'lqin baland, dengizga kirmang. | to'lqin; balandligi uchun; dengizga; kirish; qilmang
+> 동네 사람들이 모두 저를 알아요. | Mahalladagilar hammasi meni taniydi. | mahalla; odamlari; hammasi; meni; taniydi
+> 여기 오면 마음이 편해져요. | Bu yerga kelsam, ko'nglim tinchlanadi. | bu yerga; kelsa; ko'ngil; tinchlanadi
+> 언니와 동생이 자주 싸워요. | Opa-singil tez-tez urishadi. | opa va; singil; tez-tez; urishadi
+> 옛날 집 앞에서 사진을 찍었어요. | Eski uy oldida rasmga tushdik. | eski; uy; oldida; rasmni; oldik
+> 넘어지면 쉬었다가 다시 일어나세요. | Yiqilsangiz, dam olib, yana turing. | yiqilsa; dam olib; yana; turing
+w 고향 | tug'ilgan yurt
+w 사진작가 | fotograf
+w 날씨 | ob-havo
+w 파도 | to'lqin
+w 돌아오다 | qaytib kelmoq
+w 싸우다 | urishmoq
+w 넘어지다 | yiqilmoq
+w 편하다 | qulay, tinch bo'lmoq
+g V/A + (으)니까 | Sabab, ko'pincha buyruq yoki taklif bilan: «...gani uchun». | 추우니까 문을 닫으세요. = Sovuq, eshikni yoping. ; 늦었으니까 택시를 타요. = Kechikdik, taksiga chiqaylik.
+@ queen-of-tears | Queen of Tears | 눈물의 여왕 | 2024 | serial | Romantika, oila | A2 | Gg2D8zrzlOA | Netflix K-Content | Universal do'konlar egasining qizi va qishloqdan chiqqan yurist: uch yillik nikohdagi inqiroz va qaytadan sevish.
+> 우리는 결혼한 지 삼 년이 됐어요. | Turmush qurganimizga uch yil bo'ldi. | biz; turmush qurgan; vaqtdan beri; uch; yil; bo'ldi
+> 아내는 백화점 사장이에요. | Xotinim univermag direktori. | xotinim; univermag; direktori
+> 요즘 서로 말을 거의 안 해요. | Hozir bir-birimiz bilan deyarli gaplashmaymiz. | hozirgi kunlarda; bir-biri; gapni; deyarli; -mas; qilamiz
+> 병원에서 나쁜 소식을 들었어요. | Shifoxonada yomon xabar eshitdim. | shifoxonada; yomon; xabarni; eshitdim
+> 왜 저한테 말 안 했어요? | Nega menga aytmadingiz? | nega; menga; gap; -mas; qildingiz
+> 미안해요. 제가 잘못했어요. | Kechiring. Men xato qildim. | uzr; men; xato qildim
+> 비가 오는 날 우산을 씌워 줬어요. | Yomg'ir yog'gan kuni soyabon tutib turdi. | yomg'ir; yog'adigan; kun; soyabonni; ustiga tutib; berdi
+> 처음 만났을 때를 기억해요? | Birinchi uchrashgan paytimizni eslaysizmi? | birinchi; uchrashgan; paytni; eslaysizmi
+> 당신 옆에 있기로 했어요. | Yoningizda qolishga qaror qildim. | sizning; yoningizda; bo'lishga; qaror qildim
+> 울고 싶을 때는 울어도 괜찮아요. | Yig'lagingiz kelsa, yig'lasangiz ham mayli. | yig'lagisi; kelgan; paytda; yig'lasa ham; mayli
+w 결혼하다 | turmush qurmoq
+w 아내 | xotin
+w 남편 | er
+w 백화점 | univermag
+w 병원 | shifoxona
+w 소식 | xabar
+w 우산 | soyabon
+w 기억하다 | eslamoq
+g V + (으)ㄴ 지 | Bir ishdan beri o'tgan vaqt: «...ganiga ... bo'ldi». | 한국에 온 지 일 년 됐어요. = Koreyaga kelganimga bir yil bo'ldi. ; 밥 먹은 지 오래됐어요. = Ovqatlanganimga ancha bo'ldi.
+@ start-up | Start-Up | 스타트업 | 2020 | serial | Biznes, yoshlik | A2 | BemKyzbLDDc | Netflix K-Content | Yosh tadbirkorlar o'z kompaniyasini ochib, orzulari uchun kurashadi.
+> 우리는 작은 회사를 만들었어요. | Biz kichik kompaniya ochdik. | biz; kichik; kompaniyani; yaratdik
+> 처음에는 사무실도 없었어요. | Avvaliga ofisimiz ham yo'q edi. | avvaliga; ofis ham; yo'q edi
+> 밤새 프로그램을 만들었어요. | Tun bo'yi dastur yozdik. | tun bo'yi; dasturni; yaratdik
+> 투자자 앞에서 발표해야 해요. | Investorlar oldida taqdimot qilishimiz kerak. | investor; oldida; taqdimot qilish; kerak
+> 너무 떨려서 말이 안 나와요. | Juda hayajonlanganimdan gapim chiqmayapti. | juda; hayajonlanganidan; gap; -mas; chiqadi
+> 할머니는 핫도그 가게를 하세요. | Buvim xot-dog do'konini yuritadi. | buvim; xot-dog; do'konni; yuritadi
+> 실수를 해도 괜찮아. 다시 해 보자. | Xato qilsang ham mayli. Yana urinib ko'ramiz. | xatoni; qilsa ham; mayli; yana; qilib; ko'raylik
+> 어느 길로 가야 할지 모르겠어요. | Qaysi yo'ldan borishni bilmayapman. | qaysi; yo'ldan; borish; kerakligini; bilmayman
+> 좋은 아이디어가 생각났어요. | Yaxshi g'oya xayolimga keldi. | yaxshi; g'oya; esga keldi
+> 꿈을 위해서 매일 노력하고 있어요. | Orzuim uchun har kuni harakat qilyapman. | orzu; uchun; har kuni; harakat qilib; turibman
+w 사무실 | ofis
+w 투자자 | investor
+w 발표 | taqdimot
+w 실수 | xato
+w 생각나다 | esga kelmoq
+w 노력하다 | harakat qilmoq
+w 만들다 | yasamoq, yaratmoq
+w 떨리다 | hayajonlanmoq, titramoq
+g V + 고 있다 | Hozir davom etayotgan ish: «...yapti». | 지금 밥을 먹고 있어요. = Hozir ovqatlanyapman. ; 비가 오고 있어요. = Yomg'ir yog'yapti.
+@ bon-appetit | Bon Appétit, Your Majesty | 폭군의 셰프 | 2025 | serial | Tarixiy, taom | A2 | VSxf9sKVtxM | Netflix K-Content | Zamonaviy oshpaz Choson davriga tushib qoladi va injiq podshohga taom tayyorlay boshlaydi.
+> 저는 프랑스 요리를 하는 셰프예요. | Men fransuz taomlarini tayyorlaydigan oshpazman. | men; fransuz; taomini; qiladigan; oshpazman
+> 눈을 떠 보니까 조선 시대였어요. | Ko'zimni ochsam, Choson davri ekan. | ko'zni; ochib; ko'rsa; Choson; davri edi
+> 왕은 입맛이 아주 까다로워요. | Podshohning ta'bi juda nozik. | podshoh; ta'bi; juda; injiq
+> 먼저 고기를 얇게 써세요. | Avval go'shtni yupqa to'g'rang. | avval; go'shtni; yupqa; to'g'rang
+> 고추장을 한 숟가락 넣으세요. | Bir qoshiq kochujang soling. | achchiq pastani; bir; qoshiq; soling
+> 불이 너무 세면 타요. | Olov juda kuchli bo'lsa, kuyadi. | olov; juda; kuchli bo'lsa; kuyadi
+> 소금을 조금만 더 넣을까요? | Yana ozgina tuz solaymi? | tuzni; ozgina; yana; solaymi
+> 이렇게 맛있는 음식은 처음이에요. | Bunday mazali taomni birinchi marta yeyishim. | bunday; mazali; taom; birinchi marta
+> 왕이 그릇을 깨끗하게 비웠어요. | Podshoh idishni toza bo'shatdi. | podshoh; idishni; top-toza; bo'shatdi
+> 집에 돌아갈 방법을 찾아야 해요. | Uyga qaytish yo'lini topish kerak. | uyga; qaytadigan; usulni; topish; kerak
+w 요리 | taom, pazandalik
+w 왕 | podshoh
+w 고추장 | achchiq qalampir pastasi
+w 숟가락 | qoshiq
+w 소금 | tuz
+w 불 | olov
+w 그릇 | idish
+w 썰다 | to'g'ramoq
+g A + 게 | Sifatdan ravish yasash: «...cha, ... qilib». | 맛있게 드세요. = Yoqimli ishtaha. ; 크게 말해 주세요. = Balandroq gapiring.
+@ our-beloved-summer | Our Beloved Summer | 그 해 우리는 | 2021 | serial | Romantika | A2 | p_dDoDQ8u94 | Netflix K-Content | Maktabda birga hujjatli filmga tushgan sobiq sevishganlar o'n yildan keyin yana kamera oldida uchrashadi.
+> 고등학교 때 다큐멘터리를 찍었어요. | Litseyda hujjatli filmga tushganmiz. | yuqori sinf; payti; hujjatli filmni; suratga oldik
+> 저는 전교 일등이었어요. | Men maktabda birinchi edim. | men; butun maktabda; birinchi edim
+> 그 친구는 매일 잠만 잤어요. | U bola har kuni faqat uxlardi. | o'sha; bola; har kuni; faqat uyqu; uxladi
+> 저는 나무와 건물만 그려요. | Men faqat daraxt va bino chizaman. | men; daraxt va; faqat bino; chizaman
+> 우리는 오 년 전에 헤어졌어요. | Biz besh yil oldin ajrashganmiz. | biz; besh; yil; oldin; ajrashdik
+> 다시 만나니까 조금 어색해요. | Yana ko'rishgach, biroz noqulay. | yana; ko'rishgach; biroz; noqulay
+> 도서관에서 자주 같이 공부했어요. | Kutubxonada tez-tez birga o'qirdik. | kutubxonada; tez-tez; birga; o'qidik
+> 비가 갑자기 내리기 시작했어요. | Birdan yomg'ir yog'a boshladi. | yomg'ir; birdan; yog'ishni; boshladi
+> 그 해 여름을 잊을 수 없어요. | O'sha yil yozini unutolmayman. | o'sha; yil; yozni; unutish; imkoni; yo'q
+> 이번에는 솔직하게 말할게요. | Bu safar ochig'ini aytaman. | bu safar; samimiy; aytaman
+w 고등학교 | yuqori sinf maktabi
+w 도서관 | kutubxona
+w 나무 | daraxt
+w 그리다 | chizmoq
+w 찍다 | suratga olmoq
+w 어색하다 | noqulay bo'lmoq
+w 갑자기 | birdan
+w 잊다 | unutmoq
+g V + 기 시작하다 | Ish boshlanishi: «...a boshlamoq». | 한국어를 배우기 시작했어요. = Koreyschani o'rgana boshladim. ; 눈이 오기 시작했어요. = Qor yog'a boshladi.
+@ attorney-woo | Extraordinary Attorney Woo | 이상한 변호사 우영우 | 2022 | serial | Huquq, hayot | B1 | MxeXECe2t-c | Netflix K-Content | Autizmi bor yosh advokat ayol xotirasi va o'ziga xos qarashi bilan murakkab ishlarni hal qiladi.
+> 저는 법을 한 번 읽으면 잊지 않아요. | Qonunni bir o'qisam, unutmayman. | men; qonunni; bir; marta; o'qisa; unutish; -mayman
+> 고래 이야기를 할 때 제일 행복해요. | Kitlar haqida gapirganda eng baxtliman. | kit; haqidagi gapni; qiladigan; paytda; eng; baxtli
+> 회전문을 지나가는 것이 어려워요. | Aylanma eshikdan o'tish qiyin. | aylanma eshikdan; o'tadigan; narsa; qiyin
+> 의뢰인의 말을 끝까지 들어야 합니다. | Mijozning gapini oxirigacha eshitish kerak. | mijozning; gapini; oxirigacha; eshitish; kerak
+> 법정에서는 증거가 가장 중요해요. | Sud zalida eng muhimi — dalil. | sud zalida; dalil; eng; muhim
+> 남들과 달라도 괜찮다고 생각해요. | Boshqalardan farqli bo'lish ham yaxshi deb o'ylayman. | boshqalardan; farq qilsa ham; mayli deb; o'ylayman
+> 아버지는 김밥 가게를 운영하십니다. | Otam kimbap do'konini yuritadi. | otam; kimbap; do'konini; yuritadi
+> 동료 덕분에 사건을 해결했어요. | Hamkasbim sharofati bilan ishni hal qildik. | hamkasb; sharofati bilan; ishni; hal qildik
+> 첫 출근 날이라서 많이 긴장했어요. | Birinchi ish kunim bo'lgani uchun juda hayajonlandim. | birinchi; ishga chiqish; kuni bo'lgani uchun; juda; hayajonlandim
+> 문제를 다른 각도에서 봐야 해요. | Muammoga boshqa tomondan qarash kerak. | muammoga; boshqa; burchakdan; qarash; kerak
+w 법 | qonun
+w 고래 | kit
+w 의뢰인 | mijoz (advokatda)
+w 법정 | sud zali
+w 사건 | ish, voqea
+w 해결하다 | hal qilmoq
+w 중요하다 | muhim bo'lmoq
+w 긴장하다 | hayajonlanmoq, taranglashmoq
+g N + 덕분에 | Yaxshi natija sababi: «... sharofati bilan». | 선생님 덕분에 합격했어요. = Ustozim sharofati bilan o'tdim. ; 친구 덕분에 웃었어요. = Do'stim tufayli kuldim.
+@ goblin | Guardian: The Lonely and Great God | 도깨비 | 2016 | serial | Fantastika, romantika | B1 | 8AcNEVUzV4o | Viki Global TV | To'qqiz yuz yildan ortiq yashayotgan tokkebi, ajal farishtasi va arvohlarni ko'ra oladigan qiz.
+> 도깨비는 구백 년 넘게 살았어요. | Tokkebi to'qqiz yuz yildan ortiq yashagan. | tokkebi (sehrli mavjudot); to'qqiz yuz; yildan; ortiq; yashadi
+> 촛불을 끄면 그 사람이 나타나요. | Shamni o'chirsa, o'sha odam paydo bo'ladi. | sham olovini; o'chirsa; o'sha; odam; paydo bo'ladi
+> 도깨비가 슬프면 비가 내린다고 해요. | Aytishlaricha, tokkebi xafa bo'lsa, yomg'ir yog'adi. | tokkebi; xafa bo'lsa; yomg'ir; yog'adi deb; aytishadi
+> 문을 열었더니 다른 나라가 보였어요. | Eshikni ochsam, boshqa mamlakat ko'rindi. | eshikni; ochgandim; boshqa; mamlakat; ko'rindi
+> 첫눈이 오는 날 만나기로 약속했어요. | Birinchi qor yoqqan kuni uchrashishga va'dalashdik. | birinchi qor; yog'adigan; kun; uchrashishga; va'dalashdik
+> 영원히 사는 것은 외로운 일이에요. | Abadiy yashash — yolg'iz ish. | abadiy; yashaydigan; narsa; yolg'iz; ish
+> 전생의 기억이 조금씩 돌아왔어요. | Oldingi hayot xotiralari asta-sekin qaytdi. | oldingi hayotning; xotirasi; oz-ozdan; qaytdi
+> 소원이 있으면 하나만 말해 보세요. | Tilagingiz bo'lsa, bittasini aytib ko'ring. | tilak; bo'lsa; faqat bitta; aytib; ko'ring
+> 메밀꽃을 받고 깜짝 놀랐어요. | Grechixa gulini olib, hayron qoldim. | grechixa gulini; olib; birdan; hayron bo'ldim
+> 당신과 함께한 시간이 모두 눈부셨어요. | Siz bilan o'tgan har bir on yorqin edi. | siz; bilan birga; vaqt; hammasi; yorqin edi
+w 도깨비 | tokkebi (koreys ertagidagi mavjudot)
+w 촛불 | sham olovi
+w 첫눈 | birinchi qor
+w 영원히 | abadiy
+w 소원 | tilak
+w 기억 | xotira
+w 외롭다 | yolg'izlanmoq
+w 놀라다 | hayron bo'lmoq
+g V + ㄴ/는다고 하다 | Birovning gapini yetkazish: «... deydi, aytishlaricha». | 내일 눈이 온다고 해요. = Aytishlaricha, ertaga qor yog'adi. ; 친구가 바쁘다고 했어요. = Do'stim bandman dedi.
+@ descendants-of-the-sun | Descendants of the Sun | 태양의 후예 | 2016 | serial | Romantika, harbiy | B1 | wTGwjDqtfzQ | Viki Global TV | Maxsus bo'linma zobiti va jarroh ayol Seulda tanishib, uzoq mamlakatdagi missiyada yana uchrashadi.
+> 군인은 명령을 따라야 합니다. | Harbiy buyruqqa bo'ysunishi kerak. | harbiy; buyruqqa; ergashish; kerak
+> 저는 사람을 살리는 의사입니다. | Men odamlarni qutqaradigan shifokorman. | men; odamni; tiriltiradigan; shifokorman
+> 갑자기 연락이 끊겨서 걱정했어요. | Birdan aloqa uzilib, xavotir oldim. | birdan; aloqa; uzilgani uchun; xavotir oldim
+> 지진 때문에 건물이 무너졌어요. | Zilzila tufayli bino quladi. | zilzila; tufayli; bino; quladi
+> 다친 사람부터 먼저 치료하세요. | Avval yaradorlardan davolang. | yaralangan; odamdan boshlab; avval; davolang
+> 구급차가 올 때까지 기다려야 해요. | Tez yordam kelguncha kutish kerak. | tez yordam mashinasi; keladigan; paytgacha; kutish; kerak
+> 영화를 끝까지 본 적이 없어요. | Kinoni oxirigacha ko'rmaganmiz. | kinoni; oxirigacha; ko'rgan; holat; yo'q
+> 위험한 곳이지만 가야 합니다. | Xavfli joy, lekin borish kerak. | xavfli; joy, lekin; borish; kerak
+> 꼭 살아서 돌아오겠다고 약속했어요. | Albatta tirik qaytaman deb va'da berdi. | albatta; tirik; qaytaman deb; va'da berdi
+> 평화를 지키는 것이 우리의 일입니다. | Tinchlikni saqlash — bizning ishimiz. | tinchlikni; saqlaydigan; narsa; bizning; ishimiz
+w 군인 | harbiy xizmatchi
+w 명령 | buyruq
+w 연락 | aloqa
+w 지진 | zilzila
+w 구급차 | tez yordam mashinasi
+w 평화 | tinchlik
+w 치료하다 | davolamoq
+w 다치다 | jarohat olmoq
+g V + (으)ㄴ 적이 있다/없다 | Tajriba: «...ganman / ...maganman». | 한국에 간 적이 있어요. = Koreyaga borganman. ; 김치를 먹은 적이 없어요. = Kimchi yemaganman.
+@ taxi-driver | A Taxi Driver | 택시운전사 | 2017 | film | Tarixiy drama | B1 | ZbUwOP9HZQk | Well Go USA Entertainment | 1980-yil: seullik taksichi nemis jurnalistini Kvanjuga olib boradi. Haqiqiy voqealar asosida.
+> 손님을 태우고 광주까지 갔어요. | Yo'lovchini o'tqazib, Kvanjugacha bordim. | yo'lovchini; o'tqazib; Kvanjugacha; bordim
+> 외국 기자가 취재하러 왔어요. | Chet ellik jurnalist xabar tayyorlagani keldi. | chet el; jurnalisti; xabar yig'ishga; keldi
+> 군인들이 길을 막고 있었어요. | Askarlar yo'lni to'sib turishardi. | askarlar; yo'lni; to'sib; turishardi
+> 밀린 월세를 내야 해서 돈이 필요했어요. | Qarz bo'lib qolgan ijarani to'lash kerakligi uchun pul zarur edi. | kechikkan; ijarani; to'lash; kerakligi uchun; pul; kerak edi
+> 딸이 집에서 혼자 기다리고 있어요. | Qizim uyda yolg'iz kutyapti. | qizim; uyda; yolg'iz; kutib; turibdi
+> 무슨 일이 있어도 사실을 알려야 해요. | Nima bo'lsa ham, haqiqatni bildirish kerak. | qanday; ish; bo'lsa ham; haqiqatni; bildirish; kerak
+> 시민들이 주먹밥을 나눠 줬어요. | Shahar aholisi guruch koptoklarini tarqatdi. | fuqarolar; guruch koptogini; bo'lib; berishdi
+> 카메라를 숨겨서 공항으로 갔어요. | Kamerani yashirib, aeroportga ketdi. | kamerani; yashirib; aeroportga; ketdi
+> 혼자 도망갈 수 없어서 차를 돌렸어요. | Yolg'iz qocha olmay, mashinani orqaga burdi. | yolg'iz; qochish; imkoni; yo'qligi uchun; mashinani; burdi
+> 그날의 일을 세계가 알게 됐어요. | O'sha kungi voqeani dunyo bildi. | o'sha kunning; ishini; dunyo; biladigan; bo'ldi
+w 택시 | taksi
+w 기자 | jurnalist
+w 시민 | fuqaro, shahar aholisi
+w 사실 | haqiqat, fakt
+w 공항 | aeroport
+w 세계 | dunyo
+w 막다 | to'smoq
+w 도망가다 | qochmoq
+g V + 게 되다 | Vaziyat o'zgarib, shunday bo'lib qolishi. | 한국에서 살게 됐어요. = Koreyada yashaydigan bo'ldim. ; 그 사실을 알게 됐어요. = O'sha haqiqatni bilib qoldim.
+@ along-with-the-gods | Along with the Gods: The Two Worlds | 신과함께-죄와 벌 | 2017 | film | Fantastika | B1 | 0EvoSbLcdes | Well Go USA Entertainment | Halok bo'lgan o't o'chiruvchi uch himoyachi bilan narigi dunyodagi yetti sinovdan o'tadi.
+> 소방관은 아이를 구하고 세상을 떠났어요. | O't o'chiruvchi bolani qutqarib, olamdan o'tdi. | o't o'chiruvchi; bolani; qutqarib; dunyoni; tark etdi
+> 저승에서 일곱 번 재판을 받아야 해요. | Narigi dunyoda yetti marta sud bo'ladi. | narigi dunyoda; yetti; marta; sudni; olish; kerak
+> 거짓말을 한 적이 있습니까? | Yolg'on gapirganmisiz? | yolg'onni; qilgan; holat; bormi
+> 가족을 위해서 쉬지 않고 일했어요. | Oilam uchun tinimsiz ishladim. | oila; uchun; dam olish; -masdan; ishladim
+> 어머니께 편지를 자주 썼어요. | Onamga tez-tez xat yozardim. | onamga; xatni; tez-tez; yozdim
+> 용서를 구하기에 늦은 때는 없어요. | Kechirim so'rash uchun kech payt yo'q. | kechirimni; so'rashga; kech; payt; yo'q
+> 이 문을 통과하면 다시 태어날 수 있어요. | Bu eshikdan o'tsangiz, qayta tug'ilishingiz mumkin. | bu; eshikdan; o'tsa; qayta; tug'ilish; imkoni; bor
+> 변호인이 끝까지 그의 편에 섰어요. | Himoyachi oxirigacha uning tarafida turdi. | himoyachi; oxirigacha; uning; tarafida; turdi
+> 꿈에서라도 어머니를 만나고 싶었어요. | Tushda bo'lsa ham onamni ko'rgim kelardi. | tushda bo'lsa ham; onamni; ko'rgisi; kelardi
+> 착하게 산 사람은 두려울 것이 없어요. | Yaxshi yashagan odamning qo'rqadigan narsasi yo'q. | yaxshilik bilan; yashagan; odam; qo'rqadigan; narsa; yo'q
+w 소방관 | o't o'chiruvchi
+w 저승 | narigi dunyo
+w 거짓말 | yolg'on
+w 용서 | kechirim
+w 세상 | dunyo, olam
+w 통과하다 | o'tmoq (sinovdan)
+w 착하다 | yaxshi, ko'ngli oq bo'lmoq
+w 두렵다 | qo'rqmoq
+g N + 을/를 위해서 | Maqsad yoki foyda: «... uchun». | 건강을 위해서 운동해요. = Sog'liq uchun mashq qilaman. ; 가족을 위해서 요리했어요. = Oilam uchun ovqat pishirdim.
+@ space-sweepers | Space Sweepers | 승리호 | 2021 | film | Fantastika | B1 | LkcYD0orqsE | Netflix K-Content | 2092-yil: kosmik chiqindi yig'adigan kema jamoasi g'aroyib qizchani topib oladi.
+> 지구에서는 숨을 쉬기가 힘들어졌어요. | Yerda nafas olish qiyinlashdi. | Yerda; nafasni; olish; qiyinlashdi
+> 우리는 우주 쓰레기를 모아서 팔아요. | Biz kosmik chiqindini yig'ib sotamiz. | biz; kosmos; chiqindisini; yig'ib; sotamiz
+> 우주선이 고장 나서 고쳐야 해요. | Kemamiz buzilgan, tuzatish kerak. | kosmik kema; buzuq; bo'lgani uchun; tuzatish; kerak
+> 배 안에서 여자아이를 발견했어요. | Kema ichidan bir qizcha topdik. | kema; ichida; qizchani; topdik
+> 로봇이 사람보다 농담을 잘해요. | Robot odamdan ko'ra yaxshi hazil qiladi. | robot; odamdan ko'ra; hazilni; yaxshi qiladi
+> 돈을 아무리 벌어도 빚이 줄지 않아요. | Qancha pul topsam ham, qarz kamaymaydi. | pulni; qanchalik; topsa ham; qarz; kamayish; -maydi
+> 창밖으로 파란 지구가 보여요. | Derazadan ko'm-ko'k Yer ko'rinadi. | deraza tashqarisida; ko'k; Yer; ko'rinadi
+> 위험하니까 안전벨트를 매세요. | Xavfli, xavfsizlik kamarini taqing. | xavfli bo'lgani uchun; xavfsizlik kamarini; taqing
+> 이 아이가 있으면 나무가 다시 자라요. | Bu bola bo'lsa, daraxtlar yana o'sadi. | bu; bola; bo'lsa; daraxt; yana; o'sadi
+> 어느새 우리는 한 가족이 되었어요. | Bilmay qolibmiz — bir oilaga aylanibmiz. | bilinmay; biz; bir; oila; bo'ldik
+w 우주 | kosmos
+w 지구 | Yer sayyorasi
+w 쓰레기 | chiqindi, axlat
+w 우주선 | kosmik kema
+w 농담 | hazil
+w 고치다 | tuzatmoq
+w 발견하다 | topmoq, kashf etmoq
+w 자라다 | o'smoq
+g 아무리 V + 아/어도 | «Qancha ...sa ham». | 아무리 바빠도 전화하세요. = Qancha band bo'lsangiz ham qo'ng'iroq qiling. ; 아무리 먹어도 배고파요. = Qancha yesam ham ochman.
+@ harbin | Harbin | 하얼빈 | 2024 | film | Tarixiy drama | B2 | kEFkjyj10ec | Well Go USA Entertainment | 1909-yil: Koreya mustaqilligi uchun kurashgan An Jun-gin va safdoshlarining Xarbinga yo'li.
+> 독립운동가들은 얼어붙은 강을 건넜다. | Mustaqillik kurashchilari muzlagan daryodan o'tdi. | mustaqillik kurashchilari; muzlagan; daryodan; o'tdi
+> 나라를 되찾기 위해 목숨을 걸었다. | Vatanni qaytarib olish uchun jonini tikdi. | vatanni; qaytarib olish; uchun; jonni; tikdi
+> 동지들 가운데 배신자가 있다는 의심이 생겼다. | Safdoshlar orasida xoin bor degan shubha paydo bo'ldi. | safdoshlar; orasida; xoin; bor degan; shubha; paydo bo'ldi
+> 기차는 예정보다 일찍 역에 도착했다. | Poyezd rejadan erta bekatga yetib keldi. | poyezd; rejadan ko'ra; erta; bekatga; yetib keldi
+> 추위 속에서도 그들은 걸음을 멈추지 않았다. | Sovuqda ham ular to'xtamay yurishdi. | sovuq; ichida ham; ular; qadamni; to'xtatish; -madi
+> 그는 자신의 선택을 후회하지 않았다. | U o'z tanlovidan afsuslanmadi. | u; o'zining; tanlovini; afsuslanish; -madi
+> 역사는 이름 없는 사람들도 기억해야 한다. | Tarix nomsiz odamlarni ham eslashi kerak. | tarix; nom; -siz; odamlarni ham; eslash; kerak
+> 실패할지라도 시도할 가치가 있었다. | Muvaffaqiyatsiz bo'lsa ham, urinishga arzirdi. | yutqazsa ham; urinadigan; qiymati; bor edi
+> 어둠이 짙을수록 불빛은 더 멀리 보인다. | Qorong'ilik quyuqlashgan sari chiroq uzoqdan ko'rinadi. | qorong'ilik; quyuqlashgan sari; chiroq; yana; uzoqdan; ko'rinadi
+> 동료의 희생을 헛되게 할 수는 없었다. | Safdoshining qurbonligini behuda ketkaza olmasdi. | safdoshning; qurbonligini; behuda; qilish; imkoni; yo'q edi
+w 독립 | mustaqillik
+w 동지 | safdosh
+w 배신자 | xoin
+w 의심 | shubha
+w 선택 | tanlov
+w 희생 | qurbonlik
+w 역사 | tarix
+w 후회하다 | afsuslanmoq
+g V + 기 위해 | Maqsad (yozma nutq): «...ish uchun». | 합격하기 위해 열심히 공부했다. = Imtihondan o'tish uchun qattiq o'qidi. ; 살기 위해 도망쳤다. = Yashash uchun qochdi.
+@ decision-to-leave | Decision to Leave | 헤어질 결심 | 2022 | film | Detektiv, romantika | B2 | Bmoy73lhs-s | MUBI | Tog'dagi o'limni tekshirayotgan izquvar marhumning xotinidan shubhalanadi va unga ko'ngil qo'yib qoladi.
+> 형사는 산에서 일어난 사건을 맡았다. | Izquvar tog'da sodir bo'lgan ishni o'z zimmasiga oldi. | izquvar; tog'da; sodir bo'lgan; ishni; zimmasiga oldi
+> 그녀는 남편이 죽었는데도 울지 않았다. | Ayol eri o'lgan bo'lsa ham yig'lamadi. | ayol; eri; o'lgan bo'lsa ham; yig'lash; -madi
+> 밤마다 잠복하느라 잠을 못 잤다. | Har kecha pistirmada turib, uxlay olmadi. | har kecha; pistirmada turish bilan; uyquni; -olmay; uxladi
+> 의심이 깊어질수록 관심도 커졌다. | Shubha chuqurlashgan sari qiziqish ham ortdi. | shubha; chuqurlashgan sari; qiziqish ham; ortdi
+> 그녀의 한국어는 서툴지만 정확했다. | Uning koreyschasi nopishiq, ammo aniq edi. | uning; koreys tili; nopishiq, lekin; aniq edi
+> 안개 때문에 앞이 거의 보이지 않았다. | Tuman tufayli oldinda deyarli hech narsa ko'rinmasdi. | tuman; tufayli; oldi; deyarli; ko'rinish; -madi
+> 휴대폰에 중요한 단서가 남아 있었다. | Telefonda muhim iz qolgan edi. | telefonda; muhim; dalil izi; qolib; turardi
+> 그는 진실을 알고도 모르는 척했다. | U haqiqatni bilsa ham, bilmagandek tutdi. | u; haqiqatni; bilib ham; bilmagan; -dek tutdi
+> 파도가 모든 흔적을 지워 버렸다. | To'lqin barcha izlarni o'chirib yubordi. | to'lqin; barcha; izni; o'chirib; yubordi
+> 헤어지기로 결심했지만 잊을 수 없었다. | Ajralishga qaror qildi, ammo unuta olmadi. | ajralishga; qaror qildi, lekin; unutish; imkoni; yo'q edi
+w 형사 | izquvar
+w 안개 | tuman
+w 단서 | dalil izi
+w 진실 | haqiqat
+w 흔적 | iz
+w 관심 | qiziqish, e'tibor
+w 서툴다 | nopishiq, tajribasiz bo'lmoq
+w 결심하다 | qat'iy qaror qilmoq
+g V + ㄴ/는 척하다 | O'zini shunday ko'rsatish: «...gandek tutmoq». | 자는 척했어요. = O'zimni uxlayotgandek tutdim. ; 모르는 척하지 마세요. = Bilmagandek bo'lmang.

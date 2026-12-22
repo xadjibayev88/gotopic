@@ -7,7 +7,7 @@ import { stopSpeaking } from '../engine/audio';
 import { useStore } from '../state/store';
 import type { Book, Rights } from '../shared/study';
 import { Bar, Chevron, firstHangul, Head } from '../components/gt';
-import { FavButton, LevelTag, MiniQuiz, Skeleton, StudyLines } from '../components/study';
+import { FavButton, LevelTag, MiniQuiz, Skeleton, StudyLines, WordList } from '../components/study';
 import { ChapterFilm, FilmBg, YouTubeBox } from '../components/film';
 import { Ic } from '../components/Icons';
 
@@ -157,6 +157,7 @@ function BookPage({ book: b }: { book: Book }) {
   );
 }
 
+const NONE: never[] = [];
 function Reader({ book: b, at }: { book: Book; at: number }) {
   const { state, update } = useStore();
   const p = libraryOf(state).books[b.id];
@@ -179,13 +180,14 @@ function Reader({ book: b, at }: { book: Book; at: number }) {
         <Bar value={bookPart(b, p)} label="O'qish progressi" />
       </header>
       {quiz ? (
-        <MiniQuiz lines={c.lines} words={[]} ask={c.ask} rewardKey={`book:${c.id}`} xp={12} gems={4}
+        <MiniQuiz lines={c.lines} words={c.words ?? NONE} ask={c.ask} rewardKey={`book:${c.id}`} xp={12} gems={4}
           onPass={() => update((s) => patchBook(s, b.id, (x) => ({ done: x.done.includes(c.id) ? x.done : [...x.done, c.id], chapter: more ? at + 1 : at, mark: x.mark?.chapter === at ? undefined : x.mark })))}
           next={more ? { label: 'Keyingi bob', go: () => go(b.id, at + 1) } : { label: 'Kitobga qaytish', go: () => go(b.id) }} />
       ) : (
         <>
           {c.film && <ChapterFilm src={c.film} lines={c.lines} title={c.title} />}
           <StudyLines lines={c.lines} about={`${b.titleKo}, ${b.authorKo}`} mark={mark} onMark={(line) => update((s) => patchBook(s, b.id, () => ({ mark: mark === line ? undefined : { chapter: at, line } })))} />
+          {!!c.words?.length && <section className="lb-sec"><h2 className="gt-h2">Bobdagi so'zlar</h2><WordList words={c.words} /></section>}
           <button type="button" className="gt-btn main lg" onClick={() => { stopSpeaking(); setQuiz(true); window.scrollTo(0, 0); }}>Bob bo'yicha mini test</button>
         </>
       )}

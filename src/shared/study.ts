@@ -13,7 +13,7 @@ export interface Clip {
 }
 export interface Ask { q: string; /** Birinchisi — to'g'ri javob. */ options: string[] }
 /** film — `./content/library/x` (kengaytmasiz): x.mp4 va x.jpg. */
-export interface Chapter { id: string; title: string; titleKo: string; lines: StudyLine[]; ask: Ask[]; film?: string }
+export interface Chapter { id: string; title: string; titleKo: string; lines: StudyLine[]; ask: Ask[]; words?: Vocab[]; film?: string }
 /** original — GoTopic asari, adapted — jamoat mulki asosida qayta hikoya, public — jamoat mulki, licensed — ruxsat bilan, catalog — matnsiz. */
 export type Rights = 'original' | 'adapted' | 'public' | 'licensed' | 'catalog';
 export interface Book {
@@ -37,7 +37,7 @@ export function parseLine(raw: string): StudyLine {
 
 /**
  * Kontent tanasi: har qatorning birinchi belgisi turini bildiradi.
- * `> gap | tarjima | so'zma-so'z;…`, `w so'z | tarjima`, `g nom | izoh | misol = tarjima ; …`, `= bob | koreyscha nom`, `? savol | to'g'ri | xato | xato`.
+ * `> gap | tarjima | so'zma-so'z;…`, `w so'z | tarjima` (bob ichida — shu bobniki), `g nom | izoh | misol = tarjima ; …`, `= bob | koreyscha nom`, `? savol | to'g'ri | xato | xato`.
  */
 export function parseBody(id: string, text: string): { lines: StudyLine[]; words: Vocab[]; grammar: Grammar | null; chapters: Chapter[] } {
   const out = { lines: [] as StudyLine[], words: [] as Vocab[], grammar: null as Grammar | null, chapters: [] as Chapter[] };
@@ -48,7 +48,7 @@ export function parseBody(id: string, text: string): { lines: StudyLine[]; words
     else if (l[0] === 'w') {
       const [ko, uz] = cut(body);
       if (!ko || !uz) throw new Error(`So'z to'liq emas: «${body}»`);
-      out.words.push({ ko, uz });
+      if (ch) (ch.words ??= []).push({ ko, uz }); else out.words.push({ ko, uz });
     } else if (l[0] === 'g') {
       const [title, note, ex = ''] = cut(body);
       const examples = ex.split(' ; ').filter(Boolean).map((e) => { const [ko, uz] = e.split(' = ').map((x) => x.trim()); return { ko, uz: uz ?? '' }; });
@@ -111,7 +111,11 @@ export function buildItem(b: ContentInput, channel = ''): ContentItem {
 
 // ---------- Mini test ----------
 
-export interface Question { ask: string; ko?: string; options: string[]; answer: string; koOptions?: boolean }
+export interface Question {
+  ask: string; ko?: string; options: string[]; answer: string; koOptions?: boolean;
+  /** listen — gap faqat eshitiladi; build — `options` bo'laklaridan `answer` gapi tuziladi. */
+  kind?: 'listen' | 'build'; /** O'zbekcha ko'rsatma (tarjima yoki so'z). */ uz?: string;
+}
 const mix = <T,>(a: readonly T[], rand: () => number): T[] => {
   const r = a.slice();
   for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; }
@@ -119,23 +123,42 @@ const mix = <T,>(a: readonly T[], rand: () => number): T[] => {
 };
 const uniq = <T,>(a: T[], key: (x: T) => string) => a.filter((x, i) => a.findIndex((y) => key(y) === key(x)) === i);
 
-/** Matn savollari + ikki so'z ma'nosi + gap tarjimasi + bo'sh joy. Variantlar shu matndan olinadi va takrorlanmaydi. */
+/**
+ * Matn savollari, so'z ma'nosi (ikki yo'nalishda), eshitib tushunish, tarjima, bo'sh joy va gap tuzish.
+ * Variantlar shu matndan olinadi va takrorlanmaydi.
+ */
 export function makeQuiz(lines: StudyLine[], words: Vocab[], ask: Ask[] = [], rand: () => number = Math.random): Question[] {
   const out: Question[] = ask.map((a) => ({ ask: a.q, options: mix(a.options, rand), answer: a.options[0] }));
   const vocab = uniq(uniq(words.length ? words : lines.flatMap((l) => tokens(l.ko).map((t, i) => ({ ko: bare(t), uz: l.words[i] }))).filter((v) => v.ko.length > 1 && !/[(-]/.test(v.uz)), (v) => v.uz), (v) => v.ko);
-  if (vocab.length >= 3) for (const w of mix(vocab, rand).slice(0, 2)) {
-    const wrong = mix(vocab.filter((v) => v !== w), rand).slice(0, 2);
-    out.push({ ask: "Bu so'z nimani anglatadi?", ko: w.ko, options: mix([w, ...wrong], rand).map((v) => v.uz), answer: w.uz });
-  }
+  if (vocab.length >= 3) mix(vocab, rand).slice(0, 4).forEach((w, i) => {
+    const opts = mix([w, ...mix(vocab.filter((v) => v !== w), rand).slice(0, 2)], rand);
+    out.push(i % 2 ? { ask: 'Koreyschasini toping', uz: w.uz, options: opts.map((v) => v.ko), answer: w.ko, koOptions: true }
+      : { ask: "Bu so'z nimani anglatadi?", ko: w.ko, options: opts.map((v) => v.uz), answer: w.uz });
+  });
   const pool = uniq(uniq(lines, (l) => l.uz), (l) => l.ko);
-  if (pool.length >= 3) {
-    const [a, b] = mix(pool, rand);
-    out.push({ ask: 'Gapning tarjimasini tanlang', ko: a.ko, options: mix([a, ...mix(pool.filter((l) => l !== a), rand).slice(0, 2)], rand).map((l) => l.uz), answer: a.uz });
+  if (pool.length < 3) return out;
+  // Har mashqqa boshqa gap; gap kam bo'lsa — aylanib qaytadi.
+  const deck = mix(pool, rand);
+  let n = 0;
+  const next = () => deck[n++ % deck.length];
+  const means = (l: StudyLine) => mix([l, ...mix(pool.filter((x) => x !== l), rand).slice(0, 2)], rand).map((x) => x.uz);
+  const heard = next();
+  out.push({ kind: 'listen', ask: "Eshiting va ma'nosini tanlang", ko: heard.ko, options: means(heard), answer: heard.uz });
+  const read = next();
+  out.push({ ask: 'Gapning tarjimasini tanlang', ko: read.ko, options: means(read), answer: read.uz });
+  for (const b of [next(), next()]) {
     const toks = tokens(b.ko);
-    const at = toks.reduce((best, t, i) => (bare(t).length > bare(toks[best]).length ? i : best), 0);
-    const right = bare(toks[at]);
-    const wrong = uniq(mix(pool.filter((l) => l !== b).flatMap((l) => tokens(l.ko).map(bare)), rand).filter((t) => t.length > 1 && !toks.map(bare).includes(t)), (t) => t).slice(0, 2);
-    if (wrong.length === 2) out.push({ ask: `Bo'sh joyni to'ldiring: ${b.uz}`, ko: toks.map((t, i) => (i === at ? t.replace(right, '____') : t)).join(' '), options: mix([right, ...wrong], rand), answer: right, koOptions: true });
+    const own = toks.map(bare);
+    const at = own.reduce((best, t, i) => (t.length > own[best].length ? i : best), 0);
+    const wrong = uniq(mix(pool.filter((l) => l !== b).flatMap((l) => tokens(l.ko).map(bare)), rand).filter((t) => t.length > 1 && !own.includes(t)), (t) => t).slice(0, 2);
+    if (wrong.length === 2) out.push({ ask: "Bo'sh joyni to'ldiring", uz: b.uz, ko: toks.map((t, i) => (i === at ? t.replace(own[at], '____') : t)).join(' '), options: mix([own[at], ...wrong], rand), answer: own[at], koOptions: true });
+  }
+  const fit = deck.filter((l) => { const k = tokens(l.ko); return k.length >= 3 && k.length <= 6 && new Set(k).size === k.length; });
+  for (const l of [...fit.filter((x) => deck.indexOf(x) >= n), ...fit.filter((x) => deck.indexOf(x) < n)].slice(0, 2)) {
+    const toks = tokens(l.ko);
+    let tiles = mix(toks, rand);
+    if (tiles.join(' ') === l.ko) tiles = [...toks.slice(1), toks[0]];
+    out.push({ kind: 'build', ask: 'Gapni matndagidek tuzing', uz: l.uz, options: tiles, answer: toks.join(' '), koOptions: true });
   }
   return out;
 }

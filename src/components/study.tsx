@@ -10,7 +10,7 @@ import { handTutor } from '../engine/tutor-handoff';
 import { bare, makeQuiz, PASS, type Ask, type Level, type StudyLine, type Vocab } from '../shared/study';
 import { useStore } from '../state/store';
 import { Confetti } from './Confetti';
-import { Bar } from './gt';
+import { Bar, firstHangul, Jamo } from './gt';
 import { CoinIcon } from './TopBarIcons';
 import { Ic } from './Icons';
 import { Pal } from './pal/Pal';
@@ -48,6 +48,23 @@ function WordPanel({ word, onClose }: { word: Vocab; onClose: () => void }) {
       <button type="button" className="gt-ibtn" aria-label="Yopish" onClick={onClose}><Ic name="close" size={20} /></button>
     </div>,
     document.body,
+  );
+}
+
+/** So'zlar ro'yxati: bosilsa o'qiladi, tugma lug'atga saqlaydi. */
+export function WordList({ words }: { words: Vocab[] }) {
+  const { state, update } = useStore();
+  const saved = useMemo(() => new Set(state.customWords.map((w) => w.fr)), [state.customWords]);
+  return (
+    <div className="gt-words" data-no-i18n>
+      {words.map((w, i) => (
+        <div key={w.ko} className="gt-word" role="button" tabIndex={0} onClick={() => speak(w.ko, state.settings.ttsRate)}>
+          <Jamo size={42} shape={i % 2 ? 'circle' : 'square'}>{firstHangul(w.ko)}</Jamo>
+          <span className="gt-grow"><b lang="ko">{w.ko}</b><small>{w.uz}</small></span>
+          <button type="button" className={`gt-ibtn ${saved.has(w.ko) ? 'on' : ''}`} disabled={saved.has(w.ko)} aria-label="Lug'atga saqlash" onClick={(e) => { e.stopPropagation(); haptic('success'); update((s) => saveWord(s, w.ko, w.uz)); }}><Ic name={saved.has(w.ko) ? 'check' : 'book'} size={20} /></button>
+        </div>
+      ))}
+    </div>
   );
 }
 
@@ -127,6 +144,40 @@ export function StudyLines({ lines, heard = [], onHeard, mark, onMark, about }: 
   );
 }
 
+/** Eshitish savoli: gap o'qiladi; eshita olmagan odam matnni ochishi mumkin. */
+function Listen({ ko, open }: { ko: string; open: boolean }) {
+  const { state } = useStore();
+  const [show, setShow] = useState(false);
+  useEffect(() => { speak(ko, state.settings.ttsRate); return stopSpeaking; }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  return (
+    <div className="st-hear">
+      <button type="button" className="gt-ibtn" aria-label="Tinglash" onClick={() => speak(ko, state.settings.ttsRate)}><Ic name="speaker" size={30} /></button>
+      {show || open ? <p className="st-qko" lang="ko" data-no-i18n>{ko}</p> : <button type="button" className="gt-btn text sm" onClick={() => setShow(true)}>Matnni ko'rsatish</button>}
+    </div>
+  );
+}
+
+/** Gap tuzish: bo'lak bosilsa gapga qo'shiladi, gapdagisi bosilsa qaytadi. */
+function Build({ tiles, answer, pick, onDone }: { tiles: string[]; answer: string; pick: string | null; onDone: (s: string, el: Element) => void }) {
+  const [put, setPut] = useState<number[]>([]);
+  const ok = pick === answer;
+  return (
+    <div className="st-build">
+      <div className={`st-slot ${pick ? (ok ? 'ok' : 'bad') : ''}`} lang="ko" data-no-i18n>
+        {put.map((i) => <button key={i} type="button" className="st-tile" disabled={!!pick} onClick={() => { haptic(); setPut(put.filter((x) => x !== i)); }}>{tiles[i]}</button>)}
+      </div>
+      {pick ? !ok && <p className="st-right"><span>To'g'ri javob</span> <b lang="ko" data-no-i18n>{answer}</b></p> : (
+        <>
+          <div className="st-bank" lang="ko" data-no-i18n>
+            {tiles.map((t, i) => <button key={i} type="button" className="st-tile" disabled={put.includes(i)} onClick={() => { haptic(); setPut([...put, i]); }}>{t}</button>)}
+          </div>
+          <button type="button" className="gt-btn main lg" disabled={put.length < tiles.length} onClick={(e) => onDone(put.map((i) => tiles[i]).join(' '), e.currentTarget)}>Tekshirish</button>
+        </>
+      )}
+    </div>
+  );
+}
+
 /** Mini test. O'tilganda mukofot faqat bir marta beriladi (`rewardKey`). */
 export function MiniQuiz({ lines, words, ask, rewardKey, xp, gems, onPass, next }: { lines: StudyLine[]; words: Vocab[]; ask?: Ask[]; rewardKey: string; xp: number; gems: number; onPass: (score: number) => void; next?: { label: string; go: () => void } }) {
   const { state, update } = useStore();
@@ -161,7 +212,7 @@ export function MiniQuiz({ lines, words, ask, rewardKey, xp, gems, onPass, next 
         update((s) => grantOnce(s, rewardKey, xp, gems).state);
       }
       onPass(score);
-    }, 900);
+    }, !ok && q.kind === 'build' ? 2200 : 900); // to'g'ri gapni o'qib olishga vaqt
   };
   const again = () => { setRound((r) => r + 1); setAt(0); setPick(null); setGood(0); setEnd(null); };
 
@@ -184,12 +235,13 @@ export function MiniQuiz({ lines, words, ask, rewardKey, xp, gems, onPass, next 
       <div className="st-qhead"><Bar value={(at + (pick ? 1 : 0)) / qs.length} /><small data-no-i18n>{`${at + 1}/${qs.length}`}</small></div>
       <div className="gt-swap" key={`${round}-${at}`}>
         <h3>{q.ask}</h3>
-        {q.ko && <p className="st-qko" lang="ko" data-no-i18n>{q.ko}</p>}
-        <div className="st-opts" data-no-i18n>
+        {q.uz && <p className="st-quz" data-no-i18n>{q.uz}</p>}
+        {q.ko && (q.kind === 'listen' ? <Listen ko={q.ko} open={!!pick} /> : <p className="st-qko" lang="ko" data-no-i18n>{q.ko}</p>)}
+        {q.kind === 'build' ? <Build tiles={q.options} answer={q.answer} pick={pick} onDone={choose} /> : <div className="st-opts" data-no-i18n>
           {q.options.map((o) => (
             <button key={o} type="button" lang={q.koOptions ? 'ko' : undefined} disabled={!!pick} className={`st-opt ${pick ? (o === q.answer ? 'ok' : o === pick ? 'bad' : '') : ''}`} onClick={(e) => choose(o, e.currentTarget)}>{o}</button>
           ))}
-        </div>
+        </div>}
       </div>
       {pick && at < qs.length - 1 && <button type="button" className="gt-btn main lg" onClick={() => { setPick(null); setAt(at + 1); }}>Keyingisi</button>}
     </section>
