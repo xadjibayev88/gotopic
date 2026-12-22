@@ -139,10 +139,16 @@ export function VoiceHub() {
   const onUserTurn = useCallback(() => update((s) => applyChatTurn(s).state), [update]);
 
   const onEnded = useCallback(
-    (c: { snap: { endReason: VoiceCall['snap']['endReason']; error: unknown }; record: () => SessionRecord }) => {
+    (c: { snap: { endReason: VoiceCall['snap']['endReason']; error: unknown; neverConnected?: boolean }; record: () => SessionRecord }) => {
       const rec = c.record();
       const talked = rec.turns.filter((t) => t.role === 'user').length > 0;
       const wasLive = rec.id.startsWith('live-');
+      // Jonli rejim ulanmadi: foydalanuvchi bo'sh ekranda qolmasin — oddiy ovozli suhbat boshlanadi.
+      if (wasLive && c.snap.neverConnected && canTalk && !(rest > Date.now() && !config?.premium)) {
+        setCfgRefresh((n) => n + 1);
+        setView({ kind: 'call', key: Date.now() });
+        return;
+      }
       // Bepul: kunlik sessiya ishlatildi — qanday tugaganidan qat'i nazar (keyingisi ertaga). Super: faqat limitda.
       // Jonli rejimning o'z daqiqalari bor (server hisoblaydi) — u oddiy rejimni bloklamaydi.
       if (!wasLive && config && config.cooldownMinutes > 0 && (c.snap.endReason === 'limit' || (talked && !config.premium))) setRestUntil(Date.now() + config.cooldownMinutes * 60_000);
@@ -156,7 +162,7 @@ export function VoiceHub() {
       }
       setView({ kind: 'feedback', record: rec });
     },
-    [config, state.memory, state.name],
+    [config, state.memory, state.name, canTalk, rest],
   );
 
   async function confirmMemoryUpdate() {
@@ -370,7 +376,7 @@ export function VoiceHub() {
             <KruaLive cue={{ state: 'idle', face: 'neutral' }} size={110} />
             <div>
               <b>Hori dam olyapti</b>
-              <p className="muted">Yaxshi suhbatlashdingiz! Keyingi suhbatdan oldin Viviga dam kerak. Yana tayyor bo'lishiga {fmtLeft(rest - now)} qoldi.</p>
+              <p className="muted">Yaxshi suhbatlashdingiz! Keyingi suhbatdan oldin Horiga dam kerak. Yana tayyor bo'lishiga {fmtLeft(rest - now)} qoldi.</p>
               {isFree && (
                 <button type="button" className="btn btn-primary" onClick={() => setOffer('limit')}>
                   Hoziroq davom etish — Super
@@ -576,7 +582,7 @@ export function VoiceHub() {
                     Qo'lsiz rejim
                   </button>
                 </div>
-                <small className="muted">{prefs.inputMode === 'ptt' ? 'Vivini (yoki Space) bosib turib gapirasiz.' : 'Hech narsani bosmasdan gapirasiz — Hori doimo tinglaydi.'}</small>
+                <small className="muted">{prefs.inputMode === 'ptt' ? 'Horini (yoki Space) bosib turib gapirasiz.' : 'Hech narsani bosmasdan gapirasiz — Hori doimo tinglaydi.'}</small>
               </div>
             </section>
 
@@ -683,7 +689,7 @@ export function VoiceHub() {
             <ol>
               <li>«Gaplashish»ni bosing va mikrofonga ruxsat bering.</li>
               <li>
-                <b>Vivini (yoki Space) bosib turing</b>, gapiring, so'ng qo'yib yuboring. Qo'lsiz rejimda shunchaki gapiring.
+                <b>Horini (yoki Space) bosib turing</b>, gapiring, so'ng qo'yib yuboring. Qo'lsiz rejimda shunchaki gapiring.
               </li>
               <li>Hori 1–2 soniyada javob bera boshlaydi. Gapini bo'lmoqchi bo'lsangiz — yana bosib turing (yoki gapiring): Hori jim bo'lib tinglaydi.</li>
               <li>Hori oxirgi 10 ta replika almashinuvini eslab qoladi. «Eshitmadim» desa — balandroq va mikrofonga yaqinroq gapiring.</li>
@@ -702,7 +708,7 @@ export function VoiceHub() {
               <code>[fart]</code> — yashil bulut chiqaradi, <code>[boundaries]</code> — qo'li bilan ko'rsatib qattiq qaraydi. Senzurasiz rejimda <code>[fuck]</code> — o'rta barmog'ini ko'rsatib alangalanadi (ovozda aytilmaydi).
             </p>
             <h4>Qasos rejimi</h4>
-            <p className="muted small">Sozlamalarda yoqing: Vivini bosing yoki <kbd>F</kbd> — urish, <kbd>Q</kbd> — qurollar g'ildiragi, <kbd>1</kbd>–<kbd>6</kbd> — qurol tanlash, gapirish uchun 🎤 tugma yoki <kbd>Space</kbd>.</p>
+            <p className="muted small">Sozlamalarda yoqing: Horini bosing yoki <kbd>F</kbd> — urish, <kbd>Q</kbd> — qurollar g'ildiragi, <kbd>1</kbd>–<kbd>6</kbd> — qurol tanlash, gapirish uchun 🎤 tugma yoki <kbd>Space</kbd>.</p>
             <button type="button" className="btn btn-primary btn-lg" onClick={() => setShowHelp(false)}>
               Tushunarli
             </button>

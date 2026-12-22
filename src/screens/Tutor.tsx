@@ -102,6 +102,8 @@ function TextChat({ handoff }: { handoff?: TutorHandoff | null }) {
     window.setTimeout(() => setVoiceOut(false), 4000);
   };
   const abortRef = useRef<AbortController | null>(null);
+  /** Rozilik kutayotgan xabar — ruxsat berilgach o'zi qayta yuboriladi. */
+  const awaitingConsent = useRef(false);
   const recRef = useRef<SR | null>(null);
   const endRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -150,13 +152,13 @@ function TextChat({ handoff }: { handoff?: TutorHandoff | null }) {
 
   const setMessages = (fn: (m: ChatMessage[]) => ChatMessage[]) => setChats((c) => ({ ...c, [scenario]: fn(c[scenario] ?? []).slice(-40) }));
 
-  async function send(textRaw: string) {
+  async function send(textRaw: string, before = messages) {
     const text = textRaw.trim();
     if (!text || busy || memoryReview) return;
     recRef.current?.stop();
     stopAiSpeak();
     const userMsg: ChatMessage = { id: uid(), role: 'user', text, ts: Date.now() };
-    const history = [greeting, ...messages].filter((m) => !m.error).slice(-12).map((m) => ({ role: m.role, text: m.text }));
+    const history = [greeting, ...before].filter((m) => !m.error).slice(-12).map((m) => ({ role: m.role, text: m.text }));
     setMessages((m) => [...m, userMsg]);
     setInput('');
     setBusy(true);
@@ -198,6 +200,7 @@ function TextChat({ handoff }: { handoff?: TutorHandoff | null }) {
         setTimeout(() => setXpToast(null), 1400);
       }
     } catch (e) {
+      awaitingConsent.current = e instanceof TutorError && e.code === 'ai_consent_required';
       const failure = tutorFailureMessage(e);
       if (failure) setMessages((m) => [...m, { ...failure, id: uid(), ts: Date.now() }]);
     } finally {
@@ -300,12 +303,21 @@ function TextChat({ handoff }: { handoff?: TutorHandoff | null }) {
   const retry = () => {
     const lastUser = [...messages].reverse().find((m) => m.role === 'user');
     if (!lastUser) return;
-    setMessages((m) => {
-      const idx = m.lastIndexOf(lastUser);
-      return m.slice(0, idx);
-    });
-    setTimeout(() => send(lastUser.text), 0);
+    const before = messages.slice(0, messages.lastIndexOf(lastUser));
+    setMessages(() => before);
+    setTimeout(() => send(lastUser.text, before), 0);
   };
+  const retryNow = useRef(retry);
+  retryNow.current = retry;
+  useEffect(() => {
+    const on = () => {
+      if (!awaitingConsent.current) return;
+      awaitingConsent.current = false;
+      retryNow.current();
+    };
+    window.addEventListener('ai-consent-granted', on);
+    return () => window.removeEventListener('ai-consent-granted', on);
+  }, []);
 
   // Faqat alohida kelgan, validatsiya qilingan semantik cue ko'rsatiladi; matn belgilaridan harakat olinmaydi.
   const lastTutor = [...messages].reverse().find((m) => m.role === 'tutor' && !m.error);

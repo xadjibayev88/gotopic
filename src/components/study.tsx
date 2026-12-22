@@ -37,8 +37,14 @@ function WordPanel({ word, onClose }: { word: Vocab; onClose: () => void }) {
   useEffect(() => {
     const k = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
     window.addEventListener('keydown', k);
+    // Pastki menyu hashchange chiqarmaydi: panel yangi sahifa ustida qolib ketardi.
     window.addEventListener('hashchange', onClose);
-    return () => { window.removeEventListener('keydown', k); window.removeEventListener('hashchange', onClose); };
+    window.addEventListener('tab:change', onClose);
+    return () => {
+      window.removeEventListener('keydown', k);
+      window.removeEventListener('hashchange', onClose);
+      window.removeEventListener('tab:change', onClose);
+    };
   }, [onClose]);
   return createPortal(
     <div className="st-word" role="dialog" aria-label={word.ko}>

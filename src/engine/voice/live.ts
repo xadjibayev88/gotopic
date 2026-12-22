@@ -6,6 +6,7 @@ import type { InputMode, SessionRecord } from './prefs';
 import { talkStats } from './markers';
 import { NEUTRAL_VIVI_CUE, validateViviCue, type ViviCue } from '../../shared/vivi-cue';
 import type { SttResult } from './stt-result';
+import { askForAiConsent } from '../../state/ai-consent';
 
 /** Live cue data uses the same strict versioned semantic contract as the rest of the app. */
 export type LiveCue = ViviCue;
@@ -26,6 +27,8 @@ export interface LiveSnap {
   muted: boolean;
   error: string | null;
   endReason: 'user' | 'limit' | 'error' | null;
+  /** Aloqa umuman o'rnatilmadi (sozlama qabul qilinmadi) — oddiy ovozli suhbatga o'tish mumkin. */
+  neverConnected: boolean;
   cue: LiveCue;
   /** O'quvchi hozir gapiryapti (ilova aniqlagan). */
   userTalking: boolean;
@@ -49,7 +52,10 @@ export interface LiveOptions {
   reviewedTranscript?: ReviewedLiveTranscript;
 }
 
+/** Eski server javobi uchun zaxira; odatda manzilni server beradi (wsUrl). */
 const WS_URL = 'wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1alpha.GenerativeService.BidiGenerateContentConstrained';
+const CONNECT_TIMEOUT_MS = 12_000;
+
 function toBase64(bytes: Uint8Array): string {
   let s = '';
   for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
@@ -94,13 +100,14 @@ export class LiveSession {
   private nextTime = 0;
   private sources = new Set<AudioBufferSourceNode>();
   private timer = 0;
+  private connectTimer = 0;
   private raf = 0;
   private startedAt = 0;
   private speakingMs = 0;
   private readonly id = `live-${Date.now()}`;
 
   constructor(private o: LiveOptions) {
-    this.snap = { phase: 'connecting', level: 0, micLevel: 0, turns: [], liveUser: '', liveTutor: '', elapsedMs: 0, limitMs: 5 * 60_000, muted: false, error: null, endReason: null, cue: { ...NEUTRAL_VIVI_CUE }, userTalking: false };
+    this.snap = { phase: 'connecting', level: 0, micLevel: 0, turns: [], liveUser: '', liveTutor: '', elapsedMs: 0, limitMs: 5 * 60_000, muted: false, error: null, endReason: null, neverConnected: false, cue: { ...NEUTRAL_VIVI_CUE }, userTalking: false };
   }
 
   private set(p: Partial<LiveSnap>) {
@@ -109,7 +116,7 @@ export class LiveSession {
   }
 
   async start() {
-    let tok: { token?: string; minutes?: number; setup?: unknown; code?: string; message?: string };
+    let tok: { token?: string; wsUrl?: string; minutes?: number; setup?: unknown; code?: string; message?: string };
     try {
       const r = await fetch('./api/live/token', {
         method: 'POST',
@@ -127,7 +134,9 @@ export class LiveSession {
         }),
       });
       tok = await r.json().catch(() => ({}));
-      if (!r.ok || !tok.token) return this.fail(tok.message ?? "Jonli rejimga ulanib bo'lmadi.", tok.code === 'voice_limit' || tok.code === 'daily_limit' ? 'limit' : 'error');
+      const limited = tok.code === 'voice_limit' || tok.code === 'daily_limit';
+      if (!askForAiConsent(tok.code) && r.status >= 500) return this.failConnect();
+      if (!r.ok || !tok.token) return this.fail(tok.message ?? "Jonli rejimga ulanib bo'lmadi.", limited ? 'limit' : 'error');
     } catch {
       return this.fail("Internetga ulanib bo'lmadi.");
     }
@@ -147,14 +156,22 @@ export class LiveSession {
 
     // Sahifa yopilsa ham suhbat to'g'ri tugaydi (va hisobot yuboriladi).
     window.addEventListener('pagehide', () => this.end('user'), { once: true });
-    const ws = new WebSocket(`${WS_URL}?access_token=${encodeURIComponent(tok.token)}`);
+    const base = tok.wsUrl?.startsWith('wss://generativelanguage.googleapis.com/') ? tok.wsUrl : WS_URL;
+    const ws = new WebSocket(`${base}?access_token=${encodeURIComponent(tok.token)}`);
     this.ws = ws;
     ws.onopen = () => ws.send(JSON.stringify({ setup: tok.setup }));
     ws.onmessage = (ev) => void this.onMessage(ev);
-    ws.onerror = () => this.snap.phase !== 'ended' && this.fail("Jonli aloqa uzildi.");
+    // Google javob bermay qolsa, «Ulanmoqda…»da abadiy turib qolmaydi.
+    this.connectTimer = window.setTimeout(() => this.failConnect(), CONNECT_TIMEOUT_MS);
+    ws.onerror = () => {
+      if (this.snap.phase === 'ended') return;
+      if (this.startedAt) this.fail('Jonli aloqa uzildi.');
+      else this.failConnect();
+    };
     ws.onclose = (e) => {
       if (this.snap.phase === 'ended') return;
-      if (e.code === 1000) this.end('user');
+      if (!this.startedAt) this.failConnect(e.code);
+      else if (e.code === 1000) this.end('user');
       else this.fail(this.snap.elapsedMs >= this.snap.limitMs - 5000 ? 'Suhbat vaqti tugadi.' : "Jonli aloqa uzildi — qayta urinib ko'ring.", this.snap.elapsedMs >= this.snap.limitMs - 5000 ? 'limit' : 'error');
     };
   }
@@ -180,6 +197,7 @@ export class LiveSession {
     }
     this.stats.msgs++;
     if (m.setupComplete) {
+      clearTimeout(this.connectTimer);
       this.startedAt = Date.now();
       this.startMic();
       this.timer = window.setInterval(() => this.tick(), 500);
@@ -478,6 +496,14 @@ export class LiveSession {
     this.set({ muted, micLevel: 0 });
   }
 
+  /** Jonli rejim ochilmadi: xabar beramiz, VoiceHub oddiy ovozli suhbatni boshlaydi. */
+  private failConnect(code = 0) {
+    if (this.snap.phase === 'ended') return;
+    if (code) this.stats.errors.push(`ws:${code}`);
+    this.set({ neverConnected: true });
+    this.fail('Jonli rejim ulanmadi — oddiy ovozli suhbatga o‘tamiz.');
+  }
+
   private fail(message: string, reason: 'error' | 'limit' = 'error') {
     this.set({ error: message });
     this.end(reason);
@@ -495,6 +521,7 @@ export class LiveSession {
       /* hisobot yetmasa ham bo'ladi */
     }
     clearInterval(this.timer);
+    clearTimeout(this.connectTimer);
     cancelAnimationFrame(this.raf);
     if (this.snap.liveUser.trim()) this.pushTurn('user', this.snap.liveUser.trim());
     if (this.snap.liveTutor.trim()) this.pushTurn('tutor', this.snap.liveTutor.trim());

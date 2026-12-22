@@ -2,7 +2,6 @@ import { SafeMount } from './components/pal/SafeMount';
 import { PalWatcher } from './components/pal/PalWatcher';
 import { Intro } from './components/Intro';
 import { WelcomeBack } from './components/WelcomeBack';
-import { uiMotionAllowed } from './engine/motion';
 import { telegramBack } from './engine/telegram';
 import { closeTopSheet, onSheetChange, sheetOpen } from './engine/sheetExit';
 import { BoltIcon, CoinIcon, FishIcon } from './components/TopBarIcons';
@@ -124,23 +123,21 @@ const PaneBody = memo(function PaneBody({ id, onStart, onManageAiConsent }: { id
 });
 
 type Dir = 'fwd' | 'back';
-const LEAVE_MS = 240;
 
 /**
- * Sahifa qatlami: ko'rinmaydiganlari yashiriladi (o'chirilmaydi) — qaytib o'tish bir zumda.
- * Almashganda eski sahifa o'z joyida qotirilib (fixed) so'nadi, yangisi yon tomondan sirpanib kiradi.
- * Harakatning o'zi CSS'da: design/motion.css.
+ * Sahifa qatlami: ko'rinmaydiganlari o'chirilmaydi, faqat yashiriladi (shell.css: content-visibility) — qaytib
+ * o'tish bir zumda. Eski sahifa darhol ketadi, yangisi yon tomondan sirpanib kiradi: ikki sahifa hech qachon
+ * ustma-ust ko'rinmaydi. Kartalar faqat birinchi kirishda ketma-ket ochiladi (first). Harakat: design/motion.css.
  */
-const Pane = memo(function Pane({ id, on, leaveTop, dir, onStart, onManageAiConsent }: { id: Tab; on: boolean; leaveTop: number | null; dir: Dir; onStart: (c: SessionConfig) => void; onManageAiConsent: () => void }) {
-  const leaving = !on && leaveTop !== null;
+const Pane = memo(function Pane({ id, on, first, dir, onStart, onManageAiConsent }: { id: Tab; on: boolean; first: boolean; dir: Dir; onStart: (c: SessionConfig) => void; onManageAiConsent: () => void }) {
   return (
-    <div className={`tab-pane page-${dir} ${leaving ? 'leaving' : ''}`} hidden={!on && !leaving} aria-hidden={!on}>
-      <div className="tab-pane-in" style={leaving ? { marginTop: leaveTop } : undefined}>
+    <div className={`tab-pane page-${dir} ${first ? 'first' : ''}`} hidden={!on} aria-hidden={!on}>
+      <div className="tab-pane-in">
         <PaneBody id={id} onStart={onStart} onManageAiConsent={onManageAiConsent} />
       </div>
     </div>
   );
-}, (a, b) => a.on === b.on && a.id === b.id && a.leaveTop === b.leaveTop && (!b.on || a.dir === b.dir) && a.onStart === b.onStart && a.onManageAiConsent === b.onManageAiConsent);
+}, (a, b) => a.on === b.on && a.id === b.id && (!b.on || (a.dir === b.dir && a.first === b.first)) && a.onStart === b.onStart && a.onManageAiConsent === b.onManageAiConsent);
 
 import { initAds, loadAdsense, maybeInterstitial, setImmersive } from './engine/ads';
 import { stopSpeaking } from './engine/audio';
@@ -286,13 +283,12 @@ export function App() {
 
   const wide = useMedia('(min-width: 1180px)');
   const [dir, setDir] = useState<Dir>('fwd');
-  // Ketayotgan sahifa: qaysi bo'lim va ekrandagi tepa chegarasi (aylantirilgan holati saqlanib so'nadi).
-  const [leaving, setLeaving] = useState<{ id: Tab; top: number } | null>(null);
-  useEffect(() => {
-    if (!leaving) return;
-    const t = window.setTimeout(() => setLeaving(null), LEAVE_MS);
-    return () => clearTimeout(t);
-  }, [leaving]);
+  // Kartalar ketma-ket ochilishi — har sahifada faqat birinchi kirishda.
+  const [seen, setSeen] = useState<readonly Tab[]>([]);
+  // Menyudagi tanlov sahifadan oldin yonadi: og'ir sahifa chizilayotganda ham tugma darhol javob beradi.
+  const [picked, setPicked] = useState<Tab | null>(null);
+  const pending = useRef(0);
+  useEffect(() => () => cancelAnimationFrame(pending.current), []);
   // Menyu, havola va «orqaga» — hammasi shu bitta yo'ldan o'tadi.
   const switchTo = useRef<(t: Tab) => void>(() => {});
   switchTo.current = (t) => {
@@ -303,21 +299,29 @@ export function App() {
     const to = TABS.findIndex((x) => x.id === (BACK_TO[t] ?? t));
     const deeper = Number(!!BACK_TO[t]) - Number(!!BACK_TO[cur]);
     setDir((from === to ? deeper >= 0 : to > from) ? 'fwd' : 'back');
-    const pane = uiMotionAllowed() ? document.querySelector('.content > .tab-pane:not([hidden]):not(.leaving)') : null;
-    setLeaving(pane ? { id: cur, top: pane.getBoundingClientRect().top } : null);
+    setSeen((v) => (v.includes(cur) ? v : [...v, cur]));
+    setPicked(null);
     setVisited((v) => (v.includes(t) ? v : [...v, t]));
     setTab(t);
   };
   const go = (t: Tab) => {
-    if (t === tab) {
+    cancelAnimationFrame(pending.current);
+    if (t === tabNow.current) {
+      setPicked(null);
       // Darslar xaritasi pastdan tepaga — qayta bosilganda tepaga emas, joriy darsga qaytamiz.
       if (t === 'learn') window.dispatchEvent(new Event('learn:focus'));
       else window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
-    history.replaceState(null, '', `#/${t}`);
-    window.dispatchEvent(new Event('tab:change'));
-    switchTo.current(t);
+    // Avval menyu chiziladi (1 kadr), keyin sahifa almashadi. Tez-tez bosilsa — faqat oxirgi tanlov ochiladi.
+    setPicked(t);
+    pending.current = requestAnimationFrame(() => {
+      pending.current = requestAnimationFrame(() => {
+        history.replaceState(null, '', `#/${t}`);
+        window.dispatchEvent(new Event('tab:change'));
+        switchTo.current(t);
+      });
+    });
   };
 
   const startRef = useRef<(c: SessionConfig) => void>(() => {});
@@ -404,7 +408,7 @@ export function App() {
         <TopBar onShop={() => go('shop')} onProfile={() => go('profile')} />
         <div className="content">
             {visited.map((id) => (
-              <Pane key={id} id={id} on={id === tab} leaveTop={leaving?.id === id ? leaving.top : null} dir={dir} onStart={stableStart} onManageAiConsent={openAiConsent} />
+              <Pane key={id} id={id} on={id === tab} first={!seen.includes(id)} dir={dir} onStart={stableStart} onManageAiConsent={openAiConsent} />
             ))}
         </div>
       </div>
@@ -417,7 +421,7 @@ export function App() {
 
       <TabBar
         tabs={TAB_ITEMS}
-        active={BACK_TO[tab] ?? tab}
+        active={BACK_TO[picked ?? tab] ?? picked ?? tab}
         onSelect={go}
       />
       <PullToRefresh onRefresh={sync} disabled={tab === 'tutor' || !!blocked || aiConsentOpen} />

@@ -30,7 +30,6 @@ export function GoTopicAssistant({ hidden }: { hidden?: boolean }) {
       );
     } catch (e) {
       if (e instanceof TutorError && e.code === 'ai_consent_required') {
-        window.dispatchEvent(new CustomEvent('ai-consent-needed'));
         throw new Error('Javob berishim uchun AI’dan foydalanishga rozilik kerak. Ochilgan oynada ruxsat bering va savolni qayta yuboring.');
       }
       throw e;

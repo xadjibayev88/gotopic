@@ -5,14 +5,12 @@
 /* ---------- Sahifa almashishi ---------- */
 .tab-pane.page-fwd { --from: 28px; }
 .tab-pane.page-back { --from: -28px; }
-.tab-pane:not([hidden]):not(.leaving) > .tab-pane-in { animation: gt-page-in var(--t-page) var(--ease) backwards; }
-.tab-pane.leaving { position: fixed; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; padding: 0 var(--side); }
-.tab-pane.leaving > .tab-pane-in { max-width: 608px; margin-inline: auto; animation: gt-page-out 240ms var(--ease) both; }
-@keyframes gt-page-in { from { opacity: 0; transform: translate3d(var(--from), 0, 0); } }
-@keyframes gt-page-out { to { opacity: 0; transform: translate3d(calc(var(--from) * -.6), 0, 0); } }
+.tab-pane:not([hidden]) > .tab-pane-in { animation: gt-page-in var(--t-page) var(--ease) backwards; }
+/* 0 dan emas: birinchi kadr bo'm-bo'sh ekran bo'lib «yalt» etmasin. */
+@keyframes gt-page-in { from { opacity: .4; transform: translate3d(var(--from), 0, 0); } 45% { opacity: 1; } }
 
 /* ---------- Kartalar ketma-ket ---------- */
-.tab-pane:not([hidden]):not(.leaving) .gt-stagger > * { animation: gt-rise 420ms var(--ease) backwards; }
+.tab-pane.first:not([hidden]) .gt-stagger > * { animation: gt-rise 420ms var(--ease) backwards; }
 .gt-stagger > :nth-child(1) { animation-delay: 30ms !important; }
 .gt-stagger > :nth-child(2) { animation-delay: 75ms !important; }
 .gt-stagger > :nth-child(3) { animation-delay: 120ms !important; }
@@ -27,8 +25,10 @@
 @keyframes gt-draw { from { stroke-dashoffset: 1; } }
 
 /* ---------- Pastki menyu ---------- */
-.gt-dock-pill { transition: transform 340ms var(--ease), opacity var(--t-fast); }
-.gt-tab { transition: color var(--t-fast); }
+.gt-dock-pill { transition: transform 280ms var(--ease), opacity var(--t-fast); }
+/* Yozuv oqarishi tabletka yetib kelishiga mos: oq fonda oq yozuv bo'lib yo'qolib qolmaydi. */
+.gt-tab { transition: color 60ms; }
+.gt-tab.on { transition: color 100ms 90ms; }
 .gt-tab-ico { transition: transform 260ms var(--ease); }
 .gt-tab.on .gt-tab-ico { transform: translateY(-1px) scale(1.06); }
 .gt-seg > i { transition: transform 300ms var(--ease), width 300ms var(--ease); }
@@ -62,13 +62,13 @@ button.gt-card:active:not(:disabled), a.gt-card:active, .gt-word:active, .gq-cat
 .folder.open .folder-item { animation: gt-rise 320ms var(--ease) calc(min(var(--fi), 8) * 35ms) backwards; }
 .gt-bar > i { transition: transform 700ms var(--ease); }
 .gt-ring .fg { transition: stroke-dashoffset 800ms var(--ease), opacity var(--t-fast); }
-.tab-pane:not([hidden]) .gt-ring .fg { animation: gt-ring 900ms var(--ease) 120ms backwards; }
+.tab-pane.first:not([hidden]) .gt-ring .fg { animation: gt-ring 900ms var(--ease) 120ms backwards; }
 @keyframes gt-ring { from { stroke-dashoffset: 100; } }
-.tab-pane:not([hidden]) .gt-stagger .gt-bar > i { animation: gt-bar 800ms var(--ease) 160ms backwards; }
+.tab-pane.first:not([hidden]) .gt-stagger .gt-bar > i { animation: gt-bar 800ms var(--ease) 160ms backwards; }
 @keyframes gt-bar { from { transform: scaleX(0); } }
-.tab-pane:not([hidden]) .gt-chart-bars i { animation: gt-grow 600ms var(--ease) backwards; }
+.tab-pane.first:not([hidden]) .gt-chart-bars i { animation: gt-grow 600ms var(--ease) backwards; }
 @keyframes gt-grow { from { transform: scaleY(0); } }
-.tab-pane:not([hidden]) .gt-podium-step { transform-origin: 50% 100%; animation: gt-grow 520ms var(--ease) 180ms backwards; }
+.tab-pane.first:not([hidden]) .gt-podium-step { transform-origin: 50% 100%; animation: gt-grow 520ms var(--ease) 180ms backwards; }
 
 /* ---------- Xabarlar, bildirish ---------- */
 .gt-msg { animation: gt-msg-in 300ms var(--ease) backwards; }
@@ -96,8 +96,7 @@ html.lite .gt-dock { -webkit-backdrop-filter: none; backdrop-filter: none; }
 html.lite[data-theme='light'] .gt-dock { background: #FFFFFF; }
 html.lite[data-theme='dark'] .gt-dock { background: #1B1E46; }
 html.weak .gt-stagger > *, html.weak .gt-swap, html.weak .folder-item, html.weak .gt-chart-bars i, html.weak .gt-podium-step, html.weak .gt-path .done { animation: none !important; }
-html.weak .tab-pane:not([hidden]):not(.leaving) > .tab-pane-in { animation: gt-fade 160ms ease-out backwards; }
-html.weak .tab-pane.leaving { display: none; }
+html.weak .tab-pane:not([hidden]) > .tab-pane-in { animation: gt-fade 160ms ease-out backwards; }
 html.weak .modal-back > .sheet { animation: gt-fade 160ms ease-out backwards; }
 
 /* Kuchsiz qurilmada maskot va yuqori satr belgilari ham tinch turadi — har kadr chizilmaydi. */

@@ -2,6 +2,10 @@
 .shell { min-height: 100dvh; display: flex; justify-content: center; }
 .gt-main { position: relative; flex: 1; min-width: 0; max-width: 640px; padding-bottom: calc(var(--dock-all) + 24px); }
 .content { position: relative; padding: 0 var(--side); overflow-x: clip; }
+/* Yashirin sahifa: chizilgan holati saqlanadi (display: none har qaytishda hammasini qayta hisoblatardi). */
+@supports (content-visibility: hidden) {
+  .tab-pane[hidden] { display: block; position: absolute; inset: 0 var(--side) auto; height: 0; overflow: hidden; content-visibility: hidden; pointer-events: none; }
+}
 .page { display: flex; flex-direction: column; gap: var(--gap); padding: 10px 0 24px; }
 .sidebar, .rightbar { display: none; }
 .page-loading { height: 50vh; }
@@ -51,6 +55,9 @@ html[data-theme='light'] .sheet { background: #F3F1FB; }
   .modal-back { align-items: center; padding: 24px; }
   .sheet { border-radius: 32px; }
 }
+
+/* Rozilik oynasi ovozli suhbat ekranidan (z-index 200) ham ustda tursin. */
+.modal-back.over-call { z-index: 260; }
 
 /* Papka */
 .folder { border: 1px solid var(--edge); border-radius: var(--r-card); background: var(--card); box-shadow: var(--shadow-1); overflow: hidden; }

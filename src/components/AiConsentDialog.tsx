@@ -84,6 +84,12 @@ export function AiConsentDialog({ open, onClose, preselectAll = false }: { open:
       return;
     }
     setConsent(r.body.consent);
+    if (preselectAll) {
+      // Oyna AI so'rovi uchun ochilgan edi: rozilik berildi — yopiladi va kutib turgan so'rov davom etadi.
+      window.dispatchEvent(new CustomEvent('ai-consent-granted'));
+      onClose();
+      return;
+    }
     setMessage('Tanlangan roziliklar serverda saqlandi. Provider yo‘llari alohida server sozlamasisiz yoqilmaydi.');
   };
 
@@ -121,7 +127,7 @@ export function AiConsentDialog({ open, onClose, preselectAll = false }: { open:
   const oldVersion = !!consent && consent.policyVersion !== policyVersion;
 
   return (
-    <div className="modal-back" onClick={onClose}>
+    <div className="modal-back over-call" onClick={onClose}>
       <div className="sheet ai-consent-sheet" style={{ overflowY: 'auto', alignItems: 'stretch' }} role="dialog" aria-modal="true" aria-labelledby="ai-consent-title" onClick={(e) => e.stopPropagation()}>
         <div className="big-emoji" aria-hidden="true"><Ic name="shield" size={48} /></div>
         <h3 id="ai-consent-title">Hori AI — rozilik va maxfiylik</h3>

@@ -29,6 +29,9 @@ export function claudeTextConfigFromEnv(env: NodeJS.ProcessEnv): ClaudeTextConfi
   });
 }
 
+export const CLAUDE_REJECTED_PAUSE_MS = 10 * 60_000;
+const isRejectedKey = (status?: number): boolean => status === 401 || status === 403;
+
 function isRecord(v: unknown): v is Record<string, unknown> {
   return typeof v === 'object' && v !== null && !Array.isArray(v);
 }
@@ -91,6 +94,7 @@ export async function claudeGenerateJson(cfg: ClaudeTextConfig, prompt: AiPrompt
       });
       if (!res.ok) {
         last = Object.assign(new Error(`claude HTTP ${res.status}`), { status: res.status });
+        if (isRejectedKey(res.status)) break; // kalit yaroqsiz — boshqa model ham rad etiladi
         continue;
       }
       const j: unknown = await res.json();
@@ -118,14 +122,18 @@ export async function claudeGenerateJson(cfg: ClaudeTextConfig, prompt: AiPrompt
  * Asosiy provayderning matnli qismini Claude bilan almashtiradi; ovoz usullari o'zgarmaydi.
  * Kalit berilmagan bo'lsa, provayder qanday bo'lsa shunday qaytadi.
  */
-export function withClaudeText(base: AiProvider, cfg: ClaudeTextConfig, fetchImpl: typeof fetch, log: (msg: string) => void = () => {}): AiProvider {
+export function withClaudeText(base: AiProvider, cfg: ClaudeTextConfig, fetchImpl: typeof fetch, log: (msg: string) => void = () => {}, now: () => number = Date.now): AiProvider {
   if (!cfg.apiKey || cfg.models.length === 0) return base;
+  // Kalit rad etilsa (401/403) har xabarda qayta urinish javobni bekorga sekinlashtiradi — bir muddat to'g'ridan-to'g'ri Gemini.
+  let rejectedUntil = 0;
   const generateJson = async (prompt: AiPrompt, signal?: AbortSignal): Promise<unknown> => {
+    if (now() < rejectedUntil) return base.generateJson(prompt, signal);
     try {
       return await claudeGenerateJson(cfg, prompt, signal, fetchImpl);
     } catch (e) {
       if (signal?.aborted) throw e;
       const err = e as { status?: number; message?: string };
+      if (isRejectedKey(err.status)) rejectedUntil = now() + CLAUDE_REJECTED_PAUSE_MS;
       log(`Claude matn javobi ishlamadi (${err.status ?? err.message ?? 'xato'}), Gemini'ga o'tildi.`);
       return base.generateJson(prompt, signal);
     }

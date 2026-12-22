@@ -54,8 +54,10 @@ export function PalWatcher({ app, pages, watch, hidden, kind }: Props) {
       else palMood(pg.mood, 2600);
     };
     onRoute();
-    window.addEventListener('hashchange', onRoute);
-    return () => { clearTimeout(t); window.removeEventListener('hashchange', onRoute); };
+    // Menyu sahifani history.replaceState bilan almashtiradi — hashchange kelmaydi va eski gap yangi sahifani to'sib turardi.
+    const evs = ['hashchange', 'tab:change'] as const;
+    evs.forEach((e) => window.addEventListener(e, onRoute));
+    return () => { clearTimeout(t); evs.forEach((e) => window.removeEventListener(e, onRoute)); };
   }, [app, pages]);
 
   // 40 soniya hech narsa qilinmasa — uxlaydi; tegilganda cho'chib uyg'onadi.

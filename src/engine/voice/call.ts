@@ -94,7 +94,7 @@ export interface Snapshot {
   turns: Turn[];
   notice: Notice;
   noticeText: string;
-  error: MicError | 'ai' | 'stt' | null;
+  error: MicError | 'ai' | 'stt' | 'consent' | null;
   elapsedMs: number;
   limitMs: number;
   tired: boolean;
@@ -372,9 +372,16 @@ export class VoiceCall {
   private onSttError(e: SttError, message?: string) {
     if (this.snap.phase === 'ended') return;
     if (e === 'denied') return this.set({ error: 'denied', phase: 'ended', endReason: 'error' });
+    // Rozilik oynasi ochildi: mikrofon to'xtaydi, aks holda qo'lsiz rejim har gapda shu xatoni takrorlardi.
+    if (e === 'consent') return this.stopForConsent();
     if (e === 'too-long') return this.notice('tooLong');
     this.notice(e === 'quota' ? 'rateLimited' : 'sttFailed', message ?? '');
     this.toReady();
+  }
+
+  private stopForConsent() {
+    this.end('error');
+    this.set({ error: 'consent' });
   }
 
   private toReady() {
@@ -486,6 +493,7 @@ export class VoiceCall {
       if (!responseComplete || !acc.trim()) this.set({ live: '', cue: { ...NEUTRAL_VIVI_CUE } });
       if (responseComplete && acc.trim()) this.addTurn('tutor', acc.trim());
       this.tts.end();
+      if (code === 'ai_consent_required') return this.stopForConsent();
       if (code === 'voice_limit') {
         // Bepul ovozli suhbat limiti tugadi — suhbat yakunlanadi (tahlil va dam olish ekrani).
         this.notice('upstream', (e as Error).message, 6000);

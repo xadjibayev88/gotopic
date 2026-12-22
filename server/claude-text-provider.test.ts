@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { AiProvider } from './ai-provider.ts';
-import { chatBody, claudeTextConfigFromEnv, withClaudeText } from './claude-text-provider.ts';
+import { CLAUDE_REJECTED_PAUSE_MS, chatBody, claudeTextConfigFromEnv, withClaudeText } from './claude-text-provider.ts';
 
 const prompt = {
   systemInstruction: 'Sen ustozsan.',
@@ -81,5 +81,19 @@ describe('Claude matn qatlami', () => {
     const p = withClaudeText(b, cfg(), (async () => { fetched++; return reply('{"text":"c"}'); }) as typeof fetch);
     expect(await p.generateJsonLite!(prompt)).toEqual({ text: 'gemini' });
     expect(fetched).toBe(0);
+  });
+
+  it('kalit rad etilsa (401) bir muddat to‘g‘ridan-to‘g‘ri Gemini ishlaydi', async () => {
+    const b = base();
+    let calls = 0;
+    let t = 1000;
+    const p = withClaudeText(b, cfg(), (async () => { calls++; return reply('', 401); }) as unknown as typeof fetch, () => undefined, () => t);
+    await p.generateJson(prompt);
+    await p.generateJson(prompt);
+    expect(calls).toBe(1); // ikkinchi model ham, ikkinchi so'rov ham bekorga urinmaydi
+    expect(b.calls).toBe(2);
+    t += CLAUDE_REJECTED_PAUSE_MS + 1;
+    await p.generateJson(prompt);
+    expect(calls).toBe(2);
   });
 });

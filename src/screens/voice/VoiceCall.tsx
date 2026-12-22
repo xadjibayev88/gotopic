@@ -21,6 +21,7 @@ const MIC_ERRORS: Record<string, string> = {
   notfound: "Mikrofon topilmadi. Mikrofonni ulang va qayta urinib ko'ring.",
   busy: "Mikrofon boshqa ilova tomonidan band. Qo'ng'iroq yoki yozuvni yoping va qayta urinib ko'ring.",
   unsupported: "Bu brauzer mikrofon yoki audio bilan ishlashni qo'llamaydi. Chrome, Edge yoki Safari'ning yangi versiyasini sinab ko'ring.",
+  consent: 'Hori gapirishi uchun AI roziligi kerak. Ochilgan oynada ruxsat bering va suhbatni qayta boshlang.',
   ai: 'AI ustoz serveri sozlanmagan — administratorga yozing. Darslar ishlayveradi.',
   stt: 'Cloud nutqni aniqlash hozir mavjud emas. Matnli ustozdan foydalaning yoki keyinroq qayta urinib ko‘ring.',
 };
@@ -142,14 +143,14 @@ export function VoiceCallScreen({
             ? 'Hori gapirmoqda…'
             : 'Sizning navbatingiz';
   const hint = game
-    ? "Urish uchun Vivini bosing yoki F · Q — qurollar · gapirish uchun 🎤 yoki Space"
+    ? "Urish uchun Horini bosing yoki F · Q — qurollar · gapirish uchun 🎤 yoki Space"
     : s.phase === 'speaking'
       ? ptt
-        ? "Gapini bo'lish uchun Vivini bosib turing"
+        ? "Gapini bo'lish uchun Horini bosib turing"
         : "Gapira boshlang — Hori jim bo'lib tinglaydi"
         : s.phase === 'ready'
           ? ptt
-            ? 'Gapirish uchun Vivini yoki Space\'ni bosib turing'
+            ? 'Gapirish uchun Horini yoki Space\'ni bosib turing'
             : 'Shunchaki gapiring — Hori tinglayapti'
           : s.phase === 'review'
             ? 'Matnni tekshiring, tasdiqlang yoki qayta gapiring'
@@ -206,7 +207,7 @@ export function VoiceCallScreen({
         <button
           type="button"
           className="call-avatar"
-          aria-label={game ? 'Urish uchun Vivini bosing' : ptt ? 'Gapirish uchun bosib turing' : 'Hori'}
+          aria-label={game ? 'Urish uchun Horini bosing' : ptt ? 'Gapirish uchun bosib turing' : 'Hori'}
           onClick={(e) => {
             if (!game) return;
             const r = (e.currentTarget as HTMLElement).getBoundingClientRect();

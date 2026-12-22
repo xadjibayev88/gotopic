@@ -30,7 +30,8 @@ import { createProviderCall, geminiApiProviderConfigFromEnv, googleProviderConfi
 import { createGeminiApiProvider } from './gemini-api-provider.ts';
 import { claudeTextConfigFromEnv, withClaudeText } from './claude-text-provider.ts';
 import { createAiKeyAlerter } from './ai-alerts.ts';
-import { createLiveTokenRoute, mintGeminiLiveToken } from './live-route.ts';
+import { createLiveTokenRoute, liveSetup, mintGeminiLiveToken } from './live-route.ts';
+import { liveCandidates, pickLive, probeLive, type LiveCandidate } from './live-probe.ts';
 import { liveInstruction, parseTutorRequest } from './tutor.ts';
 import { adsConfigScript, appAdsTxt, createKeyCache, verifySsv } from './admob-ssv.ts';
 import { registerClientLogRoute, type RouteTable } from './client-log.ts';
@@ -191,7 +192,7 @@ const CSP_BASE = [
   "media-src 'self' data: blob:",
   "font-src 'self' data:",
   "style-src 'self' 'unsafe-inline' https://accounts.google.com",
-  "connect-src 'self' https://*.wikipedia.org https://*.wikimedia.org https://accounts.google.com https://*.google.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://telegram.org https://oauth.telegram.org",
+  "connect-src 'self' https://*.wikipedia.org https://*.wikimedia.org https://accounts.google.com https://*.google.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://telegram.org https://oauth.telegram.org wss://generativelanguage.googleapis.com",
   "frame-src 'self' https://accounts.google.com https://oauth.telegram.org https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://www.facebook.com https://appleid.apple.com https://www.youtube-nocookie.com",
   "worker-src 'self'",
   "manifest-src 'self'",
@@ -969,6 +970,16 @@ const LIVE_API_KEY = geminiApiProviderConfigFromEnv(process.env).apiKey ?? '';
 function liveReady(): boolean {
   return AI_PROVIDER_MODE === 'gemini-api' && env.LIVE_DISABLED !== '1' && !!LIVE_API_KEY && aiRoutesEffectivelyReady();
 }
+let liveNow: LiveCandidate = { model: LIVE_MODEL, version: 'v1alpha' };
+/** Ishga tushganda bir marta: Live haqiqatan ulanadimi, qaysi model/versiya bilan (natija logda). */
+async function checkLive(): Promise<void> {
+  if (!liveReady() || env.LIVE_PROBE === '0') return;
+  const picked = await pickLive(liveCandidates(LIVE_MODEL), (c) => probeLive(c, {
+    apiKey: LIVE_API_KEY,
+    setup: (model) => liveSetup({ model, voice: GOOGLE_TTS_VOICE, instruction: 'Sen Hori.', react: true, manualVad: true }),
+  }), (m) => console.log(m));
+  if (picked) liveNow = picked;
+}
 const liveTokenRoute = createLiveTokenRoute({
   enabled: liveReady,
   originAllowed: aiRequestOriginAllowed,
@@ -986,8 +997,8 @@ const liveTokenRoute = createLiveTokenRoute({
     const parsed = parseTutorRequest(sanitizeTutorBodyForMemoryConsent(subject, { ...raw, message: typeof raw.message === 'string' && raw.message ? raw.message : 'jonli suhbat', mode: 'voice' }));
     return typeof parsed === 'string' ? { text: parsed } : liveInstruction(parsed);
   },
-  mintToken: (minutes, signal) => mintGeminiLiveToken(LIVE_API_KEY, minutes, signal),
-  model: LIVE_MODEL,
+  mintToken: (minutes, signal, version) => mintGeminiLiveToken(LIVE_API_KEY, minutes, signal, fetch, version),
+  live: () => liveNow,
   voice: GOOGLE_TTS_VOICE,
   respond: json,
 });
@@ -1104,6 +1115,7 @@ server.keepAliveTimeout = 65_000;
 
 startBot();
 warmCompressed(ROOT);
+setTimeout(() => void checkLive().catch(() => undefined), 3000).unref();
 server.listen(PORT, () =>
   console.log(`Go Topic server: http://localhost:${PORT} · AI: ${aiRoutesEffectivelyReady()
     ? `yoqilgan (${AI_PROVIDER_MODE === 'gemini-api' ? 'Gemini API, bepul' : 'Google Cloud Vertex'} · ${AI_RUNTIME_CONFIG.model})`

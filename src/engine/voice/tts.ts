@@ -5,6 +5,7 @@
 //    chet tilidagi qismlar serverdagi bepul ovozdan (/api/say) olinadi.
 //  - Super (Gemini) ovozi xato bersa yoki limiti tugasa — o'sha gap telefon ovozida o'qiladi, suhbat uzilmaydi.
 // Barge-in: stop() hamma narsani darhol to'xtatadi.
+import { askForAiConsent } from '../../state/ai-consent';
 import { displayText, langSegments, speechText } from './markers';
 
 export type TtsEngine = 'elevenlabs' | 'browser' | 'text';
@@ -175,7 +176,7 @@ export class TtsQueue {
       if (res.status === 403) {
         const b = (await res.json().catch(() => ({}))) as { code?: string };
         // Rozilik yo'q (masalan, Telegram/Google orqali kirilgan, rozilik hali berilmagan) — oynani ochamiz.
-        if (b.code === 'ai_consent_required') window.dispatchEvent(new CustomEvent('ai-consent-needed'));
+        askForAiConsent(b.code);
         this.onFail?.('tts_failed');
         return null;
       }

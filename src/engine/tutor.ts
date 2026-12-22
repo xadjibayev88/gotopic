@@ -1,3 +1,4 @@
+import { askForAiConsent } from '../state/ai-consent';
 import { ROLES } from '../data/characters';
 import { normalizeMarkers } from './voice/markers';
 // Hori ustoz — mijoz tomoni: kontekst yig'ish, oqimli so'rov, javobni bo'laklash.
@@ -128,6 +129,7 @@ export async function askTutor(
       });
       continue;
     }
+    askForAiConsent(body?.code);
     throw new TutorError(body?.code ?? 'upstream', body?.message ?? 'AI ustoz hozircha javob bera olmadi.');
   }
   const reader = res.body.getReader();
