@@ -30,16 +30,16 @@
 .st-cal header small { color: var(--muted); font-size: 13.500px; }
 .st-cal .prev svg { transform: scaleX(-1); }
 .st-cal .gt-ibtn:disabled { opacity: .3; }
-.st-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px 0; text-align: center; }
-.st-grid:not(.head) { animation: st-month 300ms var(--ease); }
+.sk-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px 0; text-align: center; }
+.sk-days:not(.head) { animation: st-month 300ms var(--ease); }
 @keyframes st-month { from { opacity: 0; transform: translate3d(calc(var(--dir) * 26px), 0, 0); } }
-.st-grid small { color: var(--muted); font-size: 12.500px; padding-bottom: 4px; }
-.st-grid span { display: grid; place-items: center; height: 36px; font-size: 14.500px; font-weight: 600; color: var(--muted); border-radius: 18px; }
-.st-grid .on { background: var(--gold-tint); color: var(--gold-ink); }
-.st-grid .frozen { background: var(--primary-tint); color: var(--primary-ink); }
-.st-grid .l { border-top-left-radius: 0; border-bottom-left-radius: 0; }
-.st-grid .r { border-top-right-radius: 0; border-bottom-right-radius: 0; }
-.st-grid .today { box-shadow: inset 0 0 0 2px var(--primary); border-radius: 18px; color: var(--text); }
+.sk-days small { color: var(--muted); font-size: 12.500px; padding-bottom: 4px; }
+.sk-days span { display: grid; place-items: center; height: 36px; font-size: 14.500px; font-weight: 600; color: var(--muted); border-radius: 18px; }
+.sk-days .on { background: var(--gold-tint); color: var(--gold-ink); }
+.sk-days .frozen { background: var(--primary-tint); color: var(--primary-ink); }
+.sk-days .l { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.sk-days .r { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.sk-days .today { box-shadow: inset 0 0 0 2px var(--primary); border-radius: 18px; color: var(--text); }
 
 /* Haftalik yakun */
 .rw .wk-xp { font-size: clamp(38px, 12vw, 52px); color: #FFD23F; }
@@ -58,4 +58,4 @@
 @keyframes gt-combo { 0% { opacity: 1; transform: rotate(-6deg) translate3d(-105%, 0, 0); } 32%, 68% { opacity: 1; transform: rotate(-6deg); } 100% { opacity: 1; transform: rotate(-6deg) translate3d(105%, 0, 0); } }
 @keyframes gt-combo-n { from { opacity: 0; transform: scale(1.7); } }
 html.weak .gt-combo, html[data-motion='reduce'] .gt-combo { display: none; }
-html.weak :is(.wk-bars i, .st-grid) { animation: none !important; }
+html.weak :is(.wk-bars i, .sk-days) { animation: none !important; }

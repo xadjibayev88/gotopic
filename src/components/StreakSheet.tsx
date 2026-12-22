@@ -49,8 +49,8 @@ function MonthGrid() {
         <div><b>{`${monthName(first)} ${first.getFullYear()}`}</b><small>{`${active} kun o'qildi`}</small></div>
         <button type="button" className="gt-ibtn" aria-label="Keyingi oy" disabled={back === 0} onClick={() => move(1)}><Chevron /></button>
       </header>
-      <div className="st-grid head" aria-hidden="true">{weekdayLabels().map((d) => <small key={d}>{d}</small>)}</div>
-      <div className="st-grid" key={firstKey} style={{ '--dir': dir } as CSSProperties}>
+      <div className="sk-days head" aria-hidden="true">{weekdayLabels().map((d) => <small key={d}>{d}</small>)}</div>
+      <div className="sk-days" key={firstKey} style={{ '--dir': dir } as CSSProperties}>
         {Array.from({ length: lead }, (_, i) => <i key={`e${i}`} />)}
         {days.map((d, i) => {
           const col = (lead + i) % 7;
