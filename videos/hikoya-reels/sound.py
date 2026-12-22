@@ -1,4 +1,4 @@
-"""Reels ovozi: python3 videos/hikoya-reels/sound.py <papka>. Musiqa noldan sintez qilinadi (huquqsiz), SFX — media/sfx. 112,5 BPM, sahna = 4 zarb."""
+"""Reels ovozi: python3 videos/hikoya-reels/sound.py <papka>. Musiqa noldan sintez qilinadi (huquqsiz), SFX — media/sfx, so'zlar ovozi — voice/*.mp3 (ElevenLabs, JiYoung). 112,5 BPM, sahna = 4 zarb."""
 import subprocess, sys, wave
 from pathlib import Path
 import numpy as np
@@ -27,6 +27,17 @@ S = {
   'kafedagi-ish': ([[53, 57, 60, 64], [52, 55, 59, 62], [50, 53, 57, 60], [48, 52, 55, 59]] * 2 + [[53, 57, 60, 64], [48, 52, 55, 59]], [72, 74, 76, 79, 81], 'pop'),
   'bosh-soz': ([[57, 60, 64, 71], [53, 57, 60, 67], [48, 55, 60, 64], [55, 59, 62, 69]] * 2 + [[57, 60, 64], [48, 55, 60, 64]], [69, 72, 74, 76, 79], 'calm'),
 }
+def words(n):
+    b = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(Path(__file__).parent / f'voice/{n}.mp3'), '-ac', '1', '-ar', str(R), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
+    a = np.frombuffer(b, np.float32); out = []
+    # So'zlar orasidagi sukunat ≥ 0,3 s — o'rtasidan kesiladi; 9 ta so'z chiqishi shart
+    env = np.sqrt(np.convolve(a ** 2, np.ones(960) / 960, 'same')); on = np.flatnonzero(env > env.max() * .035); gap = np.flatnonzero(np.diff(on) > .3 * R)
+    cut = [0, *((on[gap] + on[gap + 1]) // 2), len(a)]; assert len(cut) == 10, (n, len(cut) - 1)
+    for x, y in zip(cut, cut[1:]):
+        w = a[x:y].copy(); e = np.sqrt(np.convolve(w ** 2, np.ones(960) / 960, 'same')); on = np.flatnonzero(e > e.max() * .04)
+        i, j = max(0, on[0] - 1200), min(len(w), on[-1] + 2400); w = w[i:j]; k = np.minimum(1, np.arange(len(w)) / 240) * np.minimum(1, np.arange(len(w))[::-1] / 1200)
+        w = w * k; loud = np.sqrt(np.mean(np.sort(w ** 2)[-len(w) // 2:])); w *= .2 / loud; out.append(np.tanh(w * 1.4) / 1.4)
+    print(n, [round(len(w) / R, 2) for w in out]); return out
 for n, (ch, sc, mood) in S.items():
     m = np.zeros((N, 2)); duck = np.ones(N); calm = mood == 'calm'
     for s in range(10):
@@ -49,6 +60,11 @@ for n, (ch, sc, mood) in S.items():
     put(m, riser(3 * B), 33 * B, .5 if calm else .8)
     for s in range(1, 10): put(m, WH[s % 2], s * 4 * B - .06, .2 if calm else .32); put(m, POP, s * 4 * B + .32, .12 if calm else .22) if s < 9 else None
     put(m, WIN, 36 * B + .4, .2 if calm else .3)
-    m = np.tanh(m * 1.15); m *= .89 / np.abs(m).max(); f = int(.35 * R); m[-f:] *= np.linspace(1, 0, f)[:, None]
+    m = np.tanh(m * 1.15); m *= .89 / np.abs(m).max(); v = np.zeros((N, 2)); low = np.zeros(N)
+    for i, w in enumerate(words(n)):
+        for at, g in ([(.45, 1)] if i == 0 else [(.16, 1), (.16 + 2 * B, .85)]):
+            q = i * 4 * B + at; put(v, w, q, g); low[int((q - .04) * R):int(q * R) + len(w)] = 1
+    low = np.convolve(low, np.hanning(4801) / np.hanning(4801).sum(), 'same')
+    m = m * (.5 * (1 - .62 * low))[:, None] + v * 1.55; m = np.where(np.abs(m) > .7, np.sign(m) * (.7 + .12 * np.tanh((np.abs(m) - .7) / .12)), m); f = int(.35 * R); m[-f:] *= np.linspace(1, 0, f)[:, None]
     with wave.open(f'{sys.argv[1]}/{n}.wav', 'wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(R); w.writeframes((m * 32767).astype('<i2').tobytes())
     print(n, len(m) / R)
