@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useStore } from '../state/store';
 import { speak, ttsSupported } from '../engine/audio';
 import { Ic } from '../components/Icons';
+import { Head } from '../components/gt';
 import { SaveMark } from '../components/Micro';
 import { FlipSheet } from '../components/FlipSheet';
 
@@ -83,68 +84,68 @@ export function Dictionary() {
   };
 
   return (
-    <div className="page dict">
-      <header className="dict-head">
-        <div>
-          <h1 className="page-title">Lug'at</h1>
-          <p className="muted">{`${fmt(30000)} ta koreyscha so'z · o'zbekcha izohlar bilan`}</p>
+    <div className="page gt-page gt-stagger">
+      <Head title="Lug'at" sub={`${fmt(30000)} ta koreyscha so'z · o'zbekcha izohlar bilan`} />
+
+      <div className="gt-dict-bar">
+        <label className="gt-search">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>
+          <input
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder="Qidiring: 사랑, sevgi yoki love"
+            aria-label="Lug'atdan qidirish"
+            autoCapitalize="off"
+            autoCorrect="off"
+            spellCheck={false}
+            enterKeyHint="search"
+          />
+          {q && (
+            <button type="button" className="gt-x" onClick={() => setQ('')} aria-label="Tozalash">
+              <Ic name="close" size={16} />
+            </button>
+          )}
+        </label>
+        <div className="gt-chips" role="tablist" aria-label="So'z turkumi">
+          {POS.map((p) => (
+            <button key={p.id} type="button" role="tab" aria-selected={pos === p.id} className={pos === p.id ? 'on' : ''} onClick={() => setPos(p.id)}>
+              {p.label}
+            </button>
+          ))}
         </div>
-        <span className="dict-badge" aria-hidden="true">
-          한
-        </span>
-      </header>
-
-      <label className="dict-search">
-        <Ic name="book" size={20} />
-        <input
-          value={q}
-          onChange={(e) => setQ(e.target.value)}
-          placeholder="Qidiring: 사랑, sevgi yoki love"
-          aria-label="Lug'atdan qidirish"
-          autoCapitalize="off"
-          autoCorrect="off"
-          spellCheck={false}
-          enterKeyHint="search"
-        />
-        {q && (
-          <button type="button" className="dict-clear" onClick={() => setQ('')} aria-label="Tozalash">
-            <Ic name="close" size={16} />
-          </button>
-        )}
-      </label>
-
-      <div className="dict-pos" role="tablist" aria-label="So'z turkumi">
-        {POS.map((p) => (
-          <button key={p.id} type="button" role="tab" aria-selected={pos === p.id} className={pos === p.id ? 'on' : ''} onClick={() => setPos(p.id)}>
-            {p.label}
-          </button>
-        ))}
       </div>
 
-      <p className="dict-count muted" aria-live="polite">
+      <p className="gt-note" aria-live="polite">
         {busy && !items.length ? 'Qidirilmoqda…' : error ? "Lug'at yuklanmadi — internetni tekshiring." : q ? `${fmt(total)} ta natija` : `${fmt(total)} ta so'z`}
       </p>
+      {error && (
+        <button type="button" className="gt-btn soft" onClick={() => load(q, 1, pos, false)}>
+          <Ic name="refresh" size={18} /> Qayta urinish
+        </button>
+      )}
+      {busy && !items.length && <div className="gt-words gt-skel" aria-hidden="true">{[0, 1, 2, 3, 4, 5].map((i) => <span key={i} />)}</div>}
 
-      <ul className="dict-list">
-        {items.map((e, i) => (
-          <li key={e.id} className="dict-item">
-            <button type="button" className="dict-main" onClick={() => setOpen(i)}>
-              <span className="dict-word" lang="ko">
-                {e.word}
-              </span>
-              {e.pos && <span className="dict-pos-chip">{POS_LABEL[e.pos] ?? e.pos}</span>}
-              <span className="dict-uz">{e.uz || e.en.split(';')[0]}</span>
-            </button>
-            <div className="dict-actions">
+      {items.length > 0 && (
+        <ul className={`gt-words gt-entries ${busy ? 'busy' : ''}`}>
+          {items.map((e, i) => (
+            <li key={e.id}>
+              <button type="button" className="gt-entry" onClick={() => setOpen(i)}>
+                <b lang="ko">{e.word}</b>
+                <span className="gt-grow">
+                  {e.uz || e.en.split(';')[0]}
+                  {e.pos && <small>{POS_LABEL[e.pos] ?? e.pos}</small>}
+                </span>
+                {mine.has(e.word) && <span className="gt-saved" title="Saqlandi"><Ic name="check" size={14} /></span>}
+              </button>
               {ttsSupported() && (
-                <button type="button" className="dict-speak" onClick={() => speak(e.word, state.settings.ttsRate)} aria-label={`${e.word} — tinglash`}>
-                  <Ic name="speaker" size={18} />
+                <button type="button" className="gt-say" onClick={() => speak(e.word, state.settings.ttsRate)} aria-label={`${e.word} — tinglash`}>
+                  <Ic name="speaker" size={20} />
                 </button>
               )}
-            </div>
-          </li>
-        ))}
-      </ul>
+            </li>
+          ))}
+        </ul>
+      )}
 
       {open != null && items[open] && (
         <FlipSheet
@@ -172,12 +173,12 @@ export function Dictionary() {
       )}
 
       {page < pages && !error && (
-        <button type="button" className="btn btn-ghost btn-lg dict-more-btn" disabled={busy} onClick={() => load(q, page + 1, pos, true)}>
+        <button type="button" className="gt-btn soft lg" disabled={busy} onClick={() => load(q, page + 1, pos, true)}>
           {busy ? 'Yuklanmoqda…' : "Ko'proq ko'rsatish"}
         </button>
       )}
 
-      <p className="dict-license muted">
+      <p className="gt-note">
         Manba: Wiktionary (Kaikki.org), CC BY-SA 4.0. O'zbekcha izohlar — AI tarjima, mutaxassis tekshiruvidan o'tmagan.
       </p>
     </div>

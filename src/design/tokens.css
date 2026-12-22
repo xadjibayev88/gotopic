@@ -1,0 +1,147 @@
+/* GoTopic dizayn tizimi — o'zgaruvchilar. Barcha rang, shrift va egri chiziqlar MOTION.md dan.
+   Oltin (--gold) faqat XP, mukofot va seriya uchun. Gradient faqat binafsha → pushti. */
+:root {
+  --violet: #7B5CF0;
+  --violet-hi: #B49CFF;
+  --pink: #E0479E;
+  --pink-hi: #FF8FD0;
+  --night: #0B0D24;
+  --night-card: #12153A;
+  --ink-night: #EEF0FF;
+
+  --font: 'Onest', 'Noto Sans KR', 'Noto Sans CJK KR', system-ui, sans-serif;
+  --font-display: 'Unbounded', 'Noto Sans KR', 'Noto Sans CJK KR', system-ui, sans-serif;
+  --font-ko: 'Noto Sans KR', 'Noto Sans CJK KR', 'Onest', system-ui, sans-serif;
+
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  --t-press: 120ms;
+  --t-fast: 200ms;
+  --t-page: 300ms;
+  --t-sheet: 340ms;
+
+  --r-card: 28px;
+  --r-item: 24px;
+  --gap: 14px;
+  --side: 16px;
+
+  /* Telegram xavfsiz hududi: to'liq ekranda soat va Telegram tugmalari ostiga kirmaslik uchun. */
+  --sat: max(env(safe-area-inset-top, 0px), calc(var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px)));
+  --sab: max(env(safe-area-inset-bottom, 0px), calc(var(--tg-safe-area-inset-bottom, 0px) + var(--tg-content-safe-area-inset-bottom, 0px)));
+  --top-h: 60px;
+  --dock-h: 66px;
+  --dock-gap: 10px;
+  --dock-all: calc(var(--dock-h) + var(--dock-gap) + max(var(--sab), 4px));
+
+  --grad: linear-gradient(120deg, #7B5CF0, #E0479E);
+  --au-grad: var(--grad);
+  --sunset: var(--grad);
+  --au-v: var(--violet);
+  --au-g: var(--pink);
+  --c-main: var(--primary);
+  --c-on: var(--on-primary);
+  --c-dark: var(--primary);
+  --c-light: var(--primary-tint);
+  --c-pop: var(--accent);
+  --c-alt: var(--accent);
+  --ui-btn: var(--primary);
+  --ui-btn-ink: var(--on-primary);
+  --ui-sel: var(--primary);
+  --ui-link: var(--primary);
+  --teal: var(--accent);
+  --orange: var(--primary);
+  --orange-ink: var(--on-primary);
+  --coin: var(--gold);
+  --coffee: var(--gold);
+  --surface-solid: var(--surface);
+  --mint: var(--surface-2);
+  --mint-ink: var(--text);
+  --sun: var(--primary-tint);
+  --sun-ink: var(--primary);
+  --peach: var(--primary-tint);
+  --peach-ink: var(--primary);
+  --lilac: var(--primary-tint);
+  --lime: var(--primary-tint);
+  --lime-ink: var(--primary);
+  --glass-blur: 18px;
+  --glass-hi: var(--edge);
+  --glass-edge: var(--line);
+  --lg-bg: var(--surface);
+  --lg-edge: var(--line);
+  --lg-shadow: none;
+  --lg-blur: none;
+  --lens-bg: var(--primary-tint);
+  --lens-shadow: none;
+  --tab-ink: var(--muted);
+  --tab-on: var(--primary);
+  --pop-bg: #1A1640;
+  --pop-text: #EEF0FF;
+}
+
+:root,
+html[data-theme='light'] {
+  --bg: #F3F1FB;
+  --bg-2: #E9E6F8;
+  --surface: #FFFFFF;
+  --surface-2: #E9E6F8;
+  --card: linear-gradient(180deg, rgba(255, 255, 255, .92), rgba(255, 255, 255, .66));
+  --edge: #FFFFFF;
+  --text: #1A1640;
+  --muted: #625F7D;
+  --line: rgba(26, 22, 64, .1);
+  --primary: #7B5CF0;
+  --primary-2: #7B5CF0;
+  --primary-ink: #6243DB;
+  --on-primary: #FFFFFF;
+  --primary-tint: #E9E6F8;
+  --accent: #E0479E;
+  --grad-soft: linear-gradient(120deg, rgba(123, 92, 240, .16), rgba(224, 71, 158, .14));
+  --gold: #E0A100;
+  --gold-ink: #7A5800;
+  --gold-tint: rgba(224, 161, 0, .16);
+  --success: #1F9D5B;
+  --success-bg: #E1F5EA;
+  --success-text: #145C37;
+  --danger: #D93B3B;
+  --danger-bg: #FDE8EA;
+  --danger-text: #A12626;
+  --shadow-1: 0 10px 28px -14px rgba(63, 44, 150, .28);
+  --shadow-2: 0 24px 60px -20px rgba(63, 44, 150, .38);
+  --dock-bg: rgba(255, 255, 255, .93);
+  --scrim: rgba(26, 22, 64, .42);
+  color-scheme: light;
+}
+
+html[data-theme='dark'] {
+  --bg: #0B0D24;
+  --bg-2: #12153A;
+  --surface: #12153A;
+  --surface-2: #24274A;
+  --card: linear-gradient(180deg, rgba(180, 156, 255, .12), rgba(180, 156, 255, .03)), #12153A;
+  --edge: rgba(255, 255, 255, .16);
+  --text: #EEF0FF;
+  --muted: #A3A6BC;
+  --line: rgba(238, 240, 255, .12);
+  --primary: #B49CFF;
+  --primary-2: #B49CFF;
+  --primary-ink: #B49CFF;
+  --on-primary: #0B0D24;
+  --primary-tint: #2C2A59;
+  --accent: #FF8FD0;
+  --grad-soft: linear-gradient(120deg, rgba(180, 156, 255, .24), rgba(255, 143, 208, .2));
+  --gold: #FFD23F;
+  --gold-ink: #FFD23F;
+  --gold-tint: rgba(255, 210, 63, .16);
+  --success: #3CC47C;
+  --success-bg: #173A33;
+  --success-text: #7FE0AA;
+  --danger: #F06464;
+  --danger-bg: #3D1D35;
+  --danger-text: #FFA8A8;
+  --shadow-1: 0 14px 30px -16px rgba(0, 0, 0, .6);
+  --shadow-2: 0 26px 60px -20px rgba(0, 0, 0, .75);
+  --dock-bg: rgba(27, 30, 70, .94);
+  --pop-bg: #EEF0FF;
+  --pop-text: #1A1640;
+  --scrim: rgba(5, 6, 20, .62);
+  color-scheme: dark;
+}

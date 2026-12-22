@@ -39,7 +39,7 @@ export function readLang(): Lang {
 
 // ---------- Tarjimon ----------
 
-type Pattern = { re: RegExp; out: string; anchor: string };
+type Pattern = { re: RegExp; out: string; anchor: string; fixed: number; vars: number };
 let current: Lang = 'uz';
 let exact = new Map<string, string>();
 let patterns: Pattern[] = [];
@@ -66,12 +66,13 @@ export function compile(dict: Record<string, string>): { exact: Map<string, stri
         return esc(p).replace(/ /g, '\\s*');
       }).join('');
       // guruh raqamlari shablondagi {n} tartibiga moslanadi
-      const re = new RegExp(`^${body}$`, 's');
-      pats.push({ re, out: out.replace(/\{(\d+)\}/g, (_, n) => `\u0000${order.indexOf(Number(n))}\u0000`), anchor });
+      const re = new RegExp(`^${body}$`, 'su');
+      pats.push({ re, out: out.replace(/\{(\d+)\}/g, (_, n) => `\u0000${order.indexOf(Number(n))}\u0000`), anchor, fixed: statics.reduce((n, x) => n + x.replace(/ /g, '').length, 0), vars: order.length });
     } else ex.set(k, out);
   }
   // uzunroq shablonlar birinchi — aniqrog'i ustun
-  pats.sort((a, b) => b.anchor.length - a.anchor.length);
+  // Aniqroq shablon — o'zgarmas matni ko'proq, teng bo'lsa o'zgaruvchisi kamroq. Aks holda «{0} {1} liga» «Kumush liga»ni bo'lib yuborardi.
+  pats.sort((a, b) => b.fixed - a.fixed || a.vars - b.vars);
   return { exact: ex, patterns: pats };
 }
 
@@ -90,7 +91,8 @@ export function translateText(text: string, tables = { exact, patterns }): strin
     if (!m) continue;
     const out = p.out.replace(/\u0000(\d+)\u0000/g, (_, i) => {
       const v = m[Number(i) + 1] ?? '';
-      return tables.exact.get(norm(v)) ?? v; // ichki qism ham tarjima bo'lishi mumkin (masalan liga nomi)
+      // ichki qism ham tarjima bo'lishi mumkin: liga nomi yoki «5 kun 20 soat» kabi shablon
+      return tables.exact.get(norm(v)) ?? (/^\d/.test(v) && v.length < core.length ? translateText(v, tables)?.trim() : null) ?? v;
     });
     return lead + out.trim() + trail;
   }

@@ -22,12 +22,15 @@ function timeLeft(wid: string): string {
   return d > 0 ? `${d} kun ${h} soat` : `${h} soat`;
 }
 
-/** Liga qalqon-nishoni: gradient qalqon, ichida liga belgisi, yuqorida yaltiroq. */
+// Har liganing belgisi — Hangul undoshi, alifbo tartibida.
+const TIER_JAMO = ['ㄱ', 'ㄴ', 'ㄷ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅅ', 'ㅇ', 'ㅈ', 'ㅊ'];
+
+/** Liga qalqoni: gradient qalqon, ichida liga harfi. */
 function LeagueShield({ tier, size }: { tier: number; size: number }) {
   const l = LEAGUES[tier];
   const id = `lgs-${tier}-${size}`;
   return (
-    <span className="lg-shield" style={{ width: size, height: size * 1.12 }}>
+    <span className="gt-shield" style={{ width: size, height: size * 1.12 }}>
       <svg viewBox="0 0 100 112" width={size} height={size * 1.12} aria-hidden="true">
         <defs>
           <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
@@ -39,8 +42,7 @@ function LeagueShield({ tier, size }: { tier: number; size: number }) {
         <path d="M50 12 L84 23.5 V54 C84 75 70 90 50 99 C30 90 16 75 16 54 V23.5 Z" fill="none" stroke="rgba(255,255,255,.35)" strokeWidth="2" />
         <path d="M14 22 L50 10 L86 22 V36 C64 30 36 30 14 40 Z" fill="#fff" opacity=".22" />
       </svg>
-      <span className="lg-shield-ico" style={{ fontSize: size * 0.4 }}>{l.icon}</span>
-      <b className="lg-shield-num" style={{ fontSize: Math.max(9, size * 0.14) }}>{tier + 1}</b>
+      <b lang="ko" data-no-i18n style={{ fontSize: size * 0.42 }}>{TIER_JAMO[tier] ?? 'ㅎ'}</b>
     </span>
   );
 }
@@ -128,16 +130,18 @@ export function Leagues() {
     }
     void board.current.offsetWidth; // reflow — keyin yangi joyga sirg'aladi
     for (const el of els) {
-      el.style.transition = 'transform .5s cubic-bezier(.2, .8, .2, 1)';
+      el.style.transition = 'transform .45s cubic-bezier(.16, 1, .3, 1)';
       el.style.transform = '';
     }
     const t = window.setTimeout(() => els.forEach((el) => { el.style.transition = ''; el.style.transformOrigin = ''; }), 560);
     return () => clearTimeout(t);
   }, [view]);
+  const myRank = rows.findIndex((r) => r.isMe) + 1;
+  const podium = rows.length >= 3;
   const res = lg.lastResult && !lg.lastResult.seen ? lg.lastResult : null;
 
   return (
-    <div className="page">
+    <div className="page gt-page gt-stagger">
       {res && res.toTier > res.fromTier && (
         <Celebrate
           kind="league"
@@ -146,33 +150,85 @@ export function Leagues() {
           title={`${LEAGUES[res.toTier].name} ligasiga o‘tdingiz!`}
           sub={`O‘tgan haftani ${res.rank}-o‘rinda yakunladingiz. Yangi ligada raqiblar kuchliroq.`}
           stats={[
-            { label: "O'RIN", value: `${res.rank}`, color: '#FFC83D' },
+            { label: "O'RIN", value: `${res.rank}`, color: '#B49CFF' },
             { label: 'LIGA', value: LEAGUES[res.toTier].name, color: LEAGUES[res.toTier].color2 },
+            ...(res.rank <= 3 ? [{ label: 'MUKOFOT', value: `+${LEAGUE_PRIZE_XP[res.rank]} XP`, color: '#FFD23F' }] : []),
           ]}
           onClose={() => update((s) => ({ ...s, league: { ...s.league, lastResult: s.league.lastResult && { ...s.league.lastResult, seen: true } } }))}
         />
       )}
-      {/* Liga qahramon-kartasi: qalqon nishon, nom, shior va hafta tugashigacha vaqt */}
-      <section className="lg-hero" style={{ ['--c' as string]: LEAGUES[lg.tier].color, ['--c2' as string]: LEAGUES[lg.tier].color2 }}>
-        <LeagueShield tier={lg.tier} size={104} />
-        <div className="lg-hero-text">
-          <small className="lg-level">{lg.tier + 1}-daraja / {LEAGUES.length}</small>
-          <h1>{`${LEAGUES[lg.tier].name} liga`}</h1>
-          <p>{LEAGUES[lg.tier].motto}</p>
-          <span className="lg-timer"><Ic name="clock" size={15} /> {timeLeft(lg.weekId)} qoldi</span>
+      <section className="gt-night gt-league" style={{ ['--c' as string]: LEAGUES[lg.tier].color, ['--c2' as string]: LEAGUES[lg.tier].color2 }}>
+        <div className="gt-league-top">
+          <LeagueShield tier={lg.tier} size={92} />
+          <div>
+            <small>{`${lg.tier + 1}-daraja / ${LEAGUES.length}`}</small>
+            <h1>{`${LEAGUES[lg.tier].name} liga`}</h1>
+            <span className="gt-pill"><Ic name="clock" size={15} /> {`${timeLeft(lg.weekId)} qoldi`}</span>
+          </div>
+        </div>
+        <div className="gt-stats3">
+          <div><b>{myRank}</b><small>O'rningiz</small></div>
+          <div><b>{lg.weeklyXp}</b><small>Bu hafta XP</small></div>
+          <div><b>Top {PROMOTE}</b><small>{lg.tier + 1 < LEAGUES.length ? `${LEAGUES[lg.tier + 1].name} ligaga` : 'Afsonada qoling'}</small></div>
         </div>
       </section>
-      {/* Ligalar zinapoyasi */}
-      <div className="league-badges lg-ladder" ref={badges}>
-        {LEAGUES.map((l, i) => (
-          <div key={l.name} className={`lbadge ${i === lg.tier ? 'cur' : i > lg.tier ? 'locked' : 'passed'}`} style={{ ['--c' as string]: l.color, ['--c2' as string]: l.color2 }} title={`${i + 1}. ${l.name} liga`}>
-            {i > lg.tier ? <span className="lb-lock"><Ic name="lock" size={26} /></span> : <LeagueShield tier={i} size={38} />}
-            <small>{l.name}</small>
-          </div>
-        ))}
-      </div>
-      {/* Darslar sahifasidan ko'chirildi: uzilgan seriya va kunlik vazifalar — ixcham ko'rinishda. */}
+      {lg.weeklyXp === 0 && <p className="gt-hint">Bitta dars tugatib turnirga qo'shiling — XP to'plang!</p>}
       <StreakRepair compact />
+
+      {/* Shohsupa: birinchi uch o'rin; ro'yxat 4-o'rindan davom etadi */}
+      {podium && (
+        <div className="gt-podium">
+          {[1, 0, 2].map((k) => {
+            const r = rows[k];
+            return (
+              <div key={r.id} className={`p${k + 1} ${r.isMe ? 'me' : ''}`}>
+                <Avatar value={r.avatar} size={k === 0 ? 68 : 54} />
+                <b>{r.isMe && r.name === 'Siz' ? 'Siz' : r.name}</b>
+                <small>{r.xp} XP</small>
+                <span className="gt-podium-step">{k + 1}</span>
+              </div>
+            );
+          })}
+        </div>
+      )}
+      <div className="gt-row-between">
+        <h2 className="gt-h2">Reyting <span>{rows.length}</span></h2>
+        <div className="gt-seg sm" role="tablist" aria-label="Ko'rinish" style={{ ['--n' as string]: 2, ['--at' as string]: view === 'list' ? 0 : 1 }}>
+          <i aria-hidden="true" />
+          <button type="button" role="tab" aria-selected={view === 'list'} className={view === 'list' ? 'on' : ''} onClick={() => switchView('list')}>
+            Ro'yxat
+          </button>
+          <button type="button" role="tab" aria-selected={view === 'cards'} className={view === 'cards' ? 'on' : ''} onClick={() => switchView('cards')}>
+            Kartalar
+          </button>
+        </div>
+      </div>
+      <ol className={`gt-board v-${view}`} ref={board}>
+        {rows.map((r, i) => {
+          const rank = i + 1;
+          if (podium && view === 'list' && rank <= 3) return null;
+          // Ko'tarilish ustun: kichik guruhda «tushish» 11-o'rindan oldin boshlanmaydi.
+          const downFrom = Math.max(PROMOTE + 1, rows.length - DEMOTE + 1);
+          const zone = rank <= PROMOTE ? 'up' : rows.length >= 10 && rank > rows.length - DEMOTE ? 'down' : 'stay';
+          const first = podium && view === 'list' ? 4 : 1;
+          return (
+            <li key={r.id} data-id={r.id} className={`${r.isMe ? 'me' : ''} ${zone}`}>
+              {rank === first && zone === 'up' && <div className="gt-zone up">{`Ko'tarilish zonasi · 1–${PROMOTE}`}</div>}
+              {rank === PROMOTE + 1 && zone === 'stay' && <div className="gt-zone">{`Qolish zonasi · ${PROMOTE + 1}–${rows.length - DEMOTE}`}</div>}
+              {zone === 'down' && rank === downFrom && (
+                <div className="gt-zone down">{`Tushish zonasi · ${downFrom}–${rows.length}`}{lg.tier === 0 ? " (bu ligada tushish yo'q)" : ''}</div>
+              )}
+              <div className="gt-brow">
+                <em>{rank}</em>
+                <Avatar value={r.avatar} size={38} />
+                <b>{r.isMe ? (r.name === 'Siz' ? 'Siz' : `${r.name} (siz)`) : r.name}</b>
+                <small>{r.xp} XP</small>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+
       <Folder
         className="quests-folder"
         icon={<Ic name="target" size={22} />}
@@ -181,22 +237,19 @@ export function Leagues() {
       >
         <QuestsCard compact />
       </Folder>
-      <div className="league-stats">
-        <div>
-          <b>{lg.weeklyXp}</b>
-          <small>Bu hafta XP</small>
-        </div>
-        <div>
-          <b>{rows.findIndex((r) => r.isMe) + 1}</b>
-          <small>O'rningiz</small>
-        </div>
-        <div>
-          <b>Top {PROMOTE}</b>
-          <small>{lg.tier + 1 < LEAGUES.length ? `${LEAGUES[lg.tier + 1].name} ligaga` : 'Afsonada qoling'}</small>
-        </div>
+      <RewardedButton kind="xp" compact />
+
+      <h2 className="gt-h2">Ligalar</h2>
+      <div className="gt-ladder" ref={badges}>
+        {LEAGUES.map((l, i) => (
+          <div key={l.name} className={i === lg.tier ? 'cur' : i > lg.tier ? 'locked' : 'passed'} title={`${i + 1}. ${l.name} liga`}>
+            <LeagueShield tier={i} size={46} />
+            <small>{l.name}</small>
+          </div>
+        ))}
       </div>
       <GroupBubbles rows={rows} total={rows.reduce((a, r) => a + r.xp, 0)} />
-      <details className="league-how">
+      <details className="gt-card gt-how">
         <summary><Ic name="help" size={18} /> Turnir qanday ishlaydi?</summary>
         <ul>
           <li>Har hafta shu ligadagi haqiqiy o'quvchilar bilan bellashasiz. Hafta dushanbadan yakshanbagacha.</li>
@@ -207,57 +260,27 @@ export function Leagues() {
             Hafta oxirida <b>1–{PROMOTE}-o'rinlar</b> keyingi ligaga ko'tariladi, <b>{PROMOTE + 1}–{LEAGUE_SIZE - DEMOTE}-o'rinlar</b> shu ligada qoladi, <b>oxirgi {DEMOTE} kishi</b> pastga tushadi.
           </li>
           <li>
-            Ligalar: {LEAGUES.map((l) => `${l.icon} ${l.name}`).join(' → ')}. Eng yuqorisi — Afsona.
+            Ligalar: {LEAGUES.map((l) => l.name).join(' → ')}. Eng yuqorisi — Afsona.
           </li>
           <li>
             Mukofot: 🥇 +{LEAGUE_PRIZE_XP[1]} XP, 🥈 +{LEAGUE_PRIZE_XP[2]} XP, 🥉 +{LEAGUE_PRIZE_XP[3]} XP.
           </li>
         </ul>
       </details>
-      <RewardedButton kind="xp" compact />
-      {lg.weeklyXp === 0 && <div className="league-hint">Bitta dars tugatib turnirga qo'shiling — XP to'plang!</div>}
-      <div className="seg board-view" role="tablist" aria-label="Ko'rinish">
-        <button type="button" role="tab" aria-selected={view === 'list'} className={view === 'list' ? 'on' : ''} onClick={() => switchView('list')}>
-          ☰ Ro'yxat
-        </button>
-        <button type="button" role="tab" aria-selected={view === 'cards'} className={view === 'cards' ? 'on' : ''} onClick={() => switchView('cards')}>
-          ▦ Kartalar
-        </button>
-      </div>
-      <ol className={`board lg-board v-${view}`} ref={board}>
-        {rows.map((r, i) => {
-          const rank = i + 1;
-          const zone = rank <= PROMOTE ? 'up' : rows.length >= 10 && rank > rows.length - DEMOTE ? 'down' : 'stay';
-          return (
-            <li key={r.id} data-id={r.id} className={`brow ${r.isMe ? 'me' : ''} ${zone}`}>
-              {rank === 1 && <div className="zone-line up">▲ KO'TARILISH ZONASI · 1–{PROMOTE}</div>}
-              {rank === PROMOTE + 1 && <div className="zone-line stay">■ QOLISH ZONASI · {PROMOTE + 1}–{Math.max(PROMOTE + 1, rows.length >= 10 ? rows.length - DEMOTE : rows.length)}</div>}
-              {rows.length >= 10 && rank === rows.length - DEMOTE + 1 && (
-                <div className="zone-line down">▼ TUSHISH ZONASI · {rows.length - DEMOTE + 1}–{rows.length}{lg.tier === 0 ? ' (bu ligada tushish yo\'q)' : ''}</div>
-              )}
-              <span className={`brank r${rank}`}>{rank <= 3 ? <Ic name="medal" size={24} className={`medal-${rank}`} /> : rank}</span>
-              <span className="bavatar"><Avatar value={r.avatar} size={30} /></span>
-              <span className="bname">{r.isMe ? (r.name === 'Siz' ? 'Siz' : `${r.name} (siz)`) : r.name}</span>
-              <span className="bxp">{r.xp} XP</span>
-            </li>
-          );
-        })}
-      </ol>
-      {res && createPortal(
+      {res && res.toTier <= res.fromTier && createPortal(
         <div className="modal-back">
           <div className="sheet">
-            <div className="big-emoji">{res.toTier > res.fromTier ? '🎉' : res.toTier < res.fromTier ? '😔' : '💪'}</div>
+            <LeagueShield tier={res.toTier} size={84} />
             <h3>O'tgan hafta: {res.rank}-o'rin</h3>
             <p className="muted">
-              {res.toTier > res.fromTier
-                ? `Tabriklaymiz! Siz ${LEAGUES[res.toTier].name} ligaga ko'tarildingiz. Chemodanni yig'ing!${res.rank <= 3 ? ` Mukofot: +${LEAGUE_PRIZE_XP[res.rank]} XP.` : ''}`
-                : res.toTier < res.fromTier
-                  ? `Siz ${LEAGUES[res.toTier].name} ligaga tushdingiz. Bu hafta qaytib chiqing!`
-                  : `${LEAGUES[res.toTier].name} ligada qoldingiz.`}
+              {res.toTier < res.fromTier
+                ? `Siz ${LEAGUES[res.toTier].name} ligaga tushdingiz. Bu hafta qaytib chiqing!`
+                : `${LEAGUES[res.toTier].name} ligada qoldingiz.`}
+              {res.rank <= 3 && ` Mukofot: +${LEAGUE_PRIZE_XP[res.rank]} XP.`}
             </p>
             <button
               type="button"
-              className="btn btn-primary btn-lg"
+              className="gt-btn main lg"
               onClick={() => update((s) => ({ ...s, league: { ...s.league, lastResult: s.league.lastResult && { ...s.league.lastResult, seen: true } } }))}
             >
               Davom etish

@@ -1,23 +1,28 @@
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
-import { COURSE, levelLabel, type Cefr, type Unit } from '../data/course';
-import { buildPath, isLessonUnlocked, nodeState, spinWheel, type PathNode, type WheelPrize } from '../engine/game';
+import { CEFR, COURSE, levelLabel, type Cefr, type Lesson, type Unit } from '../data/course';
+import { buildPath, isLessonUnlocked, nodeState, spinWheel, type GameState, type PathNode, type WheelPrize } from '../engine/game';
 import { playSfx, speak } from '../engine/audio';
-import { motionAllowed } from '../engine/motion';
+import { uiMotionAllowed } from '../engine/motion';
+import { dayKey } from '../engine/time';
 import { useStore } from '../state/store';
 import { Mascot } from '../components/Mascot';
 import { AdSlot } from '../components/AdSlot';
-import { Ic, type IconName } from '../components/Icons';
+import { Ic } from '../components/Icons';
+import { Bar, Chevron, firstHangul, Jamo, Ring } from '../components/gt';
 import { CoinIcon, FishIcon } from '../components/TopBarIcons';
 import { FlipSheet } from '../components/FlipSheet';
 import type { SessionConfig } from './Session';
 
-// Darslar xaritasi — «Candy Crush» uslubida PASTDAN TEPAGA: 1-dars eng pastda, keyingilari yuqorida.
-// Har bir bo'lim: ilon izi yo'l (nuqtali egri chiziq), yumaloq bekatlar, yulduzchalar; pastida binafsha sarlavha kartasi.
-// Avvalgi «sovg'a bekati» o'rnida — Sirli quti.
+// Darslar — asosiy ekran. Tepada bitta aniq qadam: keyingi dars («Davom etish»), ostida TOPIK darajalari
+// va liniyalar. Hozirgi liniya ochiq turadi (ilon izi yo'l, tepadan pastga), qolganlari bitta qatorga yig'ilgan.
+// Bekat yuzida — shu darsda o'rganiladigan birinchi Hangul harfi.
 
-const SP = 118; // bekatlar orasidagi vertikal masofa (px)
-const WAVE = [0, 0.72, 1, 0.55, -0.2, -0.85, -1, -0.5];
+const ROW = 104; // bekatlar orasidagi vertikal masofa (px)
+const NODE = 68;
+const LANE = [0, 1, 3, 2]; // yo'lak tartibi: chap chet, chap, o'ng chet, o'ng
+
+const doneCount = (s: GameState, u: Unit) => u.lessons.filter((l) => s.lessonsDone[l.id]).length;
 
 export function Learn({ onStart }: { onStart: (c: SessionConfig) => void }) {
   const { state } = useStore();
@@ -25,149 +30,176 @@ export function Learn({ onStart }: { onStart: (c: SessionConfig) => void }) {
   const [sheet, setSheet] = useState<PathNode | null>(null);
   const [wheel, setWheel] = useState<PathNode | null>(null);
   const activeRef = useRef<HTMLButtonElement>(null);
-  const [peek, setPeek] = useState<Set<string>>(() => new Set());
-  const firstLocked = COURSE.findIndex((u) => !isLessonUnlocked(state, u.lessons[0].id));
 
-  // Ochilganda — hozirgi bekatga (yo'q bo'lsa — eng pastga, ya'ni boshiga).
-  useLayoutEffect(() => {
-    const go = () => {
-      if (activeRef.current) activeRef.current.scrollIntoView({ block: 'center', behavior: 'instant' as ScrollBehavior });
-      else window.scrollTo(0, document.documentElement.scrollHeight);
-    };
-    go();
-    // Ilova marshrut almashganda tepaga qaytaradi — keyingi kadrda yana joylaymiz.
-    const r = requestAnimationFrame(() => requestAnimationFrame(go));
-    // Telegram Mini App oynani kengaytiradi, shriftlar kech yuklanadi — balandlik o'zgaradi.
-    // Foydalanuvchi o'zi aylantirmaguncha 3 soniya joriy darsda ushlab turamiz (Safar AI'dagi kabi).
-    let touched = false;
-    const stop = () => { touched = true; };
-    const again = () => { if (!touched) go(); };
-    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(again) : null;
-    ro?.observe(document.body);
-    window.addEventListener('resize', again);
-    for (const e of ['touchstart', 'wheel', 'keydown', 'pointerdown'] as const) window.addEventListener(e, stop, { passive: true, once: true });
-    const t1 = window.setTimeout(again, 400);
-    const t2 = window.setTimeout(again, 1200);
-    const end = window.setTimeout(() => { ro?.disconnect(); window.removeEventListener('resize', again); }, 3000);
-    return () => {
-      cancelAnimationFrame(r);
-      ro?.disconnect();
-      window.removeEventListener('resize', again);
-      for (const e of ['touchstart', 'wheel', 'keydown', 'pointerdown'] as const) window.removeEventListener(e, stop);
-      clearTimeout(t1); clearTimeout(t2); clearTimeout(end);
-    };
-  }, []);
+  // Keyingi dars: birinchi tugatilmagan. Hammasi tugagan bo'lsa — null.
+  const next = useMemo(() => {
+    for (let ui = 0; ui < COURSE.length; ui++) {
+      const li = COURSE[ui].lessons.findIndex((l) => !state.lessonsDone[l.id]);
+      if (li >= 0) return { ui, li, unit: COURSE[ui], lesson: COURSE[ui].lessons[li] };
+    }
+    return null;
+  }, [state.lessonsDone]);
+  // Foydalanuvchi ochgan/yopgan liniyalar; tegilmagan bo'lsa — faqat hozirgisi ochiq.
+  const [toggled, setToggled] = useState<Record<string, boolean>>({});
+  const isOpen = (u: Unit, ui: number) => toggled[u.id] ?? ui === next?.ui;
 
-  // Tepaga chiqib ketganda — o'ng pastda «pastga» tugmasi: bir bosishda hozirgi darsga tushadi.
-  const [showDown, setShowDown] = useState(false);
+  // Hozirgi bekat ko'rinmay qolsa — pastda unga qaytaradigan tugma.
+  const [away, setAway] = useState<0 | 1 | -1>(0);
   useEffect(() => {
     let raf = 0;
     const check = () => {
       raf = 0;
-      const el = activeRef.current;
-      const far = el ? el.getBoundingClientRect().top > window.innerHeight + 120 : document.documentElement.scrollHeight - window.scrollY - window.innerHeight > 900;
-      setShowDown((v) => (v === far ? v : far));
+      const r = activeRef.current?.getBoundingClientRect();
+      const v = !r || !r.height ? 0 : r.top > window.innerHeight * 1.6 ? 1 : r.bottom < -240 ? -1 : 0;
+      setAway((p) => (p === v ? p : v));
     };
     const on = () => {
       if (!raf) raf = requestAnimationFrame(check);
     };
     window.addEventListener('scroll', on, { passive: true });
-    check();
     return () => {
       window.removeEventListener('scroll', on);
       cancelAnimationFrame(raf);
     };
   }, []);
-  const jumpDown = () => {
-    const el = activeRef.current;
-    const target = el
-      ? window.scrollY + el.getBoundingClientRect().top - window.innerHeight / 2 + 40
-      : document.documentElement.scrollHeight - window.innerHeight;
-    const smooth = motionAllowed();
-    // Uzoq masofa: deyarli yetguncha bir zumda, oxirgi qismi silliq.
-    if (smooth && target - window.scrollY > 1400) window.scrollTo({ top: target - 700, behavior: 'instant' as ScrollBehavior });
-    window.scrollTo({ top: target, behavior: smooth ? 'smooth' : ('instant' as ScrollBehavior) });
-  };
-
-  // Pastki menyuda «Darslar» qayta bosilganda — joriy darsga.
-  const jumpRef = useRef(jumpDown);
-  jumpRef.current = jumpDown;
-  useEffect(() => {
-    const on = () => jumpRef.current();
-    window.addEventListener('learn:focus', on);
-    return () => window.removeEventListener('learn:focus', on);
+  const focusActive = useCallback(() => {
+    activeRef.current?.scrollIntoView({ block: 'center', behavior: uiMotionAllowed() ? 'smooth' : 'auto' });
   }, []);
+  // Pastki menyuda «Darslar» qayta bosilganda — joriy darsga.
+  useEffect(() => {
+    window.addEventListener('learn:focus', focusActive);
+    return () => window.removeEventListener('learn:focus', focusActive);
+  }, [focusActive]);
 
-  const order = COURSE.map((u, ui) => ({ u, ui })).reverse();
+  const openLevel = (lvl: Cefr) => document.getElementById(`lv-${lvl}`)?.scrollIntoView({ block: 'start', behavior: uiMotionAllowed() ? 'smooth' : 'auto' });
+
   return (
-    <div className="learn lmap">
-      <div className="course-end">
-        <Mascot mood="sleep" size={100} />
-        <p className="muted">Go Topic! Siz TOPIK 6 — eng yuqori darajaga yetdingiz. 축하해요!</p>
-      </div>
-      <AdSlot />
-      {order.map(({ u, ui }) => {
+    <div className="gt-learn gt-stagger">
+      <LearnHero next={next} onStart={onStart} />
+      <nav className="gt-levels" aria-label="TOPIK">
+        {CEFR.map((lvl) => {
+          const units = COURSE.filter((u) => (u.level ?? 'A1') === lvl);
+          const all = units.reduce((a, u) => a + u.lessons.length, 0);
+          const done = units.reduce((a, u) => a + doneCount(state, u), 0);
+          return (
+            <button key={lvl} type="button" aria-label={levelLabel(lvl)} className={lvl === (next?.unit.level ?? 'A1') ? 'on' : ''} onClick={() => openLevel(lvl)}>
+              <small>TOPIK</small>
+              <b>{levelLabel(lvl).replace(/\D/g, '')}</b>
+              <Bar value={all ? done / all : 0} />
+            </button>
+          );
+        })}
+      </nav>
+      {COURSE.map((u, ui) => {
         const locked = !isLessonUnlocked(state, u.lessons[0].id);
-        const done = u.lessons.filter((l) => state.lessonsDone[l.id]).length;
+        const done = doneCount(state, u);
         const lvl = u.level ?? 'A1';
         const levelStart = ui === 0 || (COURSE[ui - 1].level ?? 'A1') !== lvl;
-        const far = locked && firstLocked >= 0 && ui > firstLocked + 1 && !peek.has(u.id);
+        const open = isOpen(u, ui);
+        const complete = done === u.lessons.length;
         return (
-          <section key={u.id} className={`lunit ${locked ? 'locked' : ''}`} style={{ ['--unit' as string]: u.color }}>
-            {far ? (
-              <button type="button" className="line-peek" onClick={() => setPeek((p) => new Set(p).add(u.id))}>
-                <Ic name="lock" size={18} /> {`${u.lessons.length} ta dars — ko'rish`}
-              </button>
-            ) : (
-              <PathMap nodes={buildPath(ui)} onOpen={setSheet} onWheel={setWheel} onStart={onStart} activeRef={activeRef} />
-            )}
-            <header className="lunit-card">
-              <div className="lunit-text">
-                <small>{`Liniya ${ui + 1}`}</small>
-                <h2>{u.title}</h2>
-                <p>{u.description}</p>
-              </div>
-              <div className="lunit-actions">
-                <button type="button" className="lunit-btn" onClick={() => setGuide(u)} aria-label="Qo'llanma">
-                  <Ic name="book" size={22} />
-                </button>
-                <button type="button" className="lunit-btn" onClick={() => (location.hash = '#/tutor')} aria-label="Hori bilan gaplashish">
-                  <Ic name="chat" size={22} />
-                </button>
-              </div>
-              <div className="lunit-progress" aria-label={`${done} / ${u.lessons.length}`}>
-                <span style={{ width: `${(done / u.lessons.length) * 100}%` }} />
-                <b>
-                  {done} / {u.lessons.length}
-                </b>
-              </div>
-            </header>
+          <section key={u.id} className={`gt-unit ${locked ? 'locked' : ''} ${complete ? 'complete' : ''} ${open ? 'open' : ''}`}>
             {levelStart && (
-              <div className={`level-head lv-${lvl}`}>
-                <span className="level-badge">{levelLabel(lvl).replace('TOPIK ', 'T')}</span>
+              <div className="gt-level" id={`lv-${lvl}`}>
                 <div>
-                  <b>{LEVEL_NAMES[lvl]}</b>
-                  <small>{`${COURSE.filter((x) => (x.level ?? 'A1') === lvl).length} ta liniya`}</small>
+                  <h2>{LEVEL_NAMES[lvl]}</h2>
+                  <small>{levelLabel(lvl)}</small>
                 </div>
                 {locked && ui > 0 && (
-                  <button type="button" className="btn btn-jump" onClick={() => onStart({ kind: 'jump', level: lvl })}>
+                  <button type="button" className="gt-btn soft sm" onClick={() => onStart({ kind: 'jump', level: lvl })}>
                     <Ic name="bolt" size={16} /> {levelLabel(lvl)} ga sakrash
                   </button>
                 )}
               </div>
             )}
+            <div className="gt-unit-card">
+              <button type="button" className="gt-unit-head" aria-expanded={open} onClick={() => setToggled((t) => ({ ...t, [u.id]: !open }))}>
+                <Jamo shape={ui % 2 ? 'circle' : 'square'} tone={ui === next?.ui ? 'grad' : 'soft'} size={50}>
+                  {locked ? <Ic name="lock" size={20} /> : complete ? <Ic name="check" size={24} /> : firstHangul(u.lessons[0].words[0]?.fr ?? '')}
+                </Jamo>
+                <span className="gt-unit-text">
+                  <small>{`Liniya ${ui + 1}`}</small>
+                  <b>{u.title}</b>
+                  <Bar value={done / u.lessons.length} label={`${done} / ${u.lessons.length}`} />
+                </span>
+                <span className="gt-unit-n">{done}/{u.lessons.length}</span>
+                <Chevron />
+              </button>
+              {open && (
+                <div className="gt-unit-body">
+                  <p>{u.description}</p>
+                  <div className="gt-unit-acts">
+                    <button type="button" className="gt-btn soft sm" onClick={() => setGuide(u)}>
+                      <Ic name="book" size={18} /> Qo'llanma
+                    </button>
+                    <button type="button" className="gt-btn soft sm" onClick={() => (location.hash = '#/tutor')}>
+                      <Ic name="chat" size={18} /> Hori bilan gaplashish
+                    </button>
+                  </div>
+                  <PathMap nodes={buildPath(ui)} onOpen={setSheet} onWheel={setWheel} onStart={onStart} activeRef={activeRef} />
+                </div>
+              )}
+            </div>
           </section>
         );
       })}
-      <button type="button" data-no-morph className={`lmap-down ${showDown ? 'on' : ''}`} onClick={jumpDown} aria-label="Hozirgi darsga tushish" tabIndex={showDown ? 0 : -1}>
-        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M12 5v13M6 12l6 6 6-6" />
-        </svg>
-      </button>
+      {!next && (
+        <div className="gt-empty">
+          <Mascot mood="cheer" size={110} />
+          <p>Go Topic! Siz TOPIK 6 — eng yuqori darajaga yetdingiz. 축하해요!</p>
+        </div>
+      )}
+      <AdSlot />
+      {createPortal(
+        <button type="button" className={`gt-tocur ${away ? 'on' : ''} ${away < 0 ? 'up' : ''}`} onClick={focusActive} aria-label="Hozirgi darsga tushish" tabIndex={away ? 0 : -1}>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M12 5v13M6 12l6 6 6-6" />
+          </svg>
+        </button>,
+        document.body,
+      )}
       {sheet && <NodeSheet node={sheet} onClose={() => setSheet(null)} onStart={onStart} />}
       {wheel && <BoxModal node={wheel} onClose={() => setWheel(null)} />}
       {guide && <GuideModal unit={guide} onClose={() => setGuide(null)} />}
     </div>
+  );
+}
+
+type Next = { ui: number; li: number; unit: Unit; lesson: Lesson } | null;
+
+/** Qahramon karta: kunlik maqsad halqasi va keyingi darsga bitta katta tugma. */
+function LearnHero({ next, onStart }: { next: Next; onStart: (c: SessionConfig) => void }) {
+  const { state } = useStore();
+  const today = state.xpByDay[dayKey()] ?? 0;
+  const goal = state.dailyGoal;
+  const hit = today >= goal;
+  return (
+    <section className="gt-learn-top">
+      <div className="gt-hello">
+        <div>
+          <h1>{state.name ? `Salom, ${state.name}!` : 'Salom!'}</h1>
+          <p>{hit ? 'Bugungi maqsad bajarildi' : `Bugungi maqsadgacha ${goal - today} XP`}</p>
+        </div>
+        <Ring value={today / goal} size={62} stroke={6} tone="gold" label={`Kunlik maqsad: ${today} / ${goal} XP`}>
+          {hit ? <Ic name="check" size={22} /> : <b>{today}</b>}
+        </Ring>
+      </div>
+      {next && (
+        <div className="gt-night gt-next">
+          <span className="gt-next-glyph" lang="ko" aria-hidden="true">{firstHangul(next.lesson.words[0]?.fr ?? '')}</span>
+          <small>{`Liniya ${next.ui + 1} · ${next.li + 1}-dars`}</small>
+          <h2>{next.lesson.title}</h2>
+          <div className="gt-next-words" lang="ko" data-no-i18n>
+            {next.lesson.words.slice(0, 4).map((w) => (
+              <button key={w.fr} type="button" onClick={() => speak(w.fr, state.settings.ttsRate)}>{w.fr}</button>
+            ))}
+          </div>
+          <button type="button" className="gt-btn main lg" onClick={() => onStart({ kind: 'lesson', lessonId: next.lesson.id })}>
+            <Ic name="play" size={20} /> Davom etish <em>+10 XP</em>
+          </button>
+        </div>
+      )}
+    </section>
   );
 }
 
@@ -180,7 +212,7 @@ const LEVEL_NAMES: Record<Cefr, string> = {
   C2: 'Mukammal',
 };
 
-/** Bitta bo'limning ilon izi xaritasi: pastdan tepaga, nuqtali egri yo'l, o'tilgan qismi rangli. */
+/** Bitta liniya yo'li: tepadan pastga ilon izi, o'tilgan qismi rangli; nom bekatning keng tomonida. */
 function PathMap({
   nodes,
   onOpen,
@@ -196,78 +228,65 @@ function PathMap({
 }) {
   const { state } = useStore();
   const box = useRef<HTMLDivElement>(null);
-  const [w, setW] = useState(360);
+  const [w, setW] = useState(320);
   useLayoutEffect(() => {
     const el = box.current;
     if (!el) return;
-    setW(el.clientWidth || 360);
-    const ro = new ResizeObserver(() => setW(el.clientWidth || 360));
+    setW(el.clientWidth || 320);
+    const ro = new ResizeObserver(() => setW(el.clientWidth || 320));
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
 
-  const H = (nodes.length - 1) * SP + 150;
-  const amp = Math.min(w * 0.27, 118);
-  const pts = nodes.map((_, i) => ({ x: w / 2 + WAVE[i % WAVE.length] * amp, y: H - 70 - i * SP }));
+  const H = nodes.length * ROW;
+  const edge = NODE / 2 + 8;
+  const lanes = [edge, edge + w * 0.16, w - edge - w * 0.16, w - edge];
+  const pts = nodes.map((_, i) => ({ x: lanes[LANE[i % 4]], y: ROW / 2 + i * ROW, right: LANE[i % 4] > 1 }));
   const states = nodes.map((n) => nodeState(state, n));
   const reached = states.reduce((a, st, i) => (st !== 'locked' ? i : a), -1);
-  const pathTo = (k: number) => {
-    let d = `M${pts[0].x},${pts[0].y + 40}`;
-    d += ` L${pts[0].x},${pts[0].y}`;
-    for (let i = 1; i <= k && i < pts.length; i++) {
-      const a = pts[i - 1];
-      const b = pts[i];
-      d += ` C${a.x},${a.y - SP * 0.55} ${b.x},${b.y + SP * 0.55} ${b.x},${b.y}`;
-    }
-    return d;
-  };
+  const pathTo = (k: number) =>
+    pts.slice(1, k + 1).reduce((d, b, i) => {
+      const a = pts[i];
+      return `${d} C${a.x},${a.y + ROW * 0.6} ${b.x},${b.y - ROW * 0.6} ${b.x},${b.y}`;
+    }, `M${pts[0].x},${pts[0].y}`);
 
   return (
-    <div className="lpath" ref={box} style={{ height: H }}>
-      <svg className="lpath-svg" width={w} height={H} aria-hidden="true">
-        <path d={pathTo(nodes.length - 1)} className="lpath-line rest" />
-        {reached > 0 && <path d={pathTo(reached)} className="lpath-line done" />}
+    <div className="gt-path" ref={box} style={{ height: H }}>
+      <svg width={w} height={H} aria-hidden="true">
+        <path d={pathTo(nodes.length - 1)} className="rest" />
+        {reached > 0 && <path d={pathTo(reached)} className="done" pathLength={1} />}
       </svg>
       {nodes.map((n, i) => {
         const st = states[i];
         const p = pts[i];
-        const times = n.type === 'lesson' ? state.lessonsDone[n.id] ?? 0 : 0;
-        const stars = n.type === 'lesson' ? Math.min(3, times) : n.type === 'review' && st === 'done' ? 3 : 0;
+        const lesson = n.type === 'lesson' ? COURSE[n.unitIndex].lessons[n.lessonIndex] : null;
+        const stars = n.type === 'lesson' ? Math.min(3, state.lessonsDone[n.id] ?? 0) : n.type === 'review' && st === 'done' ? 3 : 0;
         const isNext = st === 'active' && n.type === 'lesson';
-        const icon: IconName = n.type === 'lesson' ? LESSON_ICONS[(n.unitIndex + n.lessonIndex) % LESSON_ICONS.length] : n.type === 'review' ? 'trophy' : 'gift';
         const title = n.type === 'lesson' ? n.title : n.type === 'review' ? 'Yakuniy takrorlash' : 'Sirli quti';
-        const side = WAVE[i % WAVE.length] >= 0 ? 'left' : 'right';
+        const open = () => (n.type === 'chest' && st === 'active' ? onWheel(n) : onOpen(n));
+        const side = p.right ? { right: w - p.x + NODE / 2 + 14, left: 0 } : { left: p.x + NODE / 2 + 14, right: 0 };
         return (
-          <div key={n.id} className={`lnode ${st} t-${n.type} ${isNext ? 'next' : ''}`} style={{ left: p.x, top: p.y, ['--i' as string]: i } as CSSProperties}>
-            <button
-              type="button"
-              className="lnode-btn"
-              ref={isNext ? activeRef : undefined}
-              onClick={() => (n.type === 'chest' && st === 'active' ? onWheel(n) : onOpen(n))}
-              aria-label={title}
-            >
-              <span className="lnode-face">{st === 'locked' ? <Ic name="lock" size={28} className="lnode-lock" /> : n.type === 'chest' ? <GoldBox className="lnode-gbox" /> : <Ic name={icon} size={n.type === 'review' ? 38 : 32} />}</span>
+          <div key={n.id} className={`gt-node ${st} t-${n.type} ${isNext ? 'next' : ''} ${p.right ? 'r' : 'l'}`} style={{ top: p.y, ['--i' as string]: i } as CSSProperties}>
+            <button type="button" className={`gt-node-btn ${i % 2 ? 'sq' : ''}`} style={{ left: p.x }} ref={isNext ? activeRef : undefined} onClick={open} aria-label={title}>
+              {n.type === 'chest' ? <GoldBox className="gt-node-box" /> : n.type === 'review' ? <Ic name="trophy" size={30} /> : <b lang="ko" data-no-i18n>{firstHangul(lesson?.words[0]?.fr ?? '')}</b>}
+              {st === 'locked' && <span className="gt-node-lock"><Ic name="lock" size={13} /></span>}
             </button>
-            {n.type !== 'chest' && (
-              <span className="lnode-stars" aria-label={`${stars} yulduz`}>
-                {[0, 1, 2].map((k) => (
-                  <i key={k} className={k < stars ? 'on' : ''}>
-                    ★
-                  </i>
-                ))}
-              </span>
-            )}
-            <span className="lnode-title">{title}</span>
-            {isNext && (
-              <div className={`lnode-here ${side}`}>
-                <span className="lnode-vivi">
-                  <Mascot mood="happy" size={58} />
-                </span>
-                <button type="button" className="lnode-go" onClick={() => onStart({ kind: 'lesson', lessonId: n.id })}>
-                  Davom etish
+            <div className="gt-node-side" style={side}>
+              <b>{title}</b>
+              {isNext ? (
+                <button type="button" className="gt-btn main sm" onClick={() => onStart({ kind: 'lesson', lessonId: n.id })}>
+                  Boshlash
                 </button>
-              </div>
-            )}
+              ) : (
+                n.type !== 'chest' && st !== 'locked' && (
+                  <span className="gt-stars" aria-label={`${stars} yulduz`}>
+                    {[0, 1, 2].map((k) => (
+                      <Ic key={k} name="star" size={15} className={k < stars ? 'on' : ''} />
+                    ))}
+                  </span>
+                )
+              )}
+            </div>
           </div>
         );
       })}
@@ -340,7 +359,6 @@ const PRIZE_FACE: Record<WheelPrize['kind'], { icon: React.ReactNode }> = {
   boost: { icon: <Ic name="bolt" size={26} /> },
   freeze: { icon: <Ic name="shield" size={26} /> },
 };
-const LESSON_ICONS: IconName[] = ['chat', 'book', 'headphones', 'pencil', 'mic', 'letters', 'puzzle', 'speaker'];
 const prizeText = (p: WheelPrize) =>
   p.kind === 'gems' ? `+${p.amount} Hori` : p.kind === 'fish' ? `+${p.amount} baliqcha` : p.kind === 'boost' ? `2x XP · ${p.minutes} daqiqa` : '+1 seriya soyaboni';
 
@@ -413,7 +431,7 @@ function BoxModal({ node, onClose }: { node: PathNode; onClose: () => void }) {
   const open = () => {
     if (stage !== 'idle') return;
     const r = spinWheel(state, node.id, Math.random());
-    const fast = !motionAllowed();
+    const fast = !uiMotionAllowed();
     setStage('shake');
     if (navigator.vibrate) navigator.vibrate([10, 60, 10, 60, 10]);
     timers.current.push(

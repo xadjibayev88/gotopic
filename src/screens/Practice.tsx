@@ -4,29 +4,11 @@ import { wordRecall } from '../engine/game';
 import { speak, ttsSupported } from '../engine/audio';
 import { useStore } from '../state/store';
 import { Mascot } from '../components/Mascot';
+import { FishIcon } from '../components/TopBarIcons';
+import { Chevron, firstHangul, Head, Jamo, Ring } from '../components/gt';
 import type { SessionConfig } from './Session';
 import { SwipeRow, UndoStrip } from '../components/SwipeRow';
 import { useCallback, useState, type ReactNode } from 'react';
-
-/** So'zga bog'liq barqaror rang (har so'z o'z rangida). */
-const hue = (s: string) => {
-  let h = 0;
-  for (const c of s) h = (h * 31 + c.charCodeAt(0)) % 360;
-  return h;
-};
-// So'z plitkasi: emoji o'rniga — palitradan gradient va so'zning bosh harfi (artikllarsiz).
-const TILE: [string, string][] = [
-  ['#7FE3FF', '#B49CFF'],
-  ['#B49CFF', '#FF8FD0'],
-  ['#FFD23F', '#FF6B9A'],
-  ['#FF6B9A', '#9B5CFF'],
-  ['#7FE3FF', '#9B5CFF'],
-  ['#FF8FD0', '#FFD23F'],
-];
-const initial = (fr: string) => {
-  const w = fr.trim().replace(/^(l'|l’|le |la |les |un |une |des |du |d'|d’)/i, '');
-  return (w.match(/\p{L}/u)?.[0] ?? '?').toUpperCase();
-};
 
 export function Practice({ onStart }: { onStart: (c: SessionConfig) => void }) {
   const { state, update } = useStore();
@@ -68,121 +50,113 @@ export function Practice({ onStart }: { onStart: (c: SessionConfig) => void }) {
   const undo = removed ? <UndoStrip key={removed.word.fr} label={removed.word.fr} onUndo={undoRemove} onExpire={clearRemoved} /> : null;
 
   return (
-    <div className="page">
-      <h1 className="page-title">Mashq</h1>
-      {disabled && (
-        <div className="empty">
-          <Mascot mood="think" size={120} />
-          <p>Mashq qilish uchun avval kamida bitta darsni tugating.</p>
-        </div>
-      )}
-      {/* So'zlar kuchi: o'rtacha eslab qolish + qisqa ko'rsatkichlar */}
-      {rows.length > 0 && (
-        <section className="pr-hero">
-          <span className="pr-ring" style={{ ['--p' as string]: avg }} aria-label={`O'rtacha kuch ${Math.round(avg * 100)}%`}>
-            <svg viewBox="0 0 64 64" aria-hidden="true">
-              <circle cx="32" cy="32" r="27" className="pr-ring-bg" />
-              <circle cx="32" cy="32" r="27" className="pr-ring-fg" pathLength={100} style={{ strokeDashoffset: 100 - avg * 100 }} />
-            </svg>
-            <b>{Math.round(avg * 100)}%</b>
-          </span>
-          <div className="pr-hero-text">
-            <small>So'zlar kuchi</small>
-            <b>{avg >= 0.7 ? 'Zo\'r holat!' : avg >= 0.4 ? 'Takrorlash vaqti' : 'So\'zlar unutilyapti'}</b>
-            <div className="pr-chips">
-              <span><Ic name="book" size={15} /> {`${rows.length} so'z`}</span>
-              <span className={weak ? 'warn' : ''}><Ic name="warning" size={15} /> {`${weak} ta zaif`}</span>
-              <span className={mistakes ? 'bad' : ''}><Ic name="target" size={15} /> {`${mistakes} ta xato`}</span>
+    <div className="page gt-page gt-stagger">
+      <Head title="Mashqlar" sub={rows.length ? `${rows.length} ta so'z xotirangizda` : 'Takrorlash — eng yaxshi xotira mashqi.'} />
+
+      {/* Asosiy amal: so'zlar kuchi halqasi va aqlli takrorlash bitta kartada */}
+      <section className="gt-night gt-smart">
+        {disabled ? (
+          <div className="gt-smart-empty">
+            <Mascot mood="think" size={84} />
+            <p>Mashq qilish uchun avval kamida bitta darsni tugating.</p>
+          </div>
+        ) : (
+          <div className="gt-smart-top">
+            <Ring value={avg} size={92} stroke={9} label={`O'rtacha kuch ${Math.round(avg * 100)}%`}>
+              <b>{Math.round(avg * 100)}%</b>
+            </Ring>
+            <div>
+              <small>So'zlar kuchi</small>
+              <h2>{avg >= 0.7 ? "Zo'r holat!" : avg >= 0.4 ? 'Takrorlash vaqti' : "So'zlar unutilyapti"}</h2>
+              <p>
+                <span className={weak ? 'warn' : ''}>{`${weak} ta zaif`}</span>
+                <span className={mistakes ? 'bad' : ''}>{`${mistakes} ta xato`}</span>
+              </p>
             </div>
           </div>
-        </section>
-      )}
-      <button type="button" className="pr-main" disabled={disabled} onClick={() => onStart({ kind: 'practice', mode: 'smart' })}>
-        <span className="pr-main-icon"><Ic name="brain" size={34} /></span>
-        <span className="pr-main-text">
-          <b>Aqlli takrorlash</b>
-          <small>Unutilayotgan so'zlarni mustahkamlang</small>
-        </span>
-        <span className="pr-main-go">
-          <em>+1 🐟</em>
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
-        </span>
-      </button>
-      <a className="pr-dict" href="#/dict">
-        <span className="pr-dict-ico" aria-hidden="true">한</span>
-        <span className="pr-main-text">
-          <b>Lug'at · 30 000 so'z</b>
-          <small>Istalgan koreyscha so'zni toping, tinglang va saqlang</small>
-        </span>
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
-      </a>
-      <a className="pr-games" href="#/games">
-        <span className="pr-games-ico" aria-hidden="true">🎮</span>
-        <span className="pr-main-text">
-          <b>O'yinlar</b>
-          <small>Geo-sayohat, jonli duel, Josus kim?, Yolg'onchini top</small>
-        </span>
-        <em className="pr-games-new">2x XP</em>
-      </a>
-      <div className="pr-media">
-        <a href="#/books" className="pr-med" style={{ ['--c' as string]: '#14C8B0', ['--c2' as string]: '#7B2FE0' }}>
-          <span className="pr-med-ico" aria-hidden="true">📚</span>
-          <span><b>Kitoblar</b><small>Hikoya o'qing va tinglang</small></span>
-        </a>
-        <a href="#/scenes" className="pr-med" style={{ ['--c' as string]: '#22D3BC', ['--c2' as string]: '#5A63F0' }}>
-          <span className="pr-med-ico" aria-hidden="true">🎬</span>
-          <span><b>Lavhalar</b><small>Eshiting va to'ldiring</small></span>
-        </a>
-      </div>
-      <div className="pr-topik">
-        <a href="#/topik?tab=gram" className="pr-tp" style={{ ['--c' as string]: '#7B2FE0', ['--c2' as string]: '#14C8B0' }}>
-          <span className="pr-tp-ico"><Ic name="letters" size={24} /></span>
-          <b>Grammatika</b>
-          <small>186 ta savol</small>
-        </a>
-        <a href="#/topik?tab=read" className="pr-tp" style={{ ['--c' as string]: '#4F7CF7', ['--c2' as string]: '#7B2FE0' }}>
-          <span className="pr-tp-ico"><Ic name="book" size={24} /></span>
-          <b>O'qish</b>
-          <small>TOPIK matnlari</small>
-        </a>
-        <a href="#/topik?tab=listen" className="pr-tp" style={{ ['--c' as string]: '#22D3BC', ['--c2' as string]: '#5A63F0' }}>
-          <span className="pr-tp-ico"><Ic name="headphones" size={24} /></span>
-          <b>Tinglash</b>
-          <small>Dialoglar</small>
-        </a>
-      </div>
-      <div className="pr-grid">
-        <button type="button" className="pr-tile" style={{ ['--c' as string]: '#5A63F0', ['--c2' as string]: '#22D3BC' }} disabled={disabled || mistakes === 0} onClick={() => onStart({ kind: 'practice', mode: 'mistakes' })}>
-          <span className="pr-tile-icon"><Ic name="target" size={30} /></span>
-          {mistakes > 0 && <span className="pr-badge">{mistakes}</span>}
+        )}
+        <button type="button" className="gt-btn main lg" disabled={disabled} onClick={() => onStart({ kind: 'practice', mode: 'smart' })}>
+          <Ic name="brain" size={22} /> Aqlli takrorlash <em>+1 <FishIcon /></em>
+        </button>
+      </section>
+
+      <div className="gt-duo">
+        <button type="button" className="gt-card gt-tile" disabled={disabled || mistakes === 0} onClick={() => onStart({ kind: 'practice', mode: 'mistakes' })}>
+          <span className="gt-ico pink"><Ic name="target" size={24} /></span>
+          {mistakes > 0 && <span className="gt-badge">{mistakes}</span>}
           <b>Xatolar ustida ishlash</b>
           <small>{mistakes ? `${mistakes} ta xato kutmoqda` : "Hozircha xato yo'q"}</small>
         </button>
-        <button type="button" className="pr-tile" style={{ ['--c' as string]: '#7B2FE0', ['--c2' as string]: '#4F7CF7' }} disabled={disabled || !ttsSupported()} onClick={() => onStart({ kind: 'practice', mode: 'listening' })}>
-          <span className="pr-tile-icon"><Ic name="headphones" size={30} /></span>
+        <button type="button" className="gt-card gt-tile" disabled={disabled || !ttsSupported()} onClick={() => onStart({ kind: 'practice', mode: 'listening' })}>
+          <span className="gt-ico"><Ic name="headphones" size={24} /></span>
           <b>Tinglash mashqi</b>
           <small>{ttsSupported() ? "Quloqni koreys nutqiga o'rgating" : "Brauzeringiz ovozni qo'llamaydi"}</small>
         </button>
       </div>
 
+      <a className="gt-card gt-dictlink" href="#/dict">
+        <Jamo tone="grad" size={56}>한</Jamo>
+        <span className="gt-grow">
+          <b>Lug'at · 30 000 so'z</b>
+          <small>Istalgan koreyscha so'zni toping, tinglang va saqlang</small>
+        </span>
+        <Chevron />
+      </a>
+
+      <section className="gt-card gt-topiklink">
+        <a href="#/topik" className="gt-topiklink-h">
+          <b>TOPIK mashqlari</b>
+          <Chevron />
+        </a>
+        <div>
+          {([['gram', 'letters', 'Grammatika', '186 ta savol'], ['read', 'book', "O'qish", 'TOPIK matnlari'], ['listen', 'headphones', 'Tinglash', 'Dialoglar']] as const).map(([id, icon, name, note]) => (
+            <a key={id} href={`#/topik?tab=${id}`}>
+              <span className="gt-ico"><Ic name={icon} size={24} /></span>
+              <b>{name}</b>
+              <small>{note}</small>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <a className="gt-card gt-games" href="#/games">
+        <span className="gt-games-shapes" lang="ko" aria-hidden="true"><i>ㅇ</i><i>ㅁ</i><i>ㅅ</i></span>
+        <span className="gt-grow">
+          <b>O'yinlar</b>
+          <small>Geo-sayohat, jonli duel, Josus kim?, Yolg'onchini top</small>
+        </span>
+        <em className="gt-gold">2x XP</em>
+      </a>
+
+      <div className="gt-duo">
+        <a href="#/books" className="gt-card gt-tile">
+          <span className="gt-ico"><Ic name="book" size={24} /></span>
+          <b>Kitoblar</b>
+          <small>Hikoya o'qing va tinglang</small>
+        </a>
+        <a href="#/scenes" className="gt-card gt-tile">
+          <span className="gt-ico pink"><Ic name="film" size={24} /></span>
+          <b>Lavhalar</b>
+          <small>Eshiting va to'ldiring</small>
+        </a>
+      </div>
+
       {rows.length > 0 && (
         <>
-          <h2 className="section-title">
-            So'zlarim <span className="muted">· {rows.length}</span>
+          <h2 className="gt-h2">
+            So'zlarim <span>{rows.length}</span>
           </h2>
-          <div className="word-list">
+          <div className="gt-words">
             {rows.map(({ w, r }, i) => {
               const removable = w.emoji === '📝';
               const content = (
-                <div role="button" tabIndex={0} className="word-row" onClick={() => speak(w.fr, state.settings.ttsRate)}>
-                  <span className="wr-emoji wr-mono" style={{ ['--g1' as string]: TILE[hue(w.fr) % TILE.length][0], ['--g2' as string]: TILE[hue(w.fr) % TILE.length][1] }}>
-                    <span>{initial(w.fr)}</span>
-                  </span>
-                  <span className="wr-text">
+                <div role="button" tabIndex={0} className="gt-word" onClick={() => speak(w.fr, state.settings.ttsRate)}>
+                  <Jamo size={42} shape={i % 2 ? 'circle' : 'square'}>{firstHangul(w.fr)}</Jamo>
+                  <span className="gt-grow">
                     <b>{w.fr}</b>
                     <small>{w.uz}</small>
                   </span>
-                  <span className={`strength ${r < 0.35 ? 's-weak' : r < 0.7 ? 's-mid' : 's-strong'}`} title={`${Math.round(r * 100)}%`}>
+                  <span className={`gt-power ${r < 0.35 ? 's-weak' : r < 0.7 ? 's-mid' : 's-strong'}`} title={`${Math.round(r * 100)}%`}>
                     {[0, 1, 2, 3].map((k) => (
                       <i key={k} className={r > k * 0.25 + 0.05 ? 'on' : ''} />
                     ))}
@@ -190,7 +164,7 @@ export function Practice({ onStart }: { onStart: (c: SessionConfig) => void }) {
                   {removable && (
                     <button
                       type="button"
-                      className="wr-remove"
+                      className="gt-x"
                       aria-label={`${w.fr} — lug'atdan chiqarish`}
                       onClick={(e) => {
                         e.stopPropagation();

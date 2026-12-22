@@ -63,9 +63,8 @@ export function LevelMap({ onPractice }: { onPractice?: () => void }) {
       <svg className="lvm-radar" viewBox="0 0 220 220" role="img" aria-label="Ko'nikmalar diagrammasi">
         <defs>
           <linearGradient id="lvmG" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#7B2FE0" />
-            <stop offset=".5" stopColor="#4F7CF7" />
-            <stop offset="1" stopColor="#14C8B0" />
+            <stop offset="0" stopColor="#B49CFF" />
+            <stop offset="1" stopColor="#FF8FD0" />
           </linearGradient>
         </defs>
         {[1, 0.66, 0.33].map((f) => (
@@ -92,7 +91,7 @@ export function LevelMap({ onPractice }: { onPractice?: () => void }) {
         <span><b>{mistakes}</b> xato kutmoqda</span>
       </div>
       {onPractice && (
-        <button type="button" className="btn btn-primary lvm-go" onClick={onPractice}>
+        <button type="button" className="gt-btn main lvm-go" onClick={onPractice}>
           Zaif joylarni mashq qilish
         </button>
       )}

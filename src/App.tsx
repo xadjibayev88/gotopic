@@ -1,10 +1,11 @@
-import { GlassRefraction, useLiquidGlassOn } from './components/LiquidGlass';
 import { SafeMount } from './components/pal/SafeMount';
 import { PalWatcher } from './components/pal/PalWatcher';
 import { Intro } from './components/Intro';
 import { WelcomeBack } from './components/WelcomeBack';
-import { motionAllowed } from './engine/motion';
-import { BoltIcon, CoinIcon, FishIcon, FlagIcon } from './components/TopBarIcons';
+import { uiMotionAllowed } from './engine/motion';
+import { telegramBack } from './engine/telegram';
+import { closeTopSheet, onSheetChange, sheetOpen } from './engine/sheetExit';
+import { BoltIcon, CoinIcon, FishIcon } from './components/TopBarIcons';
 import { Ic } from './components/Icons';
 import { ViviWalker } from './components/ViviWalker';
 import { lazy, memo, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
@@ -27,7 +28,6 @@ import { TearDay } from './components/TearDay';
 import { TabBar, type TabItem } from './components/TabBar';
 import { PullToRefresh } from './components/PullToRefresh';
 import { GoTopicAssistant } from './components/GoTopicAssistant';
-import { startScrollReveal } from './engine/motion';
 // Og'ir sahifalar alohida yuklanadi (birinchi ochilish tezroq), bo'sh paytda oldindan olib qo'yiladi.
 const loaders = {
   Tutor: () => import('./screens/Tutor').then((m) => ({ default: m.Tutor })),
@@ -114,48 +114,24 @@ const PaneBody = memo(function PaneBody({ id, onStart, onManageAiConsent }: { id
   );
 });
 
-/** Sahifa qatlami: ko'rinmaydiganlari yashiriladi (o'chirilmaydi) — qaytib o'tish bir zumda. */
-/**
- * Tab almashganda: yangi sahifaning ekranda ko'rinib turgan bloklari (Turnir'dagi ro'yxat ↔ kartalar
- * almashinuvidagidek) kichrayib-siljigan holatdan o'z joyiga prujinadek «oqib» tushadi, navbatma-navbat.
- * Faqat ko'rinayotgan ≤ 10 ta blok, faqat transform/opacity — sekin telefonlarda ham qotmaydi.
- */
-function morphPaneIn(): (() => void) | undefined {
-  if (!motionAllowed() || document.documentElement.classList.contains('lite')) return;
-  const pane = document.querySelector<HTMLElement>('.content > .tab-pane:not([hidden])');
-  const root = pane?.firstElementChild as HTMLElement | null;
-  if (!pane || !root) return;
-  const vh = window.innerHeight;
-  let blocks = Array.from(root.children) as HTMLElement[];
-  // Bitta katta o'ram bo'lsa — uning ichidagi bloklar.
-  if (blocks.length === 1) blocks = Array.from(blocks[0].children) as HTMLElement[];
-  const shown: HTMLElement[] = [];
-  for (const el of blocks) {
-    const r = el.getBoundingClientRect();
-    if (el.matches('[data-no-morph], .modal-back')) continue;
-    if (r.height === 0 || r.bottom < 0) continue;
-    if (r.top > vh) break;
-    shown.push(el);
-    if (shown.length >= 5) break;
-  }
-  shown.forEach((el, i) => {
-    el.style.setProperty('--mi', String(i));
-    el.classList.add('pane-morph');
-  });
-  const t = window.setTimeout(() => shown.forEach((el) => el.classList.remove('pane-morph')), 900);
-  return () => {
-    clearTimeout(t);
-    shown.forEach((el) => el.classList.remove('pane-morph'));
-  };
-}
+type Dir = 'fwd' | 'back';
+const LEAVE_MS = 240;
 
-const Pane = memo(function Pane({ id, on, dir, onStart, onManageAiConsent }: { id: Tab; on: boolean; dir: 'fwd' | 'back'; onStart: (c: SessionConfig) => void; onManageAiConsent: () => void }) {
+/**
+ * Sahifa qatlami: ko'rinmaydiganlari yashiriladi (o'chirilmaydi) — qaytib o'tish bir zumda.
+ * Almashganda eski sahifa o'z joyida qotirilib (fixed) so'nadi, yangisi yon tomondan sirpanib kiradi.
+ * Harakatning o'zi CSS'da: design/motion.css.
+ */
+const Pane = memo(function Pane({ id, on, leaveTop, dir, onStart, onManageAiConsent }: { id: Tab; on: boolean; leaveTop: number | null; dir: Dir; onStart: (c: SessionConfig) => void; onManageAiConsent: () => void }) {
+  const leaving = !on && leaveTop !== null;
   return (
-    <div className={`tab-pane page-${dir}`} hidden={!on} aria-hidden={!on}>
-      <PaneBody id={id} onStart={onStart} onManageAiConsent={onManageAiConsent} />
+    <div className={`tab-pane page-${dir} ${leaving ? 'leaving' : ''}`} hidden={!on && !leaving} aria-hidden={!on}>
+      <div className="tab-pane-in" style={leaving ? { marginTop: leaveTop } : undefined}>
+        <PaneBody id={id} onStart={onStart} onManageAiConsent={onManageAiConsent} />
+      </div>
     </div>
   );
-}, (a, b) => a.on === b.on && a.id === b.id && (!b.on || a.dir === b.dir) && a.onStart === b.onStart && a.onManageAiConsent === b.onManageAiConsent);
+}, (a, b) => a.on === b.on && a.id === b.id && a.leaveTop === b.leaveTop && (!b.on || a.dir === b.dir) && a.onStart === b.onStart && a.onManageAiConsent === b.onManageAiConsent);
 
 import { initAds, loadAdsense, maybeInterstitial, setImmersive } from './engine/ads';
 import { stopSpeaking } from './engine/audio';
@@ -215,15 +191,9 @@ export function App() {
     return () => clearTimeout(timer);
   }, []);
   // Har sahifaning o'z joyiga qaytish (yangi sahifa — tepadan).
-  const firstPane = useRef(true);
   useLayoutEffect(() => {
     // Ichki sahifalar (o'yinlar, lug'at, TOPIK, kitoblar…) har doim tepadan ochiladi.
     window.scrollTo(0, BACK_TO[tab] ? 0 : scrolls.current[tab] ?? 0);
-    if (firstPane.current) {
-      firstPane.current = false;
-      return;
-    }
-    return morphPaneIn();
   }, [tab]);
   const [session, setSession] = useState<SessionConfig | null>(null);
   const [blocked, setBlocked] = useState(false);
@@ -243,10 +213,7 @@ export function App() {
   tabNow.current = tab;
   useEffect(() => {
     // Havola orqali o'tilganda ham joriy sahifaning joyi eslab qolinadi.
-    const on = () => {
-      scrolls.current[tabNow.current] = window.scrollY;
-      setTab(readTab());
-    };
+    const on = () => switchTo.current(readTab());
     window.addEventListener('hashchange', on);
     return () => window.removeEventListener('hashchange', on);
   }, []);
@@ -278,8 +245,29 @@ export function App() {
   }, [premium, state.onboarded, update]);
 
   const wide = useMedia('(min-width: 1180px)');
-  const [dir, setDir] = useState<'fwd' | 'back'>('fwd');
-  useEffect(() => startScrollReveal(), []);
+  const [dir, setDir] = useState<Dir>('fwd');
+  // Ketayotgan sahifa: qaysi bo'lim va ekrandagi tepa chegarasi (aylantirilgan holati saqlanib so'nadi).
+  const [leaving, setLeaving] = useState<{ id: Tab; top: number } | null>(null);
+  useEffect(() => {
+    if (!leaving) return;
+    const t = window.setTimeout(() => setLeaving(null), LEAVE_MS);
+    return () => clearTimeout(t);
+  }, [leaving]);
+  // Menyu, havola va «orqaga» — hammasi shu bitta yo'ldan o'tadi.
+  const switchTo = useRef<(t: Tab) => void>(() => {});
+  switchTo.current = (t) => {
+    const cur = tabNow.current;
+    if (t === cur) return;
+    scrolls.current[cur] = window.scrollY;
+    const from = TABS.findIndex((x) => x.id === (BACK_TO[cur] ?? cur));
+    const to = TABS.findIndex((x) => x.id === (BACK_TO[t] ?? t));
+    const deeper = Number(!!BACK_TO[t]) - Number(!!BACK_TO[cur]);
+    setDir((from === to ? deeper >= 0 : to > from) ? 'fwd' : 'back');
+    const pane = uiMotionAllowed() ? document.querySelector('.content > .tab-pane:not([hidden]):not(.leaving)') : null;
+    setLeaving(pane ? { id: cur, top: pane.getBoundingClientRect().top } : null);
+    setVisited((v) => (v.includes(t) ? v : [...v, t]));
+    setTab(t);
+  };
   const go = (t: Tab) => {
     if (t === tab) {
       // Darslar xaritasi pastdan tepaga — qayta bosilganda tepaga emas, joriy darsga qaytamiz.
@@ -287,14 +275,9 @@ export function App() {
       else window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
-    scrolls.current[tab] = window.scrollY;
-    const from = TABS.findIndex((x) => x.id === tab);
-    const to = TABS.findIndex((x) => x.id === t);
-    setDir(to >= from ? 'fwd' : 'back');
     history.replaceState(null, '', `#/${t}`);
     window.dispatchEvent(new Event('tab:change'));
-    setVisited((v) => (v.includes(t) ? v : [...v, t]));
-    setTab(t);
+    switchTo.current(t);
   };
 
   const startRef = useRef<(c: SessionConfig) => void>(() => {});
@@ -313,6 +296,20 @@ export function App() {
   };
   startRef.current = start;
 
+  // Telegram'ning «orqaga» tugmasi: ochiq oyna → yopiladi (ilova emas), dars → yopiladi, ichki sahifa → o'z bo'limiga qaytadi.
+  const parent = BACK_TO[tab];
+  const sheet = useSyncExternalStore(onSheetChange, sheetOpen);
+  useEffect(
+    () =>
+      telegramBack(sheet || !!session || !!parent, () => {
+        if (closeTopSheet()) return;
+        if (sessionOpen.current) history.back();
+        else if (parent) location.hash = `#/${parent}`;
+        else setSession(null);
+      }),
+    [session, parent, sheet],
+  );
+
   // Tanishuvda «A2/B1/B2» tanlangan bo'lsa — darhol o'sha darajaga qisqa test (o'tsa, oldingi darslar ochiladi).
   useEffect(() => {
     if (!state.onboarded) return;
@@ -326,7 +323,7 @@ export function App() {
     if (lvl === 'A2' || lvl === 'B1' || lvl === 'B2') setSession({ kind: 'jump', level: lvl });
   }, [state.onboarded]);
 
-  if (!state.onboarded) return <><Onboarding /><Intro app="gotopic" variant="gotopic" color="#FF5A79" name="GoTopic" desc="Koreys tilini o‘zbek tilida, harfdan boshlab o‘rgatadigan yordamchingiz. O‘yin kabi darslar va TOPIK mashqlari." lines={["안녕하세요!", "Hangulni birga o‘qiymiz", "TOPIK’ga birga tayyorlanamiz", "Kuniga 5 daqiqa yetadi"]} note="Yordamchi doim pastki burchakda turadi" /></>;
+  if (!state.onboarded) return <><Onboarding /><Intro app="gotopic" variant="gotopic" color="#7B5CF0" name="GoTopic" desc="Koreys tilini o‘zbek tilida, harfdan boshlab o‘rgatadigan yordamchingiz. O‘yin kabi darslar va TOPIK mashqlari." lines={["안녕하세요!", "Hangulni birga o‘qiymiz", "TOPIK’ga birga tayyorlanamiz", "Kuniga 5 daqiqa yetadi"]} note="Yordamchi doim pastki burchakda turadi" /></>;
   if (session)
     return (
       <Suspense fallback={<Loading />}>
@@ -363,11 +360,11 @@ export function App() {
         </button>
       </nav>
 
-      <div className="main">
+      <div className="gt-main">
         <TopBar onShop={() => go('shop')} onProfile={() => go('profile')} />
         <div className="content">
             {visited.map((id) => (
-              <Pane key={id} id={id} on={id === tab} dir={dir} onStart={stableStart} onManageAiConsent={openAiConsent} />
+              <Pane key={id} id={id} on={id === tab} leaveTop={leaving?.id === id ? leaving.top : null} dir={dir} onStart={stableStart} onManageAiConsent={openAiConsent} />
             ))}
         </div>
       </div>
@@ -387,7 +384,7 @@ export function App() {
       <SafeMount><PalWatcher
         kind="cat"
         app="gotopic"
-        hidden={!!blocked}
+        hidden={!!blocked || tab === 'tutor' || tab === 'dict' || tab === 'topik'}
         pages={GT_PAL_PAGES}
         watch={() => {
           const h = new Date().getHours();
@@ -445,28 +442,30 @@ function TopBar({ onShop, onProfile }: { onShop: () => void; onProfile: () => vo
   const { premium } = useAccount();
   const active = streakActiveToday(state);
   const compact = useScrolledPast(28);
-  const glass = useLiquidGlassOn();
+  const full = state.unlimitedHearts || premium || state.hearts > 0;
   return (
-    <header className={`topbar ${compact ? 'compact' : ''} ${glass ? 'lg-on' : ''}`}>
-      {glass && <GlassRefraction radius={30} blur={14} />}
-      <button type="button" className="stat flag" title="Koreys tili" aria-label="Koreys tili" onClick={onProfile}>
-        <FlagIcon />
+    <header className={`gt-top ${compact ? 'compact' : ''}`}>
+      <button type="button" className="gt-top-logo" aria-label="Profil" onClick={onProfile}>
+        <img src="./brand/logo-badge-256.png" alt="" width={36} height={36} />
       </button>
       <ViviWalker cheerKey={state.gems + state.streak * 100000} />
-      {state.xpBoostUntil > Date.now() && (
-        <span className="stat boost" title="Ikki barobar XP faol">
-          <BoltIcon /> <b>2x</b>
-        </span>
-      )}
-      <button type="button" className={`stat streak ${active ? 'on' : ''}`} title="Kunlik seriya" onClick={onProfile}>
-        <span className={`ico-anim ico-flame ${active ? 'on' : ''}`}><StreakFlame on={active} /></span> <b><TearDay value={state.streak}><CountUp value={state.streak} /></TearDay></b>
-      </button>
-      <button type="button" className="stat gems" title="Horilar" onClick={onShop}>
-        <span className="ico-anim ico-coin"><CoinIcon /></span> <b><CountUp value={state.gems} /></b>
-      </button>
-      <button type="button" className="stat heart" title="Baliqchalar (xato qilsangiz kamayadi)" onClick={onShop}>
-        <span className={`ico-anim ico-fish ${state.unlimitedHearts || premium || state.hearts > 0 ? 'on' : ''}`}><FishIcon full={state.unlimitedHearts || premium || state.hearts > 0} /></span> <b>{state.unlimitedHearts || premium ? '∞' : state.hearts}</b>
-      </button>
+      {/* Hamyon: seriya, Hori va baliqchalar bitta shisha tabletkada */}
+      <div className="gt-wallet">
+        {state.xpBoostUntil > Date.now() && (
+          <span className="gt-w boost" title="Ikki barobar XP faol">
+            <BoltIcon /> <b>2x</b>
+          </span>
+        )}
+        <button type="button" className={`gt-w streak ${active ? 'on' : ''}`} title="Kunlik seriya" onClick={onProfile}>
+          <StreakFlame on={active} /> <b><TearDay value={state.streak}><CountUp value={state.streak} /></TearDay></b>
+        </button>
+        <button type="button" className="gt-w gems" title="Horilar" onClick={onShop}>
+          <CoinIcon /> <b><CountUp value={state.gems} /></b>
+        </button>
+        <button type="button" className={`gt-w heart ${full ? '' : 'empty'}`} title="Baliqchalar (xato qilsangiz kamayadi)" onClick={onShop}>
+          <FishIcon full={full} /> <b>{state.unlimitedHearts || premium ? '∞' : state.hearts}</b>
+        </button>
+      </div>
     </header>
   );
 }

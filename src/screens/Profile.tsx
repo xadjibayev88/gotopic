@@ -4,7 +4,6 @@ import { VideoShelf } from '../components/VideoShelf';
 import { Ic } from '../components/Icons';
 import { HoldButton } from '../components/Micro';
 import { chooseLanguage } from '../i18n/choose';
-import { DrawLine } from '../components/StripeFx';
 import { ReviewForm } from '../components/SocialProof';
 import { FingerIcon, PinSetupSheet } from '../components/PinLock';
 import { bioAvailable, bioEnabled, bioLabel, disableBio, enableBio } from '../engine/biometric';
@@ -19,6 +18,7 @@ import { WeekStrip } from './Result';
 import { AccountCard } from '../components/AccountCard';
 import { Avatar, AvatarPicker } from '../components/Avatar';
 import { useAccount } from '../state/account';
+import { Chevron } from '../components/gt';
 import { MotionSetting } from '../components/MotionSetting';
 
 export function Profile({ onManageAiConsent }: { onManageAiConsent: () => void }) {
@@ -41,100 +41,96 @@ export function Profile({ onManageAiConsent }: { onManageAiConsent: () => void }
   const weekXp = state.league.weeklyXp; // dushanbadan beri (turnir haftasi bilan bir xil)
 
   return (
-    <div className="page">
-      {/* Profil kartasi: avatar, ism, chiplar; pastida ixcham hisob qatori */}
-      <section
-        className={`pf-hero ${accOpen ? 'acc-open' : ''}`}
-        onClick={(e) => {
-          // Avatar, ism maydoni va tugmalar o'z ishini qiladi; kartaning qolgan joyi hisob qatorini ochadi/yopadi.
-          if ((e.target as HTMLElement).closest('button, input, a, .acc-line')) return;
-          setAccOpen((v) => !v);
-        }}
-      >
-        <div className="pf-top">
-          <button type="button" className="avatar-big pf-avatar" onClick={() => setPicking(true)} aria-label="Avatarni o'zgartirish">
-            <Avatar value={state.avatar} size={76} />
-            <span className="avatar-edit">✎</span>
-          </button>
-          <div className="pf-id">
-            <input className="name-input" value={name} placeholder="Ismingiz" onChange={(e) => setName(e.target.value)} onBlur={() => update((s) => ({ ...s, name: name.trim() }))} />
-            <p className="muted">{sinceLabel} · 🇺🇿 → 🇰🇷</p>
-            <div className="pf-chips">
-              {premium && <span className="pf-chip super"><Ic name="crown" size={14} /> SUPER</span>}
-              <span className="pf-chip">{`${LEAGUES[state.league.tier].icon} ${LEAGUES[state.league.tier].name} liga`}</span>
-              <span className="pf-chip"><Ic name="star" size={14} /> {`${state.xp} XP`}</span>
-            </div>
-          </div>
+    <div className="page gt-page gt-stagger">
+      {/* Profil kartasi: markazda avatar va ism, ostida ligasi; hisob ma'lumotlari shu kartada ochiladi */}
+      <section className={`gt-night gt-me ${accOpen ? 'acc-open' : ''}`}>
+        <button type="button" className="gt-me-ava" onClick={() => setPicking(true)} aria-label="Avatarni o'zgartirish">
+          <Avatar value={state.avatar} size={96} />
+          <span>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z" /></svg>
+          </span>
+        </button>
+        <input className="gt-me-name" value={name} placeholder="Ismingiz" aria-label="Ismingiz" onChange={(e) => setName(e.target.value)} onBlur={() => update((s) => ({ ...s, name: name.trim() }))} />
+        <p>{sinceLabel}</p>
+        <div className="gt-me-chips">
+          {premium && <span className="gt-pill gold"><Ic name="crown" size={14} /> SUPER</span>}
+          <span className="gt-pill"><Ic name="trophy" size={14} /> {`${LEAGUES[state.league.tier].name} liga`}</span>
         </div>
         <div className="pf-acc" aria-hidden={!accOpen}>
           <div className="pf-acc-inner">
             <AccountCard onManageAiConsent={onManageAiConsent} />
           </div>
         </div>
-        <button type="button" className="pf-acc-toggle" aria-expanded={accOpen} aria-label="Hisob ma'lumotlari" onClick={() => setAccOpen((v) => !v)}>
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+        <button type="button" className={`gt-me-acc ${accOpen ? 'on' : ''}`} aria-expanded={accOpen} onClick={() => setAccOpen((v) => !v)}>
+          Hisob ma'lumotlari <Chevron />
         </button>
       </section>
 
       {picking && <AvatarPicker value={state.avatar} googlePhoto={me.user?.avatar} onPick={(v) => update((s) => ({ ...s, avatar: v }))} onClose={() => setPicking(false)} />}
 
       {me.admin && (
-        <a className="btn btn-ghost admin-link" href="#/admin">
-          🧾 Admin: to'lov cheklari
+        <a className="gt-btn soft admin-link" href="#/admin">
+          Admin: to'lov cheklari
         </a>
       )}
 
-      <h2 className="section-title">Statistika</h2>
-      <div className="pf-stats">
-        {[
-          [<Ic name="flame" size={22} />, state.streak, 'Kunlik seriya', '#f59e0b'],
-          [<Ic name="star" size={22} />, state.xp, 'Jami XP', '#eab308'],
-          [<Ic name="book" size={22} />, words, "O'rganilgan so'z", '#6366f1'],
-          [<Ic name="medal" size={22} />, state.longestStreak, 'Eng uzun seriya', '#f97316'],
-          [<Ic name="shield" size={22} />, state.perfectLessons, 'Xatosiz dars', '#ef4444'],
-          [LEAGUES[state.league.tier].icon, LEAGUES[state.league.tier].name, 'Turnir ligasi', '#22c55e'],
-        ].map(([ico, val, label, c]) => (
-          <div key={String(label)} className="pf-stat" style={{ ['--c' as string]: String(c) }}>
-            <span className="pf-stat-ico">{ico}</span>
-            <b>{val}</b>
-            <small>{label}</small>
-          </div>
-        ))}
+      <h2 className="gt-h2">Statistika</h2>
+      <div className="gt-bento">
+        <div className="gt-card streak">
+          <span className="gt-ico gold"><Ic name="flame" size={26} /></span>
+          <b>{state.streak}</b>
+          <small>Kunlik seriya</small>
+          <em>{`Eng uzuni — ${state.longestStreak}`}</em>
+        </div>
+        <div className="gt-card">
+          <span className="gt-ico gold"><Ic name="star" size={20} /></span>
+          <b>{state.xp}</b>
+          <small>Jami XP</small>
+        </div>
+        <div className="gt-card">
+          <span className="gt-ico"><Ic name="book" size={20} /></span>
+          <b>{words}</b>
+          <small>O'rganilgan so'z</small>
+        </div>
+        <div className="gt-card">
+          <span className="gt-ico pink"><Ic name="shield" size={20} /></span>
+          <b>{state.perfectLessons}</b>
+          <small>Xatosiz dars</small>
+        </div>
+        <div className="gt-card">
+          <span className="gt-ico"><Ic name="check" size={20} /></span>
+          <b>{state.lessonsCompleted}</b>
+          <small>Tugatilgan dars</small>
+        </div>
       </div>
 
-      <h2 className="section-title">Shu hafta</h2>
-      <LevelMap onPractice={() => { location.hash = '#/practice'; }} />
-      <section className="pf-week">
-        <div className="pf-week-head">
-          <span>
-            <b>{weekXp}</b> XP
-            <small>bu hafta</small>
-          </span>
-          <span className="pf-goal"><Ic name="target" size={14} /> {`Kunlik maqsad: ${state.dailyGoal} XP`}</span>
+      <h2 className="gt-h2">Shu hafta</h2>
+      <section className="gt-card gt-week">
+        <div className="gt-row-between">
+          <span className="gt-week-xp"><b>{weekXp}</b> XP <small>bu hafta</small></span>
+          <span className="gt-note">{`Kunlik maqsad: ${state.dailyGoal} XP`}</span>
         </div>
         <WeekStrip />
-      <div className="xp-chart" aria-label="So'nggi 14 kunlik XP">
-        <div className="xp-bars">
-          {days.map((d) => {
-            const v = state.xpByDay[d] ?? 0;
-            return (
-              <div key={d} className="xp-col" title={`${d}: ${v} XP`}>
-                <div className={`xp-bar ${v >= state.dailyGoal ? 'goal' : ''}`} style={{ height: `${(v / max) * 100}%` }} />
-              </div>
-            );
-          })}
-          <DrawLine values={days.map((d) => state.xpByDay[d] ?? 0)} max={max} />
-          <div className="xp-goal" style={{ bottom: `${(state.dailyGoal / max) * 100}%` }}>
-            <span>{`maqsad ${state.dailyGoal}`}</span>
+        <div className="gt-chart" role="img" aria-label="So'nggi 14 kunlik XP">
+          <div className="gt-chart-bars">
+            <span className="gt-chart-goal" style={{ bottom: `${(state.dailyGoal / max) * 100}%` }} />
+            {days.map((d) => {
+              const v = state.xpByDay[d] ?? 0;
+              return (
+                <span key={d} title={`${d}: ${v} XP`}>
+                  <i className={v >= state.dailyGoal ? 'goal' : ''} style={{ height: `${Math.max(v ? 6 : 3, (v / max) * 100)}%` }} />
+                </span>
+              );
+            })}
+          </div>
+          <div className="gt-chart-days">
+            {days.map((d) => (
+              <small key={d} className={d === today ? 'on' : ''}>{Number(d.slice(8))}</small>
+            ))}
           </div>
         </div>
-        <div className="xp-labels">
-          {days.map((d) => (
-            <small key={d}>{Number(d.slice(8))}</small>
-          ))}
-        </div>
-      </div>
       </section>
+      <LevelMap onPractice={() => { location.hash = '#/practice'; }} />
 
       <Folder
         className="ach-folder"
@@ -163,20 +159,20 @@ export function Profile({ onManageAiConsent }: { onManageAiConsent: () => void }
         })}
       </Folder>
 
-      <h2 className="section-title">Sozlamalar</h2>
+      <h2 className="gt-h2">Sozlamalar</h2>
       <div className="settings">
         <LanguageSetting />
         <ThemeSetting />
         <MotionSetting />
         <PinSetting />
       </div>
-      <h2 className="section-title">Fikringiz</h2>
+      <h2 className="gt-h2">Fikringiz</h2>
       <div className="panel rv-profile">
         <ReviewForm />
       </div>
 
       <VideoShelf title="Ilova haqida videolar" />
-      <a className="btn btn-ghost btn-lg about-link" href="#/about">
+      <a className="gt-btn soft lg about-link" href="#/about">
         <Ic name="info" size={18} /> Biz haqimizda · ijtimoiy tarmoqlar · ulashish
       </a>
       <p className="legal-links">
@@ -262,11 +258,11 @@ function PinSetting() {
       </span>
       {on ? (
         <span className="pin-actions">
-          <button type="button" className="btn btn-ghost small" onClick={() => setSheet('change')}>O'zgartirish</button>
-          <button type="button" className="btn btn-text small" onClick={() => setSheet('off')}>O'chirish</button>
+          <button type="button" className="gt-btn soft sm" onClick={() => setSheet('change')}>O'zgartirish</button>
+          <button type="button" className="gt-btn text sm" onClick={() => setSheet('off')}>O'chirish</button>
         </span>
       ) : (
-        <button type="button" className="btn btn-primary small" onClick={() => setSheet('set')}>PIN qo'yish</button>
+        <button type="button" className="gt-btn main sm" onClick={() => setSheet('set')}>PIN qo'yish</button>
       )}
       {sheet && (
         <PinSetupSheet
@@ -317,7 +313,7 @@ function BioSetting() {
         <br />
         <small className="muted">{msg || (bio ? 'Yoqilgan — ilova ochilganda bir tegishda ochiladi.' : 'PIN o‘rniga barmoq izi yoki yuz bilan oching.')}</small>
       </span>
-      <button type="button" className={`btn small ${bio ? 'btn-text' : 'btn-primary'}`} onClick={() => void toggle()}>
+      <button type="button" className={`gt-btn sm ${bio ? 'text' : 'main'}`} onClick={() => void toggle()}>
         {bio ? "O'chirish" : 'Yoqish'}
       </button>
     </div>

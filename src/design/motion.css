@@ -1,0 +1,102 @@
+/* Yagona harakat tizimi. Sahifa 300 ms, kartalar ketma-ket, sakrash yo'q; faqat transform va opacity.
+   lite — Android WebView (Telegram): blur va cheksiz bezaklar yo'q, o'tishlar bor.
+   weak — juda kuchsiz qurilma: faqat qisqa xiralashish. reduce-motion.css — foydalanuvchi tanlovi. */
+
+/* ---------- Sahifa almashishi ---------- */
+.tab-pane.page-fwd { --from: 28px; }
+.tab-pane.page-back { --from: -28px; }
+.tab-pane:not([hidden]):not(.leaving) > .tab-pane-in { animation: gt-page-in var(--t-page) var(--ease) backwards; }
+.tab-pane.leaving { position: fixed; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; padding: 0 var(--side); }
+.tab-pane.leaving > .tab-pane-in { max-width: 608px; margin-inline: auto; animation: gt-page-out 240ms var(--ease) both; }
+@keyframes gt-page-in { from { opacity: 0; transform: translate3d(var(--from), 0, 0); } }
+@keyframes gt-page-out { to { opacity: 0; transform: translate3d(calc(var(--from) * -.6), 0, 0); } }
+
+/* ---------- Kartalar ketma-ket ---------- */
+.tab-pane:not([hidden]):not(.leaving) .gt-stagger > * { animation: gt-rise 420ms var(--ease) backwards; }
+.gt-stagger > :nth-child(1) { animation-delay: 30ms !important; }
+.gt-stagger > :nth-child(2) { animation-delay: 75ms !important; }
+.gt-stagger > :nth-child(3) { animation-delay: 120ms !important; }
+.gt-stagger > :nth-child(4) { animation-delay: 165ms !important; }
+.gt-stagger > :nth-child(5) { animation-delay: 210ms !important; }
+.gt-stagger > :nth-child(6) { animation-delay: 255ms !important; }
+.gt-stagger > :nth-child(n + 7) { animation-delay: 290ms !important; }
+@keyframes gt-rise { from { opacity: 0; transform: translate3d(0, 18px, 0); } }
+.gt-swap { animation: gt-rise 300ms var(--ease) backwards; }
+.gt-unit-body { animation: gt-rise 320ms var(--ease) backwards; }
+.gt-path .done { stroke-dasharray: 1; animation: gt-draw 900ms var(--ease) backwards; }
+@keyframes gt-draw { from { stroke-dashoffset: 1; } }
+
+/* ---------- Pastki menyu ---------- */
+.gt-dock-pill { transition: transform 340ms var(--ease), opacity var(--t-fast); }
+.gt-tab { transition: color var(--t-fast); }
+.gt-tab-ico { transition: transform 260ms var(--ease); }
+.gt-tab.on .gt-tab-ico { transform: translateY(-1px) scale(1.06); }
+.gt-seg > i { transition: transform 300ms var(--ease); }
+.gt-seg button, .gt-chips button { transition: color var(--t-fast), background-color var(--t-fast), transform var(--t-press); }
+
+/* ---------- Bosish ---------- */
+.gt-btn, .btn, .gt-ibtn, button.gt-card, a.gt-card, .gt-w, .gt-tab, .gt-node-btn, .gt-word, .gt-entry, .gt-say, .gt-send, .gt-suggest button, .gq-cat, .gq-opt, .gq-play,
+.gv-char, .gv-role, .gv-live, .gt-levels button, .gt-topiklink > div a, .gt-next-words button, .gt-unit-head, .folder-head, .lang-chip, .back-pill { transition: transform 220ms var(--ease), background-color var(--t-fast), color var(--t-fast), border-color var(--t-fast), opacity var(--t-fast); }
+.gt-btn:active:not(:disabled), .btn:active:not(:disabled), .gt-ibtn:active, .gt-node-btn:active, .gt-send:active, .gt-say:active, .gv-char:active, .gt-next-words button:active, .gt-w:active, .gt-chips button:active { transform: scale(.95); transition-duration: var(--t-press); }
+button.gt-card:active:not(:disabled), a.gt-card:active, .gt-word:active, .gq-cat:active, .gq-opt:active:not(:disabled), .gv-live:active, .gt-topiklink > div a:active, .gt-levels button:active, .gt-suggest button:active, .lang-chip:active { transform: scale(.975); transition-duration: var(--t-press); }
+.gt-tab:active .gt-tab-ico { transform: scale(.9); transition-duration: var(--t-press); }
+
+/* ---------- Oynalar ---------- */
+.modal-back { animation: gt-fade 220ms ease-out backwards; }
+.modal-back > .sheet { animation: gt-sheet-in var(--t-sheet) var(--ease) backwards; }
+.gt-modal-out { pointer-events: none; animation: gt-fade-out 240ms ease-out both !important; }
+.gt-modal-out > .sheet { animation: gt-sheet-out 240ms var(--ease) both !important; }
+@keyframes gt-fade { from { opacity: 0; } }
+@keyframes gt-fade-out { to { opacity: 0; } }
+@keyframes gt-sheet-in { from { transform: translate3d(0, 100%, 0); } }
+@keyframes gt-sheet-out { to { transform: translate3d(0, 100%, 0); } }
+@media (min-width: 640px) {
+  .modal-back > .sheet { animation-name: gt-rise; }
+  .gt-modal-out > .sheet { animation-name: gt-fade-out !important; }
+}
+
+/* ---------- Papka, progress, grafik ---------- */
+.folder-body, .pf-acc { transition: grid-template-rows 320ms var(--ease), visibility 0s 320ms; }
+.folder.open .folder-body, .acc-open .pf-acc { transition: grid-template-rows 320ms var(--ease), visibility 0s; }
+.folder-chev, .gt-chev, .gt-tocur svg { transition: transform 260ms var(--ease); }
+.folder.open .folder-item { animation: gt-rise 320ms var(--ease) calc(min(var(--fi), 8) * 35ms) backwards; }
+.gt-bar > i { transition: transform 700ms var(--ease); }
+.gt-ring .fg { transition: stroke-dashoffset 800ms var(--ease), opacity var(--t-fast); }
+.tab-pane:not([hidden]) .gt-ring .fg { animation: gt-ring 900ms var(--ease) 120ms backwards; }
+@keyframes gt-ring { from { stroke-dashoffset: 100; } }
+.tab-pane:not([hidden]) .gt-stagger .gt-bar > i { animation: gt-bar 800ms var(--ease) 160ms backwards; }
+@keyframes gt-bar { from { transform: scaleX(0); } }
+.tab-pane:not([hidden]) .gt-chart-bars i { animation: gt-grow 600ms var(--ease) backwards; }
+@keyframes gt-grow { from { transform: scaleY(0); } }
+.tab-pane:not([hidden]) .gt-podium-step { transform-origin: 50% 100%; animation: gt-grow 520ms var(--ease) 180ms backwards; }
+
+/* ---------- Xabarlar, bildirish ---------- */
+.gt-msg { animation: gt-msg-in 300ms var(--ease) backwards; }
+.gt-msg.hori { transform-origin: 0 100%; }
+.gt-msg.me { transform-origin: 100% 100%; }
+.gt-msg.still { animation: none; }
+@keyframes gt-msg-in { from { opacity: 0; transform: translate3d(0, 14px, 0) scale(.96); } }
+.gt-suggest button { animation: gt-rise 320ms var(--ease) 200ms backwards; }
+.toast, .xp-toast { animation: gt-toast 300ms var(--ease) backwards; }
+@keyframes gt-toast { from { opacity: 0; transform: translate(-50%, 14px); } }
+.gt-alert, .gt-pal-say { animation: gt-rise 280ms var(--ease) backwards; }
+.gq-feedback { animation: gt-rise 280ms var(--ease) backwards; }
+.gt-pal { transition: transform 320ms var(--ease), opacity var(--t-fast); }
+.gt-tocur { transition: transform 260ms var(--ease), opacity var(--t-fast), visibility var(--t-fast); }
+
+/* ---------- Bezak: bitta yumshoq nafas (to'liq quvvatli qurilmada) ---------- */
+html:not(.lite) .gt-node.next .gt-node-btn::after { animation: gt-pulse 2.4s ease-in-out infinite; }
+html:not(.lite) .gv-orb > i { animation: gt-pulse 4s ease-in-out infinite; }
+@keyframes gt-pulse { 50% { transform: scale(1.06); opacity: .22; } }
+
+/* ---------- lite va weak ---------- */
+html.lite .gt-dock { -webkit-backdrop-filter: none; backdrop-filter: none; }
+html.lite[data-theme='light'] .gt-dock { background: #FFFFFF; }
+html.lite[data-theme='dark'] .gt-dock { background: #1B1E46; }
+html.weak .gt-stagger > *, html.weak .gt-swap, html.weak .folder-item, html.weak .gt-chart-bars i, html.weak .gt-podium-step, html.weak .gt-path .done { animation: none !important; }
+html.weak .tab-pane:not([hidden]):not(.leaving) > .tab-pane-in { animation: gt-fade 160ms ease-out backwards; }
+html.weak .tab-pane.leaving { display: none; }
+html.weak .modal-back > .sheet { animation: gt-fade 160ms ease-out backwards; }
+
+/* Kuchsiz qurilmada maskot va yuqori satr belgilari ham tinch turadi — har kadr chizilmaydi. */
+html.weak :is(.gt-pal, .gt-top, .gt-me, .gt-chat) svg, html.weak :is(.gt-pal, .gt-top, .gt-me, .gt-chat) svg * { animation: none !important; }

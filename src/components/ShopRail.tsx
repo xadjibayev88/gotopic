@@ -1,10 +1,9 @@
-// Do'kon «ilgich»i (kiyim do'koni uslubi): mahsulotlar arqonga ilingan, surganda chayqaladi;
-// bosilsa mahsulot katta oynada ochiladi. Ichidagi suyuqlik — mahsulot darajasi (masalan, akvariumdagi suv/baliqchalar);
-// sotib olinganda suyuqlik to'lqin bilan yangi darajaga ko'tariladi. Faqat transform/opacity.
+// Do'kon mahsulotlari: keng kartalar, har birida suyuqlik darajasi (masalan, akvariumdagi baliqchalar);
+// bosilsa mahsulot pastdan ochiladigan oynada ko'rinadi. Sotib olinganda suyuqlik yangi darajaga ko'tariladi.
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { CoinIcon } from './TopBarIcons';
 import { createPortal } from 'react-dom';
-import { motionAllowed } from '../engine/motion';
+import { Ic } from './Icons';
 
 export interface RailItem {
   id: string;
@@ -38,66 +37,24 @@ function Liquid({ level, color, color2 }: { level: number; color: string; color2
   );
 }
 
-function Hook() {
-  return (
-    <svg className="hook" viewBox="0 0 40 30" width="40" height="30" aria-hidden="true">
-      <path d="M20 2 C26 2 27 9 21 11 L20 13" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
-      <path d="M20 13 L4 26 Q2 28 5 28 H35 Q38 28 36 26 Z" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-export function ShopRail({ items }: { items: RailItem[] }) {
-  const track = useRef<HTMLDivElement>(null);
+export function ShopGrid({ items }: { items: RailItem[] }) {
   const [open, setOpen] = useState<number | null>(null);
-
-  // Surish tezligiga qarab ilgichlar qiyshayadi; to'xtaganda prujinadek qaytadi.
-  useEffect(() => {
-    const el = track.current;
-    if (!el || !motionAllowed()) return;
-    let last = el.scrollLeft;
-    let t = 0;
-    let raf = 0;
-    const on = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        const v = el.scrollLeft - last;
-        last = el.scrollLeft;
-        el.style.setProperty('--swing', `${Math.max(-16, Math.min(16, -v * 0.9))}deg`);
-        clearTimeout(t);
-        t = window.setTimeout(() => el.style.setProperty('--swing', '0deg'), 90);
-      });
-    };
-    el.addEventListener('scroll', on, { passive: true });
-    return () => {
-      el.removeEventListener('scroll', on);
-      cancelAnimationFrame(raf);
-      clearTimeout(t);
-    };
-  }, []);
-
   return (
     <>
-      <div className="rail">
-        <span className="rail-rope" aria-hidden="true" />
-        <div className="rail-track" ref={track}>
-          {items.map((it, i) => (
-            <button key={it.id} type="button" className={`hanger ${it.canBuy ? '' : 'dim'}`} style={{ '--hi': i } as CSSProperties} onClick={() => setOpen(i)} aria-label={`${it.name} — ${it.price} Hori`}>
-              <span className="hanger-swing">
-                <Hook />
-                <span className="hang-card" style={{ '--lc': it.color, '--lc2': it.color2 } as CSSProperties}>
-                  <Liquid level={it.level} color={it.color} color2={it.color2} />
-                  <span className="hang-icon">{it.icon}</span>
-                  <b className="hang-name">{it.name}</b>
-                  <small className="hang-level">{it.levelLabel}</small>
-                  <span className="hang-tag">
-                    <CoinIcon /> {it.price}
-                  </span>
-                </span>
-              </span>
-            </button>
-          ))}
-        </div>
+      <div className="gt-shop">
+        {items.map((it, i) => (
+          <button key={it.id} type="button" className={`gt-card gt-item ${it.canBuy ? '' : 'dim'}`} style={{ '--lc': it.color, '--lc2': it.color2 } as CSSProperties} onClick={() => setOpen(i)} aria-label={`${it.name} — ${it.price} Hori`}>
+            <span className="gt-item-tank">
+              <Liquid level={it.level} color={it.color} color2={it.color2} />
+              <span>{it.icon}</span>
+            </span>
+            <span className="gt-grow">
+              <b>{it.name}</b>
+              <small>{it.levelLabel}</small>
+            </span>
+            <span className="gt-price"><CoinIcon /> {it.price}</span>
+          </button>
+        ))}
       </div>
       {open !== null && <ItemSheet items={items} index={open} onIndex={setOpen} onClose={() => setOpen(null)} />}
     </>
@@ -126,16 +83,12 @@ function ItemSheet({ items, index, onIndex, onClose }: { items: RailItem[]; inde
     <div className="modal-back item-back" onClick={onClose}>
       <div className="sheet item-sheet" onClick={(e) => e.stopPropagation()} style={{ '--lc': it.color, '--lc2': it.color2 } as CSSProperties}>
         <button type="button" className="item-close" onClick={onClose} aria-label="Yopish">
-          ✕
+          <Ic name="close" size={18} />
         </button>
         <div className="item-stage">
-          <span className="item-rope" aria-hidden="true" />
-          <span className="item-hang" key={it.id}>
-            <Hook />
-            <span className="item-big">
-              <Liquid level={it.level} color={it.color} color2={it.color2} />
-              <span className="item-icon">{it.icon}</span>
-            </span>
+          <span className="gt-item-tank big" key={it.id}>
+            <Liquid level={it.level} color={it.color} color2={it.color2} />
+            <span>{it.icon}</span>
           </span>
         </div>
         <small className="item-index">

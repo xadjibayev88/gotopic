@@ -24,6 +24,14 @@ describe('interface translation', () => {
     expect(translateText('Oltin liga', t)).toBe('Gold league');
     expect(translateText('Siz Oltin ligaga tushdingiz. Bu hafta qaytib chiqing!', t)).toBe('You dropped to the Gold league. Climb back this week!');
   });
+  it('does not split an emoji between two placeholders', () => {
+    const both = compile({ '{0} {1} liga': '{0} {1} L', '{0} liga': '{0} league', Oltin: 'Gold', 'Liniya {0}': 'Line {0}', 'Liniya {0} · {1}-dars': 'Line {0} · Lesson {1}', '{0} qoldi': '{0} left', '{0} kun {1} soat': '{0} d {1} h' });
+    expect(translateText('Oltin liga', both)).toBe('Gold league');
+    expect(translateText('Liniya 2 · 1-dars', both)).toBe('Line 2 · Lesson 1');
+    expect(translateText('5 kun 20 soat qoldi', both)).toBe('5 d 20 h left');
+    const two = compile({ '{0}{1} liga': '{0}{1} league' });
+    expect(translateText('🥇Oltin liga', two)).toBe('🥇Oltin league');
+  });
   it('leaves unknown text, numbers and French alone', () => {
     expect(translateText('merci beaucoup', t)).toBeNull();
     expect(translateText('140', t)).toBeNull();
