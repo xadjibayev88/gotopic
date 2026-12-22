@@ -29,9 +29,10 @@ function useList<T>(get: () => Promise<T[]>): { list: T[] | null; retry: () => v
 export const useClips = () => useList(loadClips);
 export const useBooks = () => useList(loadBooks);
 
-/** Lavha: gaplar 50%, ko'rilgani 20%, test 30%. */
+/** Lavha: gaplar 50% (kamida 6 tasi tinglansa to'liq — gap qo'shilganda eski progress kamaymaydi), ko'rilgani 20%, test 30%. */
+const HEARD = 6;
 export const clipPart = (c: Clip, p?: ClipProgress): number =>
-  p ? (Math.min(1, p.lines.length / Math.max(1, c.lines.length)) * 5 + (p.watched ? 2 : 0) + (p.quiz ? 3 : 0)) / 10 : 0;
+  p ? (Math.min(1, p.lines.length / Math.max(1, Math.min(HEARD, c.lines.length))) * 5 + (p.watched ? 2 : 0) + (p.quiz ? 3 : 0)) / 10 : 0;
 export const bookPart = (b: Book, p?: BookProgress): number =>
   p && b.chapters.length ? b.chapters.filter((c) => p.done.includes(c.id)).length / b.chapters.length : 0;
 

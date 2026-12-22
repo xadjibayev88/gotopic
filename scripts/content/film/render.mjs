@@ -10,7 +10,7 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const FPS = 30; const SEC = 10; const W = 960; const H = 540;
 const out = new URL('../../../public/content/library/', import.meta.url).pathname;
 /** Kitob muqovasi: qaysi sahnaning qaysi soniyasi (3:4). */
-const COVERS = { 'hana-seoul': ['hana-seoul-3', 24], 'tiger-moon': ['tiger-moon-3', 25], 'lucky-day': ['lucky-day-1', 5], 'sowol-poems': ['sowol-poems-3', 5] };
+const COVERS = { 'hana-seoul': ['hana-seoul-3', 24], 'tiger-moon': ['tiger-moon-3', 25], 'lucky-day': ['lucky-day-1', 5], 'sowol-poems': ['sowol-poems-3', 5], 'cafe-job': ['cafe-job-1', 5], 'sun-moon': ['sun-moon-1', 15], heungbu: ['heungbu-2', 27], seosi: ['seosi-1', 5] };
 mkdirSync(out, { recursive: true });
 const srv = createServer((q, r) => {
   const f = basename(q.url.split('?')[0]);

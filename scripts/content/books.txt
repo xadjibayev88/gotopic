@@ -5,81 +5,181 @@
 = Yangi uy | 새 집
 > 저는 하나예요. | Men Hanaman. | men; Hanaman
 > 오늘 서울에 왔어요. | Bugun Seulga keldim. | bugun; Seulga; keldim
+> 가방이 아주 무거웠어요. | Sumkam juda og'ir edi. | sumka; juda; og'ir edi
 > 제 방은 작아요. | Mening xonam kichkina. | mening; xonam; kichkina
 > 하지만 창문이 커요. | Lekin derazasi katta. | lekin; deraza; katta
+> 책상 위에 꽃이 있어요. | Stol ustida gul bor. | stol; ustida; gul; bor
 > 창문에서 산이 보여요. | Derazadan tog' ko'rinadi. | derazadan; tog'; ko'rinadi
 > 저는 이 집이 좋아요. | Menga bu uy yoqadi. | men; bu; uy; yoqadi
+> 밤에 엄마하고 전화했어요. | Kechasi onam bilan gaplashdim. | kechasi; ona bilan; telefonda gaplashdim
+w 방 | xona
+w 창문 | deraza
+w 가방 | sumka
+w 책상 | yozuv stoli
+w 밤 | tun
+w 전화하다 | qo'ng'iroq qilmoq
 ? Hananing xonasi qanday? | Kichkina, lekin derazasi katta | Katta, lekin derazasiz | Juda sovuq
+? Hana kechasi nima qildi? | Onasi bilan telefonda gaplashdi | Kitob o'qidi | Bozorga bordi
 = Qo'shni | 이웃
 > 옆집에 할머니가 살아요. | Qo'shni uyda buvi yashaydi. | qo'shni uyda; buvi; yashaydi
 > 할머니가 김치를 주셨어요. | Buvi kimchi berdi. | buvi; kimchini; berdi
+> 할머니 이름은 순자예요. | Buvining ismi Sunja. | buvi; ismi; Sunja
 > 김치는 조금 매웠어요. | Kimchi biroz achchiq edi. | kimchi; biroz; achchiq edi
 > 그래도 정말 맛있었어요. | Shunday bo'lsa ham juda mazali edi. | shunday bo'lsa ham; juda; mazali edi
+> 저는 물을 많이 마셨어요. | Men ko'p suv ichdim. | men; suvni; ko'p; ichdim
 > 저는 할머니께 빵을 드렸어요. | Men buviga non berdim. | men; buviga; nonni; berdim
 > 우리는 친구가 됐어요. | Biz do'st bo'ldik. | biz; do'st; bo'ldik
+> 할머니는 빵을 좋아하세요. | Buvi nonni yaxshi ko'radi. | buvi; nonni; yaxshi ko'radi
+w 옆집 | qo'shni uy
+w 할머니 | buvi
+w 맵다 | achchiq bo'lmoq
+w 맛있다 | mazali bo'lmoq
+w 빵 | non
+w 물 | suv
 ? Buvi Hanaga nima berdi? | Kimchi | Non | Gul
+? Hana kimchini yeb nima qildi? | Ko'p suv ichdi | Yig'ladi | Non pishirdi
 = Birinchi kuz | 첫 가을
 > 가을이 왔어요. | Kuz keldi. | kuz; keldi
 > 나무가 빨갛고 노래요. | Daraxtlar qizil va sariq. | daraxt; qizil va; sariq
+> 하늘이 높고 파래요. | Osmon baland va moviy. | osmon; baland va; moviy
 > 하나는 할머니와 공원에 갔어요. | Hana buvi bilan bog'ga bordi. | Hana; buvi bilan; bog'ga; bordi
 > 두 사람은 사진을 많이 찍었어요. | Ikkalasi ko'p rasmga tushdi. | ikki; kishi; rasmni; ko'p; oldi
+> 둘은 천천히 걸었어요. | Ikkalasi sekin yurdi. | ikkalasi; sekin; yurdi
 > 할머니가 말했어요. "내년에도 같이 와요." | Buvi dedi: «Kelasi yil ham birga kelamiz». | buvi; dedi; kelasi yil ham; birga; kelamiz
 > 서울은 이제 하나의 집이에요. | Seul endi Hananing uyi. | Seul; endi; Hananing; uyi
+> 하나는 이제 외롭지 않아요. | Hana endi yolg'iz emas. | Hana; endi; yolg'iz; emas
+w 가을 | kuz
+w 나무 | daraxt
+w 하늘 | osmon
+w 공원 | bog'
+w 걷다 | yurmoq
+w 외롭다 | yolg'iz bo'lmoq
 ? Hana bog'ga kim bilan bordi? | Buvi bilan | Ukasi bilan | Yolg'iz
+? Bog'dagi daraxtlar qanday edi? | Qizil va sariq | Yashil | Bargsiz
 @ tiger-moon | Kichkina yo'lbars va oy | 작은 호랑이와 달 | GoTopic | 고토픽 | 2026 | Ertak | A2 | original | GoTopic original hikoyasi | | Oq yo'lbarscha oyni ushlamoqchi bo'ladi va yo'lda haqiqiy do'stlikni topadi.
 = Tog'dagi va'da | 산속의 약속
 > 깊은 산속에 하얀 호랑이가 살았어요. | Tog' ichkarisida oq yo'lbars yashardi. | chuqur; tog' ichida; oq; yo'lbars; yashardi
 > 호랑이는 밤마다 달을 보았어요. | Yo'lbars har kecha oyga qarardi. | yo'lbars; har kecha; oyni; ko'rardi
+> 달은 크고 밝았어요. | Oy katta va yorug' edi. | oy; katta va; yorug' edi
 > "달을 한번 만져 보고 싶어." | «Oyni bir marta ushlab ko'rgim keladi». | oyni; bir marta; ushlab; ko'rgisi; keladi
 > 까치가 웃으면서 말했어요. | Zag'izg'on kulib gapirdi. | zag'izg'on; kulib; dedi
+> 나뭇가지에 까치가 앉아 있었어요. | Shoxda zag'izg'on o'tirgan edi. | daraxt shoxida; zag'izg'on; o'tirib; turardi
 > "제일 높은 산에 올라가면 만질 수 있어." | «Eng baland toqqa chiqsang, ushlay olasan». | eng; baland; toqqa; chiqsa; ushlash; imkoni; bor
 > 다음 날 호랑이는 길을 떠났어요. | Ertasiga yo'lbars yo'lga chiqdi. | keyingi; kun; yo'lbars; yo'lga; chiqdi
+> 바람이 시원하게 불었어요. | Shabada salqin esdi. | shamol; salqin; esdi
+w 산 | tog'
+w 호랑이 | yo'lbars
+w 달 | oy
+w 밝다 | yorug' bo'lmoq
+w 높다 | baland bo'lmoq
+w 떠나다 | yo'lga chiqmoq
 ? Yo'lbars nimani xohladi? | Oyni ushlab ko'rishni | Zag'izg'onni tutishni | Uxlashni
+? Yo'lbarsga yo'lni kim aytdi? | Zag'izg'on | Quyon | Baliq
 = Daryo bo'yida | 강가에서
 > 길에서 다친 토끼를 만났어요. | Yo'lda yarador quyonni uchratdi. | yo'lda; yaralangan; quyonni; uchratdi
 > 토끼는 강을 건널 수 없었어요. | Quyon daryodan o'ta olmasdi. | quyon; daryoni; o'tish; imkoni; yo'q edi
+> 토끼는 다리가 아파서 울고 있었어요. | Quyon oyog'i og'rib yig'layotgan edi. | quyon; oyog'i; og'rigani uchun; yig'lab; turardi
 > 호랑이는 달을 보고 토끼를 보았어요. | Yo'lbars oyga, keyin quyonga qaradi. | yo'lbars; oyni; ko'rib; quyonni; ko'rdi
 > "내 등에 타. 같이 건너자." | «Orqamga min. Birga o'tamiz». | mening; orqamga; min; birga; o'taylik
+> 물이 차갑고 깊었어요. | Suv sovuq va chuqur edi. | suv; sovuq va; chuqur edi
 > 강을 건너는 동안 달이 구름 뒤로 숨었어요. | Daryodan o'tguncha oy bulut ortiga yashirindi. | daryoni; o'tayotgan; davomida; oy; bulut; ortiga; yashirindi
 > 그래도 호랑이는 슬프지 않았어요. | Shunda ham yo'lbars xafa bo'lmadi. | shunda ham; yo'lbars; xafa; emas edi
+> 토끼가 작은 목소리로 고맙다고 했어요. | Quyon past ovozda rahmat dedi. | quyon; kichik; ovoz bilan; rahmat deb; aytdi
+w 토끼 | quyon
+w 강 | daryo
+w 건너다 | kesib o'tmoq
+w 구름 | bulut
+w 깊다 | chuqur bo'lmoq
+w 고맙다 | minnatdor bo'lmoq
 ? Yo'lbars quyonga qanday yordam berdi? | Orqasida daryodan olib o'tdi | Unga ovqat berdi | Uyini qurib berdi
+? Quyon nega daryodan o'ta olmasdi? | Oyog'i og'rigan edi | Uxlab qolgan edi | Yo'lni bilmasdi
 = Suvdagi oy | 물속의 달
 > 밤늦게 구름이 사라졌어요. | Kech tunda bulut tarqaldi. | kech tunda; bulut; yo'qoldi
 > 강물 위에 둥근 달이 떠 있었어요. | Daryo suvi ustida to'lin oy suzib turardi. | daryo suvi; ustida; dumaloq; oy; suzib; turardi
+> 별도 하나둘 나왔어요. | Yulduzlar ham birin-ketin chiqdi. | yulduz ham; birin-ketin; chiqdi
 > 호랑이는 조심스럽게 발을 내밀었어요. | Yo'lbars ehtiyotkorlik bilan panjasini uzatdi. | yo'lbars; ehtiyotkorlik bilan; oyog'ini; uzatdi
 > 달이 발끝에서 반짝였어요. | Oy panjasi uchida yarqiradi. | oy; oyoq uchida; yarqiradi
+> 물결이 조용히 흔들렸어요. | To'lqinchalar sokin chayqaldi. | suv to'lqini; sokin; chayqaldi
 > 토끼가 말했어요. "네가 달을 만졌어!" | Quyon dedi: «Sen oyni ushlading!» | quyon; dedi; sen; oyni; ushlading
 > 호랑이는 친구 옆에서 활짝 웃었어요. | Yo'lbars do'sti yonida yayrab kuldi. | yo'lbars; do'st; yonida; yayrab; kuldi
+> 이제 달보다 친구가 더 좋았어요. | Endi unga oydan ko'ra do'sti qadrliroq edi. | endi; oydan ko'ra; do'st; ko'proq; yoqardi
+w 별 | yulduz
+w 조심스럽다 | ehtiyotkor bo'lmoq
+w 반짝이다 | yarqiramoq
+w 둥글다 | dumaloq bo'lmoq
+w 만지다 | ushlab ko'rmoq
+w 활짝 웃다 | yayrab kulmoq
 ? Yo'lbars oyni qayerda ushladi? | Daryo suvida | Tog' cho'qqisida | Daraxt ustida
+? Oxirida yo'lbarsga nima qadrliroq bo'ldi? | Do'sti | Oy | Baland tog'
 @ lucky-day | Omadli kun | 운수 좋은 날 | Hyon Jin-gon | 현진건 | 1924 | Koreys klassikasi | B1 | adapted | Jamoat mulkidagi hikoya asosida GoTopic soddalashtirgan qayta hikoyasi | https://ko.wikisource.org/wiki/%EC%9A%B4%EC%88%98_%EC%A2%8B%EC%9D%80_%EB%82%A0 | Aravakash Kimning g'alati omadli kuni. Koreys adabiyotining eng mashhur hikoyalaridan biri.
 = Yomg'irli tong | 비 오는 아침
 > 비가 내리는 추운 아침이었다. | Yomg'ir yog'ayotgan sovuq tong edi. | yomg'ir; yog'ayotgan; sovuq; tong edi
+> 며칠 동안 손님이 한 명도 없었다. | Necha kundan beri bitta ham mijoz yo'q edi. | necha kun; davomida; mijoz; bir; kishi ham; yo'q edi
 > 김 첨지는 인력거를 끄는 사람이었다. | Kim chomji aravakash edi. | Kim; chomji (murojaat); odam aravasini; tortadigan; odam edi
 > 아내는 한 달 넘게 아팠다. | Xotini bir oydan ortiq kasal edi. | xotini; bir; oydan; ortiq; kasal edi
+> 아내는 며칠째 아무것도 먹지 못했다. | Xotini necha kundan beri hech narsa yeyolmadi. | xotini; necha kundan beri; hech narsa; yeyish; -olmadi
 > "오늘은 나가지 마세요." 아내가 부탁했다. | «Bugun chiqmang», deb iltimos qildi xotini. | bugun; chiqish; qilmang; xotini; iltimos qildi
 > 하지만 돈이 없어서 그는 집을 나섰다. | Lekin puli yo'qligidan u uydan chiqdi. | lekin; pul; yo'qligi uchun; u; uydan; chiqdi
+> 문밖의 길은 진흙투성이였다. | Eshik oldidagi yo'l loyga botgan edi. | eshik tashqarisidagi; yo'l; loyga botgan edi
+w 비가 내리다 | yomg'ir yog'moq
+w 인력거 | odam tortadigan arava
+w 아내 | xotin
+w 부탁하다 | iltimos qilmoq
+w 손님 | mijoz
+w 나서다 | yo'lga chiqmoq
 ? Xotini nimani iltimos qildi? | Uydan chiqmaslikni | Dori olib kelishni | Mehmon chaqirishni
+? Kim nega uydan chiqdi? | Puli yo'q edi | Do'stini ko'rgani | Havo yaxshi edi
 = Omad | 이상한 행운
 > 그날은 이상하게 손님이 많았다. | O'sha kuni g'alati ravishda mijoz ko'p bo'ldi. | o'sha kuni; g'alati ravishda; mijoz; ko'p edi
+> 학생 손님은 먼 역까지 가자고 했다. | Talaba yo'lovchi uzoq bekatgacha olib borishni so'radi. | talaba; yo'lovchi; uzoq; bekatgacha; boraylik deb; aytdi
 > 아침부터 돈을 많이 벌었다. | Ertalabdan ko'p pul topdi. | ertalabdan; pulni; ko'p; topdi
 > 그는 아내가 먹고 싶어 하던 설렁탕을 생각했다. | U xotini yegisi kelgan sollontangni o'yladi. | u; xotini; yegisi; kelib; yurgan; sollontangni; o'yladi
+> 주머니에서 동전 소리가 났다. | Cho'ntagidan tanga ovozi keldi. | cho'ntakdan; tanga; ovozi; chiqdi
 > 기뻤지만 마음 한쪽이 불안했다. | Xursand edi, lekin ko'nglining bir chetida xavotir bor edi. | xursand edi, lekin; ko'ngil; bir cheti; notinch edi
 > 집이 가까워질수록 다리가 무거워졌다. | Uyga yaqinlashgan sari oyoqlari og'irlashdi. | uy; yaqinlashgan sari; oyoq; og'irlashdi
+> 그래서 그는 일부러 천천히 걸었다. | Shuning uchun u ataylab sekin yurdi. | shuning uchun; u; ataylab; sekin; yurdi
+w 돈을 벌다 | pul topmoq
+w 이상하다 | g'alati bo'lmoq
+w 불안하다 | bezovta bo'lmoq
+w 주머니 | cho'ntak
+w 동전 | tanga pul
+w 무겁다 | og'ir bo'lmoq
 ? Kim nega xavotirda edi? | Kasal xotini uyda yolg'iz edi | Aravasi singan edi | Yo'lni topolmasdi
+? Oyoqlari qachon og'irlashdi? | Uyga yaqinlashganda | Ertalab turganda | Pul topganda
 = Qovoqxona | 선술집
 > 그는 길에서 친구 치삼이를 만났다. | U yo'lda do'sti Chisamni uchratdi. | u; yo'lda; do'st; Chisamni; uchratdi
+> 안에서는 따뜻한 국 냄새가 났다. | Ichkaridan issiq sho'rva hidi kelardi. | ichkarida; issiq; sho'rva; hidi; chiqdi
 > 두 사람은 술집에 들어갔다. | Ikkalasi qovoqxonaga kirdi. | ikki; kishi; qovoqxonaga; kirdi
 > 김 첨지는 크게 웃다가 갑자기 울었다. | Kim chomji qattiq kulib turib, birdan yig'ladi. | Kim; chomji; qattiq; kulib turib; birdan; yig'ladi
+> 그는 술을 마시고 또 마셨다. | U ichdi va yana ichdi. | u; ichimlikni; ichib; yana; ichdi
 > 친구는 걱정스러운 얼굴로 그를 보았다. | Do'sti xavotirli yuz bilan unga qaradi. | do'sti; xavotirli; yuz bilan; unga; qaradi
 > 그는 설렁탕을 사서 집으로 갔다. | U sollontang olib, uyiga ketdi. | u; sollontangni; sotib olib; uyga; ketdi
+> 밖에는 아직도 비가 내리고 있었다. | Tashqarida hali ham yomg'ir yog'ayotgan edi. | tashqarida; hali ham; yomg'ir; yog'ib; turardi
+w 술집 | qovoqxona
+w 친구 | do'st
+w 갑자기 | birdan
+w 울다 | yig'lamoq
+w 걱정스럽다 | xavotirli bo'lmoq
+w 냄새 | hid
 ? U uyiga nima olib ketdi? | Sollontang (go'shtli sho'rva) | Dori | Gul
+? Kim chomji qovoqxonada o'zini qanday tutdi? | Kulib turib, birdan yig'ladi | Jim uxladi | Qo'shiq aytdi
 = Jim uy | 조용한 집
 > 집 안은 너무 조용했다. | Uy ichi haddan tashqari jim edi. | uy; ichi; haddan tashqari; jim edi
+> 그는 문 앞에서 잠시 멈췄다. | U eshik oldida bir lahza to'xtadi. | u; eshik; oldida; bir lahza; to'xtadi
 > 기침 소리도 들리지 않았다. | Yo'tal ovozi ham eshitilmasdi. | yo'tal; ovozi ham; eshitilish; emas edi
 > 아내는 눈을 뜬 채 움직이지 않았다. | Xotini ko'zi ochiq holda qimirlamasdi. | xotini; ko'zini; ochgan; holda; qimirlash; emas edi
+> 그는 아내의 이름을 크게 불렀다. | U xotinining ismini baland chaqirdi. | u; xotinining; ismini; baland; chaqirdi
 > "설렁탕을 사 왔는데 왜 먹지를 못해." | «Sollontang olib keldim-ku, nega yeya olmaysan». | sollontangni; sotib; olib keldim-ku; nega; yeyishni; olmaysan
 > 운수가 좋은 날은 가장 슬픈 날이 되었다. | Omadli kun eng qayg'uli kunga aylandi. | omad; yaxshi; kun; eng; qayg'uli; kun; bo'ldi
+> 국그릇이 천천히 식어 갔다. | Sho'rva kosasi asta soviy boshladi. | sho'rva kosasi; asta; sovib; bordi
+w 조용하다 | jim bo'lmoq
+w 기침 | yo'tal
+w 움직이다 | qimirlamoq
+w 부르다 | chaqirmoq
+w 식다 | sovimoq
+w 슬프다 | qayg'uli bo'lmoq
 ? Hikoya nomidagi «omadli kun» nega achchiq kinoya? | Chunki shu kuni xotini vafot etdi | Chunki pulini yo'qotdi | Chunki yomg'ir yog'madi
+? Uy ichida nima eshitilmasdi? | Yo'tal ovozi | Yomg'ir ovozi | Tanga ovozi
 @ sowol-poems | Kim Soval she'rlari | 김소월 시선 | Kim So-wol | 김소월 | 1925 | She'riyat | B2 | public | Jamoat mulki: «Jindallekkot» to'plami (1925), hozirgi imloda; matn Vikimanba bilan solishtirilgan | https://ko.wikisource.org/wiki/%EC%A7%84%EB%8B%AC%EB%9E%98%EA%BD%83_(%EC%8B%9C%EC%A7%91) | Koreyaning eng sevimli shoiridan uchta she'r — to'liq asl matnda.
 = Tog' gullari | 산유화
 > 산에는 꽃 피네 꽃이 피네 | Tog'da gul ochilar, gul ochilar | tog'da; gul; ochilar; gul; ochilar
@@ -88,7 +188,14 @@
 > 산에서 우는 작은 새요 꽃이 좋아 산에서 사노라네 | Tog'da sayragan qushcha, gulni sevib tog'da yasharkan | tog'da; sayraydigan; kichik; qush; gul; yoqib; tog'da; yasharkan
 > 산에는 꽃 지네 꽃이 지네 | Tog'da gul to'kilar, gul to'kilar | tog'da; gul; to'kilar; gul; to'kilar
 > 갈 봄 여름 없이 꽃이 지네 | Kuz, bahor, yoz demay gul to'kilar | kuz; bahor; yoz; demay, farqsiz; gul; to'kilar
+w 꽃이 피다 | gul ochilmoq
+w 꽃이 지다 | gul to'kilmoq
+w 혼자서 | yolg'iz
+w 새 | qush
+w 여름 | yoz
+w 봄 | bahor
 ? She'rda gul qayerda ochiladi? | Tog'da | Dengiz bo'yida | Shaharda
+? She'rda qaysi jonivor bor? | Kichik qush | Ot | Baliq
 = Unutolmay | 못잊어
 > 못잊어 생각이 나겠지요, | Unutolmay esga olarsiz, | unutolmay; o'y; kelar
 > 그런대로 한세상 지내시구려, | Shundayicha bir umr yashayvering, | shundayicha; bir umr; yashayvering
@@ -99,7 +206,14 @@
 > 그러나 또한긋 이렇지요, | Ammo yana shunday dersiz: | ammo; yana bir jihatdan; shunday
 > 그립어 살뜰히 못 잊는데, | «Sog'inib, chin dildan unutolmayman-ku, | sog'inib; chin dildan; -olmay; unutaman-ku
 > 어쩌면 생각이 떠지나요? | qanday qilib o'yimdan ketsin?» | qanday qilib; o'y; ketadi
+w 잊다 | unutmoq
+w 생각이 나다 | esga tushmoq
+w 세월 | yillar, vaqt
+w 더러는 | ba'zilari
+w 그립다 | sog'inmoq
+w 그러나 | ammo
 ? She'r qaysi tuyg'u haqida? | Sog'inch | G'alaba quvonchi | Qo'rquv
+? Shoirning fikricha, vaqt o'tgach nima bo'ladi? | Ba'zisi unutiladi | Hammasi qaytadi | Hech narsa o'zgarmaydi
 = Jindalle gullari | 진달래꽃
 > 나 보기가 역겨워 가실 때에는 | Meni ko'rishdan bezib ketar chog'ingiz | men; ko'rish; jonga tegib; ketadigan; paytda
 > 말없이 고이 보내드리오리다. | So'zsiz, avaylab kuzatib qo'yaman. | so'zsiz; avaylab; kuzatib qo'yaman
@@ -109,7 +223,198 @@
 > 사뿐히 즈려밟고 가시옵소서. | yengil bosib o'tib keting. | yengilgina; bosib; keting
 > 나 보기가 역겨워 가실 때에는 | Meni ko'rishdan bezib ketar chog'ingiz | men; ko'rish; jonga tegib; ketadigan; paytda
 > 죽어도 아니 눈물 흘리오리다. | o'lsam ham ko'z yosh to'kmayman. | o'lsa ham; aslo; ko'z yoshi; to'kaman
+w 진달래꽃 | jindalle guli
+w 말없이 | so'zsiz
+w 보내다 | jo'natmoq, kuzatmoq
+w 뿌리다 | sochmoq
+w 걸음 | qadam
+w 눈물 | ko'z yoshi
 ? Shoir ketayotgan yorning yo'liga nima sochadi? | Jindalle gullari | Qor | Barglar
+? Shoir yorini qanday kuzatmoqchi? | So'zsiz, avaylab | Janjal bilan | Qo'shiq bilan
+@ cafe-job | Kafedagi birinchi ish | 첫 아르바이트 | GoTopic | 고토픽 | 2026 | Kundalik hayot | A1 | original | GoTopic original hikoyasi | | Toshkentlik talaba Jasur Seuldagi kafeda ish boshlaydi. Birinchi buyurtma, birinchi xato va birinchi maosh.
+= Birinchi kun | 첫날
+> 저는 자수르예요. 우즈베키스탄 사람이에요. | Men Jasurman. O'zbekistonlikman. | men; Jasurman; O'zbekiston; odamiman
+> 오늘부터 카페에서 일해요. | Bugundan kafeda ishlayman. | bugundan; kafeda; ishlayman
+> 카페는 학교 옆에 있어요. | Kafe universitet yonida. | kafe; o'quv yurti; yonida; bor
+> 사장님이 앞치마를 주셨어요. | Xo'jayin menga fartuk berdi. | xo'jayin; fartukni; berdi
+> 앞치마가 조금 커요. | Fartuk biroz katta. | fartuk; biroz; katta
+> 커피 기계는 아주 비싸요. | Qahva mashinasi juda qimmat. | qahva; mashinasi; juda; qimmat
+> 메뉴가 너무 많아요. | Menyu juda ko'p. | menyu; juda; ko'p
+> 저는 메뉴를 공책에 썼어요. | Men menyuni daftarga yozdim. | men; menyuni; daftarga; yozdim
+> 내일은 더 잘할 거예요. | Ertaga yaxshiroq qilaman. | ertaga; yana; yaxshi qiladigan; bo'laman
+w 카페 | kafe
+w 사장님 | xo'jayin, direktor
+w 앞치마 | fartuk
+w 기계 | mashina, uskuna
+w 공책 | daftar
+w 비싸다 | qimmat bo'lmoq
+? Kafe qayerda joylashgan? | Universitet yonida | Dengiz bo'yida | Aeroportda
+? Jasur menyuni eslab qolish uchun nima qildi? | Daftarga yozdi | Rasmga oldi | Do'stidan so'radi
+= Noto'g'ri buyurtma | 잘못된 주문
+> 아침에 손님이 많이 왔어요. | Ertalab ko'p mijoz keldi. | ertalab; mijoz; ko'p; keldi
+> "따뜻한 커피 한 잔 주세요." | «Bitta issiq qahva bering». | issiq; qahva; bir; piyola; bering
+> 저는 차가운 커피를 드렸어요. | Men sovuq qahva berdim. | men; sovuq; qahvani; berdim
+> 손님이 컵을 보고 놀랐어요. | Mijoz stakanni ko'rib hayron qoldi. | mijoz; stakanni; ko'rib; hayron bo'ldi
+> 저는 얼굴이 빨개졌어요. | Yuzim qizarib ketdi. | men; yuz; qizardi
+> "죄송합니다. 다시 만들어 드릴게요." | «Uzr. Qaytadan tayyorlab beraman». | uzr; qaytadan; tayyorlab; beraman
+> 손님이 웃으면서 말했어요. | Mijoz jilmayib gapirdi. | mijoz; kulib; aytdi
+> "괜찮아요. 천천히 하세요." | «Hechqisi yo'q. Shoshilmang». | hechqisi yo'q; sekin; qiling
+> 그 말이 정말 고마웠어요. | Bu gapdan juda minnatdor bo'ldim. | o'sha; gap; chindan; yoqimli edi
+w 손님 | mijoz
+w 주문 | buyurtma
+w 따뜻하다 | iliq, issiq bo'lmoq
+w 차갑다 | sovuq bo'lmoq
+w 얼굴 | yuz
+w 컵 | stakan
+? Mijoz qanday qahva so'ragan edi? | Issiq | Sovuq | Shirin
+? Mijoz xatoga qanday munosabat bildirdi? | Jilmayib, shoshilmang dedi | Jahli chiqib ketdi | Pulini qaytarib oldi
+= Birinchi maosh | 첫 월급
+> 한 달이 지났어요. | Bir oy o'tdi. | bir; oy; o'tdi
+> 이제 커피를 잘 만들어요. | Endi qahvani yaxshi tayyorlayman. | endi; qahvani; yaxshi; tayyorlayman
+> 손님들이 제 이름을 알아요. | Mijozlar ismimni biladi. | mijozlar; mening; ismimni; biladi
+> 오늘 첫 월급을 받았어요. | Bugun birinchi maoshimni oldim. | bugun; birinchi; maoshni; oldim
+> 저는 부모님 선물을 샀어요. | Men ota-onamga sovg'a oldim. | men; ota-ona; sovg'asini; sotib oldim
+> 사장님께도 꽃을 드렸어요. | Xo'jayinga ham gul berdim. | xo'jayinga ham; gulni; berdim
+> 저녁에 엄마에게 전화했어요. | Kechqurun onamga qo'ng'iroq qildim. | kechqurun; onaga; qo'ng'iroq qildim
+> 엄마가 기뻐서 울었어요. | Onam xursandligidan yig'ladi. | onam; xursand bo'lgani uchun; yig'ladi
+> 서울의 밤이 참 따뜻했어요. | Seul kechasi juda iliq edi. | Seulning; kechasi; juda; iliq edi
+w 월급 | oylik maosh
+w 부모님 | ota-ona
+w 선물 | sovg'a
+w 받다 | olmoq
+w 사다 | sotib olmoq
+w 기쁘다 | xursand bo'lmoq
+? Jasur birinchi maoshiga nima oldi? | Ota-onasiga sovg'a | O'ziga telefon | Qahva mashinasi
+? Onasi nega yig'ladi? | Xursand bo'lganidan | Kasal bo'lganidan | Yolg'iz qolganidan
+@ sun-moon | Quyosh va oy bo'lgan aka-singil | 해와 달이 된 오누이 | Koreys xalq ertagi | 전래동화 | 2026 | Ertak | A2 | adapted | Koreys xalq ertagi asosida GoTopic yozgan qayta hikoya | https://ko.wikipedia.org/wiki/%ED%95%B4%EC%99%80_%EB%8B%AC%EC%9D%B4_%EB%90%9C_%EC%98%A4%EB%88%84%EC%9D%B4 | Ayyor yo'lbarsdan qochgan aka-singil osmonga chiqib, quyosh va oyga aylanadi.
+= Dovondagi yo'lbars | 고개 위의 호랑이
+> 옛날에 어머니와 오누이가 살았어요. | Qadimda bir ona va aka-singil yashagan ekan. | qadimda; ona va; aka-singil; yashardi
+> 어머니는 떡을 팔러 시장에 갔어요. | Ona guruch kulcha sotgani bozorga ketdi. | ona; guruch kulchani; sotgani; bozorga; bordi
+> 집에 오는 길은 어둡고 멀었어요. | Uyga qaytish yo'li qorong'i va uzoq edi. | uyga; keladigan; yo'l; qorong'i va; uzoq edi
+> 고개 위에서 큰 호랑이를 만났어요. | Dovonda katta yo'lbarsga duch keldi. | dovon; tepasida; katta; yo'lbarsni; uchratdi
+> "떡 하나 주면 안 잡아먹지!" | «Bitta kulcha bersang, yemayman!» | kulcha; bitta; bersa; -mas; tutib yeyman
+> 어머니는 무서워서 떡을 주었어요. | Ona qo'rqib, kulcha berdi. | ona; qo'rqqani uchun; kulchani; berdi
+> 고개를 넘을 때마다 호랑이가 나타났어요. | Har dovondan oshganda yo'lbars chiqaverdi. | dovondan; oshgan; har safar; yo'lbars; paydo bo'ldi
+> 떡이 하나도 남지 않았어요. | Bitta ham kulcha qolmadi. | kulcha; bitta ham; qolish; -madi
+> 호랑이는 어머니의 옷을 입고 집으로 갔어요. | Yo'lbars onaning kiyimini kiyib, uyga yo'l oldi. | yo'lbars; onaning; kiyimini; kiyib; uyga; ketdi
+w 떡 | guruch kulcha
+w 고개 | dovon
+w 시장 | bozor
+w 팔다 | sotmoq
+w 나타나다 | paydo bo'lmoq
+w 옷을 입다 | kiyim kiymoq
+? Yo'lbars onadan nima so'radi? | Guruch kulcha | Pul | Yo'l ko'rsatishni
+? Yo'lbars uyga qanday ko'rinishda bordi? | Onaning kiyimini kiyib | Quyonga aylanib | Bozorchi bo'lib
+= Eshik ortidagi ovoz | 문밖의 목소리
+> "얘들아, 엄마 왔다. 문 열어라." | «Bolalar, onangiz keldi. Eshikni oching». | bolalar; ona; keldi; eshikni; oching
+> 목소리가 이상하게 굵었어요. | Ovozi g'alati yo'g'on edi. | ovoz; g'alati ravishda; yo'g'on edi
+> 오빠가 말했어요. "손을 보여 주세요." | Akasi dedi: «Qo'lingizni ko'rsating». | akasi; dedi; qo'lni; ko'rsatib; bering
+> 문틈으로 털이 많은 손이 들어왔어요. | Eshik tirqishidan serjun qo'l kirdi. | eshik tirqishidan; juni; ko'p; qo'l; kirdi
+> 오누이는 깜짝 놀라서 뒷문으로 도망갔어요. | Aka-singil cho'chib, orqa eshikdan qochdi. | aka-singil; birdan; cho'chib; orqa eshikdan; qochdi
+> 두 아이는 우물 옆 나무에 올라갔어요. | Ikki bola quduq yonidagi daraxtga chiqdi. | ikki; bola; quduq; yonidagi; daraxtga; chiqdi
+> 호랑이는 우물 속에서 아이들의 얼굴을 보았어요. | Yo'lbars quduqda bolalarning aksini ko'rdi. | yo'lbars; quduq; ichida; bolalarning; yuzini; ko'rdi
+> "거기에 어떻게 올라갔니?" | «U yerga qanday chiqdingiz?» | u yerga; qanday; chiqding
+> 오빠는 거짓말을 했지만 동생이 비밀을 말했어요. | Akasi aldadi, ammo singlisi sirni aytib qo'ydi. | akasi; yolg'onni; aytdi, lekin; singlisi; sirni; aytdi
+w 목소리 | (odam) ovozi
+w 굵다 | yo'g'on bo'lmoq
+w 털 | jun
+w 우물 | quduq
+w 도망가다 | qochmoq
+w 동생 | uka, singil
+? Akasi yo'lbarsni qanday sezib qoldi? | Ovozi va qo'lidan | Hididan | Qadam izidan
+? Bolalar qayerga yashirindi? | Daraxt tepasiga | Quduq ichiga | Tom ustiga
+= Osmon arqoni | 하늘의 줄
+> 호랑이가 도끼로 나무를 찍으며 올라왔어요. | Yo'lbars bolta bilan daraxtni chopib, chiqib kela boshladi. | yo'lbars; bolta bilan; daraxtni; chopib; chiqib keldi
+> 오누이는 하늘을 보고 빌었어요. | Aka-singil osmonga qarab yolvordi. | aka-singil; osmonga; qarab; yolvordi
+> "하느님, 저희를 살려 주세요!" | «Xudoyim, bizni qutqaring!» | Xudoyim; bizni; qutqarib; bering
+> 그때 하늘에서 튼튼한 줄이 내려왔어요. | Shunda osmondan mustahkam arqon tushdi. | o'shanda; osmondan; mustahkam; arqon; tushdi
+> 두 아이는 줄을 잡고 하늘로 올라갔어요. | Ikki bola arqonni ushlab osmonga chiqdi. | ikki; bola; arqonni; ushlab; osmonga; chiqdi
+> 호랑이가 잡은 줄은 썩은 줄이었어요. | Yo'lbars ushlagan arqon chirigan ekan. | yo'lbars; ushlagan; arqon; chirigan; arqon edi
+> 오빠는 해가 되고 동생은 달이 되었어요. | Akasi quyosh, singlisi oy bo'ldi. | akasi; quyosh; bo'lib; singlisi; oy; bo'ldi
+> 동생은 밤이 무서워서 오빠와 자리를 바꿨어요. | Singlisi tundan qo'rqib, akasi bilan joy almashdi. | singlisi; tun; qo'rqinchli bo'lgani uchun; akasi bilan; joyni; almashdi
+> 그래서 동생은 해가 되어 세상을 밝게 비춰요. | Shuning uchun singlisi quyosh bo'lib, dunyoni yoritadi. | shuning uchun; singlisi; quyosh; bo'lib; dunyoni; yorug'; yoritadi
+w 하늘 | osmon
+w 해 | quyosh
+w 달 | oy
+w 줄 | arqon
+w 튼튼하다 | mustahkam bo'lmoq
+w 바꾸다 | almashtirmoq
+? Yo'lbarsning arqoni qanday edi? | Chirigan | Oltindan | Juda uzun
+? Oxirida singlisi nimaga aylandi? | Quyoshga | Oyga | Yulduzga
+@ heungbu | Hinbu va Nolbu | 흥부와 놀부 | Koreys xalq ertagi | 전래동화 | 2026 | Ertak | B1 | adapted | Koreys xalq dostoni asosida GoTopic yozgan qayta hikoya | https://ko.wikipedia.org/wiki/%ED%9D%A5%EB%B6%80%EC%A0%84 | Mehribon uka, ochko'z aka va minnatdor qaldirg'och. Yaxshilik qanday qaytishi haqida.
+= Ikki aka-uka | 두 형제
+> 옛날 어느 마을에 두 형제가 살았다. | Qadimda bir qishloqda ikki aka-uka yashardi. | qadimda; qaysidir; qishloqda; ikki; aka-uka; yashardi
+> 형 놀부는 부자였지만 욕심이 많았다. | Akasi Nolbu boy, lekin ochko'z edi. | akasi; Nolbu; boy edi, lekin; ochko'zligi; ko'p edi
+> 동생 흥부는 가난해도 마음이 착했다. | Ukasi Hinbu kambag'al bo'lsa ham, ko'ngli oq edi. | ukasi; Hinbu; kambag'al bo'lsa ham; ko'ngli; oq edi
+> 놀부는 동생을 집에서 쫓아냈다. | Nolbu ukasini uydan haydab chiqardi. | Nolbu; ukasini; uydan; haydab chiqardi
+> 흥부네 가족은 작은 초가집에서 지냈다. | Hinbuning oilasi kichik somon tomli uyda yashadi. | Hinbuning; oilasi; kichik; somon tomli uyda; kun kechirdi
+> 아이들은 배가 고파서 잠을 못 잤다. | Bolalar ochlikdan uxlay olmasdi. | bolalar; qorin; och bo'lgani uchun; uyquni; -olmay; uxladi
+> 흥부는 형에게 쌀을 조금 빌려 달라고 했다. | Hinbu akasidan ozgina guruch qarz so'radi. | Hinbu; akasiga; guruchni; ozgina; qarzga; bering deb; dedi
+> 하지만 놀부는 문도 열어 주지 않았다. | Lekin Nolbu eshikni ham ochmadi. | lekin; Nolbu; eshikni ham; ochib; berish; -madi
+> 그래도 흥부는 형을 미워하지 않았다. | Shunda ham Hinbu akasidan nafratlanmadi. | shunda ham; Hinbu; akasini; yomon ko'rish; -madi
+w 형제 | aka-uka
+w 부자 | boy odam
+w 욕심 | ochko'zlik
+w 가난하다 | kambag'al bo'lmoq
+w 쌀 | guruch
+w 쫓아내다 | haydab chiqarmoq
+? Aka-ukalar qanday edi? | Akasi ochko'z, ukasi mehribon | Ikkalasi ham boy | Ukasi ochko'z, akasi mehribon
+? Nolbu ukasiga guruch berdimi? | Yo'q, eshikni ham ochmadi | Ha, ko'p berdi | Ha, lekin pulga
+= Yarador qaldirg'och | 다친 제비
+> 봄이 되자 제비가 지붕 밑에 집을 지었다. | Bahor kelishi bilan qaldirg'och tom ostiga uya qurdi. | bahor; bo'lishi bilan; qaldirg'och; tom; ostiga; uyni; qurdi
+> 어느 날 새끼 제비가 땅에 떨어졌다. | Bir kuni qaldirg'och bolasi yerga tushib ketdi. | qaysidir; kun; bola; qaldirg'och; yerga; tushdi
+> 흥부는 부러진 다리를 정성껏 치료해 주었다. | Hinbu singan oyog'ini mehr bilan davoladi. | Hinbu; singan; oyog'ini; chin dildan; davolab; berdi
+> 가을에 제비는 따뜻한 남쪽으로 날아갔다. | Kuzda qaldirg'och issiq janubga uchib ketdi. | kuzda; qaldirg'och; issiq; janubga; uchib ketdi
+> 다음 해 봄에 제비가 다시 찾아왔다. | Keyingi yil bahorda qaldirg'och yana keldi. | keyingi; yil; bahorda; qaldirg'och; yana; izlab keldi
+> 제비는 흥부 앞에 박씨 하나를 떨어뜨렸다. | Qaldirg'och Hinbu oldiga bitta qovoq urug'i tashladi. | qaldirg'och; Hinbu; oldiga; qovoq urug'i; bittasini; tashladi
+> 흥부는 그 씨를 마당에 심었다. | Hinbu o'sha urug'ni hovliga ekdi. | Hinbu; o'sha; urug'ni; hovliga; ekdi
+> 박은 하루가 다르게 쑥쑥 자랐다. | Qovoq kun sayin gurkirab o'sdi. | qovoq; bir kun; boshqacha; gurkirab; o'sdi
+> 지붕 위에 달처럼 둥근 박이 열렸다. | Tom ustida oydek dumaloq qovoqlar pishdi. | tom; ustida; oydek; dumaloq; qovoq; hosil bo'ldi
+w 제비 | qaldirg'och
+w 지붕 | tom
+w 다리가 부러지다 | oyog'i sinmoq
+w 치료하다 | davolamoq
+w 박 | qovoq (idish qovog'i)
+w 심다 | ekmoq
+? Hinbu qaldirg'ochga qanday yordam berdi? | Singan oyog'ini davoladi | Unga qafas yasadi | Uni sotib yubordi
+? Qaldirg'och nima olib keldi? | Qovoq urug'i | Oltin tanga | Guruch
+= Sehrli qovoq | 신기한 박
+> 가을이 되어 흥부 부부는 박을 탔다. | Kuz kelib, Hinbu xotini bilan qovoqni arraladi. | kuz; bo'lib; Hinbu; er-xotin; qovoqni; arraladi
+> 박이 열리자 금은보화가 쏟아져 나왔다. | Qovoq ochilishi bilan oltin-javohir to'kildi. | qovoq; ochilishi bilan; oltin-kumush, javohir; to'kilib; chiqdi
+> 흥부네 가족은 큰 부자가 되었다. | Hinbuning oilasi juda boy bo'ldi. | Hinbuning; oilasi; katta; boy; bo'ldi
+> 소문을 들은 놀부는 일부러 제비 다리를 부러뜨렸다. | Bu gapni eshitgan Nolbu ataylab qaldirg'och oyog'ini sindirdi. | mish-mishni; eshitgan; Nolbu; ataylab; qaldirg'och; oyog'ini; sindirdi
+> 제비는 놀부에게도 박씨를 가져다주었다. | Qaldirg'och Nolbuga ham urug' olib keldi. | qaldirg'och; Nolbuga ham; qovoq urug'ini; olib kelib berdi
+> 하지만 그 박에서는 도깨비들이 나왔다. | Ammo u qovoqdan tokkebilar chiqdi. | lekin; o'sha; qovoqdan; tokkebilar; chiqdi
+> 놀부는 하루아침에 모든 것을 잃었다. | Nolbu bir kunda bor narsasidan ayrildi. | Nolbu; bir tongda; barcha; narsani; yo'qotdi
+> 흥부는 울고 있는 형을 집으로 데려왔다. | Hinbu yig'layotgan akasini uyiga olib keldi. | Hinbu; yig'lab; turgan; akasini; uyga; olib keldi
+> 그 뒤로 두 형제는 사이좋게 살았다. | Shundan keyin aka-uka ahil yashadi. | o'sha; -dan keyin; ikki; aka-uka; ahil; yashadi
+w 금 | oltin
+w 소문 | mish-mish, ovoza
+w 일부러 | ataylab
+w 도깨비 | tokkebi (sehrli mavjudot)
+w 잃다 | yo'qotmoq
+w 사이좋게 | ahil
+? Nolbu nega boy bo'la olmadi? | Qaldirg'ochga ataylab zarar yetkazgani uchun | Urug'ni ekmagani uchun | Qovoqni sotib yuborgani uchun
+? Hinbu akasiga nima qildi? | Uyiga olib keldi | Uni haydab yubordi | Undan pul so'radi
+@ seosi | Bosh so'z | 서시 | Yun Dong-ju | 윤동주 | 1941 | She'riyat | B2 | public | Jamoat mulki: 1941-yil 20-noyabrda yozilgan she'r, hozirgi imloda; matn Koreyashunoslik akademiyasi (AKS) sahifasi bilan solishtirilgan | https://dh.aks.ac.kr/~dh_edu/wiki/index.php/%EC%84%9C%EC%8B%9C | Yulduz va vijdon haqidagi she'r. Koreyada deyarli har kim yoddan biladi — to'liq asl matn.
+= Bosh so'z | 서시
+> 죽는 날까지 하늘을 우러러 | O'lar kunimgacha osmonga boqib | o'ladigan; kungacha; osmonga; boqib, ehtirom ila
+> 한 점 부끄럼이 없기를, | zarra uyat bo'lmasin deb, | bir; nuqta; uyat; bo'lmasin deb
+> 잎새에 이는 바람에도 | barglarda turgan shabadadan ham | bargda; ko'tariladigan; shamoldan ham
+> 나는 괴로워했다. | men iztirob chekdim. | men; iztirob chekdim
+> 별을 노래하는 마음으로 | Yulduzlarni kuylagan ko'ngil bilan | yulduzni; kuylaydigan; ko'ngil bilan
+> 모든 죽어 가는 것을 사랑해야지 | barcha so'nib borayotganni sevishim kerak, | barcha; o'lib; borayotgan; narsani; sevishim kerak
+> 그리고 나한테 주어진 길을 | va menga berilgan yo'ldan | va; menga; berilgan; yo'lni
+> 걸어가야겠다. | yurib borishim kerak. | yurib borishim kerak
+> 오늘 밤에도 별이 바람에 스치운다. | Bu kecha ham yulduz shamolga tegib o'tadi. | bugun; kechasi ham; yulduz; shamolga; tegib o'tadi
+w 하늘 | osmon
+w 부끄럼 | uyat
+w 잎새 | barg
+w 바람 | shamol
+w 별 | yulduz
+w 괴로워하다 | iztirob chekmoq
+? Shoir osmonga qarab nimani tilaydi? | Uyatsiz, pok yashashni | Boylikni | Uzoq safarni
+? «Menga berilgan yo'l» nimani anglatadi? | O'z burchi va hayot yo'lini | Uyga boradigan ko'chani | Poyezd yo'lini
 # Faqat katalog: to'liq matn yo'q (mualliflik huquqi himoyasida). $ id | nomi | koreyscha nomi | muallif | koreyscha muallif | yil | turkum | daraja | izoh
 # v youtube | rasmiy kanal | video nomi (ixtiyoriy)
 $ vegetarian | Vegetarian ayol | 채식주의자 | Han Kang | 한강 | 2007 | Zamonaviy roman | C1 | Xalqaro Buker mukofoti (2016) olgan roman; muallif 2024-yil Nobel mukofoti sohibi.
