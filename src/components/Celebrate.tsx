@@ -1,8 +1,8 @@
 // To'liq ekranli maskot sahnasi (egasi 2026-12-19): dars tugaganda, yangi ligaga o'tganda, savdo yopilganda.
 // Harakat usuli Duolingo sahnalaridan o'rganilgan (60fps.design), maskot va rasm — o'zimizniki.
-//  win/lesson: qiya tasma bilan katta maskot zarb bilan kiradi → yorqin nur va chaqmoq → qorong'i sahna,
-//              maskot tepada parvoz qiladi, sarlavha atrofida uchqunlar, kartalar ketma-ket chiqadi.
-//  league:     maskot yerga siqiladi → baland sakrab ekrandan chiqadi → tushib qo'nadi, uchqunlar sochiladi.
+//  win/lesson: qiya tasma bilan katta maskot kiradi → yumshoq nur ichida hangul harflari ochiladi → tungi sahna,
+//              maskot tepada parvoz qiladi, kartalar ketma-ket chiqadi (konfetti va uchqun yo'q — MOTION.md).
+//  league:     maskot yerga siqiladi → baland sakrab ekrandan chiqadi → tushib qo'nadi.
 //  welcome:    maskot uxlab yotadi → uyg'onib siqiladi → sakrab, qo'nadi (ilova qaytib ochilganda).
 //  loss:       maskot karta ortidan cho'chib chiqadi, titraydi, keyin tinchlantiruvchi gap.
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
@@ -220,7 +220,7 @@ export function Celebrate({ kind, variant, badge, title, sub, stats = [], cta = 
 
   useEffect(() => {
     if (phase !== 'stage' || quick) return;
-    const ts = stats.map((_, i) => window.setTimeout(() => sound.pop(i), 1040 + i * 260));
+    const ts = stats.map((_, i) => window.setTimeout(() => sound.pop(i), 700 + i * 80));
     return () => ts.forEach(clearTimeout);
   }, [phase, stats, quick]);
 
@@ -240,19 +240,16 @@ export function Celebrate({ kind, variant, badge, title, sub, stats = [], cta = 
 
   const mood = kind === 'loss' ? 'oops' : 'happy';
   return createPortal(
-    <div className={`cb cb-${kind} cb-${phase} cb-v-${variant}`} role="dialog" aria-modal="true" aria-label={title} onClick={skip}>
+    <div className={`cb cb-${kind} cb-v-${variant}`} role="dialog" aria-modal="true" aria-label={title} onClick={skip}>
       {kind !== 'league' && kind !== 'welcome' && phase === 'intro' && (
         <div className="cb-band">
           <div className="cb-band-mascot"><SceneMascot size={230} face={face} variant={variant} /></div>
           <div className="cb-band-word">{badge}</div>
-          {Array.from({ length: 10 }, (_, i) => <i key={i} className="cb-chip" style={{ '--i': i } as CSSProperties} />)}
         </div>
       )}
       {phase === 'burst' && (
         <div className="cb-burst">
-          <div className="cb-rays" />
-          <svg className="cb-bolt cb-bolt-a" viewBox="0 0 40 120" aria-hidden="true"><path d="M26 0 6 64h14L10 120l26-76H22L30 0z" /></svg>
-          <svg className="cb-bolt cb-bolt-b" viewBox="0 0 40 120" aria-hidden="true"><path d="M26 0 6 64h14L10 120l26-76H22L30 0z" /></svg>
+          {['ㄱ', 'ㅏ', 'ㅎ', 'ㄴ', 'ㅗ', 'ㅁ'].map((c, i) => <i key={c} className="cb-jamo" data-no-i18n style={{ '--i': i } as CSSProperties}>{c}</i>)}
           <div className="cb-burst-mascot"><SceneMascot size={190} face={face} variant={variant} /></div>
         </div>
       )}
@@ -268,12 +265,9 @@ export function Celebrate({ kind, variant, badge, title, sub, stats = [], cta = 
           <div className="cb-hero">
             {kind === 'loss' && <div className="cb-wall" />}
             <div className="cb-hero-m"><SceneMascot size={kind === 'loss' ? 150 : 168} face={face} fallback={mood} variant={variant} /></div>
-            {kind !== 'loss' && Array.from({ length: 8 }, (_, i) => <i key={i} className="cb-spark" style={{ '--i': i, '--x': `${Math.round(Math.cos(i * 0.785) * 130)}px`, '--y': `${Math.round(Math.sin(i * 0.785) * 110)}px` } as CSSProperties} />)}
           </div>
           <div className="cb-titlebox">
-            {kind !== 'loss' && <svg className="cb-zap cb-zap-l" viewBox="0 0 30 30" aria-hidden="true"><path d="M3 15h8l-3 8 10-12h-8l3-8z" /></svg>}
             <h2 className="cb-title">{title}</h2>
-            {kind !== 'loss' && <svg className="cb-zap cb-zap-r" viewBox="0 0 30 30" aria-hidden="true"><path d="M3 15h8l-3 8 10-12h-8l3-8z" /></svg>}
           </div>
           {sub && <p className="cb-sub">{sub}</p>}
           {stats.length > 0 && (

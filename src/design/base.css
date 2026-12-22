@@ -139,3 +139,8 @@ html[data-theme='dark'] .seg button.on { background: #2C2A59; }
   background: var(--pop-bg); color: var(--pop-text); font-weight: 700; font-size: 15px; box-shadow: var(--shadow-2); transform: translateX(-50%);
 }
 .xp-toast { top: calc(var(--sat) + var(--top-h) + 8px); bottom: auto; background: #FFD23F; color: #1A1640; }
+
+@media (max-width: 350px) {
+  .gt-seg button { gap: 4px; padding: 6px 4px; font-size: 13px; }
+  .gt-seg:not(.sm) button svg { display: none; }
+}

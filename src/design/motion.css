@@ -97,3 +97,6 @@ html.weak .gt-stagger > *, html.weak .gt-swap, html.weak .folder-item, html.weak
 html.weak .tab-pane:not([hidden]):not(.leaving) > .tab-pane-in { animation: gt-fade 160ms ease-out backwards; }
 html.weak .tab-pane.leaving { display: none; }
 html.weak .modal-back > .sheet { animation: gt-fade 160ms ease-out backwards; }
+
+/* Kuchsiz qurilmada maskot va yuqori satr belgilari ham tinch turadi — har kadr chizilmaydi. */
+html.weak :is(.gt-pal, .gt-top, .gt-me, .gt-chat) svg, html.weak :is(.gt-pal, .gt-top, .gt-me, .gt-chat) svg * { animation: none !important; }

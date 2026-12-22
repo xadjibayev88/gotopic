@@ -150,7 +150,7 @@ export function Leagues() {
           title={`${LEAGUES[res.toTier].name} ligasiga o‘tdingiz!`}
           sub={`O‘tgan haftani ${res.rank}-o‘rinda yakunladingiz. Yangi ligada raqiblar kuchliroq.`}
           stats={[
-            { label: "O'RIN", value: `${res.rank}`, color: '#FFC83D' },
+            { label: "O'RIN", value: `${res.rank}`, color: '#B49CFF' },
             { label: 'LIGA', value: LEAGUES[res.toTier].name, color: LEAGUES[res.toTier].color2 },
             ...(res.rank <= 3 ? [{ label: 'MUKOFOT', value: `+${LEAGUE_PRIZE_XP[res.rank]} XP`, color: '#FFD23F' }] : []),
           ]}
@@ -163,7 +163,7 @@ export function Leagues() {
           <div>
             <small>{`${lg.tier + 1}-daraja / ${LEAGUES.length}`}</small>
             <h1>{`${LEAGUES[lg.tier].name} liga`}</h1>
-            <span className="gt-pill"><Ic name="clock" size={15} /> {timeLeft(lg.weekId)} qoldi</span>
+            <span className="gt-pill"><Ic name="clock" size={15} /> {`${timeLeft(lg.weekId)} qoldi`}</span>
           </div>
         </div>
         <div className="gt-stats3">

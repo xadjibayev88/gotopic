@@ -653,7 +653,7 @@
  "Masalan: sen Seuldagi taksi haydovchisisan, men turistman. Koreyscha oddiy gapir, xatolarimni tuzat…": "Например: ты таксист в Сеуле, я турист. Говори по-корейски просто, исправляй мои ошибки…",
  "mascot vivi {0} {1}": "талисман Hori {0} {1}",
  "mascot-{0}": "талисман-{0}",
- "Mashq": "Упражнение",
+ "Mashq": "Практика",
  "Mashq qilish (+1 🐟)": "Тренироваться (+1 🐟)",
  "Mashq qilish uchun avval kamida bitta darsni tugating.": "Сначала завершите хотя бы один урок для тренировки.",
  "Mashq tugadi!": "Тренировка окончена!",
@@ -1567,5 +1567,10 @@
  "Tugatilgan dars": "Пройдено уроков",
  "Xabar yozing…": "Напишите сообщение…",
  "Yordamchi buyumlar": "Полезные предметы",
- "yozmoqda…": "печатает…"
+ "yozmoqda…": "печатает…",
+ "{0} qoldi": "осталось {0}",
+ "1 hafta": "1 неделя",
+ "1 oy": "1 месяц",
+ "3 oy": "3 месяца",
+ "Repetitor bilan bir oy": "Месяц с репетитором"
 }

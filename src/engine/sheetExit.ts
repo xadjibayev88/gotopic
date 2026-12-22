@@ -4,6 +4,22 @@ import { uiMotionAllowed } from './motion';
 
 const OUT_MS = 240;
 
+/** Hozir ochiq turgan eng ustki oyna (yopilayotgan nusxalar sanalmaydi). */
+const topSheet = () => [...document.querySelectorAll<HTMLElement>('.modal-back:not(.gt-modal-out)')].pop() ?? null;
+let open = false;
+const subs = new Set<() => void>();
+export const sheetOpen = () => open;
+export function onSheetChange(fn: () => void): () => void {
+  subs.add(fn);
+  return () => void subs.delete(fn);
+}
+/** «Orqaga» bosilganda: ochiq oyna bo'lsa, o'zining yopish mantig'i (fonni bosish) ishlaydi. */
+export function closeTopSheet(): boolean {
+  const s = topSheet();
+  s?.click();
+  return !!s;
+}
+
 export function installSheetExit(): void {
   if (typeof MutationObserver === 'undefined') return;
   const mo = new MutationObserver((list) => {
@@ -22,6 +38,9 @@ export function installSheetExit(): void {
         document.body.appendChild(ghost);
         window.setTimeout(() => ghost.remove(), OUT_MS);
       }
+    if (!!topSheet() === open) return;
+    open = !open;
+    subs.forEach((f) => f());
   });
   mo.observe(document.body, { childList: true, subtree: true });
 }

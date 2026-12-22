@@ -43,16 +43,19 @@ export function PalWatcher({ app, pages, watch, hidden, kind }: Props) {
 
   // Sahifa almashganda: kayfiyat va (kunda bir marta) salom gapi.
   useEffect(() => {
+    let t = 0;
     const onRoute = () => {
+      clearTimeout(t); // tez almashtirilganda oldingi sahifaning gapi yangi sahifada chiqmasin
+      palHush();
       const id = location.hash.replace('#/', '').split(/[/?]/)[0] || Object.keys(pages)[0];
       const pg = pages[id];
       if (!pg) return;
-      if (pg.say && once(`${app}.page.${id}`)) window.setTimeout(() => palSay(pg.say!, pg.mood), 900);
+      if (pg.say && once(`${app}.page.${id}`)) t = window.setTimeout(() => palSay(pg.say!, pg.mood), 900);
       else palMood(pg.mood, 2600);
     };
     onRoute();
     window.addEventListener('hashchange', onRoute);
-    return () => window.removeEventListener('hashchange', onRoute);
+    return () => { clearTimeout(t); window.removeEventListener('hashchange', onRoute); };
   }, [app, pages]);
 
   // 40 soniya hech narsa qilinmasa — uxlaydi; tegilganda cho'chib uyg'onadi.

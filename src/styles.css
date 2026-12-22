@@ -2635,6 +2635,8 @@ html body :is(.authx-inner h1, .box-prize-text, .g-logo, .kinetic .kt-last, .tp-
   -webkit-text-fill-color: transparent !important; color: transparent !important;
   box-shadow: none !important; border-radius: 0 !important;
 }
+/* To'q Super kartasida — ochroq juftlik, aniq o'qilsin. */
+html body .kinetic .kt-last { background-image: linear-gradient(100deg, #B49CFF, #FF8FD0) !important; }
 /* Maskot yordamchi tugmasi pastki o'ngda turadi — «joriy darsga tushish» tugmasi uning ustiga ko'tariladi (2026-12-18). */
 /* ==== redesign-aurora ==== */
 /* ==========================================================

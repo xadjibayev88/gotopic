@@ -65,7 +65,9 @@
 }
 
 /* Ilova bo'ylab uchuvchi maskot */
-html.pal-fly-on .zy-launch { opacity: 0 !important; pointer-events: none !important; }
+html.pal-fly-on .zy-launch { visibility: hidden !important; opacity: 0 !important; pointer-events: none !important; }
+/* Ko'rinmaydigan tugma ichida o'nlab cheksiz animatsiya aylanib, batareyani yeb turardi. */
+html.pal-fly-on .zy-launch * { animation: none !important; }
 .pal-say {
   pointer-events: auto; position: absolute; bottom: 76px; width: max-content; max-width: min(240px, calc(100vw - 32px));
   padding: 10px 13px; border: 0; border-radius: 18px; font: inherit; font-size: 14px; font-weight: 600; line-height: 1.35; text-align: left;

@@ -4,6 +4,7 @@ import { Intro } from './components/Intro';
 import { WelcomeBack } from './components/WelcomeBack';
 import { uiMotionAllowed } from './engine/motion';
 import { telegramBack } from './engine/telegram';
+import { closeTopSheet, onSheetChange, sheetOpen } from './engine/sheetExit';
 import { BoltIcon, CoinIcon, FishIcon } from './components/TopBarIcons';
 import { Ic } from './components/Icons';
 import { ViviWalker } from './components/ViviWalker';
@@ -295,16 +296,18 @@ export function App() {
   };
   startRef.current = start;
 
-  // Telegram'ning «orqaga» tugmasi: dars → yopiladi, ichki sahifa → o'z bo'limiga qaytadi.
+  // Telegram'ning «orqaga» tugmasi: ochiq oyna → yopiladi (ilova emas), dars → yopiladi, ichki sahifa → o'z bo'limiga qaytadi.
   const parent = BACK_TO[tab];
+  const sheet = useSyncExternalStore(onSheetChange, sheetOpen);
   useEffect(
     () =>
-      telegramBack(!!session || !!parent, () => {
+      telegramBack(sheet || !!session || !!parent, () => {
+        if (closeTopSheet()) return;
         if (sessionOpen.current) history.back();
         else if (parent) location.hash = `#/${parent}`;
         else setSession(null);
       }),
-    [session, parent],
+    [session, parent, sheet],
   );
 
   // Tanishuvda «A2/B1/B2» tanlangan bo'lsa — darhol o'sha darajaga qisqa test (o'tsa, oldingi darslar ochiladi).
