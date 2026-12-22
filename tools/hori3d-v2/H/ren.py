@@ -10,4 +10,4 @@ for n in(sys.argv[7].split(',') if len(sys.argv)>7 else CL):
         j+=1;p=f'{out}/{n}/{k:03d}.png'
         if j%nn!=i0 or os.path.exists(p):continue
         if D is None:D,sec=simulate(n)
-        st=state(D[k],sec[k],k,T);h.pose(st);h.props(st['props']);h.camera(-7,-5,dist=5.2,look=(0,.07,0),lens=60);h.render(p+'.tmp.png',(W_,H_),spp);os.rename(p+'.tmp.png',p)
+        st=state(D[k],sec[k],k,T);h.pose(st);h.props(st['props']);h.camera(-7,-5,dist=5.35,look=(0,.10,0),lens=60);h.render(p+'.tmp.png',(W_,H_),spp);os.rename(p+'.tmp.png',p)

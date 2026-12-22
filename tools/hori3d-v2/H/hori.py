@@ -9,14 +9,14 @@ TUCK=g['tuck'];part=rg['part'];BW=rg['W'];JP=rg['JP'];PAR=rg['par'];NAMES=list(r
 def lin(c):
     c=np.asarray(c,float);return np.where(c<.04045,c/12.92,((c+.055)/1.055)**2.4)
 def hx(h):return lin([int(h[i:i+2],16)/255 for i in(1,3,5)])
-WHITE=hx('#FFFCFF');DARK=hx('#231C2F');PINK=hx('#FF7F93');PINKL=hx('#FFB3BC');PURP=hx('#4A1ABF');STR=hx('#191527')
+WHITE=hx('#FFF9FD');DARK=hx('#231C2F');PINK=hx('#FF7F93');PINKL=hx('#FFB3BC');PURP=hx('#3F14A8');STR=hx('#191527')
 ss=lambda a,b,x:(lambda t:t*t*(3-2*t))(np.clip((x-a)/(b-a),0,1))
 def vnorm(V,F):
     n=np.cross(V[F[:,1]]-V[F[:,0]],V[F[:,2]]-V[F[:,0]]);o=np.stack([np.bincount(F.ravel(),np.repeat(n[:,i],3),minlength=len(V)) for i in range(3)],1)
     return o/np.maximum(np.linalg.norm(o,axis=1),1e-12)[:,None]
 HN=vnorm(Hv,Hf);EN=vnorm(Ev,Ef);BN=vnorm(B,Bf)
 # ---------------- yuz joylashuvi
-EX,EY=.224,.378;EA,EB,EH=.150,.163,.064
+EX,EY=.224,.378;EA,EB,EH=.165,.172,.066
 front=Hv[:,2]>.25
 _tf=cKDTree(Hv[front][:,:2]);_fi=np.where(front)[0]
 def surf(xy):
@@ -103,7 +103,7 @@ def headstate(st):
 def earcol(P,N):
     e=np.hypot((P[:,0]-.478)/.200,(P[:,1]-.712)/.222);fr=(N[:,2]*.9+N[:,0]*-.1>-.05)
     c=np.tile(WHITE,(len(P),1));q=ss(.58,.30,np.hypot((P[:,0]-.468)/.2,(P[:,1]-.69)/.222))[:,None];c=c*(1-q)+hx('#FFA3AE')*q
-    k=np.where(fr,ss(.66,.72,e),1.)[:,None];return c*(1-k)+DARK*k,np.where(fr,np.where(e<.30,0.,.55),1.)
+    k=np.where(fr,ss(.76,.83,e),1.)[:,None];return c*(1-k)+DARK*k,np.where(fr,np.where(e<.30,0.,.55),1.)
 ECOL,ELEN=earcol(Ev,EN)
 # ---------------- tana
 def logo():
@@ -161,10 +161,10 @@ def eyeimg(e,side,S=640):
     skin=WHITE*np.array([.98,.96,.99]);im=np.tile(skin,(S,S,1))
     # oq qismi: yuqorida yumshoq soya
     sc=np.tile(hx('#FFFFFF'),(S,S,1));sh=ss(.30,-.02,U-Y)[...,None]*.55;sc=sc*(1-sh)+hx('#A9A2D8')*sh
-    gx,gy=e.get('gx',0)*side,e.get('gy',0);cx,cy=-.12+gx*.24,-.07+gy*.22;R0=.665;ax_=R0*.93;dx,dy=X-cx,Y-cy;rr=np.hypot(dx/ax_,dy/R0)
+    gx,gy=e.get('gx',0)*side,e.get('gy',0);cx,cy=-.12+gx*.24,-.07+gy*.22;R0=.70;ax_=R0*.93;dx,dy=X-cx,Y-cy;rr=np.hypot(dx/ax_,dy/R0)
     ang=np.arctan2(dy,dx);t=np.clip((dy/R0+1)/2,0,1)[...,None];ir=hx('#57AEFF')*(1-t)+hx('#1A3FA8')*t;ir=ir*(1+.10*np.sin(ang*38)[...,None]*ss(.45,.8,rr)[...,None]*ss(1,.8,rr)[...,None])
     ed=ss(.84,1.,rr)[...,None];ir=ir*(1-ed)+hx('#0D1E5C')*ed;a=A((rr-1)*R0)[...,None];sc=sc*(1-a)+ir*a
-    pr=.765*pu;a=(A((rr-pr)*R0)*(rr<1.01))[...,None];sc=sc*(1-a)+hx('#07060F')*a
+    pr=.79*pu;a=(A((rr-pr)*R0)*(rr<1.01))[...,None];sc=sc*(1-a)+hx('#07060F')*a
     if kd in('star','heart'):
         if kd=='star':
             sc=np.tile(hx('#140C22'),(S,S,1));hz=ss(.75,.15,np.hypot(X-cx*.3,Y))[...,None]*.35;sc=sc*(1-hz)+hx('#7A4A12')*hz;d=star_sdf(S)

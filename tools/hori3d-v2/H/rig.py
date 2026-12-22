@@ -8,6 +8,7 @@ def aim(a,b,tw=0):
     a,b=unit(a),unit(b);c=np.cross(a,b);s=np.linalg.norm(c);ang=np.arctan2(s,a@b);r=R.from_rotvec(c/max(s,1e-9)*ang);return R.from_rotvec(b*np.radians(tw))*r
 def frac(r,f):return R.from_rotvec(r.as_rotvec()*f)
 RESTR=unit([-.64,.1,.76]);RESTL=RESTR*[-1,1,1]
+HS=np.array([.90,1.07,.98])                                  # kalla nisbati: rasmdagidek yumaloqroq
 HPIV=np.array([0.,.03,.10])                                  # bosh ramkasidagi bo'yin nuqtasi
 HW=(HPIV@M+O)*[0,1,1]+[.01,0,0]                                                  # dunyodagi joyi
 def solve(p):
@@ -42,7 +43,7 @@ def apply(p):
         return glob(G[i].apply(X)+T[i])
     ni=IDX['chest'];hr=p['hcomp'] if 'hcomp' in p else G[ni]*p.get('head',I0);hp=G[IDX['neck']].apply(HW)+T[IDX['neck']]+np.asarray(p.get('hoff',(0,0,0)),float);hs=p.get('hsq',1.)
     def headfn(X):
-        Y=(X-HPIV)*np.array([1/np.sqrt(hs),hs,1/np.sqrt(hs)]);return glob(hr.apply(Y)+hp)
+        Y=(X-HPIV)*HS*np.array([1/np.sqrt(hs),hs,1/np.sqrt(hs)]);return glob(hr.apply(Y)+hp)
     return dict(bodyfn=lambda X:glob(dqs(X,BW,G,T)),headfn=headfn,bodyrigid=rigid,G=G,T=T,hr=hr,hp=hp,glob=glob)
 I0=R.identity()
 _c=cKDTree((Hv-C)/np.linalg.norm(Hv-C,axis=1)[:,None]);_hr=np.linalg.norm(Hv-C,axis=1)
@@ -61,5 +62,5 @@ def clear(p,full=False):
     """panja/yeng boshga necha birlik kirgan (musbat = kirgan)"""
     G,T=solve(p);a=apply(p);o={}
     for k,ix in _tip.items():
-        X=dqs(B[ix],BW[ix],G,T);Y=a['hr'].inv().apply(X-a['hp'])+HPIV-C;r=np.linalg.norm(Y,axis=1);_,j=_c.query(Y/r[:,None]);e=_hr[j]-r;m=int(np.argmax(e));o[k]=(float(e[m]),X[m],a['hr'].apply(Y[m]/r[m])) if full else float(e[m])
+        X=dqs(B[ix],BW[ix],G,T);Y=a['hr'].inv().apply(X-a['hp'])/HS+HPIV-C;r=np.linalg.norm(Y,axis=1);_,j=_c.query(Y/r[:,None]);e=_hr[j]-r;m=int(np.argmax(e));o[k]=(float(e[m]),X[m],a['hr'].apply(Y[m]/r[m])) if full else float(e[m])
     return o

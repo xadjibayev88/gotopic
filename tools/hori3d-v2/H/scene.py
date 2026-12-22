@@ -19,7 +19,7 @@ class Fur:
         q=np.sin(p@np.array([[23,41,17],[37,-19,29],[-31,13,43]]).T);jit=noise*(q*.8+rng.normal(size=(n,3))*.7)
         d0=nn*li+fl*(1-li)+jit;d0/=np.linalg.norm(d0,axis=1)[:,None];d1=nn*li*.35+fl*(1-li*.35)+jit*1.4;d1/=np.linalg.norm(d1,axis=1)[:,None]
         t=np.array([0,.34,.68,1.])[None,:,None];o=(d0[:,None]*t+(d1-d0)[:,None]*t**2*.75)*L[:,None,None];o[:,0]=-nn*.002
-        T=tang(V,F,s.f);s.loc=np.einsum('nij,nkj->nki',T,o);s.p0=p;s.n=n;s.wd=w;s.L=L;s.nn=nn
+        T=tang(V,F,s.f);s.v=(.965+.035*rng.random(n)+.012*q[:,0])[:,None]*np.array([1.,.985,1.]);s.loc=np.einsum('nij,nkj->nki',T,o);s.p0=p;s.n=n;s.wd=w;s.L=L;s.nn=nn
     def pts(s,V,scale=None):
         p=bary(V,s.F,s.f,s.w);T=tang(V,s.F,s.f);l=s.loc if scale is None else s.loc*scale[:,None,None];return p[:,None]+np.einsum('nij,nki->nkj',T,l)
     def make(s,name,mat):
@@ -27,7 +27,7 @@ class Fur:
         s.o=bpy.data.objects.new(name,c);bpy.context.scene.collection.objects.link(s.o);s.c=c;return s
     def set(s,P,col=None):
         s.c.attributes['position'].data.foreach_set('vector',b3(P.reshape(-1,3)).astype('f4').ravel())
-        if col is not None:s.c.attributes['col'].data.foreach_set('color',np.c_[col,np.ones(len(col))].astype('f4').ravel())
+        if col is not None:s.c.attributes['col'].data.foreach_set('color',np.c_[np.clip(col*s.v,0,1),np.ones(len(col))].astype('f4').ravel())
         s.c.update_tag()
 def mkmesh(name,V,F,mat,col=None,uv=None):
     m=bpy.data.meshes.new(name);m.from_pydata(np.zeros((len(V),3)),[],F.tolist());m.polygons.foreach_set('use_smooth',np.ones(len(F),bool));m.materials.append(mat)
@@ -50,7 +50,7 @@ def mat(name,rough=.6,coat=0,sheen=0,sss=0,col=None,attr=True,spec=.5,emi=0,meta
     return m
 def furmat():
     m=bpy.data.materials.new('fur');m.use_nodes=True;t=m.node_tree;p=t.nodes['Principled BSDF'];a=t.nodes.new('ShaderNodeAttribute');a.attribute_name='col';t.links.new(a.outputs['Color'],p.inputs['Base Color']);p.inputs['Roughness'].default_value=.55;p.inputs['Specular IOR Level'].default_value=.25
-    tr=t.nodes.new('ShaderNodeBsdfTranslucent');t.links.new(a.outputs['Color'],tr.inputs['Color']);mx=t.nodes.new('ShaderNodeMixShader');mx.inputs[0].default_value=.45;t.links.new(p.outputs[0],mx.inputs[1]);t.links.new(tr.outputs[0],mx.inputs[2]);t.links.new(mx.outputs[0],t.nodes['Material Output'].inputs[0]);return m
+    tr=t.nodes.new('ShaderNodeBsdfTranslucent');t.links.new(a.outputs['Color'],tr.inputs['Color']);mx=t.nodes.new('ShaderNodeMixShader');mx.inputs[0].default_value=.42;t.links.new(p.outputs[0],mx.inputs[1]);t.links.new(tr.outputs[0],mx.inputs[2]);t.links.new(mx.outputs[0],t.nodes['Material Output'].inputs[0]);return m
 def hoodmat():
     m=mat('hood',.85,sheen=.08);t=m.node_tree;p=t.nodes['Principled BSDF'];a=[n for n in t.nodes if n.type=='ATTRIBUTE'][0]
     im=bpy.data.images.new('logo',1024,1024,alpha=False,float_buffer=False);im.colorspace_settings.name='Non-Color';q=np.repeat(LG[::-1,:,None],4,2);q[...,3]=1;im.pixels.foreach_set(q.astype('f4').ravel());im.pack()
@@ -79,12 +79,12 @@ class Hori:
         s.NF=np.concatenate([np.stack([a,b,a+nf],-1).reshape(-1,3),np.stack([b,b+nf,a+nf],-1).reshape(-1,3)]);p,n=surf([0,.242]);s.NV=N_+p[0]+[0,0,.006];s.nose=mkmesh('nose',s.NV,s.NF,mat('nosem',.3,coat=.6,col=hx('#FF6E86'),sss=.1))
         X=np.sin(t)*np.cos(f);Y=np.cos(t);Z=np.sin(t)*np.sin(f);s.KV=np.stack([X*.34,Y*.085,Z*.27],-1).reshape(-1,3)+np.array([.01,-.02,.045]);s.neck=mkmesh('neck',s.KV,s.NF,mat('neckm',.9,col=PURP*.7))
         s.fur(q,s.fm)
-        w=bpy.data.worlds.new('w');sc.world=w;w.use_nodes=True;w.node_tree.nodes['Background'].inputs[0].default_value=(.88,.86,1,1);w.node_tree.nodes['Background'].inputs[1].default_value=.50
+        w=bpy.data.worlds.new('w');sc.world=w;w.use_nodes=True;w.node_tree.nodes['Background'].inputs[0].default_value=(.93,.84,1,1);w.node_tree.nodes['Background'].inputs[1].default_value=.58;w.cycles_visibility.glossy=False
         def area(n,loc,tg,size,e,c):
-            l=bpy.data.lights.new(n,'AREA');l.size=size;l.energy=e;l.color=c;o=bpy.data.objects.new(n,l);sc.collection.objects.link(o);o.location=b3(np.array([loc],float))[0];d=mathutils.Vector(b3(np.array([np.array(tg,float)-loc]))[0]);o.rotation_euler=d.to_track_quat('-Z','Y').to_euler();o.visible_camera=False;return o
-        area('key',(-1.6,2.6,3.2),(0,.2,0),2.4,96,(1,.965,.93));area('fill',(3.0,.6,2.6),(0,0,0),2.5,28,(.86,.86,1));area('rimR',(2.6,1.6,-2.4),(0,.1,0),1.5,120,(.62,.40,1));area('rimL',(-2.8,.8,-2.2),(0,0,0),1.5,105,(.70,.42,1));area('top',(0,3.4,.9),(0,.6,.2),2.6,62,(1,.98,1));area('bot',(0,-1.5,2.2),(0,0,0),2.4,20,(.8,.6,1))
+            l=bpy.data.lights.new(n,'AREA');l.size=size;l.energy=e*1.13*(.92 if n=='key' else .55 if n in('fill','bot') else 1.35 if n[:3]=='rim' else .8);l.color=c;o=bpy.data.objects.new(n,l);sc.collection.objects.link(o);o.location=b3(np.array([loc],float))[0];d=mathutils.Vector(b3(np.array([np.array(tg,float)-loc]))[0]);o.rotation_euler=d.to_track_quat('-Z','Y').to_euler();o.visible_camera=False;return o
+        area('key',(-1.6,2.6,3.2),(0,.2,0),2.4,96,(1,.965,.93));area('fill',(3.0,.6,2.6),(0,0,0),2.5,28,(.86,.86,1));area('rimR',(2.6,1.6,-2.4),(0,.1,0),1.5,120,(.62,.40,1));area('rimL',(-2.8,.8,-2.2),(0,0,0),1.5,105,(.70,.42,1));area('top',(0,3.4,.9),(0,.6,.2),2.6,34,(1,.98,1));area('bot',(0,-1.5,2.2),(0,0,0),2.4,20,(.8,.6,1))
         c=bpy.data.cameras.new('c');s.cam=bpy.data.objects.new('c',c);sc.collection.objects.link(s.cam);sc.camera=s.cam;s.camera()
-        r=sc.render;r.engine='CYCLES';r.film_transparent=True;r.image_settings.file_format='PNG';r.image_settings.color_mode='RGBA';sc.view_settings.view_transform='Standard';sc.cycles.use_adaptive_sampling=True;sc.cycles.max_bounces=5;sc.cycles.diffuse_bounces=3;sc.cycles.transparent_max_bounces=6;sc.cycles.use_denoising=True;sc.cycles.denoiser='OPENIMAGEDENOISE';r.use_persistent_data=False;sc.cycles_curves.shape='RIBBONS' if hasattr(sc,'cycles_curves') else None
+        r=sc.render;r.engine='CYCLES';r.film_transparent=True;r.image_settings.file_format='PNG';r.image_settings.color_mode='RGBA';sc.view_settings.view_transform='Standard';sc.cycles.use_adaptive_sampling=True;sc.cycles.max_bounces=8;sc.cycles.diffuse_bounces=6;sc.cycles.transmission_bounces=6;sc.cycles.transparent_max_bounces=6;sc.cycles.use_denoising=True;sc.cycles.denoiser='OPENIMAGEDENOISE';r.use_persistent_data=False;sc.cycles_curves.shape='RIBBONS' if hasattr(sc,'cycles_curves') else None
     def camera(s,yaw=-6,pitch=4,dist=6.5,look=(-.02,-.02,0),lens=62,roll=0):
         a,b=math.radians(yaw),math.radians(pitch);d=np.array([math.sin(a)*math.cos(b),math.sin(b),math.cos(a)*math.cos(b)]);p=np.array(look)+d*dist;s.cam.location=b3(p[None])[0];s.cam.rotation_euler=mathutils.Vector(b3(-d[None])[0]).to_track_quat('-Z','Y').to_euler();s.cam.rotation_euler.rotate_axis('Z',math.radians(roll));s.cam.data.lens=lens
     def fur(s,q,fm):
@@ -93,26 +93,26 @@ class Hori:
         for sd in(-1,1):
             p,fr=EYE[sd];l=(Hv-p)@fr.T;eye|=((l[:,0]/(EA*.70))**2+(l[:,1]/(EB*.70))**2<1)&(l[:,2]>-.2)
         nose=f&((x/.066)**2+((y-.242)/.043)**2<1);dn=np.where(eye|nose|(y<-.02),0.,1.);dn*=1+1.0*np.exp(-((x/.3)**2+((y-.2)/.25)**2))*f
-        mz=np.exp(-((x/.15)**2+((y-.14)/.10)**2)**2)*f;fa=np.exp(-((x/.47)**2+((y-.45)/.44)**2)**2)*f;L=.024-.010*fa;L=L*(1-mz)+.0065*mz
-        ck=ss(.40,.58,np.abs(x))*ss(.62,.40,y)*ss(.02,.12,y);L+=.046*ck;tf=np.exp(-((x/.13)**2+((z-.34)/.16)**2))*ss(.78,.90,y);L+=.085*tf;rm=ss(.70,.86,y)*(z>-.2);L+=.016*rm
-        li=np.full(len(Hv),.30)-.12*fa+.10*ck+.30*tf
+        mz=np.exp(-((x/.15)**2+((y-.14)/.10)**2)**2)*f;fa=np.exp(-((x/.47)**2+((y-.45)/.44)**2)**2)*f;L=.036-.012*fa;L=L*(1-mz)+.012*mz
+        ck=ss(.40,.58,np.abs(x))*ss(.62,.40,y)*ss(.02,.12,y);L+=.060*ck;tf=np.exp(-((x/.13)**2+((z-.34)/.16)**2))*ss(.78,.90,y);L+=.11*tf;rm=ss(.70,.86,y)*(z>-.2);L+=.028*rm
+        li=np.full(len(Hv),.40)-.10*fa+.12*ck+.30*tf+.15*rm
         def fl(p):
             d=p-np.array([0,.20,.62]);d[:,1]*=np.where(d[:,1]>0,1.,.8);d[:,2]-=.25;t=np.exp(-((p[:,0]/.10)**2+((p[:,2]-.30)/.16)**2))*ss(.8,.92,p[:,1]);
             d=d/np.linalg.norm(d,axis=1)[:,None]
             for sd in(-1,1):
                 pc,fr=EYE[sd];v=p-pc;q=np.sqrt(((v@fr[0])/EA)**2+((v@fr[1])/EB)**2);w=np.exp(-((q-1)/.35)**2)*(p[:,2]>.2);v=v/np.maximum(np.linalg.norm(v,axis=1),1e-6)[:,None];d=d*(1-w[:,None])+v*w[:,None]*1.2
             return d+t[:,None]*np.array([0,1.2,.5])
-        s.fh=Fur(Hv,Hf,HN,dn,int(230000*q),L,fl,li,.055,.00095).make('furH',fm);s.stay=None
+        s.fh=Fur(Hv,Hf,HN,dn,int(230000*q),L,fl,li,.13,.00115).make('furH',fm);s.stay=None
         s.fe={}
         for sd in(-1,1):
-            V=Ev*[sd,1,1];F=Ef[:,::sd];N=EN*[sd,1,1];d=ELEN.copy();s.fe[sd]=Fur(V,F,N,d,int(24000*q),.007+.014*ELEN,lambda p,sd=sd:p-np.array([sd*.40,.62,.25]),np.full(len(V),.30),.06,.00095).make('furE%d'%sd,fm)
+            V=Ev*[sd,1,1];F=Ef[:,::sd];N=EN*[sd,1,1];d=ELEN.copy();s.fe[sd]=Fur(V,F,N,d,int(24000*q),.012+.020*ELEN,lambda p,sd=sd:p-np.array([sd*.40,.62,.25]),np.full(len(V),.30),.06,.00095).make('furE%d'%sd,fm)
         s.fl={}
         for sd in(-1,1):
             V=eyepos(sd);N=vnorm(V,EGF);pc,fr=EYE[sd];s.fl[sd]=Fur(V,EGF,N,np.ones(len(V)),int(15000*q),np.full(len(V),.014),lambda p,pc=pc,fr=fr:(lambda q:unit_(p-np.array([0,.20,.40]))+unit_(p-pc)*np.clip((q-.68)/.2,0,1)[:,None]*2)(np.sqrt((((p-pc)@fr[0])/EA)**2+(((p-pc)@fr[1])/EB)**2)),np.full(len(V),.2),.05,.00095).make('furL%d'%sd,fm)
-        d=((part!=0)&(PADM<.25)&~TUCK).astype(float);L=np.where(part==4,.036,np.where(part==3,.016,.009));L=np.where((part==3)&(B[:,1]<-.8),.010,L);Bt=rg['tp']
+        d=((part!=0)&(PADM<.25)&~TUCK).astype(float);L=np.where(part==4,.046,np.where(part==3,.026,.018));L=np.where((part==3)&(B[:,1]<-.8),.017,L);Bt=rg['tp']
         def fb(p):
             o=np.tile([0.,-1,.0],(len(p),1));q_=cKDTree(B).query(p)[1];pt=part[q_];t=ta[q_];k=np.clip((t*6).astype(int),0,5);o[pt==4]=(Bt[1:]-Bt[:-1])[k][pt==4];o[pt==1]=(-.6,.4,.6);o[pt==2]=(.6,.4,.6);return o
-        F=s.bF[1];s.fb=Fur(B,F,BN,d,int(150000*q),L,fb,np.where(part==4,.36,.25),.055,.00095).make('furB',fm);s.fb.set(s.fb.pts(B),bary(BCOL,s.fb.F,s.fb.f,s.fb.w)*1.0)
+        F=s.bF[1];s.fb=Fur(B,F,BN,d,int(150000*q),L,fb,np.where(part==4,.40,.34),.12,.00115).make('furB',fm);s.fb.set(s.fb.pts(B),bary(BCOL,s.fb.F,s.fb.f,s.fb.w)*1.0)
         for sd in(-1,1):e=s.fe[sd];c=bary(ECOL,e.F,e.f,e.w);pk=np.clip((c[:,0]-c[:,1])*1.6,0,1)[:,None]*.45;c=c*(1-pk)+WHITE*pk;e.set(e.pts(Ev*[sd,1,1]),c)
     def pose(s,st):
         """st: headstate + eye + bones"""
@@ -127,7 +127,7 @@ class Hori:
         for sd in(-1,1):
             setmesh(s.eye[sd],tw(eyepos(sd,st['eye'][sd].get('op',1))));im,lid=eyeimg(st['eye'][sd],sd);px=np.concatenate([im,lid[...,None]],2)[::-1].astype('f4');s.eimg[sd].pixels.foreach_set(px.ravel());s.eimg[sd].update()
             e=s.fl[sd];uv=bary(EGUV,EGF,e.f,e.w);S=lid.shape[0];li=lid[np.clip(((1-uv[:,1])*S).astype(int),0,S-1),np.clip((uv[:,0]*S).astype(int),0,S-1)];e.set(tw(e.pts(eyepos(sd,st['eye'][sd].get('op',1)),np.where(li>.9,.62,0.)).reshape(-1,3)).reshape(-1,4,3),np.tile(WHITE,(e.n,1)))
-            er=st.get('ear',{}).get(sd,np.eye(3));pv=np.array([sd*.40,.60,.12]);ef=lambda p:tw((p-pv)@er.T+pv);setmesh(s.ear[sd],ef(Ev*[sd,1,1]));e=s.fe[sd];e.set(ef(e.pts(Ev*[sd,1,1]).reshape(-1,3)).reshape(-1,4,3))
+            er=st.get('ear',{}).get(sd,np.eye(3));pv=np.array([sd*.40,.60,.12]);ef=lambda p:tw(((p-pv)*.93)@er.T+pv);setmesh(s.ear[sd],ef(Ev*[sd,1,1]));e=s.fe[sd];e.set(ef(e.pts(Ev*[sd,1,1]).reshape(-1,3)).reshape(-1,4,3))
         setmesh(s.nose,tw(s.NV));setmesh(s.neck,st['bodyrigid']('neck',s.KV) if 'bodyrigid' in st else s.KV)
         if 'bodyfn' in st:
             BP=st['bodyfn'](B);setmesh(s.hood,BP);setmesh(s.body,BP);s.fb.set(s.fb.pts(BP))

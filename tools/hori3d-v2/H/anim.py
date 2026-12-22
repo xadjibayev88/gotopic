@@ -26,7 +26,7 @@ def blink(t,*at):
     return o
 DN=(-.50,-.84,.24);DL=(.50,-.84,.24);UP=(-.86,.55,.25);UL=(.86,.55,.25)
 m_=lambda v:np.asarray(v,float)*[-1,1,1]
-SMILE=dict(w=.090,o=0,s=.014,p=.017,e=1.35);BIG=dict(w=.100,o=.088,s=.014,p=.030,e=1.5);OOH=dict(w=.044,o=.075,s=0,p=.0,e=1.0,r=1.,y=-.040);SADM=dict(w=.066,o=0,s=-.030,p=.002,e=1.0,y=-.012);FLAT=dict(w=.055,o=0,s=.003,p=.006,e=1.1,x=.015)
+SMILE=dict(w=.100,o=0,s=.014,p=.017,e=1.35);BIG=dict(w=.120,o=.098,s=.014,p=.030,e=1.5);OOH=dict(w=.044,o=.075,s=0,p=.0,e=1.0,r=1.,y=-.040);SADM=dict(w=.066,o=0,s=-.030,p=.002,e=1.0,y=-.012);FLAT=dict(w=.055,o=0,s=.003,p=.006,e=1.1,x=.015)
 def mm(a,b,u):
     k=set(a)|set(b);d=dict(x=0,y=0,r=0,e=1.4,p=.03);return {q:float(a.get(q,d.get(q,0))*(1-u)+b.get(q,d.get(q,0))*u) for q in k}
 def base(t,T):
@@ -40,7 +40,7 @@ def c_idle(t):
     T=3.;d=base(t,T);d['hd']+=[1.5*S(t,T,.2),5*S(t,T),3*S(t,T,.1)];d['ch']+=[0,2*S(t,T),0];d['op']=blink(t,.9,2.2)*.97;d['g'][:]=K(t,(0,(0,0)),(1.1,(0,0)),(1.25,(.35,.05)),(2.1,(.35,.05)),(2.25,(0,0)));return d
 def c_salom(t):
     T=2.5;d=base(t,T);u=K(t,(0,0),(.22,-.18),(.55,1,'back'),(1.95,1),(2.35,0));w=S(t-.55,.36)*K(t,(.5,0),(.7,1),(1.75,1),(1.95,0))
-    d['aR']=unit(np.array(DN)*(1-u)+np.array((-.84,.52,.34))*u+np.array([w*.20,abs(w)*.02,0])*max(u,0));d['tR']=55*(1-u)+w*10;d['hRz']=w*-16
+    d['aR']=unit(np.array(DN)*(1-u)+np.array((-.66,.36,.66))*u+np.array([w*.20,abs(w)*.02,0])*max(u,0));d['tR']=55*(1-u)+w*10;d['hRz']=w*-16
     d['hd']+=[-3*u,4*u,-9*u+2.5*w];d['ch']+=[0,-5*u,3*u];d['sq']*=float(K(t,(0,1),(.2,.955),(.42,1.05,'out'),(.62,.99),(.8,1)));d['mouth']=mm(SMILE,BIG,np.clip(u,0,1));d['cheek']=.2+.6*u;d['op']=blink(t,1.25);d['brow']=(.012*u,0);d['tl']=22*S(t,.62 if 0 else T/4);return d
 def c_xursand(t):
     T=1.5;d=base(t,T);h=t%.75/.75;j=max(0,np.sin(np.pi*np.clip((h-.22)/.62,0,1)));sd=1 if t<.75 else -1
@@ -48,7 +48,7 @@ def c_xursand(t):
     d['hd']+=[-4*j,0,7*sd*j];d['mouth']=mm(BIG,BIG,1);d['op']=0;d['kind']='happy';d['cheek']=1;d['ch']+=[0,0,3*sd*j];d['tl']=26*S(t,.75);return d
 def c_hayajon(t):
     T=2.;d=base(t,T);u=float(K(t,(0,0),(.16,-.2),(.42,1,'back'),(1.7,1),(1.95,0)));s=S(t,.17)*float(K(t,(.4,0),(.6,1),(1.4,1),(1.7,0)))
-    d['aR']=unit(np.array(DN)*(1-u)+np.array((-.36,.22,.90))*u);d['aL']=unit(np.array(DL)*(1-u)+np.array((.36,.22,.90))*u);d['tR']=55*(1-u);d['tL']=-55*(1-u);d['air'][:]=[0,.025*abs(s),0];d['ch']+=[2*s,0,0];d['hd']+=[-7*u+1.6*s,0,2*S(t,1.)*u];d['kind']='star' if .30<t<1.80 else '';d['op']=1-.95*max(np.exp(-((t-.29)/.055)**2),np.exp(-((t-1.81)/.055)**2));d['mouth']=mm(SMILE,dict(BIG,o=.098,w=.108),np.clip(u,0,1));d['cheek']=.8*u;d['brow']=(.022*u,0);d['sq']*=float(K(t,(0,1),(.16,.94),(.36,1.06,'out'),(.55,1)));d['tl']=28*S(t,.4);return d
+    d['aR']=unit(np.array(DN)*(1-u)+np.array((-.36,.22,.90))*u);d['aL']=unit(np.array(DL)*(1-u)+np.array((.36,.22,.90))*u);d['tR']=55*(1-u);d['tL']=-55*(1-u);d['air'][:]=[0,.025*abs(s),0];d['ch']+=[2*s,0,0];d['hd']+=[-7*u+1.6*s,0,2*S(t,1.)*u];d['kind']='star' if .30<t<1.80 else '';d['op']=1-.95*max(np.exp(-((t-.29)/.055)**2),np.exp(-((t-1.81)/.055)**2));d['mouth']=mm(SMILE,dict(BIG,o=.106,w=.124),np.clip(u,0,1));d['cheek']=.8*u;d['brow']=(.022*u,0);d['sq']*=float(K(t,(0,1),(.16,.94),(.36,1.06,'out'),(.55,1)));d['tl']=28*S(t,.4);return d
 def c_oylash(t):
     T=3.;d=base(t,T);u=float(K(t,(0,0),(.45,1,'back'),(2.55,1),(2.95,0)));tp=max(0,S(t,.5))*float(K(t,(.6,0),(.8,1),(2.2,1),(2.4,0)))
     d['aL']=unit(np.array(DL)*(1-u)+np.array((-.24,.06+.03*tp,.97))*u);d['tL']=-55*(1-u)+-70*u;d['aR']=unit(np.array(DN)*(1-u)+np.array((.25,-.72,.70))*u);d['tR']=55
@@ -68,7 +68,7 @@ def c_dalda(t):
     return d
 def c_uyqu(t):
     T=3.;d=base(t,T);b=S(t,T);d['root'][:]=[.30,-.10,-.30];d['hips']=E(0,-62,0)*E(80,0,0);d['ch'][:]=[-4+1.5*b,0,0];d['aR']=unit((-.45,.80,.35));d['aL']=unit((.45,.80,.35));d['tR']=0;d['tL']=0
-    d['hcomp']=E(6+1.2*b,-10,16+1.*b);d['hd'][:]=0;d['hoff']=np.array([-.16,-.02+.006*b,.16]);d['sq']=1+.006*b;d['op']=0;d['mouth']=dict(w=.040,o=.010+.010*b,s=.004,p=.004,e=1.,r=.6,y=-.012);d['earz']=8;d['earx']=4;d['brow']=(-.004,-.08);d['tl']=6*b;d['droop']=0;d['cheek']=.35;return d
+    d['hcomp']=E(6+1.2*b,-10,16+1.*b);d['hd'][:]=0;d['hoff']=np.array([-.17,.01+.006*b,.19]);d['sq']=1+.006*b;d['op']=0;d['mouth']=dict(w=.040,o=.010+.010*b,s=.004,p=.004,e=1.,r=.6,y=-.012);d['earz']=8;d['earx']=4;d['brow']=(-.004,-.08);d['tl']=6*b;d['droop']=0;d['cheek']=.35;return d
 def c_tingla(t):
     T=2.;d=base(t,T);b=S(t,.5);q=S(t,1.);d['hd']+=[3*abs(b)-2,0,8*q];d['ch']+=[0,3*q,-3*q];d['root'][:]=[.018*q,-.004*abs(b),0];d['sq']*=1-.014*b;d['aR']=unit((-.50,-.60+.10*b,.62));d['aL']=unit((.50,-.60-.10*b,.62));d['tR']=25;d['tL']=-25;d['op']=0;d['kind']='happy';d['mouth']=dict(SMILE,s=.018,w=.098);d['cheek']=.7;d['tl']=20*q
     (a,fa),(b_,fb)=PR.headset();d['items']+=[('hs1',lambda s:s['headfn'](a),fa,'purple'),('hs2',lambda s:s['headfn'](b_),fb,'dark')];return d
@@ -76,7 +76,7 @@ def c_gapir(t):
     T=2.4;d=base(t,T);o=.030+.055*abs(np.sin(2*np.pi*t/.6))*(.55+.45*S(t,2.4,.1)**2)+.018*abs(np.sin(2*np.pi*t/.4));w=.086+.016*S(t,.8);d['mouth']=dict(w=w,o=o,s=.012,p=.027,e=1.45);u=.5+.5*S(t,1.2,-.25);v=.5+.5*S(t,1.2,.25)
     d['aR']=unit(np.array((-.62,-.45,.62))*(1-u)+np.array((-.68,.10,.72))*u);d['aL']=unit(np.array((.62,.12,.78))*(1-v)+np.array((.60,.24,.76))*v);d['tR']=20;d['tL']=-20;d['hd']+=[2.5*S(t,.6),6*S(t,2.4),4*S(t,1.2)];d['op']=blink(t,1.0,2.0);d['brow']=(.012*u,0);d['cheek']=.4;d['tl']=15*S(t,1.2);return d
 def c_galaba(t):
-    T=2.;d=base(t,T);h=t%1./1.;j=max(0,np.sin(np.pi*np.clip((h-.20)/.50,0,1)));d['air'][:]=[0,.17*j,0];d['sq']*=float(K(h,(0,.96),(.15,.88),(.28,1.11,'out'),(.5,1.),(.70,1.06),(.79,.90),(.92,1.015),(1,.96)));d['aR']=unit((-.84,.50+.18*j,.26));d['aL']=unit((.84,.50+.18*j,.26));d['tR']=d['tL']=0;d['hd']+=[-7*j,0,5*S(t,2.)];d['mouth']=dict(BIG,o=.095,w=.106);d['cheek']=1;d['op']=0;d['kind']='happy';d['tl']=20*S(t,.5);d['air'][1]*=.35;sit(d,1,22)
+    T=2.;d=base(t,T);h=t%1./1.;j=max(0,np.sin(np.pi*np.clip((h-.20)/.50,0,1)));d['air'][:]=[0,.17*j,0];d['sq']*=float(K(h,(0,.96),(.15,.88),(.28,1.11,'out'),(.5,1.),(.70,1.06),(.79,.90),(.92,1.015),(1,.96)));d['aR']=unit((-.84,.50+.18*j,.26));d['aL']=unit((.84,.50+.18*j,.26));d['tR']=d['tL']=0;d['hd']+=[-7*j,0,5*S(t,2.)];d['mouth']=dict(BIG,o=.104,w=.124);d['cheek']=1;d['op']=0;d['kind']='happy';d['tl']=20*S(t,.5);d['air'][1]*=.35;sit(d,1,22)
     (a,fa),(g,fg)=PR.crown();P0=np.array([0,.885,.24]);fl=.05*max(0,np.sin(np.pi*np.clip((h-.42)/.40,0,1)));r=E(6,0,-7);d['items']+=[('cr1',lambda s:s['headfn'](r.apply(a*1.18)+P0+[0,fl,0]),fa,'gold'),('cr2',lambda s:s['headfn'](r.apply(g*1.18)+P0+[0,fl,0]),fg,'red')];return d
 def c_dars(t):
     T=3.;d=base(t,T);d['aR']=unit((-.06,-.20,.98));d['aL']=unit((.06,-.20,.98));d['tR']=35;d['tL']=-35;x=K(t,(0,-.45),(1.2,.45),(1.35,-.45),(2.55,.45),(2.7,-.45),(3,-.45));d['g'][:]=[float(x),-.62];d['hd']+=[9+1.2*S(t,1.5),5*float(x),2*S(t,T)];d['op']=blink(t,1.27,2.62)*.9;d['mouth']=dict(SMILE);d['cheek']=.3;d['tl']=12*S(t,1.5)
