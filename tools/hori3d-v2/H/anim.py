@@ -68,7 +68,7 @@ def c_dalda(t):
     return d
 def c_uyqu(t):
     T=3.;d=base(t,T);b=S(t,T);d['root'][:]=[.30,-.10,-.30];d['hips']=E(0,-62,0)*E(80,0,0);d['ch'][:]=[-4+1.5*b,0,0];d['aR']=unit((-.45,.80,.35));d['aL']=unit((.45,.80,.35));d['tR']=0;d['tL']=0
-    d['hcomp']=E(6+1.2*b,-10,16+1.*b);d['hd'][:]=0;d['hoff']=np.array([-.17,.01+.006*b,.19]);d['sq']=1+.006*b;d['op']=0;d['mouth']=dict(w=.040,o=.010+.010*b,s=.004,p=.004,e=1.,r=.6,y=-.012);d['earz']=8;d['earx']=4;d['brow']=(-.004,-.08);d['tl']=6*b;d['droop']=0;d['cheek']=.35;return d
+    d['hcomp']=E(6+1.2*b,-10,16+1.*b);d['hd'][:]=0;d['hoff']=np.array([-.18,.035+.006*b,.21]);d['sq']=1+.006*b;d['op']=0;d['mouth']=dict(w=.040,o=.010+.010*b,s=.004,p=.004,e=1.,r=.6,y=-.012);d['earz']=8;d['earx']=4;d['brow']=(-.004,-.08);d['tl']=6*b;d['droop']=0;d['cheek']=.35;return d
 def c_tingla(t):
     T=2.;d=base(t,T);b=S(t,.5);q=S(t,1.);d['hd']+=[3*abs(b)-2,0,8*q];d['ch']+=[0,3*q,-3*q];d['root'][:]=[.018*q,-.004*abs(b),0];d['sq']*=1-.014*b;d['aR']=unit((-.50,-.60+.10*b,.62));d['aL']=unit((.50,-.60-.10*b,.62));d['tR']=25;d['tL']=-25;d['op']=0;d['kind']='happy';d['mouth']=dict(SMILE,s=.018,w=.098);d['cheek']=.7;d['tl']=20*q
     (a,fa),(b_,fb)=PR.headset();d['items']+=[('hs1',lambda s:s['headfn'](a),fa,'purple'),('hs2',lambda s:s['headfn'](b_),fb,'dark')];return d
