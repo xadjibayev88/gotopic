@@ -1,9 +1,9 @@
 // Shriftlar ilovaning o'zidan beriladi (GDPR: foydalanuvchi IP'si Google'ga ketmaydi).
-import '@fontsource/plus-jakarta-sans/400.css';
-import '@fontsource/plus-jakarta-sans/500.css';
-import '@fontsource/plus-jakarta-sans/600.css';
-import '@fontsource/plus-jakarta-sans/700.css';
-import '@fontsource/plus-jakarta-sans/800.css';
+import '@fontsource/onest/400.css';
+import '@fontsource/onest/500.css';
+import '@fontsource/onest/600.css';
+import '@fontsource/onest/700.css';
+import '@fontsource/unbounded/800.css';
 import { StrictMode } from 'react';
 import { installVisitPing } from './engine/visit';
 import { createRoot } from 'react-dom/client';
@@ -13,19 +13,22 @@ import { AccountProvider } from './state/account';
 import { AppLockGate } from './components/AppLockGate';
 import { IconDefs } from './components/Icons';
 import { installSheetDrag } from './engine/sheetDrag';
+import { installSheetExit } from './engine/sheetExit';
+import { installKeyboardFlag } from './engine/keyboard';
 import { installLiveTick } from './engine/liveTick';
+// Bitta CSS tartibi: tokenlar → tozalangan asos (eski ekranlar) → yangi dizayn (gt-) → harakat → kamaytirilgan harakat.
 import './styles.css';
-// Safar AI dizayn tizimi (Aurora) — egasi 2026-12-13: ranglar va harakat Safar'dan, tugmalar joylashuvi o'zgarmaydi.
-import './theme-aurora.css';
-import './redesign-aurora.css';
-import './motion-play.css';
-import './mascot-motion.css';
-import './fx-port.css';
-import './fx-60.css';
+import './design/tokens.css';
+import './design/base.css';
+import './design/shell.css';
+import './design/parts.css';
+import './design/learn.css';
+import './design/screens.css';
+import './design/tutor.css';
+import './design/motion.css';
 import './reduce-motion.css';
-import './taste-pass.css';
-import './spells.css';
-import './press.css';
+import { initPerf } from './engine/perf';
+import { initTelegramChrome } from './engine/telegram';
 import { installPress } from './engine/press';
 import { initTheme } from './engine/theme';
 import { initI18n } from './i18n';
@@ -37,22 +40,13 @@ initMotionPref();
 
 initTheme();
 installSheetDrag();
+installSheetExit();
+installKeyboardFlag();
 installLiveTick();
 installVisitPing();
 
-// Yengil rejim: sekin qurilmalarda (kam xotira/protsessor) shisha blur o'chiriladi — ilova qotmaydi.
-try {
-  const saved = localStorage.getItem('salut.lite');
-  const nav = navigator as Navigator & { deviceMemory?: number };
-  const weak = (nav.deviceMemory ?? 8) <= 3 || (navigator.hardwareConcurrency ?? 8) <= 3;
-  // Android ilova (WebView) ichida doim yengil rejim: WebView blur va cheksiz animatsiyalarni sekin chizadi.
-  const w = window as Window & { AndroidAuth?: unknown; AndroidAdMob?: unknown };
-  const inApp = !!w.AndroidAuth || !!w.AndroidAdMob || /; wv\)/.test(navigator.userAgent);
-  if (inApp) document.documentElement.classList.add('app');
-  if (inApp || saved === '1' || (saved !== '0' && weak)) document.documentElement.classList.add('lite');
-} catch {
-  /* e'tiborsiz */
-}
+initPerf();
+initTelegramChrome();
 
 // Interfeys tili: o'zbekchadan boshqa bo'lsa — lug'at yuklangach chiziladi (o'zbekcha matn «miltillamasin»).
 void initI18n()

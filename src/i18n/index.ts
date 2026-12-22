@@ -66,7 +66,7 @@ export function compile(dict: Record<string, string>): { exact: Map<string, stri
         return esc(p).replace(/ /g, '\\s*');
       }).join('');
       // guruh raqamlari shablondagi {n} tartibiga moslanadi
-      const re = new RegExp(`^${body}$`, 's');
+      const re = new RegExp(`^${body}$`, 'su');
       pats.push({ re, out: out.replace(/\{(\d+)\}/g, (_, n) => `\u0000${order.indexOf(Number(n))}\u0000`), anchor });
     } else ex.set(k, out);
   }

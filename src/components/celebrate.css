@@ -6,7 +6,7 @@
   display: grid; place-items: center; font-family: inherit; -webkit-tap-highlight-color: transparent;
   animation: cb-fade .29s both;
 }
-.cb-v-gotopic { --cb-a: #FF5A79; --cb-b: #FFB547; }
+.cb-v-gotopic { --cb-a: #7B5CF0; --cb-b: #E0479E; }
 .cb-v-voila { --cb-a: #3D7BFF; --cb-b: #FF5C7A; }
 .cb-v-apex { --cb-a: #10B981; --cb-b: #A3E635; --cb-bg: #0A1310; }
 .cb-loss { --cb-a: #F59E0B; --cb-b: #FB7185; }

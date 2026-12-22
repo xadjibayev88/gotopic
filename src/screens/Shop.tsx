@@ -8,7 +8,8 @@ import { useStore } from '../state/store';
 import { useAccount } from '../state/account';
 import { SuperPage } from './Super';
 import { RewardedButton } from '../components/RewardedButton';
-import { ShopRail } from '../components/ShopRail';
+import { ShopGrid } from '../components/ShopRail';
+import { Head } from '../components/gt';
 
 export function Shop() {
   const { state, update } = useStore();
@@ -28,15 +29,15 @@ export function Shop() {
   };
 
   return (
-    <div className="page">
-      <h1 className="page-title">Do'kon</h1>
+    <div className="page gt-page gt-stagger">
+      <Head
+        title="Do'kon"
+        sub="Horilarni darslar, sovg'alar va turnir g'alabalari orqali ishlang."
+        side={<span className="gt-balance" aria-label={`${state.gems} Hori`}><CoinIcon /> <b>{state.gems}</b></span>}
+      />
       <SuperPage />
-      <div className="gem-balance">
-        <CoinIcon /> <b>{state.gems}</b> {'Hori'}
-      </div>
-
-      <h2 className="section-title">Do'kon rastasi</h2>
-      <ShopRail
+      <h2 className="gt-h2">Yordamchi buyumlar</h2>
+      <ShopGrid
         items={[
           {
             id: 'coffee',
@@ -46,11 +47,11 @@ export function Shop() {
             price: HEART_REFILL_COST,
             level: (premium || state.unlimitedHearts ? MAX_HEARTS : state.hearts) / MAX_HEARTS,
             levelLabel: premium || state.unlimitedHearts ? 'Cheksiz baliqcha ∞' : `${state.hearts}/${MAX_HEARTS} baliqcha${next !== null ? ` · keyingisi ${Math.ceil(next / 60000)} daqiqada` : ''}`,
-            color: '#0369a1',
-            color2: '#38bdf8',
+            color: '#7B5CF0',
+            color2: '#B49CFF',
             canBuy: !premium && !state.unlimitedHearts && state.hearts < MAX_HEARTS && state.gems >= HEART_REFILL_COST,
             whyNot: premium || state.unlimitedHearts || state.hearts >= MAX_HEARTS ? "Akvarium to'la" : 'Hori yetmaydi',
-            buy: () => buy(buyHeartRefill, "Akvarium to'ldi! Hori xursand 🐟"),
+            buy: () => buy(buyHeartRefill, "Akvarium to'ldi! Hori xursand"),
           },
           {
             id: 'xp',
@@ -60,11 +61,11 @@ export function Shop() {
             price: XP_BOOST_COST,
             level: boostLeft / (XP_BOOST_MINUTES * 60_000),
             levelLabel: boostLeft > 0 ? `Faol — ${Math.ceil(boostLeft / 60000)} daqiqa qoldi` : 'Hozir faol emas',
-            color: '#eab308',
-            color2: '#fde047',
+            color: '#E0A100',
+            color2: '#FFD23F',
             canBuy: state.gems >= XP_BOOST_COST,
             whyNot: 'Hori yetmaydi',
-            buy: () => buy((s) => buyXpBoost(s), '2x XP yoqildi! ⚡'),
+            buy: () => buy((s) => buyXpBoost(s), '2x XP yoqildi!'),
           },
           {
             id: 'freeze',
@@ -74,8 +75,8 @@ export function Shop() {
             price: FREEZE_COST,
             level: state.streakFreezes / MAX_FREEZES,
             levelLabel: `${state.streakFreezes}/${MAX_FREEZES} jihozlangan`,
-            color: '#0284c7',
-            color2: '#7dd3fc',
+            color: '#E0479E',
+            color2: '#FF8FD0',
             canBuy: state.streakFreezes < MAX_FREEZES && state.gems >= FREEZE_COST,
             whyNot: state.streakFreezes >= MAX_FREEZES ? "Soyabonlar to'liq" : 'Hori yetmaydi',
             buy: () => buy(buyFreeze, 'Soyabon tayyor!'),
@@ -84,7 +85,6 @@ export function Shop() {
       />
       {!premium && <RewardedButton />}
       {!premium && <RewardedButton kind="xp" />}
-      <p className="muted small">Horilarni darslar, sovg'alar va turnir g'alabalari orqali ishlang.</p>
       {toast && <div className="toast">{toast}</div>}
     </div>
   );

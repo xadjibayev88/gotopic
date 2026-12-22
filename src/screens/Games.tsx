@@ -20,8 +20,8 @@ const BOTS = [
   { name: 'Nilu', av: '🐼' }, { name: 'Timur', av: '🐯' }, { name: 'Sevara', av: '🐨' },
 ];
 const GAMES: { id: GameId; name: string; sub: string; icon: string; c: string; c2: string }[] = [
-  { id: 'spy', name: 'Josus kim?', sub: "4 kishi bir mavzuda gapiryapti, biri begona. Uni toping!", icon: '🕵️', c: '#5B6CFF', c2: '#9B5CFF' },
-  { id: 'liar', name: "Yolg'onchini top", sub: "Uch do'stdan biri tarjimani noto'g'ri aytyapti", icon: '🤥', c: '#FF6B9A', c2: '#FFB23F' },
+  { id: 'spy', name: 'Josus kim?', sub: "4 kishi bir mavzuda gapiryapti, biri begona. Uni toping!", icon: '🕵️', c: '#4B36B0', c2: '#7B5CF0' },
+  { id: 'liar', name: "Yolg'onchini top", sub: "Uch do'stdan biri tarjimani noto'g'ri aytyapti", icon: '🤥', c: '#B23A8E', c2: '#E0479E' },
 ];
 
 const rnd = Math.random;
@@ -56,12 +56,12 @@ export function Games() {
         <p>Do'stona botlar bilan o'ynang, koreyscha so'zlarni o'yin orqali eslab qoling. Har to'g'ri javob — {GAME_XP_MULT}x ball, turnirga ham qo'shiladi!</p>
         <span className="gm-cap">Bugungi o'yin XP'si: {GAME_XP_DAILY_CAP - left}/{GAME_XP_DAILY_CAP}</span>
       </header>
-      <button type="button" className="gm-card duel-feature" style={{ ['--c' as string]: '#E0A100', ['--c2' as string]: '#E0479E' }} onClick={() => { playSfx('tap', state.settings.sound); setLudo(true); }}>
+      <button type="button" className="gm-card duel-feature" style={{ ['--c' as string]: '#E0479E', ['--c2' as string]: '#7B5CF0' }} onClick={() => { playSfx('tap', state.settings.sound); setLudo(true); }}>
         <span className="gm-card-ico" aria-hidden="true">🎲</span>
         <span className="gm-card-txt"><b>Ludo <em className="duel-live">4 KISHI</em></b><small>Do'stlaringiz bilan jonli o'yin: xona kodi, tezkor o'yin yoki botlar</small></span>
         <span className="gm-card-go" aria-hidden="true">▶</span>
       </button>
-      <button type="button" className="gm-card duel-feature geo-feature" style={{ ['--c' as string]: '#0EA5A4', ['--c2' as string]: '#3B82F6' }} onClick={() => { playSfx('tap', state.settings.sound); setGeo(true); }}>
+      <button type="button" className="gm-card duel-feature geo-feature" style={{ ['--c' as string]: '#7B5CF0', ['--c2' as string]: '#4B36B0' }} onClick={() => { playSfx('tap', state.settings.sound); setGeo(true); }}>
         <span className="gm-card-ico" aria-hidden="true">🌍</span>
         <span className="gm-card-txt"><b>Geo-sayohat <em className="duel-live">YANGI</em></b><small>Dunyo xaritasi: davlatlar, poytaxtlar, bayroqlar va jonli geo-duel</small></span>
         <span className="gm-card-go" aria-hidden="true">▶</span>

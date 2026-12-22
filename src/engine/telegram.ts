@@ -1,7 +1,19 @@
 // Telegram Mini App: kirish ma'lumoti (initData) Telegram URL'ning #tgWebAppData qismida keladi.
 // index.html uni sahifa ochilishi bilan saqlab qo'yadi — Telegram skripti (telegram.org) sekin yoki
 // umuman yuklanmasa ham ilova qotmaydi va avtomatik kirish ishlaydi.
-type TgWebApp = { initData?: string; platform?: string; ready?: () => void; expand?: () => void; openLink?: (url: string) => void };
+type TgWebApp = {
+  initData?: string;
+  platform?: string;
+  ready?: () => void;
+  expand?: () => void;
+  openLink?: (url: string) => void;
+  isVersionAtLeast?: (v: string) => boolean;
+  setHeaderColor?: (c: string) => void;
+  setBackgroundColor?: (c: string) => void;
+  setBottomBarColor?: (c: string) => void;
+  disableVerticalSwipes?: () => void;
+  BackButton?: { show: () => void; hide: () => void; onClick: (f: () => void) => void; offClick: (f: () => void) => void };
+};
 
 export function tgWebApp(): TgWebApp | null {
   return (window as unknown as { Telegram?: { WebApp?: TgWebApp } }).Telegram?.WebApp ?? null;
@@ -62,4 +74,75 @@ export function openExternal(url: string): boolean {
   }
   window.open(abs, '_blank');
   return true;
+}
+
+const atLeast = (tg: TgWebApp, v: string): boolean => {
+  try {
+    return !!tg.isVersionAtLeast?.(v);
+  } catch {
+    return false;
+  }
+};
+
+/** SDK async yuklanadi — tayyor bo'lgach bir marta chaqiradi (10 soniyagacha kutadi). Bekor qilish funksiyasini qaytaradi. */
+export function whenTelegram(fn: (tg: TgWebApp) => void): () => void {
+  if (typeof window === 'undefined' || !inTelegramWebView()) return () => undefined;
+  const ready = () => {
+    const tg = tgWebApp();
+    if (!tg?.isVersionAtLeast) return false;
+    fn(tg);
+    return true;
+  };
+  if (ready()) return () => undefined;
+  let n = 0;
+  const t = window.setInterval(() => (ready() || ++n > 40) && window.clearInterval(t), 250);
+  return () => window.clearInterval(t);
+}
+
+/** Telegram oynasining sarlavha, fon va pastki chizig'i ilova rangida bo'ladi. */
+export function paintTelegram(color: string): void {
+  whenTelegram((tg) => {
+    try {
+      if (atLeast(tg, '6.9')) tg.setHeaderColor?.(color);
+      if (atLeast(tg, '6.1')) tg.setBackgroundColor?.(color);
+      if (atLeast(tg, '7.10')) tg.setBottomBarColor?.(color);
+    } catch {
+      /* eski Telegram — rang o'zgarmaydi */
+    }
+  });
+}
+
+/**
+ * Mini App oynasi: pastga surish Telegram'ni yopib yubormasin — ro'yxat aylantirish, «tortib yangilash»
+ * va pastki oynani tortib yopish aynan shu harakat bilan ishlaydi (Bot API 7.7+).
+ */
+export function initTelegramChrome(): void {
+  if (typeof window === 'undefined' || !inTelegramWebView()) return;
+  document.documentElement.classList.add('tg');
+  whenTelegram((tg) => {
+    try {
+      if (atLeast(tg, '7.7')) tg.disableVerticalSwipes?.();
+    } catch {
+      /* eski Telegram */
+    }
+  });
+}
+
+/** Telegram'ning «orqaga» tugmasi: `on` bo'lsa ko'rinadi va `fn` ni chaqiradi. Tozalash funksiyasini qaytaradi. */
+export function telegramBack(on: boolean, fn: () => void): () => void {
+  let bound: TgWebApp['BackButton'];
+  const cancel = whenTelegram((tg) => {
+    const b = tg.BackButton;
+    if (!b || !atLeast(tg, '6.1')) return;
+    // Telegram'ning o'z tugmasi bo'lgan joyda ilovadagi «Orqaga» takrorlanmaydi.
+    document.documentElement.classList.toggle('tg-back', on);
+    if (!on) return b.hide();
+    bound = b;
+    b.onClick(fn);
+    b.show();
+  });
+  return () => {
+    cancel();
+    bound?.offClick(fn);
+  };
 }

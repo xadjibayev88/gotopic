@@ -7,7 +7,8 @@ import { Glossed } from '../components/Glossed';
 import { useStore } from '../state/store';
 import { grantXp } from '../engine/game';
 import { onSpeechProgress, playSfx, speakQueue, stopSpeaking, ttsSupported, type SpeechProgress } from '../engine/audio';
-import { Ic } from '../components/Icons';
+import { Ic, type IconName } from '../components/Icons';
+import { Bar, Chevron, Head, Jamo } from '../components/gt';
 import { Mascot } from '../components/Mascot';
 import { reducedMotion } from '../engine/reduce-motion';
 
@@ -33,35 +34,39 @@ function readTab(): Tab {
   return t === 'read' || t === 'listen' ? t : 'gram';
 }
 
+const TABS: readonly (readonly [Tab, string, IconName])[] = [
+  ['gram', 'Grammatika', 'letters'],
+  ['read', "O'qish", 'book'],
+  ['listen', 'Tinglash', 'headphones'],
+];
+
 export function Topik() {
   const [tab, setTab] = useState<Tab>(readTab);
+  // Sahifa xotirada qoladi: «O'qish» havolasi bilan qayta kirilganda ham to'g'ri bo'lim ochiladi.
+  useEffect(() => {
+    const on = () => {
+      if (/^#\/topik\?.*tab=/.test(location.hash)) setTab(readTab());
+    };
+    window.addEventListener('hashchange', on);
+    return () => window.removeEventListener('hashchange', on);
+  }, []);
+  const at = TABS.findIndex(([id]) => id === tab);
   return (
-    <div className="page topik">
-      <header className="tp-head">
-        <div>
-          <h1 className="page-title">TOPIK mashqlari</h1>
-          <p className="muted">Grammatika, o'qish va tinglash — har to'g'ri javob +2 XP</p>
-        </div>
-        <span className="tp-badge" aria-hidden="true">
-          T
-        </span>
-      </header>
-      <div className="seg tp-seg" role="tablist">
-        {(
-          [
-            ['gram', 'Grammatika'],
-            ['read', "O'qish"],
-            ['listen', 'Tinglash'],
-          ] as const
-        ).map(([id, label]) => (
+    <div className="page gt-page gt-stagger gt-topik">
+      <Head title="TOPIK mashqlari" sub="Grammatika, o'qish va tinglash — har to'g'ri javob +2 XP" />
+      <div className="gt-seg" role="tablist" style={{ ['--n' as string]: 3, ['--at' as string]: at }}>
+        <i aria-hidden="true" />
+        {TABS.map(([id, label, icon]) => (
           <button key={id} type="button" role="tab" aria-selected={tab === id} className={tab === id ? 'on' : ''} onClick={() => (stopSpeaking(), setTab(id))}>
-            {label}
+            <Ic name={icon} size={18} /> {label}
           </button>
         ))}
       </div>
-      {tab === 'gram' && <Grammar />}
-      {tab === 'read' && <Texts items={READING} listen={false} />}
-      {tab === 'listen' && <Texts items={LISTENING} listen />}
+      <div key={tab} className="gt-swap">
+        {tab === 'gram' && <Grammar />}
+        {tab === 'read' && <Texts items={READING} listen={false} />}
+        {tab === 'listen' && <Texts items={LISTENING} listen />}
+      </div>
     </div>
   );
 }
@@ -74,32 +79,34 @@ function Question({ prompt, options, answer, why, onDone, index, total }: { prom
   useScrollTopOn(picked);
   const ok = picked === answer;
   return (
-    <div className="tp-q">
-      <div className="tp-progress" aria-label={`${index + 1} / ${total}`}>
-        <span style={{ width: `${((index + (picked ? 1 : 0)) / total) * 100}%` }} />
+    <div className="gq-q">
+      <div className="gt-q-top">
+        <Bar value={(index + (picked ? 1 : 0)) / total} label={`${index + 1} / ${total}`} />
+        <small>{index + 1}/{total}</small>
       </div>
-      <div className="tp-prompt">{prompt}</div>
-      <div className="tp-options">
-        {opts.map((o) => (
+      <div className="gq-prompt">{prompt}</div>
+      <div className="gq-options">
+        {opts.map((o, n) => (
           <button
             key={o}
             type="button"
-            className={`tp-opt ${picked ? (o === answer ? 'right' : o === picked ? 'wrong' : 'dim') : ''}`}
+            className={`gq-opt ${picked ? (o === answer ? 'right' : o === picked ? 'wrong' : 'dim') : ''}`}
             disabled={!!picked}
             onClick={() => {
               setPicked(o);
               playSfx(o === answer ? 'correct' : 'wrong', state.settings.sound);
             }}
           >
-            {o}
+            <i aria-hidden="true">{picked && o === answer ? <Ic name="check" size={16} /> : picked === o ? <Ic name="close" size={16} /> : '①②③④⑤⑥'[n]}</i>
+            <span>{o}</span>
           </button>
         ))}
       </div>
       {picked && (
-        <div className={`tp-feedback ${ok ? 'ok' : 'bad'}`}>
+        <div className={`gq-feedback ${ok ? 'ok' : 'bad'}`}>
           <b>{ok ? `To'g'ri! +${XP_PER} XP` : `To'g'ri javob: ${answer}`}</b>
           {why && <p>{why}</p>}
-          <button type="button" className="btn btn-primary btn-lg" onClick={() => onDone(ok)}>
+          <button type="button" className="gt-btn main lg" onClick={() => onDone(ok)}>
             Davom etish
           </button>
         </div>
@@ -110,20 +117,23 @@ function Question({ prompt, options, answer, why, onDone, index, total }: { prom
 
 function Summary({ right, total, onAgain, onBack }: { right: number; total: number; onAgain: () => void; onBack: () => void }) {
   return (
-    <div className="tp-summary">
+    <div className="gq-summary">
       <Mascot mood={right / total >= 0.7 ? 'cheer' : 'happy'} size={120} />
       <h2>{`${right} / ${total} to'g'ri`}</h2>
       <p className="muted">{right / total >= 0.7 ? "Zo'r natija! TOPIKga bir qadam yaqinlashdingiz." : "Yaxshi boshlanish — yana bir marta urinib ko'ring."}</p>
-      <b className="tp-xp">{`+${right * XP_PER} XP`}</b>
-      <button type="button" className="btn btn-primary btn-lg" onClick={onAgain}>
+      <b className="gq-xp">{`+${right * XP_PER} XP`}</b>
+      <button type="button" className="gt-btn main lg" onClick={onAgain}>
         Yana mashq qilish
       </button>
-      <button type="button" className="btn btn-text" onClick={onBack}>
+      <button type="button" className="gt-btn text" onClick={onBack}>
         Ro'yxatga qaytish
       </button>
     </div>
   );
 }
+
+// Kategoriya belgisi — Hangul'ning birinchi undoshlari.
+const CAT_JAMO = ['ㄱ', 'ㄴ', 'ㄷ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅅ', 'ㅇ', 'ㅈ', 'ㅊ', 'ㅎ'];
 
 function Grammar() {
   const { update } = useStore();
@@ -140,14 +150,17 @@ function Grammar() {
   };
   if (!cat) {
     return (
-      <div className="tp-cats">
-        {['Hammasi', ...GRAM_CATS].map((c) => {
+      <div className="gq-cats">
+        {['Hammasi', ...GRAM_CATS].map((c, ci) => {
           const n = c === 'Hammasi' ? GRAMMAR.length : GRAMMAR.filter((g) => g.cat === c).length;
           return (
-            <button key={c} type="button" className="tp-cat" onClick={() => start(c)}>
-              <b>{c}</b>
-              <small>{`${n} ta savol`}</small>
-              <Ic name="arrow" size={18} />
+            <button key={c} type="button" className={`gq-cat ${c === 'Hammasi' ? 'all' : ''}`} onClick={() => start(c)}>
+              <Jamo size={44} shape={ci % 2 ? 'circle' : 'square'} tone={ci ? 'soft' : 'glass'}>{CAT_JAMO[ci % CAT_JAMO.length]}</Jamo>
+              <span className="gt-grow">
+                <b>{c}</b>
+                <small>{`${n} ta savol`}</small>
+              </span>
+              <Chevron />
             </button>
           );
         })}
@@ -159,7 +172,7 @@ function Grammar() {
   const [before, after] = g.q.split('___');
   return (
     <>
-    <button type="button" className="back-pill tp-back" onClick={() => setCat(null)}>
+    <button type="button" className="back-pill gt-back" onClick={() => setCat(null)}>
       <BackIc /> Ro'yxatga qaytish
     </button>
     <Question
@@ -168,12 +181,12 @@ function Grammar() {
       total={set.length}
       prompt={
         <>
-          <p className="tp-sentence" lang="ko">
+          <p className="gq-sentence" lang="ko">
             <Glossed text={before} words={g.words} />
-            <span className="tp-blank">{'＿＿'}</span>
+            <span className="gq-blank">{'＿＿'}</span>
             <Glossed text={after ?? ''} words={g.words} />
           </p>
-          {g.words && <small className="tp-hint">👆 So'zni bosing — tarjimasi chiqadi</small>}
+          {g.words && <small className="gq-hint">So'zni bosing — tarjimasi chiqadi</small>}
         </>
       }
       options={g.options}
@@ -220,7 +233,7 @@ function Texts({ items, listen }: { items: TopikText[]; listen: boolean }) {
   };
   useEffect(() => {
     if (!now) return;
-    const el = document.querySelector('.tp-sen.tp-now');
+    const el = document.querySelector('.gq-sen.gq-now');
     if (el) el.scrollIntoView({ block: 'center', behavior: reducedMotion() ? 'auto' : 'smooth' });
   }, [now?.part]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => () => stopSpeaking(), []);
@@ -232,12 +245,12 @@ function Texts({ items, listen }: { items: TopikText[]; listen: boolean }) {
 
   if (open === null) {
     return (
-      <div className="tp-cats">
+      <div className="gq-cats">
         {items.map((t, n) => (
           <button
             key={t.title}
             type="button"
-            className="tp-cat"
+            className="gq-cat"
             onClick={() => {
               setOpen(n);
               setQi(-1);
@@ -246,9 +259,12 @@ function Texts({ items, listen }: { items: TopikText[]; listen: boolean }) {
               setShowUz(false);
             }}
           >
-            <b>{t.title}</b>
-            <small>{`${t.qs.length} ta savol · ${listen ? 'dialog' : 'matn'}`}</small>
-            <Ic name={listen ? 'headphones' : 'book'} size={18} />
+            <span className={`gt-ico ${listen ? 'pink' : ''}`}><Ic name={listen ? 'headphones' : 'book'} size={22} /></span>
+            <span className="gt-grow">
+              <b>{t.title}</b>
+              <small>{`${t.qs.length} ta savol · ${listen ? 'dialog' : 'matn'}`}</small>
+            </span>
+            <Chevron />
           </button>
         ))}
       </div>
@@ -257,31 +273,31 @@ function Texts({ items, listen }: { items: TopikText[]; listen: boolean }) {
   const t = items[open];
   if (qi >= t.qs.length) return <Summary right={right} total={t.qs.length} onAgain={() => (setQi(-1), setRight(0))} onBack={close} />;
   return (
-    <div className="tp-text">
-      <button type="button" className="back-pill tp-back" onClick={close}>
+    <div className="gq-text">
+      <button type="button" className="back-pill gt-back" onClick={close}>
         <BackIc /> Ro'yxatga qaytish
       </button>
-      <div className="tp-card">
-        <div className="tp-card-head">
+      <div className="gq-card">
+        <div className="gq-card-head">
           <h3>{t.title}</h3>
           {ttsSupported() && (
-            <button type="button" className={`tp-play ${now ? 'is-on' : ''}`} onClick={play} aria-label={now ? "To'xtatish" : 'Tinglash'}>
+            <button type="button" className={`gq-play ${now ? 'is-on' : ''}`} onClick={play} aria-label={now ? "To'xtatish" : 'Tinglash'}>
               <Ic name={now ? 'close' : listen ? 'headphones' : 'speaker'} size={20} /> {now ? "To'xtatish" : listen ? 'Tinglash' : "O'qib berish"}
             </button>
           )}
         </div>
         {showText ? (
-          <div className={`tp-lines ${now ? 'is-reading' : ''}`} lang="ko">
+          <div className={`gq-lines ${now ? 'is-reading' : ''}`} lang="ko">
             {t.lines.map((l, k) => (
               <p key={k} className={t.lines.length > 1 ? `who-${l.who}` : ''}>
-                {t.lines.length > 1 && <span className="tp-who">{l.who ? 'B' : 'A'}</span>}
+                {t.lines.length > 1 && <span className="gq-who">{l.who ? 'B' : 'A'}</span>}
                 {(segs[k] ?? [l.ko]).map((sen, j) => {
                   const idx = (offsets[k] ?? 0) + j;
                   const on = now?.part === idx;
                   const nw = sen.trim().split(/\s+/).length;
                   const active = on ? Math.min(nw - 1, Math.floor((now?.frac ?? 0) * nw)) : undefined;
                   return (
-                    <span key={j} className={`tp-sen ${on ? 'tp-now' : ''} ${now && idx < now.part ? 'tp-done' : ''}`}>
+                    <span key={j} className={`gq-sen ${on ? 'gq-now' : ''} ${now && idx < now.part ? 'gq-done' : ''}`}>
                       <Glossed text={sen} words={t.words} active={active} />{' '}
                     </span>
                   );
@@ -290,19 +306,19 @@ function Texts({ items, listen }: { items: TopikText[]; listen: boolean }) {
             ))}
           </div>
         ) : (
-          <button type="button" className="btn btn-ghost" onClick={() => setShowText(true)}>
+          <button type="button" className="gt-btn soft" onClick={() => setShowText(true)}>
             Matnni ko'rsatish
           </button>
         )}
         {showText && (
-          <button type="button" className="btn btn-text tp-uz-btn" onClick={() => setShowUz((v) => !v)}>
+          <button type="button" className="gt-btn text" onClick={() => setShowUz((v) => !v)}>
             {showUz ? 'Tarjimani yashirish' : "O'zbekcha tarjima"}
           </button>
         )}
-        {showUz && <p className="tp-uz">{t.uz}</p>}
+        {showUz && <p className="gq-uz">{t.uz}</p>}
       </div>
       {qi < 0 ? (
-        <button type="button" className="btn btn-primary btn-lg" onClick={() => setQi(0)}>
+        <button type="button" className="gt-btn main lg" onClick={() => setQi(0)}>
           Savollarga o'tish
         </button>
       ) : (
@@ -310,7 +326,7 @@ function Texts({ items, listen }: { items: TopikText[]; listen: boolean }) {
           key={`${open}-${qi}`}
           index={qi}
           total={t.qs.length}
-          prompt={<p className="tp-sentence">{t.qs[qi].q}</p>}
+          prompt={<p className="gq-sentence">{t.qs[qi].q}</p>}
           options={t.qs[qi].options}
           answer={t.qs[qi].options[0]}
           onDone={(ok) => {
@@ -322,7 +338,7 @@ function Texts({ items, listen }: { items: TopikText[]; listen: boolean }) {
           }}
         />
       )}
-      <button type="button" className="btn btn-text" onClick={close}>
+      <button type="button" className="gt-btn text" onClick={close}>
         Ro'yxatga qaytish
       </button>
     </div>

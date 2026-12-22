@@ -14,7 +14,7 @@ export const PLANS: Record<PlanId, { id: PlanId; name: string; label: string; da
   quarter: { id: 'quarter', name: 'Super — 3 oy', label: '3 oy', days: 90, defaultUzs: 139_000, defaultOld: 207_000, period: '3 oy' },
   year: { id: 'year', name: 'Super — 1 yil', label: '1 yil', days: 365, defaultUzs: 399_000, defaultOld: 948_000, period: 'yil' },
 };
-const isPlan = (v: unknown): v is PlanId => typeof v === 'string' && v in PLANS;
+const isPlan = (v: unknown): v is PlanId => typeof v === 'string' && Object.keys(PLANS).includes(v);
 /** Ko'rsatiladigan tariflar (tartib bilan). */
 export const visiblePlans = (): PlanId[] => (env('PLANS_VISIBLE') || 'week,month,quarter').split(',').map((x) => x.trim()).filter(isPlan);
 const PAYME_TIMEOUT_MS = 12 * 3600_000;

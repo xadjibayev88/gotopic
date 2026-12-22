@@ -112,6 +112,11 @@ function take(bucket: string, ip: string, amount = 1, dayLimit?: number): string
 setInterval(() => {
   const now = Date.now();
   for (const [k, v] of hits) if (!v.some((t) => now - t < 60_000)) hits.delete(k);
+  // Kunlik hisoblar ham tozalanadi: qurilma ID'lari bo'yicha yozuvlar xotirada cheksiz yig'ilardi.
+  const today = new Date(now).toISOString().slice(0, 10);
+  for (const [k, v] of daily) if (v.day !== today) daily.delete(k);
+  const local = tashkentDay();
+  for (const [k, v] of adBonus) if (v.day !== local) adBonus.delete(k);
 }, 120_000).unref();
 
 // ---------- Yordamchilar ----------
@@ -314,6 +319,9 @@ async function clickRoute(req: IncomingMessage, res: ServerResponse, action: 0 |
     json(res, 200, { error: -7, error_note: 'Failed to update order' });
   }
 }
+
+type LbRow = { uid: string; name: string | null; avatar: string | null; xp: number };
+const lbRows = new Map<string, { at: number; rows: LbRow[] }>();
 
 const routeHandlers: RouteTable = Object.freeze(registerClientLogRoute({
   // Reklama boshlanishidan oldin: bir martalik chipta (kamida 15 s o'tgach, faqat shu foydalanuvchi ishlatadi).
@@ -670,12 +678,19 @@ const routeHandlers: RouteTable = Object.freeze(registerClientLogRoute({
     const tier = Math.max(0, Math.min(20, Number(q.get('tier')) || 0));
     if (!/^\d{4}-\d{2}-\d{2}$/.test(week)) return json(res, 400, { message: "Hafta noto'g'ri" });
     const me = currentUserId(req);
-    const rows = db().prepare(`SELECT p.user_id AS uid, u.name AS name, json_extract(p.state, '$.avatar') AS avatar,
+    // Har mijoz 20 soniyada so'raydi, so'rov esa barcha progress JSON'larini o'qiydi — 10 soniyalik umumiy kesh.
+    const cacheKey = `${week}:${tier}`;
+    const hit = lbRows.get(cacheKey);
+    const rows = hit && Date.now() - hit.at < 10_000 ? hit.rows : db().prepare(`SELECT p.user_id AS uid, u.name AS name, json_extract(p.state, '$.avatar') AS avatar,
         CAST(json_extract(p.state, '$.league.weeklyXp') AS INTEGER) AS xp
       FROM progress p JOIN users u ON u.id = p.user_id
       WHERE json_extract(p.state, '$.league.weekId') = ? AND CAST(json_extract(p.state, '$.league.tier') AS INTEGER) = ?
         AND CAST(json_extract(p.state, '$.league.weeklyXp') AS INTEGER) > 0
-      ORDER BY xp DESC LIMIT 50`).all(week, tier) as { uid: string; name: string | null; avatar: string | null; xp: number }[];
+      ORDER BY xp DESC LIMIT 50`).all(week, tier) as LbRow[];
+    if (rows !== hit?.rows) {
+      if (lbRows.size > 200) lbRows.clear();
+      lbRows.set(cacheKey, { at: Date.now(), rows });
+    }
     // Avatar: emoji — o'zi; https rasm — havolasi; yuklangan rasm (data:) — ro'yxatni og'irlashtirmaslik uchun alohida manzil orqali.
     const avatarOf = (r: { uid: string; avatar: string | null }) => {
       const a = typeof r.avatar === 'string' ? r.avatar : '';
@@ -945,12 +960,19 @@ const routes = Object.freeze({ ...routeHandlers, ...consentRouteHandlers, ...gat
 
 // ---------- Statik fayllar ----------
 async function serveStatic(req: IncomingMessage, res: ServerResponse) {
-  const urlPath = decodeURIComponent(new URL(req.url ?? '/', 'http://x').pathname);
+  let urlPath: string;
+  try {
+    urlPath = decodeURIComponent(new URL(req.url ?? '/', 'http://x').pathname);
+  } catch {
+    return json(res, 400, { message: "Manzil noto'g'ri" }); // buzilgan % kod yoki «//»
+  }
   let file = normalize(join(ROOT, urlPath));
   if (!file.startsWith(ROOT)) return json(res, 403, { message: 'forbidden' });
   try {
     if ((await stat(file)).isDirectory()) file = join(file, 'index.html');
   } catch {
+    // Yangi versiyadan keyin eski skript so'ralsa HTML emas, 404: aks holda brauzer uni skript deb o'qib, ilova ochilmay qolardi.
+    if (urlPath.startsWith('/assets/')) return json(res, 404, { message: 'topilmadi' });
     file = join(ROOT, 'index.html'); // SPA fallback
   }
   // Video: Range so'rovlari (206) — telefonlar videoni bo'laklab yuklaydi, iPhone busiz o'ynatmaydi.
@@ -973,7 +995,7 @@ async function serveStatic(req: IncomingMessage, res: ServerResponse) {
         ...(m ? { 'content-range': `bytes ${start}-${end}/${size}` } : {}),
       });
       if (req.method === 'HEAD') return res.end();
-      createReadStream(file, { start, end }).pipe(res);
+      createReadStream(file, { start, end }).on('error', () => res.destroy()).pipe(res);
     } catch {
       json(res, 404, { message: 'topilmadi' });
     }
@@ -1024,7 +1046,9 @@ const server = createServer((req, res) => {
   }
   const route = routes[routeKey] ?? (routeKey.startsWith('GET /api/lb-avatar/') ? routes['GET /api/lb-avatar/*'] : undefined);
   if (route) {
-    return void Promise.resolve(route(req, res)).catch(() => {
+    // async: sinxron otilgan xato ham shu yerda ushlanadi — bitta noto'g'ri so'rov serverni yiqitmasin.
+    return void (async () => route(req, res))().catch((e) => {
+      console.error('route', routeKey, e instanceof Error ? e.message : e);
       if (!res.headersSent) json(res, 500, { message: 'Server xatosi' });
     });
   }
@@ -1036,7 +1060,10 @@ const server = createServer((req, res) => {
     res.writeHead(200, { ...SECURITY, 'content-type': path.endsWith('.js') ? MIME['.js'] : 'text/plain; charset=utf-8', 'cache-control': 'no-cache' });
     return void res.end(adsText);
   }
-  void serveStatic(req, res);
+  void serveStatic(req, res).catch(() => {
+    if (!res.headersSent) json(res, 500, { message: 'Server xatosi' });
+    else res.destroy();
+  });
 });
 server.keepAliveTimeout = 65_000;
 

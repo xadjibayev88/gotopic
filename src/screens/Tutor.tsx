@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ViviPeek } from '../components/ViviPeek';
 import { Ic } from '../components/Icons';
 import { applyChatTurn } from '../engine/game';
+import { uiMotionAllowed } from '../engine/motion';
 import { playSfx } from '../engine/audio';
 import { aiSpeak, stopAiSpeak } from '../engine/voice/aiSpeak';
 import { askTutor, updateMemory, frenchParts, learnerContext, parseRich, SCENARIOS, TutorError, tutorFailureMessage, type ChatMessage, type Scenario } from '../engine/tutor';
@@ -70,6 +70,10 @@ export function RichText({ text, streaming = false }: { text: string; streaming?
   );
 }
 
+const StopIcon = () => (
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="3" /></svg>
+);
+
 function TextChat({ handoff }: { handoff?: TutorHandoff | null }) {
   const { state, update } = useStore();
   const [scenario, setScenario] = useState<Scenario>(handoff?.scenario ?? 'free');
@@ -100,6 +104,7 @@ function TextChat({ handoff }: { handoff?: TutorHandoff | null }) {
   const recRef = useRef<SR | null>(null);
   const endRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
+  const noAnim = useRef('');
 
   const info = SCENARIOS.find((s) => s.id === scenario)!;
   const greeting: ChatMessage = useMemo(() => ({ id: `greet-${scenario}`, role: 'tutor', text: info.greet(state.name), ts: 0 }), [scenario, info, state.name]);
@@ -122,8 +127,17 @@ function TextChat({ handoff }: { handoff?: TutorHandoff | null }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [scenario, handoff, busy]);
   useEffect(() => {
-    endRef.current?.scrollIntoView({ block: 'end', behavior: 'smooth' });
+    // Oqim paytida har bo'lakda «smooth» yangidan boshlanib qotardi — matn oqayotganda darhol, yangi xabarda silliq.
+    if (all.length <= 1) return; // faqat salom: sarlavha ko'rinib tursin
+    endRef.current?.scrollIntoView({ block: 'end', behavior: streamText || !uiMotionAllowed() ? 'auto' : 'smooth' });
   }, [all.length, streamText]);
+  // Yozuv maydoni matn uzunligiga qarab o'sadi (5 qatorgacha).
+  useEffect(() => {
+    const el = inputRef.current;
+    if (!el) return;
+    el.style.height = 'auto';
+    el.style.height = `${Math.min(el.scrollHeight, 132)}px`;
+  }, [input]);
   useEffect(
     () => () => {
       abortRef.current?.abort();
@@ -164,6 +178,7 @@ function TextChat({ handoff }: { handoff?: TutorHandoff | null }) {
       const replyText = acc.trim();
       if (!replyText) throw new TutorError('empty_response', 'Tutor javobi bo‘sh. Qayta urinib ko‘ring.');
       const reply: ChatMessage = { id: uid(), role: 'tutor', text: replyText, cue: replyCue, ts: Date.now() };
+      noAnim.current = reply.id; // matn allaqachon ekranda — pufak ikkinchi marta animatsiya qilinmaydi
       setMessages((m) => [...m, reply]);
       // Har 6 ta xabardan keyin Hori xotirasini yangilaymiz (fon rejimida).
       const userCount = messages.filter((m) => m.role === 'user').length + 1;
@@ -302,113 +317,112 @@ function TextChat({ handoff }: { handoff?: TutorHandoff | null }) {
   const lastIsError = messages[messages.length - 1]?.error;
 
   return (
-    <div className="tutor-chat">
-      <div className="tutor-head">
-        <div className="tutor-live">
-          <KruaLive cue={live} size={58} />
-        </div>
-        <div className="tutor-title">
+    <div className="gt-chat">
+      <header className="gt-chat-head">
+        <span className="gt-chat-ava"><KruaLive cue={live} size={46} /></span>
+        <span className="gt-grow">
           <b>Hori ustoz</b>
-          <small className={busy ? 'typing-label' : ''}>{busy ? 'yozmoqda…' : 'AI · koreys tili ustozi'}</small>
-        </div>
+          <small className={busy ? 'on' : ''}>{busy ? 'yozmoqda…' : 'AI · koreys tili ustozi'}</small>
+        </span>
         <button
           type="button"
-          className={`icon-btn ${state.settings.tutorVoice ? 'on' : ''}`}
+          className={`gt-ibtn ${state.settings.tutorVoice ? 'on' : ''}`}
           title="Koreyscha qismlarni avtomatik o'qish"
+          aria-label="Koreyscha qismlarni avtomatik o'qish"
+          aria-pressed={state.settings.tutorVoice}
           onClick={() => update((s) => ({ ...s, settings: { ...s.settings, tutorVoice: !s.settings.tutorVoice } }))}
         >
           <Ic name={state.settings.tutorVoice ? 'speaker' : 'mute'} size={20} />
         </button>
-        <button type="button" className="icon-btn" title="Yangi suhbat" disabled={busy || !messages.length} onClick={() => setMessages(() => [])}>
-          🗑️
+        <button type="button" className="gt-ibtn" title="Yangi suhbat" aria-label="Yangi suhbat" disabled={busy || !messages.length} onClick={() => setMessages(() => [])}>
+          <Ic name="refresh" size={20} />
         </button>
-      </div>
+      </header>
 
-      <div className="scenario-row">
+      <div className="gt-chips" role="list" aria-label="Mavzu">
         {SCENARIOS.map((s) => (
-          <button key={s.id} type="button" className={`scenario ${s.id === scenario ? 'on' : ''}`} disabled={busy} onClick={() => setScenario(s.id)}>
-            <span>{s.icon}</span> {s.title}
+          <button key={s.id} type="button" className={s.id === scenario ? 'on' : ''} aria-pressed={s.id === scenario} disabled={busy} onClick={() => setScenario(s.id)}>
+            {s.title}
           </button>
         ))}
       </div>
 
-      <div className="chat">
+      <div className="gt-msgs" aria-live="polite">
         {all.map((m) => (
-          <div key={m.id} className={`msg msg-${m.role} ${m.error ? "error" : ""}`}>
-            {m.role === 'tutor' && <div className="msg-avatar"><Mascot size={30} mood="happy" /></div>}
-            <div className="msg-bubble">
+          <div key={m.id} className={`gt-msg ${m.role === 'user' ? 'me' : 'hori'} ${m.error ? 'error' : ''} ${m.id === noAnim.current ? 'still' : ''}`}>
+            {m.role === 'tutor' && <span className="gt-msg-ava"><Mascot size={30} mood="happy" /></span>}
+            <div className="gt-bubble">
               {m.role === 'tutor' ? <RichText text={m.text} /> : m.text}
               {m.role === 'tutor' && !m.error && frenchParts(m.text).length > 0 && (
-                <button type="button" className="msg-play" onClick={() => aiSpeak(frenchParts(m.text), voiceQuota)} title="Koreyscha qismlarni tinglash">
-                  <Ic name="play" size={12} /> koreyscha
+                <button type="button" className="gt-msg-act" onClick={() => aiSpeak(frenchParts(m.text), voiceQuota)} title="Koreyscha qismlarni tinglash">
+                  <Ic name="play" size={14} /> koreyscha
                 </button>
               )}
               {m.upsell && (
-                <button type="button" className="btn btn-primary msg-upsell" onClick={() => (location.hash = '#/shop')}>
+                <button type="button" className="gt-btn main sm" onClick={() => (location.hash = '#/shop')}>
                   <Ic name="crown" size={16} /> Super — cheksiz suhbat
                 </button>
               )}
               {m.error && !m.upsell && m === messages[messages.length - 1] && (
-                <button type="button" className="msg-play" onClick={retry}>
-                  ↻ Qayta urinish
+                <button type="button" className="gt-msg-act" onClick={retry}>
+                  <Ic name="refresh" size={14} /> Qayta urinish
                 </button>
               )}
             </div>
           </div>
         ))}
         {streamText !== null && (
-          <div className="msg msg-tutor">
-            <div className="msg-avatar"><Mascot size={30} mood="happy" /></div>
-            <div className="msg-bubble">
-              {streamText ? <RichText text={streamText} streaming /> : <span className="dots"><i /><i /><i /></span>}
+          <div className="gt-msg hori">
+            <span className="gt-msg-ava"><Mascot size={30} mood="happy" /></span>
+            <div className="gt-bubble">
+              {streamText ? <RichText text={streamText} streaming /> : <span className="gt-typing" role="status" aria-label="yozmoqda…"><i /><i /><i /></span>}
             </div>
           </div>
         )}
         {showSuggestions && !lastIsError && (
-          <div className="suggestions">
+          <div className="gt-suggest">
             {info.suggestions.map((s) => (
-              <button key={s} type="button" className="suggestion" onClick={() => send(s)}>
+              <button key={s} type="button" onClick={() => send(s)}>
                 {s}
               </button>
             ))}
           </div>
         )}
-        <div ref={endRef} />
+        <p className="gt-note">Hori — sun'iy intellekt. Ba'zan xato qilishi mumkin; muhim narsalarni darslar bilan tekshiring.</p>
+        <div ref={endRef} className="gt-msgs-end" />
       </div>
 
       <form
-        className="composer has-peek"
+        className="gt-composer"
         onSubmit={(e) => {
           e.preventDefault();
           void send(input);
         }}
       >
         {(cloudMic || SpeechRec) && (
-          <div className="mic-group">
-            <button
-              type="button"
-              className={`mic ${listening ? 'live' : ''} ${transcribing ? 'busy' : ''}`}
-              onClick={toggleMic}
-              title={listening ? "To'xtatish va yuborish" : 'Ovoz bilan yozish (o\'zbekcha yoki koreyscha)'}
-              disabled={busy || transcribing}
-            >
-              {transcribing ? '…' : listening ? '■' : <Ic name="mic" size={22} />}
-            </button>
-            {!cloudMic && (
-            <button type="button" className="mic-lang" onClick={() => setMicLang(micLang === 'uz-UZ' ? 'ko-KR' : 'uz-UZ')} title="Mikrofon tili (Hori javobiga qarab o'zi almashadi)">
-              {micLang === 'uz-UZ' ? 'UZ' : 'KO'}
-              <i className="auto-badge">avto</i>
-            </button>
-            )}
-          </div>
+          <button
+            type="button"
+            className={`gt-ibtn mic ${listening ? 'live' : ''}`}
+            onClick={toggleMic}
+            title={listening ? "To'xtatish va yuborish" : 'Ovoz bilan yozish (o\'zbekcha yoki koreyscha)'}
+            aria-label={listening ? "To'xtatish va yuborish" : 'Ovoz bilan yozish (o\'zbekcha yoki koreyscha)'}
+            disabled={busy || transcribing}
+          >
+            {transcribing ? <span className="gt-spin" /> : listening ? <StopIcon /> : <Ic name="mic" size={22} />}
+          </button>
         )}
-        <ViviPeek mode={busy ? 'thinking' : input ? 'typing' : 'idle'} className="composer-peek" />
+        {SpeechRec && !cloudMic && (
+          <button type="button" className="gt-miclang" onClick={() => setMicLang(micLang === 'uz-UZ' ? 'ko-KR' : 'uz-UZ')} title="Mikrofon tili (Hori javobiga qarab o'zi almashadi)">
+            {micLang === 'uz-UZ' ? 'UZ' : 'KO'}
+          </button>
+        )}
         <textarea
           ref={inputRef}
           value={input}
           rows={1}
           maxLength={800}
-          placeholder={transcribing ? 'Matnga aylantirilmoqda…' : listening ? "Gapiring… tugatgach ■ ni bosing" : "Xabar yozing (o'zbekcha yoki koreyscha)"}
+          placeholder={transcribing ? 'Matnga aylantirilmoqda…' : listening ? 'Gapiring… tugatgach to‘xtating' : 'Xabar yozing…'}
+          aria-label="Xabar yozing (o'zbekcha yoki koreyscha)"
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={(e) => {
             if (e.key === 'Enter' && !e.shiftKey) {
@@ -418,27 +432,26 @@ function TextChat({ handoff }: { handoff?: TutorHandoff | null }) {
           }}
         />
         {busy ? (
-          <button type="button" className="send stop" onClick={() => abortRef.current?.abort()} title="To'xtatish">
-            ■
+          <button type="button" className="gt-send" onClick={() => abortRef.current?.abort()} title="To'xtatish" aria-label="To'xtatish">
+            <StopIcon />
           </button>
         ) : (
-          <button type="submit" className="send" disabled={!input.trim()} title="Yuborish">
-            ➤
+          <button type="submit" className="gt-send" disabled={!input.trim()} title="Yuborish" aria-label="Yuborish">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
           </button>
         )}
       </form>
       {xpToast && <div className="xp-toast">+{xpToast} XP</div>}
       {voiceOut && (
-        <p className="mic-error" role="status" onClick={() => setVoiceOut(false)}>
+        <p className="gt-alert" role="status" onClick={() => setVoiceOut(false)}>
           Bugungi ovoz limiti tugadi — Hori javobi matn ko'rinishida qoladi.
         </p>
       )}
       {micError && (
-        <p className="mic-error" role="alert" onClick={() => setMicError(null)}>
+        <p className="gt-alert" role="alert" onClick={() => setMicError(null)}>
           {micError}
         </p>
       )}
-      <p className="tutor-note">Hori — sun'iy intellekt. Ba'zan xato qilishi mumkin; muhim narsalarni darslar bilan tekshiring.</p>
       {memoryReview && (
         <MemoryReviewDialog
           turns={memoryReview.turns}
@@ -487,16 +500,17 @@ export function Tutor() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   return (
-    <div className="tutor-wrap">
-      <div className="seg tutor-mode-toggle" role="tablist">
+    <div className="page gt-page gt-tutor">
+      <div className="gt-seg" role="tablist" style={{ ['--n' as string]: 2, ['--at' as string]: mode === 'voice' ? 0 : 1 }}>
+        <i aria-hidden="true" />
         <button type="button" role="tab" aria-selected={mode === 'voice'} className={mode === 'voice' ? 'on' : ''} onClick={() => pick('voice')}>
-          <Ic name="mic" size={16} /> Ovozli
+          <Ic name="mic" size={18} /> Ovozli
         </button>
         <button type="button" role="tab" aria-selected={mode === 'text'} className={mode === 'text' ? 'on' : ''} onClick={() => pick('text')}>
-          <Ic name="chat" size={16} /> Matn
+          <Ic name="chat" size={18} /> Matn
         </button>
       </div>
-      {mode === 'voice' ? <VoiceHub /> : <TextChat handoff={handoff} />}
+      <div key={mode} className="gt-swap">{mode === 'voice' ? <VoiceHub /> : <TextChat handoff={handoff} />}</div>
     </div>
   );
 }

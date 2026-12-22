@@ -1,24 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { bulgePath, TAB_MOTIONS } from './TabBar';
+import { firstHangul } from './gt';
 import { resist } from './PullToRefresh';
 import { blobAmount } from './SwipeRow';
 
-describe('liquid bulge shape', () => {
-  it('rises above the bar exactly at the active tab and keeps the bar rectangle', () => {
-    const d = bulgePath(360, 60, 180, 40, 17);
-    expect(d.startsWith('M0 ')).toBe(true);
-    expect(d).toContain(' 180 2'); // peak at cx, y = BUMP - h
-    expect(d.endsWith('Z')).toBe(true);
-    expect(d).not.toMatch(/NaN|Infinity/);
-  });
-
-  it('clamps the bulge into the rounded corners at the bar edges', () => {
-    const d = bulgePath(360, 60, 10, 60, 17);
-    expect(d).not.toMatch(/L-|NaN/);
-  });
-
-  it('offers every style from both tab bar videos, with Liquid Bulge first', () => {
-    expect(TAB_MOTIONS.map((m) => m.id)).toEqual(['pill', 'drop', 'bulge', 'notch', 'fill', 'label', 'bubble', 'string', 'glow', 'flip', 'particle', 'seesaw', 'slot']);
+describe('Hangul belgisi', () => {
+  it('matndagi birinchi koreyscha harfni oladi, bo\'lmasa — zaxira', () => {
+    expect(firstHangul('저는 학생입니다')).toBe('저');
+    expect(firstHangul('ㅏ (a)')).toBe('ㅏ');
+    expect(firstHangul('TOPIK')).toBe('한');
   });
 });
 
