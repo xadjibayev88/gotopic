@@ -1,0 +1,5 @@
+const { chromium } = require('playwright');const {spawn}=require('child_process');const FPS=60,N=42*FPS,K=4,[, ,a,b]=process.argv;const from=+a||0,to=+b||N;
+(async()=>{const br=await chromium.launch();await Promise.all([...Array(K)].map(async(_,w)=>{const s=from+Math.floor((to-from)*w/K),e=from+Math.floor((to-from)*(w+1)/K);const p=await br.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',x=>console.log('ERR',x.message));await p.goto('file://'+__dirname+'/index.html');await p.evaluate(()=>ready);await p.evaluate(z=>{for(let x=0;x<z;x+=.05)seek(x)},s/FPS);
+const f=spawn('ffmpeg',['-v','error','-y','-f','image2pipe','-framerate',FPS+'','-c:v','mjpeg','-i','-','-c:v','libx264','-preset','veryfast','-crf','14','-pix_fmt','yuv420p',`part${w}.mp4`]);
+for(let i=s;i<e;i++){await p.evaluate(t=>seek(t),i/FPS);const j=await p.screenshot({type:'jpeg',quality:94});if(!f.stdin.write(j))await new Promise(r=>f.stdin.once('drain',r))}
+f.stdin.end();await new Promise(r=>f.on('close',r))}));await br.close();console.log('ok',Date.now())})()
