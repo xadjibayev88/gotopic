@@ -14,11 +14,14 @@ import {
   type Reward,
   type SessionResult,
 } from '../engine/game';
-import { playSfx, speak, ttsSupported, vibrate } from '../engine/audio';
+import { playSfx, speak, ttsSupported } from '../engine/audio';
 import { sample, shuffle } from '../engine/random';
 import { useStore } from '../state/store';
 import { useAccount } from '../state/account';
-import { BuildView, ChooseView, MatchView, PickView, TypeView } from '../components/exercises';
+import { BuildView, ChooseView, explain, MatchView, PickView, TypeView } from '../components/exercises';
+import { Pal } from '../components/pal/Pal';
+import { HORI, horiState, usePal, type HoriState } from '../components/pal/pal-store';
+import { haptic } from '../engine/haptic';
 import { Mascot } from '../components/Mascot';
 import { Result } from './Result';
 
@@ -105,6 +108,9 @@ export function Session({ config, onExit }: { config: SessionConfig; onExit: (co
   const [praise, setPraise] = useState(PRAISE[0]);
   const stats = useRef({ firstTry: 0, mistakes: 0, bestCombo: 0, start: Date.now(), words: [] as { fr: string; correct: boolean }[], mistakeRefs: new Set<string>(), fixed: new Set<string>() });
 
+  const closed = useRef(false); // natija bir marta hisoblanadi: tez ikki marta bosish mukofotni ikkilantirmasin
+  const misses = useRef(0);
+
   const [total, setTotal] = useState(initial.length);
   const ex = queue[pos];
   const usesHearts = config.kind !== 'practice' && config.kind !== 'jump' && !state.unlimitedHearts && !premium;
@@ -113,6 +119,8 @@ export function Session({ config, onExit }: { config: SessionConfig; onExit: (co
   const accent = config.kind === 'lesson' ? findLesson(config.lessonId)!.unit.color : config.kind === 'review' ? COURSE[config.unitIndex].color : config.kind === 'jump' ? '#F59E0B' : '#8B5CF6';
 
   const finish = useCallback(() => {
+    if (closed.current) return;
+    closed.current = true;
     const st = stats.current;
     const result: SessionResult = {
       kind: config.kind === 'jump' ? 'practice' : config.kind,
@@ -132,13 +140,36 @@ export function Session({ config, onExit }: { config: SessionConfig; onExit: (co
       const first = COURSE.find((u) => (u.level ?? 'A1') === config.level)?.lessons[0].id;
       const upto = ALL_LESSONS.findIndex((l) => l.id === first);
       const lessonsDone = { ...r.state.lessonsDone };
-      ALL_LESSONS.slice(0, Math.max(0, upto)).forEach((l) => (lessonsDone[l.id] = Math.max(1, lessonsDone[l.id] ?? 0)));
-      r = { ...r, state: { ...r.state, lessonsDone } };
+      const opened = ALL_LESSONS.slice(0, Math.max(0, upto)).filter((l) => !lessonsDone[l.id]).map((l) => l.id);
+      opened.forEach((id) => (lessonsDone[id] = 1));
+      // Ochilgan, lekin o'tilmagan darslar: birinchi haqiqiy o'tishda mukofot beriladi.
+      r = { ...r, state: { ...r.state, lessonsDone, skipped: [...(r.state.skipped ?? []), ...opened] } };
     }
     update(() => r.state);
     playSfx('complete', state.settings.sound);
     setFinished(r.reward);
   }, [config, total, update, state]);
+
+  // Hori darsni kuzatadi: javobga munosabat, tinglash/o'ylash mashqqa qarab, uzoq jimlikda uxlaydi.
+  const { mood } = usePal();
+  const react = (st: HoriState) => horiState(st);
+  const rest: HoriState = ex?.kind === 'listen' ? 'listening' : ex?.kind === 'type' || ex?.kind === 'build' ? 'thinking' : 'idle';
+  useEffect(() => {
+    if (evaluation || finished) return;
+    horiState(rest);
+    let t = window.setTimeout(() => horiState('sleep'), 40_000);
+    const wake = () => {
+      clearTimeout(t);
+      horiState(rest);
+      t = window.setTimeout(() => horiState('sleep'), 40_000);
+    };
+    window.addEventListener('pointerdown', wake, { passive: true });
+    return () => {
+      clearTimeout(t);
+      window.removeEventListener('pointerdown', wake);
+    };
+  }, [pos, rest, evaluation, finished]);
+  useEffect(() => () => horiState('idle'), []);
 
   const check = useCallback(
     (forced?: Answer) => {
@@ -156,6 +187,9 @@ export function Session({ config, onExit }: { config: SessionConfig; onExit: (co
         if (!isRetry) st.firstTry++;
         st.fixed.add(ex.ref);
         const c = combo + 1;
+        misses.current = 0;
+        haptic('light');
+        react(c >= 5 && c % 5 === 0 ? 'celebrate' : 'happy');
         setCombo(c);
         st.bestCombo = Math.max(st.bestCombo, c);
         setSolved((n) => n + 1);
@@ -167,7 +201,9 @@ export function Session({ config, onExit }: { config: SessionConfig; onExit: (co
         st.fixed.delete(ex.ref);
         setCombo(0);
         playSfx('wrong', state.settings.sound);
-        vibrate(120);
+        haptic('error');
+        misses.current++;
+        react(misses.current > 1 ? 'encourage' : 'sad');
         if (config.kind === 'jump') {
           if (st.mistakes > JUMP_MAX_MISTAKES) setJumpFailed(true);
         } else {
@@ -185,7 +221,7 @@ export function Session({ config, onExit }: { config: SessionConfig; onExit: (co
   );
 
   const next = useCallback(() => {
-    if (!evaluation) return;
+    if (!evaluation || closed.current) return;
     if (usesHearts && state.hearts <= 0) {
       setOutOfHearts(true);
       return;
@@ -211,6 +247,7 @@ export function Session({ config, onExit }: { config: SessionConfig; onExit: (co
   if (!ex) return null;
 
   const progress = Math.min(1, solved / total);
+  const why = evaluation && !evaluation.correct ? explain(ex, answer) : null;
   const skip = () => {
     // "Hozir tinglay olmayman" — qolgan tinglash mashqlarini olib tashlaymiz.
     update((s) => ({ ...s, settings: { ...s.settings, listening: false } }));
@@ -230,9 +267,8 @@ export function Session({ config, onExit }: { config: SessionConfig; onExit: (co
           <Ic name="close" size={20} />
         </button>
         <div className="progress" role="progressbar" aria-valuenow={Math.round(progress * 100)} aria-valuemin={0} aria-valuemax={100}>
-          <div className="progress-fill" style={{ width: `${Math.max(3, progress * 100)}%` }}>
-            <div className="progress-shine" />
-          </div>
+          <span className="gt-prog"><i style={{ transform: `scaleX(${Math.max(0.03, progress)})` }} /></span>
+          {evaluation?.correct && <span className="gt-prog-tip" key={`p-${solved}`} style={{ left: `${progress * 100}%` }} aria-hidden="true" />}
           {combo >= 3 && <span className="combo"><Ic name="bolt" size={14} /> {combo}x</span>}
         </div>
         {usesHearts ? (
@@ -244,7 +280,7 @@ export function Session({ config, onExit }: { config: SessionConfig; onExit: (co
         )}
       </header>
 
-      <main className="session-body" key={ex.id}>
+      <main className={`session-body ${evaluation ? (evaluation.correct ? 'is-ok' : 'is-bad') : ''}`} key={ex.id}>
         {ex.retry && <div className="retry-tag">↺ Oldingi xato</div>}
         {ex.kind === 'pick' && <PickView ex={ex} locked={!!evaluation} onAnswer={setAnswer} />}
         {(ex.kind === 'build' || ex.kind === 'listen') && <BuildView ex={ex as never} locked={!!evaluation} onAnswer={setAnswer} />}
@@ -254,17 +290,11 @@ export function Session({ config, onExit }: { config: SessionConfig; onExit: (co
       </main>
 
       <footer className={`session-foot ${evaluation ? (evaluation.correct ? 'ok' : 'bad') : ''}`}>
-        {evaluation?.correct && (
-          // Hori sehr ko'rsatadi: har to'g'ri javobda «Go Topic !»
-          <div className="voila-burst" key={`v-${pos}-${solved}`} aria-hidden="true">
-            <Mascot mood="cheer" size={72} />
-            <b>Go Topic !</b>
-            <i className="spark s1">✦</i>
-            <i className="spark s2">✧</i>
-            <i className="spark s3">✦</i>
-            <i className="spark s4">✧</i>
-            <i className="spark s5">✦</i>
-          </div>
+        {evaluation && (
+          <>
+            {evaluation.correct && <i className="gt-okglow" key={`g-${pos}`} aria-hidden="true" />}
+            <span className="gt-foot-hori" key={`h-${pos}`} aria-hidden="true"><Pal kind="cat" size={76} mood={mood === 'idle' ? (evaluation.correct ? HORI.happy : HORI.sad) : mood} /></span>
+          </>
         )}
         <div className="foot-inner">
           {evaluation ? (
@@ -275,6 +305,14 @@ export function Session({ config, onExit }: { config: SessionConfig; onExit: (co
                 {!evaluation.correct && evaluation.solution && (
                   <div className="fb-sol">
                     <span>To'g'ri javob:</span> {evaluation.solution}
+                  </div>
+                )}
+                {why && (
+                  <div className="gt-why">
+                    {why.sentence && why.sentence.uz !== evaluation.solution && <p>{why.sentence.uz}</p>}
+                    {why.sentence && why.sentence.fr !== evaluation.solution && <p lang="ko" data-no-i18n>{why.sentence.fr}</p>}
+                    {why.yours && <p>{`Siz tanlagan: ${why.yours}`}</p>}
+                    {why.words.length > 0 && <ul data-no-i18n>{why.words.map(([k, v]) => <li key={k}><b lang="ko">{k}</b> {v}</li>)}</ul>}
                   </div>
                 )}
                 {evaluation.correct && evaluation.note && (

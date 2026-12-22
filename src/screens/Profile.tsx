@@ -11,14 +11,14 @@ import { Folder } from '../components/Folder';
 import { clearPin, hasPin, setPin, verifyPin } from '../engine/applock';
 import { setThemePref } from '../engine/theme';
 import { useEffect, useState } from 'react';
-import { ACHIEVEMENTS, LEAGUES } from '../engine/game';
+import { ACHIEVEMENTS, LEAGUES, xpLevel } from '../engine/game';
 import { addDays, dayKey } from '../engine/time';
 import { useStore } from '../state/store';
 import { WeekStrip } from './Result';
 import { AccountCard } from '../components/AccountCard';
 import { Avatar, AvatarPicker } from '../components/Avatar';
 import { useAccount } from '../state/account';
-import { Chevron } from '../components/gt';
+import { Bar, Chevron } from '../components/gt';
 import { MotionSetting } from '../components/MotionSetting';
 
 export function Profile({ onManageAiConsent }: { onManageAiConsent: () => void }) {
@@ -27,6 +27,7 @@ export function Profile({ onManageAiConsent }: { onManageAiConsent: () => void }
   const [picking, setPicking] = useState(false);
   const [accOpen, setAccOpen] = useState(false);
   const { me, premium } = useAccount();
+  const level = xpLevel(state.xp);
   const words = Object.keys(state.words).length;
   const MONTHS = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'];
   const c = new Date(state.createdAt);
@@ -52,6 +53,10 @@ export function Profile({ onManageAiConsent }: { onManageAiConsent: () => void }
         </button>
         <input className="gt-me-name" value={name} placeholder="Ismingiz" aria-label="Ismingiz" onChange={(e) => setName(e.target.value)} onBlur={() => update((s) => ({ ...s, name: name.trim() }))} />
         <p>{sinceLabel}</p>
+        <div className="gt-me-level">
+          <span><b>{`Hori darajasi: ${level.level}`}</b><small data-no-i18n>{state.xp - level.from}/{level.to - level.from} XP</small></span>
+          <Bar value={level.progress} tone="gold" />
+        </div>
         <div className="gt-me-chips">
           {premium && <span className="gt-pill gold"><Ic name="crown" size={14} /> SUPER</span>}
           <span className="gt-pill"><Ic name="trophy" size={14} /> {`${LEAGUES[state.league.tier].name} liga`}</span>

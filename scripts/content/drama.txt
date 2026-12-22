@@ -1,0 +1,134 @@
+# K-Drama & Movie Clips katalogi. Qatorlar GoTopic tomonidan yozilgan ORIGINAL o'quv gaplari — film subtitri yoki iqtibos EMAS.
+# @ id | nomi | koreyscha nomi | yil | film/serial | janr | daraja | YouTube id | rasmiy kanal | izoh
+# > koreyscha gap | o'zbekcha tarjima | har bir so'zning ma'nosi tartib bilan (;)
+# w so'z | tarjima      g sarlavha | izoh | misol = tarjima ; misol = tarjima      l nomi | rasmiy havola
+@ extreme-job | Extreme Job | 극한직업 | 2019 | film | Komediya | A1 | wmbpsocl8DY | CJ ENM Movie | Politsiyachilar kuzatuv uchun tovuqxona ochadi — va oshxona mashhur bo'lib ketadi.
+> 어서 오세요! 몇 분이세요? | Xush kelibsiz! Necha kishisiz? | tez, marhamat; keling; necha; kishisiz
+> 치킨 한 마리 주세요. | Bitta tovuq bering. | qovurilgan tovuq; bitta; dona (hayvon); bering
+> 이 집 치킨이 정말 맛있어요. | Bu joyning tovug'i juda mazali. | bu; joy, uy; tovug'i; juda; mazali
+> 손님이 아주 많아요. | Mijozlar juda ko'p. | mijoz; juda; ko'p
+> 저는 경찰이에요. | Men politsiyachiman. | men; politsiyachiman
+> 오늘은 일이 많아서 바빠요. | Bugun ish ko'pligi uchun bandman. | bugun; ish; ko'pligi uchun; bandman
+w 치킨 | qovurilgan tovuq
+w 손님 | mijoz
+w 경찰 | politsiyachi
+w 맛있다 | mazali bo'lmoq
+w 바쁘다 | band bo'lmoq
+g N + 주세요 | Biror narsani xushmuomala so'rash: ot + 주세요 — «... bering». | 물 주세요. = Suv bering. ; 메뉴 주세요. = Menyuni bering.
+@ reply-1988 | Reply 1988 | 응답하라 1988 | 2015 | serial | Oila, do'stlik | A1 | HIhjLnNjBXY | tvN DRAMA | 1988-yil, Seuldagi bitta ko'cha: besh oila va birga katta bo'lgan do'stlar.
+> 우리는 같은 동네에 살아요. | Biz bitta mahallada yashaymiz. | biz; bir xil; mahallada; yashaymiz
+> 엄마, 저녁 뭐 먹어요? | Oyi, kechki ovqatga nima yeymiz? | oyi; kechki ovqat; nima; yeymiz
+> 친구 집에서 같이 라면을 먹었어요. | Do'stimning uyida birga ramyon yedik. | do'st; uyida; birga; ramyonni; yedik
+> 아빠는 매일 늦게 와요. | Dadam har kuni kech keladi. | dadam; har kuni; kech; keladi
+> 옛날 사진을 보고 웃었어요. | Eski rasmlarni ko'rib kuldim. | eski, qadimgi; rasmni; ko'rib; kuldim
+> 가족이 제일 소중해요. | Oila eng qadrli. | oila; eng; qadrli
+w 동네 | mahalla
+w 친구 | do'st
+w 가족 | oila
+w 옛날 | qadim, eski payt
+w 소중하다 | qadrli bo'lmoq
+g N + 에서 | Harakat sodir bo'layotgan joy: «...da». Yashash (살다) bilan ko'pincha 에 ishlatiladi. | 학교에서 공부해요. = Maktabda o'qiyman. ; 집에서 쉬어요. = Uyda dam olaman.
+@ crash-landing | Crash Landing on You | 사랑의 불시착 | 2019 | serial | Romantika | A2 | eXMjTXL2Vks | Netflix K-Content | Shamol janubiy merosxo'rni chegaraning narigi tomoniga olib ketadi.
+> 바람이 너무 세게 불었어요. | Shamol juda qattiq esdi. | shamol; haddan tashqari; kuchli; esdi
+> 여기가 어디인지 모르겠어요. | Bu yer qayerligini bilmayman. | bu yer; qayerligini; bilmayman
+> 길을 잃어버렸어요. 도와주세요. | Adashib qoldim. Yordam bering. | yo'lni; yo'qotib qo'ydim; yordam bering
+> 걱정하지 마세요. 제가 지켜 줄게요. | Xavotir olmang. Men sizni himoya qilaman. | xavotir olish; qilmang; men; himoya qilib; beraman
+> 우리는 다시 만날 수 있을까요? | Biz yana ko'risha olarmikanmiz? | biz; yana; ko'rishish; imkoni; bormikan
+> 언제나 당신을 기다릴게요. | Sizni doim kutaman. | doim; sizni; kutaman
+w 바람 | shamol
+w 길 | yo'l
+w 걱정하다 | xavotir olmoq
+w 지키다 | himoya qilmoq
+w 기다리다 | kutmoq
+g V + (으)ㄹ 수 있다 | Imkoniyat yoki qobiliyat: «...a olaman». | 한국어를 읽을 수 있어요. = Koreyscha o'qiy olaman. ; 내일 갈 수 있어요. = Ertaga bora olaman.
+@ business-proposal | Business Proposal | 사내맞선 | 2022 | serial | Romantik komediya | A2 | M-PHcxPyasA | Netflix K-Content | Dugonasi o'rniga uchrashuvga borgan xodima ro'parasida o'z rahbarini ko'radi.
+> 친구 대신 맞선에 나갔어요. | Do'stimning o'rniga tanishuvga chiqdim. | do'st; o'rniga; tanishuvga; chiqdim
+> 그런데 그 사람이 우리 회사 사장님이에요. | Lekin o'sha odam kompaniyamiz rahbari ekan. | lekin; o'sha; odam; bizning; kompaniya; rahbari
+> 회의가 몇 시에 시작해요? | Majlis soat nechada boshlanadi? | majlis; nechta; soatda; boshlanadi
+> 이 보고서를 오늘까지 끝내야 해요. | Bu hisobotni bugungacha tugatishim kerak. | bu; hisobotni; bugungacha; tugatish; kerak
+> 비밀을 꼭 지켜 주세요. | Sirni albatta saqlang. | sirni; albatta; saqlab; bering
+> 퇴근하고 같이 저녁 먹을래요? | Ishdan keyin birga kechki ovqat yeymizmi? | ishdan chiqib; birga; kechki ovqat; yeysizmi
+w 회사 | kompaniya
+w 회의 | majlis
+w 보고서 | hisobot
+w 비밀 | sir
+w 퇴근하다 | ishdan qaytmoq
+g V + 아/어야 하다 | Majburiyat: «...ish kerak». | 지금 가야 해요. = Hozir ketishim kerak. ; 약을 먹어야 해요. = Dori ichish kerak.
+@ miracle-cell-7 | Miracle in Cell No. 7 | 7번방의 선물 | 2013 | film | Drama, oila | A2 | o4Nw4YWhCbs | Viu Singapore | Ota va qizning mehri qamoqxona devorlaridan ham kuchli bo'lib chiqadi.
+> 아빠는 딸을 아주 사랑해요. | Ota qizini juda sevadi. | ota; qizini; juda; sevadi
+> 딸에게 노란 가방을 사 주고 싶어요. | Qizimga sariq sumka olib bergim keladi. | qizimga; sariq; sumkani; sotib olib; bergisi; keladi
+> 아저씨들이 저를 도와줬어요. | Amakilar menga yordam berishdi. | amakilar; menga; yordam berishdi
+> 아빠, 생일 축하해요! | Dada, tug'ilgan kuningiz bilan! | dada; tug'ilgan kun; tabriklayman
+> 저는 잘못한 것이 없어요. | Men hech qanday xato qilmaganman. | men; xato qilgan; narsa; yo'q
+> 우리 매일 편지를 쓰자. | Kel, har kuni xat yozaylik. | biz; har kuni; xat; yozaylik
+w 딸 | qiz farzand
+w 선물 | sovg'a
+w 생일 | tug'ilgan kun
+w 편지 | xat
+w 사랑하다 | sevmoq
+g V + 고 싶다 | Istak: «...gim keladi». | 집에 가고 싶어요. = Uyga ketgim keladi. ; 쉬고 싶어요. = Dam olgim keladi.
+@ train-to-busan | Train to Busan | 부산행 | 2016 | film | Triller | B1 | 97bcFB4VnEk | Well Go USA Entertainment | Seuldan Busanga ketayotgan poyezdda omon qolish uchun kurash.
+> 기차가 곧 출발하니까 서두르세요. | Poyezd hozir jo'naydi, shoshiling. | poyezd; tez orada; jo'nagani uchun; shoshiling
+> 문을 닫지 않으면 위험해요. | Eshikni yopmasangiz, xavfli. | eshikni; yopish; -masa; xavfli
+> 무슨 일이 생겼는지 아무도 몰라요. | Nima bo'lganini hech kim bilmaydi. | qanday; ish; sodir bo'lganini; hech kim; bilmaydi
+> 아이를 먼저 구해야 합니다. | Avval bolani qutqarish kerak. | bolani; avval; qutqarish; kerak
+> 다음 역까지 얼마나 남았어요? | Keyingi bekatgacha qancha qoldi? | keyingi; bekatgacha; qancha; qoldi
+> 서로 도우면 살 수 있어요. | Bir-birimizga yordam bersak, omon qolamiz. | bir-biriga; yordam bersa; yashash; imkoni; bor
+w 기차 | poyezd
+w 출발하다 | jo'namoq
+w 위험하다 | xavfli bo'lmoq
+w 구하다 | qutqarmoq
+w 서로 | bir-biri
+g V/A + (으)면 | Shart: «agar ...sa». | 비가 오면 집에 있어요. = Yomg'ir yog'sa, uyda bo'laman. ; 시간이 있으면 오세요. = Vaqtingiz bo'lsa, keling.
+@ itaewon-class | Itaewon Class | 이태원 클라쓰 | 2020 | serial | Drama, biznes | B1 | uxJzM7ssZJU | Netflix K-Content | Kichik pab ochgan yigit yirik korporatsiyaga qarshi o'z yo'lini boshlaydi.
+> 제 가게를 여는 것이 꿈이었어요. | O'z do'konimni ochish orzuim edi. | mening; do'konimni; ochish; narsa; orzu edi
+> 실패해도 다시 시작하면 됩니다. | Muvaffaqiyatsiz bo'lsa ham, yana boshlasa bo'ladi. | yiqilsa ham; yana; boshlasa; bo'ladi
+> 저는 제 방식대로 살겠습니다. | Men o'z usulim bilan yashayman. | men; o'zimning; usulimcha; yashayman
+> 좋은 동료가 있어서 힘이 나요. | Yaxshi hamkasblarim borligi uchun kuch olaman. | yaxshi; hamkasb; borligi uchun; kuch; paydo bo'ladi
+> 돈보다 사람이 더 중요해요. | Puldan ko'ra odam muhimroq. | puldan ko'ra; odam; ko'proq; muhim
+> 십 년 동안 준비한 계획이에요. | Bu o'n yil tayyorlagan rejam. | o'n; yil; davomida; tayyorlangan; reja
+w 가게 | do'kon
+w 꿈 | orzu, tush
+w 실패하다 | muvaffaqiyatsiz bo'lmoq
+w 동료 | hamkasb
+w 계획 | reja
+g N + 보다 (더) | Taqqoslash: «...dan ko'ra (ko'proq)». | 버스보다 지하철이 빨라요. = Avtobusdan metro tezroq. ; 어제보다 더 추워요. = Kechagidan sovuqroq.
+@ squid-game | Squid Game | 오징어 게임 | 2021 | serial | Triller | B1 | oqxAJKy0ii4 | Netflix | Qarzga botgan odamlar bolalar o'yinlarida katta mukofot uchun qatnashadi.
+> 게임의 규칙을 잘 들으세요. | O'yin qoidalarini yaxshilab tinglang. | o'yinning; qoidalarini; yaxshilab; tinglang
+> 움직이면 바로 탈락입니다. | Qimirlasangiz, darhol chiqib ketasiz. | qimirlasa; darhol; chetlatilish
+> 참가자는 모두 한 줄로 서세요. | Ishtirokchilar hammasi bir qatorga tursin. | ishtirokchi; hammasi; bir; qatorga; turing
+> 어렸을 때 친구들과 이 놀이를 했어요. | Bolaligimda do'stlarim bilan bu o'yinni o'ynaganman. | yosh bo'lgan; payt; do'stlar bilan; bu; o'yinni; qilganman
+> 빚 때문에 잠을 잘 수 없어요. | Qarz tufayli uxlay olmayapman. | qarz; tufayli; uyquni; uxlash; imkoni; yo'q
+> 이제 그만하고 집에 가고 싶어요. | Endi bas qilib, uyga ketgim keladi. | endi; to'xtatib; uyga; borgisi; keladi
+w 규칙 | qoida
+w 움직이다 | qimirlamoq
+w 참가자 | ishtirokchi
+w 놀이 | (bolalar) o'yini
+w 빚 | qarz
+g N + 때문에 | Sabab (ko'pincha salbiy): «... tufayli». | 비 때문에 늦었어요. = Yomg'ir tufayli kechikdim. ; 일 때문에 바빠요. = Ish tufayli bandman.
+@ parasite | Parasite | 기생충 | 2019 | film | Drama, triller | B2 | hb1iOVvkykY | CJ ENM | Ikki oila — bir uy: boylik va kambag'allik orasidagi ko'rinmas chiziq.
+> 그 가족은 반지하 집에서 살고 있었다. | O'sha oila yarim yerto'la uyda yashardi. | o'sha; oila; yarim yerto'la; uyda; yashab; turardi
+> 과외 선생님을 구한다는 소식을 들었다. | Repetitor izlashayotgani haqidagi xabarni eshitdi. | qo'shimcha dars; o'qituvchini; izlayapti degan; xabarni; eshitdi
+> 부자라고 해서 다 행복한 것은 아니다. | Boy bo'lgani bilan hamma ham baxtli emas. | boy deb; shuning uchun; hammasi; baxtli; narsa; emas
+> 비가 많이 와서 집이 물에 잠겼다. | Yomg'ir ko'p yog'ib, uyni suv bosdi. | yomg'ir; ko'p; yog'ib; uy; suvga; botdi
+> 거짓말은 결국 드러나기 마련이다. | Yolg'on oxir-oqibat fosh bo'lishi tabiiy. | yolg'on; oxir-oqibat; fosh bo'lish; muqarrar
+> 계단을 내려갈수록 세상이 달라 보였다. | Zinadan tushgan sari dunyo boshqacha ko'rindi. | zinadan; tushgan sari; dunyo; boshqacha; ko'rindi
+w 반지하 | yarim yerto'la
+w 과외 | repetitorlik darsi
+w 부자 | boy odam
+w 거짓말 | yolg'on
+w 계단 | zina
+g V + (으)ㄹ수록 | «...gan sari»: bir holat kuchaysa, ikkinchisi ham o'zgaradi. | 읽을수록 재미있어요. = O'qigan sari qiziq. ; 생각할수록 어려워요. = O'ylagan sari qiyin.
+@ vincenzo | Vincenzo | 빈센조 | 2021 | serial | Jinoyat, komediya | B2 | S12-4mXCNj4 | Netflix K-Content | Italiyadan qaytgan advokat adolatsiz korporatsiyaga o'z usuli bilan qarshi chiqadi.
+> 변호사는 의뢰인을 끝까지 지켜야 한다. | Advokat mijozini oxirigacha himoya qilishi kerak. | advokat; mijozni; oxirigacha; himoya qilish; kerak
+> 증거가 없으면 재판에서 이길 수 없다. | Dalil bo'lmasa, sudda yutib bo'lmaydi. | dalil; bo'lmasa; sudda; yutish; imkoni; yo'q
+> 주민들은 건물을 지키려고 힘을 모았다. | Aholi binoni saqlab qolish uchun birlashdi. | aholi; binoni; saqlash uchun; kuchni; to'pladi
+> 그 회사는 법을 무시한 채 공장을 지었다. | O'sha kompaniya qonunni mensimay zavod qurdi. | o'sha; kompaniya; qonunni; mensimagan; holda; zavodni; qurdi
+> 상대방이 방심한 틈을 타서 움직였다. | Raqib bo'shashgan paytdan foydalanib harakat qildi. | raqib; bo'shashgan; fursatdan; foydalanib; harakat qildi
+> 정의는 저절로 이루어지지 않는다. | Adolat o'z-o'zidan qaror topmaydi. | adolat; o'z-o'zidan; amalga oshish; -maydi
+w 변호사 | advokat
+w 증거 | dalil
+w 재판 | sud jarayoni
+w 건물 | bino
+w 정의 | adolat
+g V + (으)려고 | Maqsad: «...ish uchun». | 한국에 가려고 공부해요. = Koreyaga borish uchun o'qiyapman. ; 사려고 돈을 모아요. = Sotib olish uchun pul yig'yapman.

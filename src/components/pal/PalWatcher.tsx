@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Pal, type PalKind } from './Pal';
 import { createPortal } from 'react-dom';
-import { palMood, palSay, palHush, startPalEyes, usePal, type PalMood } from './pal-store';
+import { currentMood, palMood, palSay, palHush, startPalEyes, usePal, type PalMood } from './pal-store';
 import { reducedMotion } from '../../engine/reduce-motion';
 
 export type PalLine = { text: string; mood?: PalMood };
@@ -65,7 +65,7 @@ export function PalWatcher({ app, pages, watch, hidden, kind }: Props) {
       clearTimeout(t);
       if (asleep.current) {
         asleep.current = false;
-        palMood('shock', 900);
+        palMood('happy', 1200);
       }
       t = window.setTimeout(() => { asleep.current = true; palMood('sleep'); }, 40_000);
     };
@@ -92,8 +92,8 @@ export function PalWatcher({ app, pages, watch, hidden, kind }: Props) {
 
 const SIZE = 60;
 /** Ustini yopadigan oynalar: maskot shu paytda yashirinadi. */
-const COVERS = '.zy-card, .cb, .in, .modal-back';
-const FACES: PalMood[] = ['wink', 'curious', 'happy', 'think', 'cool', 'love'];
+const COVERS = '.zy-card, .cb, .in, .modal-back, .rw, .st-word';
+const FACES: PalMood[] = ['happy', 'curious', 'wink'];
 
 /** Maskot bitta joyda — o'ng pastda, menyu ustida turadi (oldin ekran bo'ylab uchib, matn va tugmalarni to'sardi).
  *  Gapi yonidagi pufakda chiqadi; bosilsa — yordamchi ochiladi. Pastga aylantirilganda chetga chekinadi. */
@@ -131,7 +131,7 @@ function PalDock({ kind, say, sayId }: { kind: PalKind; say: string | null; sayI
   useEffect(() => {
     if (still) return;
     const id = window.setInterval(() => {
-      if (!document.hidden) palMood(FACES[Math.floor(Math.random() * FACES.length)], 2200);
+      if (!document.hidden && currentMood() === 'idle') palMood(FACES[Math.floor(Math.random() * FACES.length)], 2200);
     }, 14_000);
     return () => clearInterval(id);
   }, [still]);

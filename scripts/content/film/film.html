@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@900"><body style="margin:0;background:#000"><canvas id="c"></canvas><script type="module">
+import { SCENES } from './scenes.js'; import { cam, ease, use, C, TAU } from './art.js';
+const c = document.getElementById('c'); const g = c.getContext('2d'); const D = 10;
+const off = document.createElement('canvas');
+const paint = (x, W, H, sc, t) => { const k = Math.max(H / 540, W / 960); x.setTransform(k, 0, 0, k, W / 2 - (W / H > 1.5 ? 480 : sc.f) * k, 0); use(x); cam(t / D); sc.d(t); };
+window.names = Object.keys(SCENES); window.count = (n) => SCENES[n].length;
+/** Kadr: sahna boshida oldingi sahnadan ㅇ shaklidagi niqob bilan o'tiladi. */
+window.frame = (n, T, W, H, plain) => {
+  if (c.width !== W || c.height !== H) { c.width = off.width = W; c.height = off.height = H; }
+  const L = SCENES[n]; const i = Math.floor(T / D) % L.length; const t = T % D;
+  paint(g, W, H, L[i], t);
+  if (!plain && t < 0.6) {
+    const q = 1 - (1 - t / 0.6) ** 3; const R = q * Math.hypot(W, H) * 0.56; const o = off.getContext('2d');
+    paint(o, W, H, L[(i + L.length - 1) % L.length], D - 0.02 + t * 0.4); o.setTransform(1, 0, 0, 1, 0, 0); o.globalCompositeOperation = 'destination-out'; o.beginPath(); o.arc(W / 2, H / 2, R, 0, TAU); o.fill(); o.globalCompositeOperation = 'source-over';
+    g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(off, 0, 0); const l = g.createLinearGradient(0, 0, W, H); l.addColorStop(0, C.vio2); l.addColorStop(1, C.pink); g.strokeStyle = l; g.lineWidth = H * 0.05 * (1 - q) + 2; g.beginPath(); g.arc(W / 2, H / 2, R, 0, TAU); g.stroke();
+  }
+};
+window.shot = (n, T, W, H, plain, q = 0.93) => { window.frame(n, T, W, H, plain); return c.toDataURL('image/jpeg', q); };
+window.ready = document.fonts.load('900 40px "Noto Sans KR"', '술집편의점꿈맛있다101').then(() => true);
+</script>

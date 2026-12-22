@@ -2,10 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 import { countValue, uiMotionAllowed as motionAllowed } from '../engine/motion';
 
 /** Raqam o'zgarganda eski qiymatdan yangisiga «sanab» chiqadi (Count up). */
-export function CountUp({ value, ms = 700 }: { value: number; ms?: number }) {
-  const [shown, setShown] = useState(value);
-  const fromRef = useRef(value);
-  const shownRef = useRef(value);
+export function CountUp({ value, ms = 700, from: start }: { value: number; ms?: number; /** Ochilganda shu sondan sanab chiqadi. */ from?: number }) {
+  const init = start !== undefined && motionAllowed() ? start : value;
+  const [shown, setShown] = useState(init);
+  const fromRef = useRef(init);
+  const shownRef = useRef(init);
   const [bump, setBump] = useState(0);
 
   useEffect(() => {

@@ -37,43 +37,22 @@
 .cb-burst-mascot { position: relative; animation: cb-shrink .9s var(--out) both; }
 @keyframes cb-shrink { from { transform: scale(1.3); } }
 
-/* «Liga» — siqilib, baland sakrab, qo'nadi */
+/* «Liga» — pastdan ravon ko'tariladi */
 .cb-jump { position: relative; display: grid; place-items: center; }
 .cb-jump-m { transform-origin: 50% 100%; animation: cb-jump 2.08s var(--out) both; }
-@keyframes cb-jump {
-  0% { transform: scale(1.25, .55); }
-  30% { transform: scale(1.35, .45); }
-  38% { transform: translateY(-20%) scale(.8, 1.3); }
-  58% { transform: translateY(-120vh) scale(.9, 1.15); }
-  60% { transform: translateY(-120vh) scale(1); }
-  84% { transform: translateY(0) scale(.9, 1.12); }
-  92% { transform: scale(1.2, .8); }
-  100% { transform: none; }
-}
+@keyframes cb-jump { 0% { opacity: 0; transform: translateY(80px); } 40% { opacity: 1; transform: none; } }
 .cb-jump-shadow { width: 120px; height: 14px; border-radius: 50%; background: rgba(255, 255, 255, .12); margin-top: -6px; animation: cb-jshadow 2.08s var(--out) both; }
-@keyframes cb-jshadow { 50%, 70% { transform: scale(.2); opacity: 0; } }
+@keyframes cb-jshadow { 0% { transform: scale(.5); opacity: 0; } 40% { transform: none; opacity: 1; } }
 
-/* «Qaytdingiz» — uxlab yotgan maskot uyg'onib sakraydi */
+/* «Qaytdingiz» — uxlab yotgan maskot uyg'onadi */
 .cb-welcome { --cb-a: #7B5CF0; --cb-b: #FF8FD0; }
 .cb-v-apex.cb-welcome { --cb-a: #10B981; --cb-b: #A3E635; }
 .cb-welcome .cb-jump-m { animation: cb-wake 3.36s var(--out) both; }
 .cb-welcome .cb-jump-m .zy-face { animation: cb-eyes 3.36s steps(1) both; }
 @keyframes cb-eyes { 0%, 44% { opacity: .35; } 45% { opacity: 1; } }
-@keyframes cb-wake {
-  0% { transform: scale(1.3, .55); }
-  15% { transform: scale(1.34, .52); }
-  30% { transform: scale(1.3, .55); }
-  44% { transform: scale(1.3, .55) rotate(-6deg); }
-  50% { transform: scale(1.4, .45); }
-  58% { transform: translateY(-20%) scale(.8, 1.3); }
-  72% { transform: translateY(-120vh) scale(.9, 1.15); }
-  74% { transform: translateY(-120vh) scale(1); }
-  90% { transform: translateY(0) scale(.9, 1.12); }
-  95% { transform: scale(1.2, .8); }
-  100% { transform: none; }
-}
+@keyframes cb-wake { 0% { transform: scale(.94); opacity: 0; } 14%, 50% { transform: scale(.94); opacity: 1; } 72%, 100% { transform: none; } }
 .cb-welcome .cb-jump-shadow { animation: cb-wshadow 3.36s var(--out) both; }
-@keyframes cb-wshadow { 0%, 50% { transform: scale(1.3); } 66%, 84% { transform: scale(.2); opacity: 0; } }
+@keyframes cb-wshadow { 0% { opacity: 0; } 14% { opacity: 1; } }
 .cb-zzz { position: absolute; left: 60%; top: -20px; display: flex; gap: 4px; font-weight: 900; color: var(--cb-b); pointer-events: none; }
 .cb-zzz i { font-style: normal; font-size: 18px; opacity: 0; animation: cb-z 1.6s ease-out infinite; }
 .cb-zzz i:nth-child(2) { font-size: 24px; animation-delay: .48s; }
@@ -93,16 +72,17 @@
 .cb-stage { width: min(420px, 100%); padding: 24px 20px calc(24px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: center; text-align: center; }
 .cb-hero { position: relative; height: 210px; display: grid; place-items: center; }
 .cb-hero-m { animation: cb-arrive 1.12s var(--spring) both, cb-flap 2.56s ease-in-out 1.12s infinite; }
-@keyframes cb-arrive { from { transform: translateY(60px) scale(.5); opacity: 0; } }
-@keyframes cb-flap { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-10px) rotate(2deg); } }
+@keyframes cb-arrive { from { transform: translateY(40px) scale(.92); opacity: 0; } }
+@keyframes cb-flap { 0%, 100% { transform: none; } 50% { transform: translateY(-6px); } }
 .cb-league .cb-hero-m { animation: cb-wobble 1.44s var(--out) both, cb-flap 2.56s ease-in-out 1.44s infinite; }
-@keyframes cb-wobble { 0% { transform: rotate(0); } 25% { transform: rotate(-12deg); } 55% { transform: rotate(9deg); } 80% { transform: rotate(-4deg); } 100% { transform: none; } }
+@keyframes cb-wobble { from { transform: translateY(30px); opacity: 0; } to { transform: none; } }
 .cb-titlebox { position: relative; display: flex; align-items: center; gap: 8px; margin-top: 6px; }
 .cb-title { margin: 0; font: 800 clamp(22px, 6.6vw, 29px)/1.18 Unbounded, 'Noto Sans KR', sans-serif; letter-spacing: -.02em; color: var(--cb-ink); text-wrap: balance; animation: cb-pop .8s var(--spring) .4s both; }
 @keyframes cb-pop { from { transform: translateY(18px); opacity: 0; } }
 .cb-sub { margin: 10px 0 0; max-width: 320px; font-size: 15.5px; line-height: 1.45; color: rgba(255, 255, 255, .78); animation: cb-up .72s var(--out) .64s both; }
 @keyframes cb-up { from { transform: translateY(12px); opacity: 0; } }
 .cb-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 10px; width: 100%; margin-top: 22px; }
+.cb-stats.four { grid-template-columns: 1fr 1fr; }
 .cb-stat { display: flex; flex-direction: column-reverse; gap: 4px; padding: 16px 8px; border: 1px solid rgba(238, 240, 255, .12); border-radius: 24px; background: rgba(238, 240, 255, .07); animation: cb-card .7s var(--out) calc(.7s + var(--i) * .08s) both; }
 .cb-stat b { font-size: 12px; font-weight: 600; color: rgba(238, 240, 255, .72); }
 .cb-stat span { font: 800 20px/1.1 Unbounded, 'Noto Sans KR', sans-serif; color: var(--c); }
@@ -117,7 +97,7 @@
 /* «Zarar» — maskot devor ortidan cho'chib chiqadi */
 .cb-wall { position: absolute; bottom: 8px; width: 200px; height: 70px; border-radius: 18px; background: rgba(255, 255, 255, .08); z-index: 2; }
 .cb-loss .cb-hero-m { animation: cb-peek 1.28s var(--spring) both, cb-flap 3.52s ease-in-out 3.04s infinite; }
-@keyframes cb-peek { from { transform: translateY(90px); } 60% { transform: translateY(-14px) scale(.92, 1.1); } }
+@keyframes cb-peek { from { transform: translateY(90px); } to { transform: none; } }
 
 @media (prefers-reduced-motion: reduce) {
   .cb *, .cb { animation: none !important; transition: none !important; }

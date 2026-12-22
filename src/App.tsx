@@ -9,7 +9,9 @@ import { BoltIcon, CoinIcon, FishIcon } from './components/TopBarIcons';
 import { Ic } from './components/Icons';
 import { ViviWalker } from './components/ViviWalker';
 import { lazy, memo, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { grantSuperFreeze, LEAGUES, MAX_HEARTS, msToNextHeart, streakActiveToday } from './engine/game';
+import { grantSuperFreeze, LEAGUES, MAX_HEARTS, msToNextHeart, pendingLevel, streakActiveToday, xpLevel } from './engine/game';
+import { useParams } from './engine/study';
+import { RewardScene } from './components/RewardScene';
 import { dayKey } from './engine/time';
 import { useStore } from './state/store';
 import { useAccount } from './state/account';
@@ -38,8 +40,8 @@ const loaders = {
   Dictionary: () => import('./screens/Dictionary').then((m) => ({ default: m.Dictionary })),
   Topik: () => import('./screens/Topik').then((m) => ({ default: m.Topik })),
   Admin: () => import('./screens/Admin').then((m) => ({ default: m.Admin })),
-  Books: () => import('./screens/Books').then((m) => ({ default: m.Books })),
-  Scenes: () => import('./screens/Scenes').then((m) => ({ default: m.Scenes })),
+  Library: () => import('./screens/Library').then((m) => ({ default: m.LibraryScreen })),
+  Drama: () => import('./screens/Drama').then((m) => ({ default: m.Drama })),
   Games: () => import('./screens/Games').then((m) => ({ default: m.Games })),
   Session: () => import('./screens/Session').then((m) => ({ default: m.Session })),
 };
@@ -51,8 +53,8 @@ const About = lazy(loaders.About);
 const Dictionary = lazy(loaders.Dictionary);
 const Topik = lazy(loaders.Topik);
 const Admin = lazy(loaders.Admin);
-const Books = lazy(loaders.Books);
-const Scenes = lazy(loaders.Scenes);
+const Library = lazy(loaders.Library);
+const Drama = lazy(loaders.Drama);
 const Games = lazy(loaders.Games);
 const Session = lazy(loaders.Session);
 if (typeof window !== 'undefined') {
@@ -73,30 +75,36 @@ function useMedia(q: string): boolean {
   );
 }
 
-const Loading = () => <div className="page-loading" aria-busy="true" />;
+const Loading = () => <div className="gt-page gt-skel gt-pageskel" aria-busy="true"><span /><span /><span /><span /></div>;
 
 /** Sahifa ichi: faqat id/onStart o'zgarsa chiziladi (ko'rsatish/yashirish uni qayta chizmaydi). */
 /** Pastki menyuda yo'q sahifalar (TOPIK, Lug'at, Ilova haqida, Admin) uchun tepada «Orqaga» — qaysi bo'limga qaytadi. */
-const BACK_TO: Partial<Record<Tab, Tab>> = { dict: 'practice', topik: 'practice', books: 'practice', scenes: 'practice', games: 'practice', about: 'profile', admin: 'profile' };
+const BACK_TO: Partial<Record<Tab, Tab>> = { dict: 'practice', topik: 'practice', books: 'practice', drama: 'practice', games: 'practice', about: 'profile', admin: 'profile' };
 const BACK_LABEL: Partial<Record<Tab, string>> = { practice: 'Mashqlar', profile: 'Profil' };
+
+/** «Orqaga»: ochiq kitob yoki lavhadan katalogga, katalogdan bo'limga. */
+function BackPill({ id, to }: { id: Tab; to: Tab }) {
+  const inside = !!useParams(id).get('id');
+  return (
+    <button
+      type="button"
+      className="back-pill"
+      onClick={() => {
+        stopSpeaking();
+        location.hash = inside ? `#/${id}` : `#/${to}`;
+      }}
+    >
+      <span className="back-pill-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M15 5l-7 7 7 7" /></svg></span>
+      {inside ? 'Katalog' : BACK_LABEL[to] ?? 'Orqaga'}
+    </button>
+  );
+}
 
 const PaneBody = memo(function PaneBody({ id, onStart, onManageAiConsent }: { id: Tab; onStart: (c: SessionConfig) => void; onManageAiConsent: () => void }) {
   const backTo = BACK_TO[id];
   return (
     <Suspense fallback={<Loading />}>
-      {backTo && (
-        <button
-          type="button"
-          className="back-pill"
-          onClick={() => {
-            stopSpeaking();
-            location.hash = `#/${backTo}`;
-          }}
-        >
-          <span className="back-pill-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M15 5l-7 7 7 7" /></svg></span>
-          {BACK_LABEL[backTo] ?? 'Orqaga'}
-        </button>
-      )}
+      {backTo && <BackPill id={id} to={backTo} />}
       {id === 'learn' && <Learn onStart={onStart} />}
       {id === 'tutor' && <Tutor />}
       {id === 'practice' && <Practice onStart={onStart} />}
@@ -106,8 +114,8 @@ const PaneBody = memo(function PaneBody({ id, onStart, onManageAiConsent }: { id
       {id === 'about' && <About />}
       {id === 'dict' && <Dictionary />}
       {id === 'topik' && <Topik />}
-      {id === 'books' && <Books />}
-      {id === 'scenes' && <Scenes />}
+      {id === 'books' && <Library />}
+      {id === 'drama' && <Drama />}
       {id === 'games' && <Games />}
       {id === 'admin' && <Admin />}
     </Suspense>
@@ -136,7 +144,7 @@ const Pane = memo(function Pane({ id, on, leaveTop, dir, onStart, onManageAiCons
 import { initAds, loadAdsense, maybeInterstitial, setImmersive } from './engine/ads';
 import { stopSpeaking } from './engine/audio';
 
-type Tab = 'learn' | 'tutor' | 'practice' | 'leagues' | 'profile' | 'shop' | 'about' | 'admin' | 'dict' | 'topik' | 'books' | 'scenes' | 'games';
+type Tab = 'learn' | 'tutor' | 'practice' | 'leagues' | 'profile' | 'shop' | 'about' | 'admin' | 'dict' | 'topik' | 'books' | 'drama' | 'games';
 
 const TABS: { id: Tab; label: string; icon: string }[] = [
   { id: 'learn', label: 'Darslar', icon: '🚇' },
@@ -150,8 +158,10 @@ const TABS: { id: Tab; label: string; icon: string }[] = [
 const TAB_ITEMS: readonly TabItem<Tab>[] = TABS.map((t) => ({ id: t.id, label: t.label, icon: (on: boolean) => <TabIcon id={t.id} on={on} /> }));
 
 function readTab(): Tab {
-  const h = location.hash.replace('#/', '').split('?')[0] as Tab;
-  return TABS.some((t) => t.id === h) || h === 'about' || h === 'admin' || h === 'dict' || h === 'topik' || h === 'books' || h === 'scenes' || h === 'games' ? h : 'learn';
+  const raw = location.hash.replace('#/', '').split('?')[0];
+  if (raw === 'scenes') return 'drama'; // eski havola: Lavhalar o'rnida K-Drama bo'limi
+  const h = raw as Tab;
+  return TABS.some((t) => t.id === h) || h === 'about' || h === 'admin' || h === 'dict' || h === 'topik' || h === 'books' || h === 'drama' || h === 'games' ? h : 'learn';
 }
 
 // Maskot har sahifada qanday kayfiyatda va nima deydi (kunda bir marta).
@@ -163,6 +173,18 @@ const GT_PAL_PAGES = {
   profile: { mood: 'love', say: 'Natijalaringiz bilan faxrlanaman!' },
   tutor: { mood: 'listen' },
 } as const;
+
+/** Yangi Hori darajasi: XP qayerdan kelganidan qat'i nazar (dars, suhbat, lavha, kitob) bir marta nishonlanadi. */
+function LevelWatcher({ hold }: { hold: boolean }) {
+  const { state, update } = useStore();
+  const { level } = xpLevel(state.xp);
+  useEffect(() => {
+    if (state.levelSeen === undefined) update((s) => (s.levelSeen === undefined ? { ...s, levelSeen: xpLevel(s.xp).level } : s));
+  }, [state.levelSeen, update]);
+  const close = useCallback(() => update((s) => ({ ...s, levelSeen: xpLevel(s.xp).level })), [update]);
+  if (hold || pendingLevel(state) === null) return null;
+  return <RewardScene scene={{ kind: 'level', level }} onClose={close} />;
+}
 
 export function App() {
   const { state } = useStore();
@@ -304,7 +326,7 @@ export function App() {
       telegramBack(sheet || !!session || !!parent, () => {
         if (closeTopSheet()) return;
         if (sessionOpen.current) history.back();
-        else if (parent) location.hash = `#/${parent}`;
+        else if (parent) location.hash = `#/${/[?&]id=/.test(location.hash) ? readTab() : parent}`; // ochiq kitob/lavha → katalog
         else setSession(null);
       }),
     [session, parent, sheet],
@@ -413,6 +435,7 @@ export function App() {
           </div>
         </div>
       )}
+      <SafeMount><LevelWatcher hold={tab === 'games' || tab === 'tutor' || tab === 'books' || tab === 'drama' || !!blocked || aiConsentOpen} /></SafeMount>
       <AiConsentDialog open={aiConsentOpen} preselectAll={aiConsentNeeded} onClose={() => (setAiConsentOpen(false), setAiConsentNeeded(false))} />
     </div>
   );
@@ -459,7 +482,7 @@ function TopBar({ onShop, onProfile }: { onShop: () => void; onProfile: () => vo
         <button type="button" className={`gt-w streak ${active ? 'on' : ''}`} title="Kunlik seriya" onClick={onProfile}>
           <StreakFlame on={active} /> <b><TearDay value={state.streak}><CountUp value={state.streak} /></TearDay></b>
         </button>
-        <button type="button" className="gt-w gems" title="Horilar" onClick={onShop}>
+        <button type="button" className="gt-w gems" data-coins title="Horilar" onClick={onShop}>
           <CoinIcon /> <b><CountUp value={state.gems} /></b>
         </button>
         <button type="button" className={`gt-w heart ${full ? '' : 'empty'}`} title="Baliqchalar (xato qilsangiz kamayadi)" onClick={onShop}>

@@ -131,13 +131,13 @@ export function Practice({ onStart }: { onStart: (c: SessionConfig) => void }) {
       <div className="gt-duo">
         <a href="#/books" className="gt-card gt-tile">
           <span className="gt-ico"><Ic name="book" size={24} /></span>
-          <b>Kitoblar</b>
-          <small>Hikoya o'qing va tinglang</small>
+          <b>Kutubxona</b>
+          <small>Kitoblar va hikoyalar</small>
         </a>
-        <a href="#/scenes" className="gt-card gt-tile">
+        <a href="#/drama" className="gt-card gt-tile">
           <span className="gt-ico pink"><Ic name="film" size={24} /></span>
-          <b>Lavhalar</b>
-          <small>Eshiting va to'ldiring</small>
+          <b>K-Drama & kino</b>
+          <small>Mashhur lavhalar bilan</small>
         </a>
       </div>
 

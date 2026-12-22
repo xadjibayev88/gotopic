@@ -124,6 +124,16 @@ export function db(): DatabaseSync {
       kill_switch_active INTEGER NOT NULL DEFAULT 1 CHECK (kill_switch_active IN (0, 1)),
       updated_at INTEGER NOT NULL
     );
+    CREATE TABLE IF NOT EXISTS content_items (
+      id TEXT PRIMARY KEY,
+      kind TEXT NOT NULL CHECK (kind IN ('clip', 'book')),
+      data TEXT NOT NULL,
+      proof TEXT NOT NULL,
+      published INTEGER NOT NULL DEFAULT 0 CHECK (published IN (0, 1)),
+      created_by TEXT NOT NULL,
+      created_at INTEGER NOT NULL,
+      updated_at INTEGER NOT NULL
+    );
     INSERT OR IGNORE INTO ai_quota_controls (id, kill_switch_active, updated_at) VALUES (1, 1, 0);
   `);
   // Migratsiya: sessiyalarni bekor qilish uchun versiya (parol o'zgarsa / hisob egallansa — eski tokenlar o'ladi).

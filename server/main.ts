@@ -7,6 +7,8 @@ import { createHash, randomBytes } from 'node:crypto';
 import { extname, join, normalize, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { compressible, encodeFor, warmCompressed } from './compress.ts';
+import { listContent, publishedContent, saveContent, setContent } from './content.ts';
+import type { ContentInput } from '../src/shared/study.ts';
 import { telegramBotId } from './accounts.ts';
 import { collectStats, dashSigOk, recordVisit, statsTokenOk, type VisitSource } from './stats.ts';
 import { db } from './db.ts';
@@ -190,7 +192,7 @@ const CSP_BASE = [
   "font-src 'self' data:",
   "style-src 'self' 'unsafe-inline' https://accounts.google.com",
   "connect-src 'self' https://*.wikipedia.org https://*.wikimedia.org https://accounts.google.com https://*.google.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://telegram.org https://oauth.telegram.org",
-  "frame-src 'self' https://accounts.google.com https://oauth.telegram.org https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://www.facebook.com https://appleid.apple.com",
+  "frame-src 'self' https://accounts.google.com https://oauth.telegram.org https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://www.facebook.com https://appleid.apple.com https://www.youtube-nocookie.com",
   "worker-src 'self'",
   "manifest-src 'self'",
   'upgrade-insecure-requests',
@@ -421,6 +423,39 @@ const routeHandlers: RouteTable = Object.freeze(registerClientLogRoute({
     const ok = decideReview(Number(b.id), b.action === 'approve');
     console.log('audit', JSON.stringify({ at: new Date().toISOString(), admin: uid, review: Number(b.id), action: b.action === 'approve' ? 'approve' : 'reject', ok }));
     json(res, ok ? 200 : 409, { ok });
+  },
+
+  // O'quv kontenti: K-Drama lavhalari va kitoblar (admin qo'shganlari).
+  'GET /api/content': (_req, res) => json(res, 200, publishedContent()),
+
+  'GET /api/admin/content': (req, res) => {
+    const uid = currentUserId(req);
+    if (!uid || !isAdmin(uid)) return json(res, 403, { message: "Ruxsat yo'q" });
+    json(res, 200, { items: listContent() });
+  },
+
+  'POST /api/admin/content': async (req, res) => {
+    const uid = currentUserId(req);
+    if (!uid || !isAdmin(uid)) return json(res, 403, { message: "Ruxsat yo'q" });
+    if (!originOk(req)) return json(res, 403, { message: 'Ruxsat etilmagan manba' });
+    const b = (await readBody(req, 200_000).catch(() => null)) as ContentInput | null;
+    if (!b || typeof b !== 'object') return json(res, 400, { message: "So'rov noto'g'ri" });
+    const r = await saveContent(uid, b);
+    console.log('audit', JSON.stringify({ at: new Date().toISOString(), admin: uid, content: r.ok ? r.id : null, action: 'save', ok: r.ok }));
+    json(res, r.ok ? 200 : 400, r);
+  },
+
+  'POST /api/admin/content/state': async (req, res) => {
+    const uid = currentUserId(req);
+    if (!uid || !isAdmin(uid)) return json(res, 403, { message: "Ruxsat yo'q" });
+    if (!originOk(req)) return json(res, 403, { message: 'Ruxsat etilmagan manba' });
+    const b = (await readBody(req).catch(() => ({}))) as { id?: unknown; action?: unknown };
+    const action = (['publish', 'hide', 'delete'] as const).find((a) => a === b.action);
+    if (!action) return json(res, 400, { message: "Amal noto'g'ri" });
+    const id = String(b.id ?? '').slice(0, 60);
+    const ok = setContent(id, action);
+    console.log('audit', JSON.stringify({ at: new Date().toISOString(), admin: uid, content: id, action, ok }));
+    json(res, ok ? 200 : 404, { ok });
   },
 
   // Statistika: ilova ochilganda va har 5 daqiqada — anonim qurilma ID (mehmonlar ham sanaladi).
