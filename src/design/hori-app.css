@@ -59,3 +59,11 @@
 .gm-end .gt-end-hori, .ld-finish .gt-end-hori { display: block; }
 .gt-load-hori { position: fixed; left: 50%; top: 46%; transform: translate(-50%, -50%); animation: gt-load 320ms var(--ease) 300ms backwards; }
 @keyframes gt-load { from { opacity: 0; } }
+
+/* Quloqchin va toj bosh ustida: pufakcha ularni yopmaydi. */
+.mk:is([data-emotion='listening'], [data-emotion='levelUp']) > .mk-say-top { bottom: calc(100% + 8px); }
+/* Hori panjalari sarlavhaga tegmaydi. */
+.cb-v-gotopic .cb-titlebox { margin-top: 22px; }
+/* Umumiy `.empty` (bo'sh ro'yxat) qoidasi hamyondagi baliqchaga tegmasin. */
+.gt-w.heart.empty { flex-direction: row; gap: 5px; padding: 5px 11px 5px 8px; border-radius: 19px; }
+.gt-w .tbi-fish.empty { display: inline-block; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }

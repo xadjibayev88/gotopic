@@ -2,7 +2,7 @@
 import sys,os,subprocess,numpy as np
 from PIL import Image,ImageDraw,ImageFont,ImageFilter,ImageChops
 W,H,FP=1080,1920,24
-CL=[('salom','Salom!',60),('xursand','Xursand',36),('hayajon','Hayajon',48),('oylash',"O‘ylash",72),('kozqis',"Ko‘z qisish",48),('xafa','Xafa',72),('hayrat','Hayrat',48),('dalda','Dalda',58),('uyqu','Uyqu',72),('tingla','Tinglash',48),('gapir','Gapirish',58),('galaba',"G‘alaba",48),('dars','Dars',72),('kubok','Kubok',58),('idle','Kutish',72)]
+CL=[('salom','Salom!',60),('xursand','Xursand',36),('hayajon','Hayajon',48),('oylash',"O‘ylash",72),('kozqis',"Ko‘z qisish",48),('xafa','Xafa',72),('hayrat','Hayrat',48),('dalda','Ruhlantirish',58),('uyqu','Uyqu',72),('tingla','Tinglash',48),('gapir','Gapirish',58),('galaba',"G‘alaba",48),('dars','Dars',72),('kubok','G‘alaba',58),('idle','Kutish',72)]
 def _f(p,w):
     c={}
     def g(s):
@@ -36,10 +36,10 @@ def glyph(d,n,t):
     if n=='gapir':
         for i in range(3):
             q=.5+.5*np.sin(2*np.pi*(t*1.6-i*.18));r=50+42*i;d.arc((840-r,900-r,840+r,900+r),-42,42,fill=(180,156,255) if q>.35 else (92,78,170),width=16)
-    if n in('kubok','galaba'):
+    if n=='kubok':
         s='+100 XP';w=300*k;x,y=540,1640+f*.6;d.rounded_rectangle((x-w,y-58*k,x+w,y+58*k),58*k,fill='#12153A',outline='#FFD23F',width=4);tx(s,x,y,56,'#FFD23F')
 def video():
-    B=bg();sh=Image.new('L',(W,H),0);ImageDraw.Draw(sh).ellipse((290,1455,790,1520),fill=150);sh=sh.filter(ImageFilter.GaussianBlur(22));S=2.05
+    B=bg();sh=Image.new('L',(W,H),0);ImageDraw.Draw(sh).ellipse((300,1378,780,1440),fill=150);sh=sh.filter(ImageFilter.GaussianBlur(22));S=2.05
     ff=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FP),'-i','-','-c:v','libx264','-preset','medium','-crf','17','-pix_fmt','yuv420p','-movflags','+faststart',sys.argv[2]],stdin=subprocess.PIPE)
     prev=None;px=lambda im,x:(int((W-im.width)/2+x),455)
     for ci,(n,lab,N) in enumerate(CL):
