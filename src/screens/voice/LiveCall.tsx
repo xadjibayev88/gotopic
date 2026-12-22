@@ -34,6 +34,15 @@ export function LiveCallScreen({ options, subtitles, onEnded }: { options: LiveO
     }
   }, [s.phase]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // Mikrofon balandligi har lahzada o'zgaradi: Hori so'zlar orasida holatini almashtiravermasligi uchun tinglash biroz ushlab turiladi.
+  const loud = s.micLevel > 0.08;
+  const [hearing, setHearing] = useState(false);
+  useEffect(() => {
+    if (loud) { setHearing(true); return; }
+    const t = setTimeout(() => setHearing(false), 1500);
+    return () => clearTimeout(t);
+  }, [loud]);
+
   const lastTutor = [...s.turns].reverse().find((t) => t.role === 'tutor')?.text ?? '';
   const lastUser = [...s.turns].reverse().find((t) => t.role === 'user')?.text ?? '';
   const clean = (t: string) => t.replace(/\[\[[^\]]*\]\]/g, '').replace(/\[\/?fr\]/gi, '').replace(/\s{2,}/g, ' ').trim();
@@ -61,7 +70,7 @@ export function LiveCallScreen({ options, subtitles, onEnded }: { options: LiveO
       <main className="call-stage">
         <div className="call-avatar" aria-hidden="true">
           <KruaLive
-            cue={{ ...s.cue, state: s.phase === 'speaking' ? 'speaking' : s.phase === 'connecting' ? 'thinking' : s.micLevel > 0.08 ? 'listening' : 'idle' }}
+            cue={{ ...s.cue, state: s.phase === 'speaking' ? 'speaking' : s.phase === 'connecting' ? 'thinking' : hearing ? 'listening' : 'idle' }}
             level={s.phase === 'speaking' ? s.level : s.micLevel}
             size={Math.min(300, Math.round(window.innerWidth * 0.62))}
           />

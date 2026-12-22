@@ -12,6 +12,8 @@ export interface Character {
   sample: string;
   color: string;
   icon: string;
+  /** Tanlanganda Hori ko'rsatadigan hissiyot (uslubning yuzi). */
+  emotion: 'greeting' | 'reading' | 'motivation' | 'wink' | 'thinking';
   consent?: boolean;
   /** Faqat 18 yoshdan kattalar uchun (yoshni tasdiqlash kerak). */
   adult?: boolean;
@@ -20,6 +22,7 @@ export interface Character {
 export const CHARACTERS: Character[] = [
   {
     id: 'classic',
+    emotion: 'greeting',
     name: 'Klassik Hori',
     tagline: 'Muvozanatli ustoz',
     description: "Do'stona, aniq va sabrli. Kundalik mashq uchun eng yaxshi tanlov.",
@@ -29,6 +32,7 @@ export const CHARACTERS: Character[] = [
   },
   {
     id: 'strict',
+    emotion: 'reading',
     name: 'Professor Hori',
     tagline: 'Talabchan murabbiy',
     description: "Bo'sh maqtov yo'q. Har bir javobni to'liq gap bilan talab qiladi.",
@@ -39,6 +43,7 @@ export const CHARACTERS: Character[] = [
   },
   {
     id: 'kind',
+    emotion: 'motivation',
     name: 'Romantik Hori',
     tagline: 'Sevgi va iliqlik bilan',
     description: "«Jonim, asalim, farishtam» — har bir so'zingizni sevgi bilan qadrlaydi, yurakchalar va o'pichlar bilan o'rgatadi.",
@@ -48,6 +53,7 @@ export const CHARACTERS: Character[] = [
   },
   {
     id: 'witty',
+    emotion: 'wink',
     name: 'Hazilkash Hori',
     tagline: 'Hozirjavob va kinoyali',
     description: 'Aqlli hazillar bilan sizni hushyor tutadi. Zerikish taqiqlangan.',
@@ -57,6 +63,7 @@ export const CHARACTERS: Character[] = [
   },
   {
     id: 'adult',
+    emotion: 'thinking',
     name: 'Bezori Hori 18+',
     tagline: 'Faqat kattalar uchun',
     description: "Tili achchiq, uyalmas yo'lbars: so'kinadi, qovuradi, ko'cha jargoni va kattalar mavzularini o'rgatadi.",

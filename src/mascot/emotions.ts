@@ -27,5 +27,7 @@ export const EMOTION_META: Record<MascotEmotion, EmotionMeta> = {
   motivation: { clip: 'motivation', title: 'Dalda', ms: 2400, priority: 3 },
   levelUp: { clip: 'levelUp', title: 'Yangi daraja', ms: 6000, priority: 6 },
 };
+/** Qisqa ishoralar: turg'un holat qilib berilsa ham shuncha ms o'ynaydi, keyin Hori tinch turadi (cheksiz sakramaydi, qo'l silkitmaydi). */
+export const GESTURE_MS: Partial<Record<MascotEmotion, number>> = { greeting: 2500, happy: 3000, excited: 4000, wink: 2000, surprised: 2000, motivation: 4800 };
 /** Doimiy holat bo'la oladigan emotsiyalar (sahifa/mashq holati); qolganlari reaksiya: tugagach holatga qaytadi. */
 export const isMascotEmotion = (v: unknown): v is MascotEmotion => typeof v === 'string' && v in EMOTION_META;

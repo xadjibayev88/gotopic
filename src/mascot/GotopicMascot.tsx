@@ -3,7 +3,7 @@
 import { memo, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { reducedMotion } from '../engine/reduce-motion';
 import { toEmotion, type AnyEmotion } from './alias';
-import { EMOTION_META, MascotEmotion, type ClipName } from './emotions';
+import { EMOTION_META, GESTURE_MS, MascotEmotion, type ClipName } from './emotions';
 import { frameFor, place, type Frame } from './frame';
 import { MascotBubble, type BubbleSide } from './MascotBubble';
 import { mascot, useMascot } from './controller';
@@ -22,7 +22,7 @@ export type GotopicMascotProps = {
   talks?: BubbleSide | false; say?: string | null;
   /** Bir martalik reaksiya: `key` o'zgarganda o'ynaydi va `emotion` ga qaytadi. */
   react?: { emotion: AnyEmotion; ms?: number; key: number | string };
-  outfit?: OutfitName; frame?: Frame; clip?: ClipName; speed?: number; className?: string; style?: CSSProperties; label?: string;
+  outfit?: OutfitName; frame?: Frame; clip?: ClipName; speed?: number; /** Qisqa ishora ham to'xtamay aylansin (faqat Animation Studio). */ loop?: boolean; className?: string; style?: CSSProperties; label?: string;
 };
 const TAPS = [MascotEmotion.Wink, MascotEmotion.Happy, MascotEmotion.Excited, MascotEmotion.Surprised];
 const still = () => reducedMotion();
@@ -36,14 +36,24 @@ function Live({ emotion, talks, say, ...p }: GotopicMascotProps) {
   return <Figure {...p} emotion={emotion === 'auto' || !emotion ? s.emotion : emotion} turn={emotion === 'auto' ? s.turn : 0} talks={talks} say={say ?? (talks ? s.say : null)} sayId={s.sayId} />;
 }
 
-function Figure({ emotion, size = 'medium', animated = true, showShadow = true, onTap, interactive = false, talks = false, say, sayId = 0, react, outfit, frame, clip, speed = 1, className = '', style, label, turn = 0 }: Omit<GotopicMascotProps, 'emotion'> & { emotion: AnyEmotion | 'auto'; turn?: number; sayId?: number }) {
+function Figure({ emotion, size = 'medium', animated = true, showShadow = true, onTap, interactive = false, talks = false, say, sayId = 0, react, outfit, frame, clip, speed = 1, loop = false, className = '', style, label, turn = 0 }: Omit<GotopicMascotProps, 'emotion'> & { emotion: AnyEmotion | 'auto'; turn?: number; sayId?: number }) {
   const px = typeof size === 'number' ? size : MASCOT_SIZES[size];
   const fr = frame ?? frameFor(px);
   const worn = useHoriOutfit();
   const wear = outfit ?? worn;
   const [own, setOwn] = useState<{ e: MascotEmotion; n: number } | null>(null);
   const base = toEmotion(emotion as AnyEmotion);
-  const now = own?.e ?? base;
+  // Ishora (salom, quvonch, ko'z qisish…) bir marta o'ynaydi, so'ng Hori tinch holatga o'tadi.
+  const [live, setLive] = useState(false);
+  const gesture = `${base}:${turn}`, [done, setDone] = useState('');
+  const now = own?.e ?? (done === gesture ? MascotEmotion.Blinking : base);
+  useEffect(() => {
+    setDone('');
+    const ms = GESTURE_MS[base];
+    if (loop || clip || !live || !ms) return;
+    const t = window.setTimeout(() => setDone(gesture), ms);
+    return () => clearTimeout(t);
+  }, [gesture, live, loop, clip]); // eslint-disable-line react-hooks/exhaustive-deps
   // To'liq libos (bosh kiyim bilan) faqat tinch holat klipida bor; boshqa holatlarda koftaning rangi almashadi.
   const dressed = `w_${wear}`;
   const costume = !clip && outfit !== undefined && wear !== 'default' && now === MascotEmotion.Blinking && hasClip(dressed);
@@ -51,7 +61,6 @@ function Figure({ emotion, size = 'medium', animated = true, showShadow = true, 
   const tint = costume || wear === 'default' ? null : OUTFITS[wear].tint;
 
   const box = useRef<HTMLSpanElement>(null), cv = useRef<HTMLCanvasElement>(null), view = useRef<View | null>(null), shade = useRef<HTMLElement>(null);
-  const [live, setLive] = useState(false);
   const [off, setOff] = useState(false);
   const runs = animated && !off && px >= 46;
   const want = useRef(name); want.current = name;

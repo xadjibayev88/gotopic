@@ -12,7 +12,10 @@ export function KruaLive({
   pressed = false,
   className = '',
   emotion,
+  interactive,
 }: {
+  /** Bosilganda Hori javob beradi. */
+  interactive?: boolean;
   emotion?: EmotionName;
   /** Untrusted input is revalidated here even when a caller already validated it. */
   cue?: unknown;
@@ -37,7 +40,7 @@ export function KruaLive({
     >
       <div className="krua-orb" aria-hidden="true"><i /><i /><i /></div>
       <div className="krua-glow" aria-hidden="true" />
-      <Mascot cue={safeCue} emotion={emotion} level={safeLevel} size={size} className="krua-mascot" />
+      <Mascot cue={safeCue} emotion={emotion} interactive={interactive} level={safeLevel} size={size} className="krua-mascot" />
       {safeCue.state === 'thinking' && safeCue.ornament !== 'thought_dots' && (
         <div className="krua-thinking" aria-hidden="true"><i /><i /><i /></div>
       )}

@@ -317,7 +317,7 @@ export function VoiceHub() {
         <div className="gv-stage">
           <div className="gv-orb">
             <i aria-hidden="true" /><i aria-hidden="true" />
-            <KruaLive cue={{ state: sampleSt === 'playing' ? 'speaking' : 'idle', face: 'happy' }} size={148} />
+            <KruaLive cue={{ state: 'idle', face: 'neutral' }} emotion={sampleSt === 'playing' ? 'speaking' : sampleSt === 'loading' ? 'thinking' : ch.emotion} size={148} interactive />
           </div>
           <div className="gv-who">
             <b>{ch.name}</b>

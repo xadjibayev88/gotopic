@@ -30,7 +30,7 @@ export function HoriStudio() {
     <div className="page gt-page hs" data-no-i18n>
       <Head title="Hori Animation Studio" sub={`${MASCOT_EMOTIONS.length} emotsiya · ${OUTFIT_NAMES.length} libos`} />
       <section className="gt-card hs-stage" style={{ background: BACKS[back][1] }}>
-        <GotopicMascot emotion="auto" outfit={outfit} size={size} speed={speed} animated={!still} talks="top" interactive />
+        <GotopicMascot emotion="auto" outfit={outfit} size={size} speed={speed} animated={!still} loop talks="top" interactive />
         <code>{`${live.emotion}${live.reacting ? ' · reaksiya' : ''}`}</code>
       </section>
       <section className="gt-card hs-set">
