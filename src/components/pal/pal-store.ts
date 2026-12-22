@@ -3,9 +3,15 @@
 import { useSyncExternalStore } from 'react';
 
 export type PalMood = 'idle' | 'happy' | 'cheer' | 'love' | 'sad' | 'shock' | 'think' | 'sleep' | 'wink' | 'listen' | 'talk' | 'curious'
-  | 'angry' | 'proud' | 'laugh' | 'cool' | 'shy' | 'silly' | 'nervous' | 'star';
-/** Tasodifiy qiliqlar uchun yuzlar (20 ta). Harakatlar bilan birga 300+ birikma beradi. */
-export const PAL_FACES: PalMood[] = ['happy', 'cheer', 'love', 'sad', 'shock', 'think', 'wink', 'curious', 'angry', 'proud', 'laugh', 'cool', 'shy', 'silly', 'nervous', 'star', 'listen', 'idle', 'sleep', 'talk'];
+  | 'angry' | 'proud' | 'laugh' | 'cool' | 'shy' | 'silly' | 'nervous' | 'star' | 'encourage' | 'levelup';
+/** Hori'ning o'nta asosiy holati va ularga mos kayfiyat — dars, chat, natija va progress shu nomlar bilan boshqaradi. */
+export const HORI = {
+  idle: 'idle', happy: 'happy', celebrate: 'cheer', thinking: 'think', listening: 'listen', speaking: 'talk',
+  sad: 'sad', sleep: 'sleep', encourage: 'encourage', levelUp: 'levelup',
+} as const satisfies Record<string, PalMood>;
+export type HoriState = keyof typeof HORI;
+/** Hori holatini o'zgartiradi (`ms` dan keyin tinch holatga qaytadi). */
+export const horiState = (st: HoriState, ms = 0) => palMood(HORI[st], ms);
 type State = { mood: PalMood; say: string | null; sayId: number };
 
 let state: State = { mood: 'idle', say: null, sayId: 0 };
@@ -36,6 +42,8 @@ export function palHush() {
   state = { ...state, say: null };
   emit();
 }
+
+export const currentMood = () => state.mood;
 
 export function usePal(): State {
   return useSyncExternalStore((f) => { subs.add(f); return () => subs.delete(f); }, () => state, () => state);

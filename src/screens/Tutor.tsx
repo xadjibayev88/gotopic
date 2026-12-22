@@ -3,7 +3,7 @@ import { Ic } from '../components/Icons';
 import { applyChatTurn } from '../engine/game';
 import { uiMotionAllowed } from '../engine/motion';
 import { playSfx } from '../engine/audio';
-import { aiSpeak, stopAiSpeak } from '../engine/voice/aiSpeak';
+import { aiSpeak, onAiVoice, stopAiSpeak } from '../engine/voice/aiSpeak';
 import { askTutor, updateMemory, frenchParts, learnerContext, parseRich, SCENARIOS, TutorError, tutorFailureMessage, type ChatMessage, type Scenario } from '../engine/tutor';
 import { useStore } from '../state/store';
 import { Mascot } from '../components/Mascot';
@@ -308,10 +308,22 @@ function TextChat({ handoff }: { handoff?: TutorHandoff | null }) {
 
   // Faqat alohida kelgan, validatsiya qilingan semantik cue ko'rsatiladi; matn belgilaridan harakat olinmaydi.
   const lastTutor = [...messages].reverse().find((m) => m.role === 'tutor' && !m.error);
-  const live = useMemo<ViviCue>(() => busy
+  // Hori holati: tinglayapti → o'ylayapti → yozyapti/gapiryapti.
+  const [voice, setVoice] = useState(0);
+  const quiet = useRef(0);
+  useEffect(() => onAiVoice((l) => {
+    clearTimeout(quiet.current);
+    if (l > 0) setVoice(l);
+    else quiet.current = window.setTimeout(() => setVoice(0), 350); // bo'g'inlar orasidagi jimlikda og'iz «o'chib-yonmasin»
+  }), []);
+  const live = useMemo<ViviCue>(() => listening || transcribing
+    ? { state: 'listening', face: 'curious' }
+    : busy && !streamText
     ? { state: 'thinking', face: 'curious', ornament: 'thought_dots' }
+    : streamText || voice > 0
+    ? { state: 'speaking', face: 'happy' }
     : validateViviCue(streamCue ?? lastTutor?.cue ?? NEUTRAL_VIVI_CUE),
-  [busy, lastTutor?.cue, streamCue]);
+  [busy, lastTutor?.cue, streamCue, listening, transcribing, !!streamText, voice > 0]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const showSuggestions = !busy && messages.length < 2;
   const lastIsError = messages[messages.length - 1]?.error;
@@ -319,10 +331,10 @@ function TextChat({ handoff }: { handoff?: TutorHandoff | null }) {
   return (
     <div className="gt-chat">
       <header className="gt-chat-head">
-        <span className="gt-chat-ava"><KruaLive cue={live} size={46} /></span>
+        <span className="gt-chat-ava"><KruaLive cue={live} level={voice || (streamText ? 0.5 : 0)} size={46} /></span>
         <span className="gt-grow">
           <b>Hori ustoz</b>
-          <small className={busy ? 'on' : ''}>{busy ? 'yozmoqda…' : 'AI · koreys tili ustozi'}</small>
+          <small className={live.state !== 'idle' ? 'on' : ''}>{listening ? 'tinglayapti…' : busy && !streamText ? "o'ylayapti…" : busy ? 'yozmoqda…' : voice > 0 ? 'gapiryapti…' : 'AI · koreys tili ustozi'}</small>
         </span>
         <button
           type="button"
@@ -373,7 +385,7 @@ function TextChat({ handoff }: { handoff?: TutorHandoff | null }) {
         ))}
         {streamText !== null && (
           <div className="gt-msg hori">
-            <span className="gt-msg-ava"><Mascot size={30} mood="happy" /></span>
+            <span className="gt-msg-ava"><Mascot size={30} mood={streamText ? 'happy' : 'think'} /></span>
             <div className="gt-bubble">
               {streamText ? <RichText text={streamText} streaming /> : <span className="gt-typing" role="status" aria-label="yozmoqda…"><i /><i /><i /></span>}
             </div>

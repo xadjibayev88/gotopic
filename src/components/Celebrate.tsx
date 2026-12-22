@@ -12,6 +12,8 @@ import { Pal, type PalKind } from './pal/Pal';
 import type { PalMood } from './pal/pal-store';
 import './celebrate.css';
 import { reducedMotion } from '../engine/reduce-motion';
+import { Confetti } from './Confetti';
+import { flyCoins, flyXp } from '../engine/fly';
 
 // Sahnadagi maskot: egasining maskoti bo'lsa (mushukcha, tomchi, uchuvchi, beretli) — har bosqichda
 // o'z hissiyoti bilan (yulduz ko'z, qah-qah, faxr, jahl-qat'iyat, uyqu, cho'chish...).
@@ -41,6 +43,9 @@ type Props = {
   sub?: string;
   stats?: CelebrateStat[];
   cta?: string;
+  /** Tangalar «Hori tanga» kartasiga uchib tushadi. */
+  coins?: number;
+  confetti?: boolean;
   onClose: () => void;
 };
 
@@ -168,7 +173,7 @@ const sound = {
   oops: () => play('oops', 0.6, 1, () => { tone(500, 0, 0.12, 0.06, 'square', 380); tone(380, 0.12, 0.2, 0.06, 'square', 260); }),
 };
 
-export function Celebrate({ kind, variant, badge, title, sub, stats = [], cta = 'Davom etish', onClose }: Props) {
+export function Celebrate({ kind, variant, badge, title, sub, stats = [], cta = 'Davom etish', coins = 0, confetti = false, onClose }: Props) {
   const quick = reduced();
   useEffect(() => { void preloadCelebrateSounds(); }, []);
   const [phase, setPhase] = useState<Phase>(quick || kind === 'loss' ? 'stage' : 'intro');
@@ -224,6 +229,17 @@ export function Celebrate({ kind, variant, badge, title, sub, stats = [], cta = 
     return () => ts.forEach(clearTimeout);
   }, [phase, stats, quick]);
 
+  // Haqiqiy mukofot uchib chiqadi: maskotdan «+XP» va tangalar o'z kartasiga.
+  const hero = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (phase !== 'stage' || !coins) return;
+    const t = window.setTimeout(() => {
+      flyCoins(coins, hero.current, '.cb-stat:nth-child(2)');
+      flyXp(Number(stats[0]?.value.replace(/\D/g, '')) || 0, hero.current);
+    }, 900);
+    return () => clearTimeout(t);
+  }, [phase, coins]); // eslint-disable-line react-hooks/exhaustive-deps
+
   useEffect(() => {
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -262,7 +278,8 @@ export function Celebrate({ kind, variant, badge, title, sub, stats = [], cta = 
       )}
       {phase === 'stage' && (
         <div className="cb-stage" onClick={(e) => e.stopPropagation()}>
-          <div className="cb-hero">
+          {confetti && <Confetti />}
+          <div className="cb-hero" ref={hero}>
             {kind === 'loss' && <div className="cb-wall" />}
             <div className="cb-hero-m"><SceneMascot size={kind === 'loss' ? 150 : 168} face={face} fallback={mood} variant={variant} /></div>
           </div>
@@ -271,7 +288,7 @@ export function Celebrate({ kind, variant, badge, title, sub, stats = [], cta = 
           </div>
           {sub && <p className="cb-sub">{sub}</p>}
           {stats.length > 0 && (
-            <div className="cb-stats">
+            <div className={`cb-stats ${stats.length === 4 ? 'four' : ''}`}>
               {stats.map((s, i) => (
                 <div key={s.label} className="cb-stat" style={{ '--i': i, '--c': s.color } as CSSProperties}>
                   <b>{s.label}</b>

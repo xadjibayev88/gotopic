@@ -69,8 +69,20 @@ export interface GameState {
   mistakes: Record<string, number>;
   league: LeagueState;
   achievements: Record<string, number>;
+  /** Bir martalik mukofotlar kaliti → vaqt (lavha, bob…): kalit ikkinchi marta XP yoki tanga bermaydi. */
+  once?: Record<string, number>;
+  /** Daraja testi bilan ochilgan, lekin hali o'tilmagan darslar: birinchi haqiqiy o'tishda mukofot beriladi. */
+  skipped?: string[];
+  /** Nishonlangan oxirgi Hori darajasi (xpLevel). Yo'q bo'lsa — eski foydalanuvchi, jim boshlanadi. */
+  levelSeen?: number;
+  /** Kitob va lavhalar progressi. */
+  library?: Library;
   settings: { sound: boolean; ttsRate: number; listening: boolean; tutorVoice: boolean };
 }
+
+export interface BookProgress { chapter: number; done: string[]; mark?: { chapter: number; line: number }; fav?: boolean; at: number }
+export interface ClipProgress { lines: number[]; watched?: boolean; quiz?: number; fav?: boolean; at: number }
+export interface Library { books: Record<string, BookProgress>; clips: Record<string, ClipProgress> }
 
 export function initialState(now = Date.now()): GameState {
   return {
@@ -279,6 +291,8 @@ export interface Reward {
   newAchievements: string[];
   goalReachedNow: boolean;
   heartBack: boolean;
+  /** Dars avval o'tilgan: XP va tanga qayta berilmaydi. */
+  repeat?: boolean;
 }
 
 export function computeReward(r: SessionResult): Omit<Reward, 'streakExtended' | 'newAchievements' | 'goalReachedNow' | 'heartBack'> {
@@ -295,8 +309,11 @@ export function computeReward(r: SessionResult): Omit<Reward, 'streakExtended' |
 }
 
 export function applySession(s: GameState, r: SessionResult, now = new Date()): { state: GameState; reward: Reward } {
-  const base0 = computeReward(r);
-  const boosted = s.xpBoostUntil > now.getTime();
+  // Bitta dars (yoki bo'lim takrori) XP va tangani faqat birinchi marta beradi; qayta o'tish so'z kuchi, yulduz va seriya uchun.
+  const repeat = !!r.lessonId && (s.lessonsDone[r.lessonId] ?? 0) > 0 && !s.skipped?.includes(r.lessonId);
+  const full = computeReward(r);
+  const base0 = repeat ? { ...full, xp: 0, gems: 0, bonus: [] } : full;
+  const boosted = !repeat && s.xpBoostUntil > now.getTime();
   const base = boosted ? { ...base0, xp: base0.xp * 2, bonus: [...base0.bonus, { label: 'Ikki barobar ball ⚡', xp: base0.xp }] } : base0;
   const today = dayKey(now);
   const ts = now.getTime();
@@ -325,6 +342,7 @@ export function applySession(s: GameState, r: SessionResult, now = new Date()): 
     words,
     mistakes,
     lessonsDone,
+    ...(r.lessonId && next.skipped?.includes(r.lessonId) ? { skipped: next.skipped.filter((id) => id !== r.lessonId) } : {}),
     lessonsCompleted: next.lessonsCompleted + (r.kind === 'lesson' ? 1 : 0),
     perfectLessons: next.perfectLessons + (base.perfect ? 1 : 0),
     practiceDone: next.practiceDone + (r.kind !== 'lesson' ? 1 : 0),
@@ -347,6 +365,7 @@ export function applySession(s: GameState, r: SessionResult, now = new Date()): 
       newAchievements: unlocked,
       goalReachedNow: beforeToday < next.dailyGoal && beforeToday + base.xp >= next.dailyGoal,
       heartBack,
+      repeat,
     },
   };
 }
@@ -681,4 +700,47 @@ export function grantAdXp(s: GameState, xp = AD_XP, now = new Date()): GameState
     league: { ...next.league, weeklyXp: next.league.weeklyXp + xp },
   };
   return bumpDaily(next, now, { xp });
+}
+
+// ---------- Bir martalik mukofot va Hori darajasi ----------
+
+/** Kalit bo'yicha faqat bir marta mukofot beradi. Ikkinchi chaqiruv holatni o'zgartirmaydi. */
+export function grantOnce(s: GameState, key: string, xp: number, gems = 0, now = new Date()): { state: GameState; granted: boolean } {
+  if (s.once?.[key]) return { state: s, granted: false };
+  const paid = grantXp(s, xp, now);
+  return { state: { ...paid, gems: paid.gems + gems, once: { ...paid.once, [key]: now.getTime() } }, granted: true };
+}
+
+/** Hori darajasi: 1-daraja 0 XP, 2 — 50, 3 — 150, 4 — 300, 5 — 500… (TOPIK darajasi va ligadan alohida). */
+export const levelStart = (level: number) => 25 * level * (level - 1);
+export function xpLevel(xp: number): { level: number; from: number; to: number; progress: number } {
+  const x = Math.max(0, xp);
+  let level = 1;
+  while (levelStart(level + 1) <= x) level++;
+  const from = levelStart(level);
+  const to = levelStart(level + 1);
+  return { level, from, to, progress: (x - from) / (to - from) };
+}
+/** Nishonlanadigan yangi daraja yoki null. Eski foydalanuvchi (levelSeen yo'q) uchun orqaga qarab nishonlanmaydi. */
+export function pendingLevel(s: GameState): number | null {
+  const { level } = xpLevel(s.xp);
+  return s.levelSeen !== undefined && level > s.levelSeen ? level : null;
+}
+
+const EMPTY_LIBRARY: Library = { books: {}, clips: {} };
+export const libraryOf = (s: GameState): Library => ({ ...EMPTY_LIBRARY, ...s.library });
+export function patchBook(s: GameState, id: string, fn: (b: BookProgress) => Partial<BookProgress>, now = Date.now()): GameState {
+  const lib = libraryOf(s);
+  const cur = lib.books[id] ?? { chapter: 0, done: [], at: 0 };
+  return { ...s, library: { ...lib, books: { ...lib.books, [id]: { ...cur, ...fn(cur), at: now } } } };
+}
+export function patchClip(s: GameState, id: string, fn: (c: ClipProgress) => Partial<ClipProgress>, now = Date.now()): GameState {
+  const lib = libraryOf(s);
+  const cur = lib.clips[id] ?? { lines: [], at: 0 };
+  return { ...s, library: { ...lib, clips: { ...lib.clips, [id]: { ...cur, ...fn(cur), at: now } } } };
+}
+/** So'zni shaxsiy lug'atga qo'shadi (bor bo'lsa — o'zgarmaydi, ko'pi bilan 300 ta). */
+export function saveWord(s: GameState, fr: string, uz: string, now = Date.now()): GameState {
+  if (!fr || s.customWords.some((w) => w.fr === fr)) return s;
+  return { ...s, customWords: [...s.customWords, { fr, uz: uz.slice(0, 80), addedAt: now }].slice(-300) };
 }

@@ -1,150 +1,65 @@
+import { useCallback, useEffect, useState } from 'react';
 import { currentLang } from '../i18n';
-import { useEffect, useState } from 'react';
-import { Ic } from '../components/Icons';
-import { CoinIcon } from '../components/TopBarIcons';
-import { FishIcon } from '../components/TopBarIcons';
-import { ACHIEVEMENTS, type Reward } from '../engine/game';
+import { ACHIEVEMENTS, pendingLevel, type Reward } from '../engine/game';
 import { dayKey, addDays, WEEKDAYS_SHORT, parseDay } from '../engine/time';
 import { useStore } from '../state/store';
-import { Mascot } from '../components/Mascot';
 import { Celebrate, type CelebrateProps } from '../components/Celebrate';
-import { Confetti } from '../components/Confetti';
+import { RewardScene, type RewardSceneProps } from '../components/RewardScene';
 import type { SessionConfig } from './Session';
 
-type Step = 'summary' | 'streak' | 'achievements';
+type Scene = { t: 'show'; p: CelebrateProps } | { t: 'reward'; p: RewardSceneProps };
 
-function useCountUp(target: number, ms = 900) {
-  const [v, setV] = useState(0);
-  useEffect(() => {
-    const start = performance.now();
-    let raf = 0;
-    const step = (t: number) => {
-      const p = Math.min(1, (t - start) / ms);
-      setV(Math.round(target * (1 - Math.pow(1 - p, 3))));
-      if (p < 1) raf = requestAnimationFrame(step);
-    };
-    raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
-  }, [target, ms]);
-  return v;
-}
-
+/** Natija sahnalari navbati: dars → kunlik maqsad → seriya olovi → yangi daraja → yutuqlar. Har biri haqiqiy natijadan olinadi. */
 export function Result({ reward, config, onDone }: { reward: Reward; config: SessionConfig; onDone: () => void }) {
-  const { state } = useStore();
-  const steps: Step[] = ['summary'];
-  if (reward.streakExtended) steps.push('streak');
-  if (reward.newAchievements.length) steps.push('achievements');
-  const [i, setI] = useState(0);
-  const step = steps[i];
-  const xp = useCountUp(reward.xp);
-  // Maskot sahnalari navbati: dars → kunlik maqsad → seriya bosqichi → yangi yutuqlar.
-  const [scenes] = useState<CelebrateProps[]>(() => {
-    const list: CelebrateProps[] = [{
-      kind: 'lesson',
-      badge: reward.perfect ? 'MUKAMMAL!' : "ZO'R!",
-      title: reward.perfect ? 'Birorta ham xato yo‘q!' : (config.kind === 'lesson' ? 'Dars tugadi!' : config.kind === 'review' ? "Bo'lim takrorlandi!" : 'Mashq tugadi!'),
-      sub: reward.perfect ? 'Barcha javoblar birinchi urinishda to‘g‘ri. Shunday davom eting!' : 'Har bir dars sizni maqsadingizga bir qadam yaqinlashtiradi.',
-      stats: [
-        { label: 'BALL', value: `+${reward.xp}`, color: '#FFD23F' },
-        { label: 'ANIQLIK', value: `${reward.accuracy}%`, color: '#B49CFF' },
-        ...(reward.bonus.length ? [{ label: 'BONUS', value: `+${reward.bonus.reduce((n, b) => n + b.xp, 0)}`, color: '#FFD23F' }] : []),
-      ],
-    }];
-    if (reward.goalReachedNow) list.push({ kind: 'win', badge: 'MAQSAD!', title: 'Kunlik maqsad bajarildi!', sub: 'Bugungi rejangiz to‘liq bajarildi. Ertaga ham shu sur’atda davom etamiz.', stats: [{ label: 'BUGUN', value: `${state.dailyGoal} ball`, color: '#FFD23F' }] });
-    if (reward.streakExtended && [3, 7, 14, 30, 50, 100, 200, 365].includes(state.streak)) list.push({ kind: 'league', badge: '', title: `${state.streak} kunlik seriya!`, sub: `Ketma-ket ${state.streak} kun o‘qidingiz. Odat shakllandi — uzmang!`, stats: [{ label: 'SERIYA', value: `${state.streak} kun`, color: '#FFD23F' }] });
-    for (const id of reward.newAchievements.slice(0, 2)) {
-      const a = ACHIEVEMENTS.find((x) => x.id === id);
-      if (a) list.push({ kind: 'win', badge: 'YUTUQ!', title: a.title, sub: a.desc, stats: [] });
+  const { state, update } = useStore();
+  const [scenes] = useState<Scene[]>(() => {
+    const list: Scene[] = [];
+    if (reward.perfect && !reward.repeat) list.push({ t: 'reward', p: { kind: 'perfect', xp: reward.xp, gems: reward.gems, accuracy: reward.accuracy } });
+    else {
+      const bonus = reward.bonus.reduce((n, b) => n + b.xp, 0);
+      list.push({ t: 'show', p: {
+        kind: 'lesson',
+        badge: reward.perfect ? 'MUKAMMAL!' : "ZO'R!",
+        title: reward.perfect ? 'Birorta ham xato yo‘q!' : config.kind === 'lesson' ? 'Dars tugadi!' : config.kind === 'review' ? "Bo'lim takrorlandi!" : 'Mashq tugadi!',
+        sub: reward.repeat ? "Bu darsning XP va tangasi avval berilgan. So'zlar kuchi yangilandi." : 'Har bir dars sizni maqsadingizga bir qadam yaqinlashtiradi.',
+        stats: [
+          ...(reward.repeat ? [] : [
+            { label: 'XP', value: `+${reward.xp}`, color: '#FFD23F' },
+            { label: 'Hori tanga', value: `+${reward.gems}`, color: '#FFD23F' },
+          ]),
+          { label: 'Aniqlik', value: `${reward.accuracy}%`, color: '#B49CFF' },
+          ...(bonus ? [{ label: 'Bonus', value: `+${bonus}`, color: '#FFD23F' }] : []),
+        ],
+        coins: reward.gems,
+        confetti: true,
+      } });
     }
+    if (reward.goalReachedNow) list.push({ t: 'show', p: { kind: 'win', badge: 'MAQSAD!', title: 'Kunlik maqsad bajarildi!', sub: 'Bugungi rejangiz to‘liq bajarildi. Ertaga ham shu sur’atda davom etamiz.', stats: [{ label: 'BUGUN', value: `${state.dailyGoal} XP`, color: '#FFD23F' }] } });
+    if (reward.streakExtended) list.push({ t: 'reward', p: { kind: 'streak', days: state.streak, week: <WeekStrip /> } });
+    const level = pendingLevel(state);
+    if (level) list.push({ t: 'reward', p: { kind: 'level', level } });
+    // Ko'p yutuq birga ochilsa — bitta oynada: ketma-ket oynalar charchatadi.
+    const won = ACHIEVEMENTS.filter((a) => reward.newAchievements.includes(a.id));
+    if (won.length > 2) list.push({ t: 'reward', p: { kind: 'award', icon: won[0].icon, title: `${won.length} ta yutuq ochildi`, desc: won.map((a) => a.title).join(', ') } });
+    else won.forEach((a) => list.push({ t: 'reward', p: { kind: 'award', icon: a.icon, title: a.title, desc: a.desc } }));
     return list;
   });
   const [si, setSi] = useState(0);
   const scene = scenes[si];
-  useEffect(() => { if (!scene) onDone(); }, [scene]); // eslint-disable-line react-hooks/exhaustive-deps
-  const next = () => (i + 1 < steps.length ? setI(i + 1) : onDone());
-
+  const next = useCallback(() => setSi((n) => n + 1), []);
   useEffect(() => {
-    const h = (e: KeyboardEvent) => e.key === 'Enter' && next();
-    window.addEventListener('keydown', h);
-    return () => window.removeEventListener('keydown', h);
-  });
+    if (!scene) return onDone();
+    // Ko'rsatilgan daraja eslab qolinadi — ilova qobig'i uni ikkinchi marta nishonlamaydi.
+    if (scene.t === 'reward' && scene.p.kind === 'level') {
+      const { level } = scene.p;
+      update((s) => ({ ...s, levelSeen: level }));
+    }
+  }, [scene]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const title = config.kind === 'lesson' ? 'Dars tugadi!' : config.kind === 'review' ? "Bo'lim takrorlandi!" : 'Mashq tugadi!';
-
-  if (scene) return <div className="result"><Celebrate key={si} {...scene} variant="gotopic" onClose={() => setSi((n) => n + 1)} /></div>;
   if (!scene) return null;
   return (
     <div className="result">
-      {step === 'summary' && (
-        <>
-          {reward.perfect && <Confetti />}
-          <div className="result-hero">
-            <Mascot mood="cheer" size={170} className="bounce-in" />
-            <h1>{reward.perfect ? 'Mukammal!' : title}</h1>
-            <p className="muted">{reward.perfect ? "Birorta ham xato qilmadingiz. 완벽해요!" : "Har bir dars sizni Seulga yaqinlashtiradi."}</p>
-          </div>
-          <div className="result-cards">
-            <div className="rcard" style={{ ['--c' as string]: '#F5B400' }}>
-              <div className="rcard-h">JAMI BALL</div>
-              <div className="rcard-v"><Ic name="star" size={20} /> {xp}</div>
-            </div>
-            <div className="rcard" style={{ ['--c' as string]: '#22C55E' }}>
-              <div className="rcard-h">ANIQLIK</div>
-              <div className="rcard-v"><Ic name="target" size={20} /> {reward.accuracy}%</div>
-            </div>
-            <div className="rcard" style={{ ['--c' as string]: '#2B3A9B' }}>
-              <div className="rcard-h">TANGA</div>
-              <div className="rcard-v"><CoinIcon /> +{reward.gems}</div>
-            </div>
-          </div>
-          {(reward.bonus.length > 0 || reward.heartBack || reward.goalReachedNow) && (
-            <ul className="bonus-list">
-              {reward.bonus.map((b) => (
-                <li key={b.label}>
-                  <Ic name="sparkle" size={16} /> {b.label} <b>+{b.xp} XP</b>
-                </li>
-              ))}
-              {reward.heartBack && <li><FishIcon /> Mashq uchun +1 baliqcha</li>}
-              {reward.goalReachedNow && <li><Ic name="target" size={16} /> Kunlik maqsad bajarildi!</li>}
-            </ul>
-          )}
-        </>
-      )}
-
-      {step === 'streak' && (
-        <div className="result-hero">
-          <div className="flame-big"><Ic name="flame" size={64} /></div>
-          <div className="streak-num">{state.streak}</div>
-          <h1>kunlik seriya!</h1>
-          <WeekStrip />
-          <p className="muted">{state.streak === 1 ? "Ajoyib boshlanish! Ertaga ham qaytib keling." : `Ketma-ket ${state.streak} kun o'qiyapsiz. To'xtamang!`}</p>
-        </div>
-      )}
-
-      {step === 'achievements' && (
-        <div className="result-hero">
-          <Confetti />
-          <h1>Yangi yutuq!</h1>
-          <div className="ach-unlocked">
-            {reward.newAchievements.map((id) => {
-              const a = ACHIEVEMENTS.find((x) => x.id === id)!;
-              return (
-                <div key={id} className="ach-big bounce-in">
-                  <div className="ach-icon">{a.icon}</div>
-                  <b>{a.title}</b>
-                  <span className="muted">{a.desc}</span>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      )}
-
-      <div className="result-foot">
-        <button type="button" className="btn btn-success btn-lg" onClick={next}>
-          Davom etish
-        </button>
-      </div>
+      {scene.t === 'show' ? <Celebrate key={si} {...scene.p} variant="gotopic" onClose={next} /> : <RewardScene key={si} scene={scene.p} onClose={next} />}
     </div>
   );
 }

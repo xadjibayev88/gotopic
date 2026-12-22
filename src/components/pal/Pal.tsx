@@ -1,4 +1,4 @@
-// Egasining maskotlari (2026-12-19): GoTopic — oq mushukcha, ApexTrader — grafikli «tomchi»,
+// Egasining maskotlari: GoTopic — Hori, oq yo'lbarscha (kind='cat': yo'l-yo'l chiziqlar, peshonada 王, halqali dum), ApexTrader — grafikli «tomchi»,
 // Safar AI — uchuvchi qalpoqli yumaloq «Puf», Voilà — beretli yumaloq «Pufik».
 // SVG'da chizilgan: ko'z, qosh, og'iz, qo'llar, qizarish va tana shakli hissiyotga qarab o'zgaradi.
 import { useId, type CSSProperties } from 'react';
@@ -26,6 +26,7 @@ const ARM_AT: Record<PalKind, [number, number, number, string]> = {
 
 const INK = '#151821';
 const LIP = '#3A1F2B';
+const STRIPE = '#2E2A4A';
 
 function Brows({ kind, mood }: { kind: PalKind; mood: PalMood }) {
   const [l, r, y] = EYES[kind];
@@ -33,7 +34,7 @@ function Brows({ kind, mood }: { kind: PalKind; mood: PalMood }) {
   // [chap qosh, o'ng qosh] — har biri boshlanish va oxirgi nuqtaning y siljishi
   const shapes: Partial<Record<PalMood, [number, number, number]>> = {
     angry: [6, -2, 0], sad: [-3, 5, 0], nervous: [-3, 5, 0], shock: [-7, -7, -6], curious: [-6, 0, -3],
-    proud: [-2, -6, -3], cool: [0, 0, -2], think: [-4, 2, -2], silly: [-5, -1, -2], star: [-6, -6, -5], laugh: [-3, -3, -3],
+    proud: [-2, -6, -3], cool: [0, 0, -2], think: [-4, 2, -2], silly: [-5, -1, -2], star: [-6, -6, -5], laugh: [-3, -3, -3], encourage: [3, -4, -3],
   };
   const s = shapes[mood];
   if (!s) return null;
@@ -62,7 +63,7 @@ function Eyes({ kind, mood }: { kind: PalKind; mood: PalMood }) {
   const arc = (x: number) => `M${x - 8} ${y + 2}q8-10 16 0`;
   const line = (x: number) => `M${x - 8} ${y + 1}h16`;
   const squint = (x: number, dir: 1 | -1) => `M${x - 8 * dir} ${y - 5}l${14 * dir} 5l${-14 * dir} 5`;
-  if (mood === 'happy' || mood === 'cheer' || mood === 'love' || mood === 'proud') {
+  if (mood === 'happy' || mood === 'cheer' || mood === 'love' || mood === 'proud' || mood === 'levelup') {
     return <g className="pal-eyes" fill="none" stroke={INK} strokeWidth="4.6" strokeLinecap="round"><path d={arc(l)} /><path d={arc(r)} /></g>;
   }
   if (mood === 'laugh') {
@@ -117,8 +118,8 @@ function Mouth({ kind, mood, level }: { kind: PalKind; mood: PalMood; level: num
   switch (mood) {
     case 'shock': return <ellipse className="pal-mouth" cx={cx} cy={my + 2} rx="6" ry="7.5" fill={LIP} />;
     case 'talk': return <ellipse className="pal-mouth pal-talk" cx={cx} cy={my} rx="6.5" ry={2 + Math.min(6, level * 9)} fill={LIP} />;
-    case 'happy': case 'love': return <path className="pal-mouth" d={`M${cx - 7} ${my - 2}q7 8 14 0`} {...st} strokeWidth={3.4} />;
-    case 'cheer': case 'star': return <path className="pal-mouth" d={`M${cx - 8} ${my - 3}q8 13 16 0z`} fill={LIP} stroke={LIP} strokeWidth="2.4" strokeLinejoin="round" />;
+    case 'happy': case 'love': return kind === 'cat' ? <path className="pal-mouth" d={`M${cx - 11} ${my - 5}q5.5 7 11 0q5.5 7 11 0`} {...st} /> : <path className="pal-mouth" d={`M${cx - 7} ${my - 2}q7 8 14 0`} {...st} strokeWidth={3.4} />;
+    case 'cheer': case 'star': case 'levelup': case 'encourage': return <path className="pal-mouth" d={`M${cx - 8} ${my - 3}q8 13 16 0z`} fill={LIP} stroke={LIP} strokeWidth="2.4" strokeLinejoin="round" />;
     case 'laugh': return (
       <g className="pal-mouth">
         <path d={`M${cx - 11} ${my - 4}q11 17 22 0z`} fill={LIP} stroke={LIP} strokeWidth="2.4" strokeLinejoin="round" />
@@ -138,10 +139,57 @@ function Mouth({ kind, mood, level }: { kind: PalKind; mood: PalMood; level: num
     case 'sad': return <path className="pal-mouth" d={`M${cx - 6} ${my + 3}q6 -6 12 0`} {...st} />;
     case 'think': return <path className="pal-mouth" d={`M${cx - 3} ${my + 1}h9`} {...st} />;
     case 'wink': case 'curious': return <path className="pal-mouth" d={`M${cx - 4} ${my}q4 4 8 0`} {...st} strokeWidth={3} />;
-    case 'idle': case 'listen': return ARMS(kind) ? <path className="pal-mouth" d={`M${cx - 4} ${my}q4 3.5 8 0`} {...st} strokeWidth={2.8} /> : null;
+    case 'idle': case 'listen': if (kind === 'cat') return <path className="pal-mouth" d={`M${cx - 9} ${my - 4}q4.5 5.5 9 0q4.5 5.5 9 0`} {...st} strokeWidth={2.8} />;
+      return ARMS(kind) ? <path className="pal-mouth" d={`M${cx - 4} ${my}q4 3.5 8 0`} {...st} strokeWidth={2.8} /> : null;
     default: return null;
   }
 }
+
+/** Dum tananing orqasida turadi: uchi va halqalari to'q — oq yo'lbars belgisi. */
+function Tail() {
+  const d = 'M150 172C178 182 198 168 193 146C191 137 183 134 178 139';
+  return (
+    <g className="pal-tail" fill="none" strokeLinecap="round">
+      <path d={d} stroke="#C9D3E6" strokeWidth="17" />
+      <path d={d} stroke="#FBFAFF" strokeWidth="14" />
+      <path d={d} stroke={STRIPE} strokeWidth="14" strokeDasharray="6 11" strokeDashoffset="-20" strokeLinecap="butt" />
+      <path d="M186 137Q181 136 178 139" stroke={STRIPE} strokeWidth="14" />
+    </g>
+  );
+}
+
+/** Yo'lbars naqshi: peshonada 王, yonoq va yelka chiziqlari, tumshuq, burun, mo'ylov. */
+function Tiger() {
+  return (
+    <g>
+      <g fill={STRIPE}>
+        <path d="M49 40L58 38L62 45Q53 45 47 51Z" />
+        <path d="M151 40L142 38L138 45Q147 45 153 51Z" />
+        <path d="M83 62Q100 55 117 62Q100 60.5 83 62ZM87 72.500Q100 67 113 72.500Q100 71.5 87 72.500ZM91 83Q100 79 109 83Q100 82.5 91 83Z" stroke={STRIPE} strokeWidth="3.6" strokeLinejoin="round" />
+        <path d="M98.2 57h3.600l-.8 32h-2z" />
+        <path d="M39 76Q54 79 60 91Q48 86 35 87ZM161 76Q146 79 140 91Q152 86 165 87Z" />
+        <path d="M26 104Q40 104 47 112Q38 110 26 113ZM174 104Q160 104 153 112Q162 110 174 113Z" />
+        <path d="M30 152Q46 148 56 156Q45 156 35 162ZM170 152Q154 148 144 156Q155 156 165 162Z" />
+        <path d="M43 169Q55 163 65 168Q56 170 50 176ZM157 169Q145 163 135 168Q144 170 150 176Z" />
+      </g>
+    </g>
+  );
+}
+function Muzzle({ hide }: { hide: boolean }) {
+  return (
+    <g>
+      <g fill="#fff"><ellipse cx="90" cy="135" rx="13" ry="10" /><ellipse cx="110" cy="135" rx="13" ry="10" /></g>
+      <path d="M94 124.5Q100 122 106 124.500Q105 130 100 131.500Q95 130 94 124.500Z" fill="#FF8FB3" />
+      {!hide && <g stroke={STRIPE} strokeWidth="1.8" strokeLinecap="round" opacity=".45"><path d="M58 131L44 128M59 137L45 139M142 131L156 128M141 137L155 139" /></g>}
+    </g>
+  );
+}
+const Crown = () => (
+  <g className="pal-crown">
+    <path d="M74 50L70 24L87 36L100 16L113 36L130 24L126 50Z" fill="#FFD23F" stroke="#E0A100" strokeWidth="2.4" strokeLinejoin="round" />
+    <circle cx="100" cy="41" r="4" fill="#E0479E" />
+  </g>
+);
 
 /** Qalpoq/beret — yumaloq maskotlarni bir-biridan ajratadi. */
 function Hat({ kind, g }: { kind: PalKind; g: (n: string) => string }) {
@@ -194,7 +242,7 @@ export function Pal({ kind, size = 96, mood = 'auto', level = 0, className = '',
   const live = usePal();
   const m: PalMood = mood === 'auto' ? live.mood : mood;
   const [l, r, y] = EYES[kind];
-  const blush = ['happy', 'cheer', 'love', 'wink', 'shock', 'shy', 'laugh', 'proud', 'star', 'silly'].includes(m) || ROUNDY(kind);
+  const blush = ['happy', 'cheer', 'love', 'wink', 'shock', 'shy', 'laugh', 'proud', 'star', 'silly', 'encourage', 'levelup'].includes(m) || ROUNDY(kind);
   const shyBlush = m === 'shy' || m === 'love';
   return (
     <span className={`pal pal-${kind} pal-m-${m} ${className}`} style={{ width: size, height: size, ...style }} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
@@ -224,13 +272,15 @@ export function Pal({ kind, size = 96, mood = 'auto', level = 0, className = '',
         </defs>
         <ellipse className="pal-shadow" cx="100" cy="192" rx="56" ry="7" fill={`url(#${g('s')})`} />
         <g className="pal-body">
+          {kind === 'cat' && <Tail />}
           <path d={BODY[kind]} fill={`url(#${g('b')})`} />
           <g clipPath={`url(#${g('c')})`}>
             {kind === 'cat' && (
               <>
                 <path d="M51 39L46 60L63 52Z" fill="#F7B5C4" opacity=".8" />
                 <path d="M149 39L154 60L137 52Z" fill="#F7B5C4" opacity=".8" />
-                <ellipse cx="100" cy="186" rx="42" ry="16" fill="#F7B8C6" />
+                <ellipse cx="100" cy="188" rx="36" ry="15" fill="#F7B8C6" opacity=".7" />
+                <Tiger />
               </>
             )}
             {kind === 'blob' && (
@@ -250,9 +300,11 @@ export function Pal({ kind, size = 96, mood = 'auto', level = 0, className = '',
                 <path d="M58 172C84 180 116 180 142 172" fill="none" stroke="#fff" strokeWidth="3" strokeDasharray="7 6" opacity=".85" />
               </g>
             )}
-            <ellipse cx="72" cy="66" rx="30" ry="16" fill="#fff" opacity=".7" />
+            {kind !== 'cat' && <ellipse cx="72" cy="66" rx="30" ry="16" fill="#fff" opacity=".7" />}
           </g>
           <Hat kind={kind} g={g} />
+          {kind === 'cat' && <Muzzle hide={blush} />}
+          {m === 'levelup' && <Crown />}
           <Arms kind={kind} g={g} />
           {blush && (
             <g className="pal-blush" fill="#FF8FAB" opacity={shyBlush ? '.75' : '.45'}>
@@ -264,12 +316,14 @@ export function Pal({ kind, size = 96, mood = 'auto', level = 0, className = '',
           <Eyes kind={kind} mood={m} />
           <Mouth kind={kind} mood={m} level={level} />
           {m === 'love' && <path className="pal-heart" d="M160 50c-6-10-22-6-18 7 2 6 10 11 18 16 8-5 16-10 18-16 4-13-12-17-18-7z" fill="#FF5A79" />}
-          {(m === 'sad' || m === 'laugh') && <path className="pal-tear" d={`M${l - 4} ${y + 12}q-5 9 0 12 5-3 0-12z`} fill="#7CC4FF" />}
+          {(m === 'laugh' || (m === 'sad' && kind !== 'cat')) && <path className="pal-tear" d={`M${l - 4} ${y + 12}q-5 9 0 12 5-3 0-12z`} fill="#7CC4FF" />}
+          {m === 'talk' && kind === 'cat' && <g className="pal-waves" fill="none" stroke="#B49CFF" strokeWidth="4.5" strokeLinecap="round"><path d="M176 92q8 10 0 20" /><path d="M187 84q14 18 0 36" /></g>}
+          {m === 'listen' && kind === 'cat' && <g className="pal-waves in" fill="none" stroke="#FF8FD0" strokeWidth="4.5" strokeLinecap="round"><path d="M30 40q-10 8-8 20" /><path d="M20 28q-17 14-13 34" /></g>}
           {m === 'nervous' && <path className="pal-sweat" d={`M${r + 18} ${y - 22}q-7 11 0 14 7-3 0-14z`} fill="#7CC4FF" />}
           {m === 'angry' && <path className="pal-vein" d="M150 54l6 6m0-6l-6 6m10-2l5 5m0-5l-5 5" stroke="#FF5A5A" strokeWidth="3.4" strokeLinecap="round" />}
           {m === 'think' && <g className="pal-dots" fill="#9AA7C2"><circle cx="160" cy="58" r="4" /><circle cx="172" cy="44" r="5.5" /><circle cx="186" cy="26" r="7" /></g>}
           {m === 'sleep' && <g className="pal-z" fill="#7C8DB5" fontWeight="900" fontFamily="system-ui"><text x="150" y="60" fontSize="18">z</text><text x="164" y="42" fontSize="24">z</text><text x="180" y="22" fontSize="30">Z</text></g>}
-          {(m === 'cheer' || m === 'star' || m === 'proud') && <g className="pal-stars" fill="#FFC83D"><path d="M30 50l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" /><path d="M170 70l2.4 5.6 5.6 2.4-5.6 2.4-2.4 5.6-2.4-5.6-5.6-2.4 5.6-2.4z" /></g>}
+          {(m === 'cheer' || m === 'star' || m === 'proud' || m === 'levelup') && <g className="pal-stars" fill="#FFC83D"><path d="M30 50l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" /><path d="M170 70l2.4 5.6 5.6 2.4-5.6 2.4-2.4 5.6-2.4-5.6-5.6-2.4 5.6-2.4z" /></g>}
         </g>
       </svg>
     </span>

@@ -477,18 +477,6 @@ html.has-banner .bottombar { bottom: calc(66px + env(safe-area-inset-bottom)); }
 @keyframes vivi-twinkle { 0%, 100% { transform: scale(.6) rotate(0); opacity: .5; } 50% { transform: scale(1.15) rotate(20deg); opacity: 1; } }
 @keyframes vivi-z { 0%, 100% { transform: translateY(0); opacity: .6; } 50% { transform: translateY(-5px); opacity: 1; } }
 
-/* «Voilà !» — to'g'ri javobdagi sehr */
-.voila-burst { position: absolute; left: 50%; bottom: calc(100% - 6px); transform: translateX(-50%); display: flex; align-items: center; gap: 6px; pointer-events: none; z-index: 5; animation: voila-pop 1.5s cubic-bezier(.16, 1, .3, 1) forwards; }
-.voila-burst b { font-size: 30px; font-weight: 900; letter-spacing: .5px; -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 2px 10px rgba(167, 139, 250, .55)); }
-.voila-burst .spark { position: absolute; font-style: normal; color: #fde68a; font-size: 18px; opacity: 0; animation: voila-spark 1.1s ease-out forwards; }
-.voila-burst .s1 { left: 6px; top: -4px; --dx: -26px; --dy: -22px; }
-.voila-burst .s2 { left: 60px; top: -10px; --dx: 0; --dy: -30px; animation-delay: .08s; }
-.voila-burst .s3 { right: 6px; top: -6px; --dx: 26px; --dy: -24px; animation-delay: .14s; }
-.voila-burst .s4 { right: 30px; bottom: 0; --dx: 30px; --dy: 10px; animation-delay: .2s; }
-.voila-burst .s5 { left: 30px; bottom: 0; --dx: -28px; --dy: 12px; animation-delay: .26s; }
-@keyframes voila-pop { 0% { opacity: 0; transform: translate(-50%, 18px) scale(.6); } 18% { opacity: 1; transform: translate(-50%, 0) scale(1.08); } 30% { transform: translate(-50%, 0) scale(1); } 80% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -14px) scale(.96); } }
-@keyframes voila-spark { 0% { opacity: 0; transform: translate(0, 0) scale(.4); } 30% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.2) rotate(40deg); } }
-
 /* Ustoz tabidagi jonli mushukcha */
 .mic.busy { opacity: .7; animation: pulse-ring 1s ease-in-out infinite; }
 
@@ -2186,7 +2174,6 @@ input[type='checkbox']::after { filter: hue-rotate(0deg); }
 .speaker, .send, .sendbtn, html[data-theme] .sendbtn { background: var(--primary) !important; color: #FFFFFF !important; box-shadow: none !important; }
 /* Super va to'lov */
 .kinetic .kt-last { -webkit-text-fill-color: var(--primary) !important; color: var(--primary) !important; }
-.voila-burst b { -webkit-text-fill-color: var(--primary) !important; }
 /* Ludo kirish kartasi va boshqa rangli kartalar — yumshoq tekis rang */
 /* ---------- Uch rang urg'ulari (egasi palitrasi) ---------- */
 .combo { color: var(--accent); }
@@ -2492,7 +2479,6 @@ button, a, [role="button"] { -webkit-tap-highlight-color: transparent; }
 /* «Sizning darajangiz» kartasi (egasi 2026-12-13, Fluently g'oyasi asosida) */
 /* ===== Avtomatik: eski o'yinqaroq gradient va ranglar → aurora (egasi 2026-12-13) ===== */
 .g-logo { background: var(--grad) !important; }
-.voila-burst b { background: var(--grad) !important; }
 .rv-hp i.low { background: var(--grad) !important; }
 .rv-pop .burst { background: var(--grad) !important; }
 .rv-pop.k-rocket .burst { background: var(--grad) !important; }
@@ -2628,7 +2614,7 @@ html[data-theme='dark'] .lgt.is-light .lgt-track { background: rgba(255,255,255,
 .lgt:focus-visible .lgt-track { outline: 2.5px solid #7B5CF0; outline-offset: 2px; }
 /* Sozlamalar qatorlari: yozuv chapda, boshqaruv o'ngda; PIN tugmalari kerak bo'lsa pastga tushadi */
 /* Gradient matnlar: rang faqat harflarda — orqada rangli to'rtburchak qolmaydi (egasi 2026-12-13: «XP oldidagi to'rtburchak») */
-html body :is(.authx-inner h1, .box-prize-text, .g-logo, .kinetic .kt-last, .tp-xp, .voila-burst b) {
+html body :is(.authx-inner h1, .box-prize-text, .g-logo, .kinetic .kt-last, .tp-xp) {
   background-color: transparent !important;
   background-image: var(--grad) !important;
   -webkit-background-clip: text !important; background-clip: text !important;
@@ -2654,11 +2640,6 @@ input[type='checkbox']::before { transition: transform 0.32s cubic-bezier(.16, 1
 input[type='checkbox'] { transition: background-color 0.25s ease !important; }
 input[type='checkbox']:active::before { width: 26px !important; }
 /* ---------- Javoblar: tanlanganda «sakrash», to'g'ri — porlash, xato — silkinish ---------- */
-:is(.choice, .option).selected { animation: pick 0.32s cubic-bezier(.16, 1, .3, 1); }
-@keyframes pick { 0% { transform: scale(0.96); } 60% { transform: scale(1.03); } 100% { transform: scale(1); } }
-:is(.choice, .option):is(.correct, .right) { animation: good 0.5s ease; }
-@keyframes good { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--success) 45%, transparent); } 100% { box-shadow: 0 0 0 14px transparent; } }
-:is(.choice, .option):is(.wrong) { animation: shake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97); }
 @keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
 /* ---------- Pastki menyu: faol ikonka sakraydi, nuqta paydo bo'ladi ---------- */
 .bottombar .tab.active svg { animation: tabpop 0.42s cubic-bezier(.16, 1, .3, 1); }
@@ -2676,10 +2657,6 @@ input[type='checkbox']:active::before { width: 26px !important; }
 /* ---------- Darslar: bo'lim progressi to'lib boradi, keyingi dars «nafas oladi» ---------- */
 @keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
 /* ---------- Dars javobi: pastki panel to'g'ri bo'lsa ko'tariladi, xato bo'lsa silkinadi ---------- */
-.session-foot.ok { animation: footup 0.38s cubic-bezier(.16, 1, .3, 1); }
-.session-foot.bad { animation: footup 0.3s ease, shake 0.42s 0.12s cubic-bezier(0.36, 0.07, 0.19, 0.97); }
-@keyframes footup { from { transform: translateY(24px); opacity: 0.4; } to { transform: none; opacity: 1; } }
-.session-foot.ok :is(h3, b, strong)::before { content: '✓ '; display: inline-block; animation: pick 0.4s 0.15s both cubic-bezier(.16, 1, .3, 1); }
 /* ---------- Avatar tanlanmagan: til rangidagi neytral belgi ---------- */
 /* ---------- AI ustoz chati ---------- */
 .msg { animation: msgin 0.32s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
@@ -2699,51 +2676,16 @@ input[type='checkbox']:active::before { width: 26px !important; }
   transform: translateY(4px);
   box-shadow: 0 0 0 0 transparent !important;
 }
-.choice.selected, .option.selected { animation: mp-pick .26s cubic-bezier(.16, 1, .3, 1); }
 .session-foot .btn-primary, .session-foot .btn {
   box-shadow: 0 5px 0 0 color-mix(in srgb, #000 28%, var(--c-main, #7B5CF0)) !important;
   transition: transform .1s, box-shadow .1s;
 }
 .session-foot .btn-primary:active, .session-foot .btn:active { transform: translateY(5px); box-shadow: 0 0 0 0 transparent !important; }
-.session-foot.ok .feedback, .session-foot.bad .feedback { animation: mp-rise .32s cubic-bezier(.16, 1, .3, 1) both; }
-.session-foot.ok .fb-icon { animation: mp-pop .45s cubic-bezier(.16, 1, .3, 1) both; }
-.session-foot.ok .fb-title { animation: mp-pop .4s .06s cubic-bezier(.16, 1, .3, 1) both; }
-.session-foot.bad .fb-icon { animation: mp-shake .32s ease-in-out both; }
-.session-foot.bad .feedback { animation: mp-rise .28s ease-out both, mp-shake .3s .28s ease-in-out; }
-@keyframes mp-pick { 0% { transform: scale(1); } 45% { transform: scale(.96); } 100% { transform: scale(1); } }
-@keyframes mp-rise { from { transform: translateY(18px); opacity: 0; } to { transform: none; opacity: 1; } }
-@keyframes mp-pop { 0% { transform: scale(.3); opacity: 0; } 60% { transform: scale(1.18); opacity: 1; } 100% { transform: scale(1); } }
-@keyframes mp-shake { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } }
 /* ==== mascot-motion ==== */
 /* Maskot harakati — Duolingo usuli, maskot o'zimizniki (egasi 2026-12-18/19).
    Tinch: nafas olish. To'g'ri javob: siqilib-cho'zilib ikki marta sakraydi.
    Xato: «hayrat» — tepaga otilib, titraydi. Natija: aylanib sakraydi, keyin quvonib turadi. */
 .prompt-mascot > *, .result-hero > .bounce-in { transform-origin: 50% 100%; will-change: transform; }
-.prompt-mascot > * { animation: mm-breathe 3.2s ease-in-out infinite; }
-@keyframes mm-breathe { 50% { transform: scale(1.015, 1.035); } }
-.session:has(.session-foot.ok) .prompt-mascot > * { animation: mm-happy .95s cubic-bezier(.2, .8, .3, 1) both; }
-@keyframes mm-happy {
-  0% { transform: none; }
-  10% { transform: scale(1.14, .84); }
-  26% { transform: translateY(-22%) scale(.9, 1.12); }
-  42% { transform: translateY(0) scale(1.12, .88); }
-  54% { transform: translateY(-11%) scale(.95, 1.06); }
-  70% { transform: translateY(0) scale(1.06, .94); }
-  84% { transform: scale(.98, 1.02); }
-  100% { transform: none; }
-}
-.session:has(.session-foot.bad) .prompt-mascot > * { animation: mm-shock .7s cubic-bezier(.2, .8, .3, 1) both; }
-@keyframes mm-shock {
-  0% { transform: none; }
-  14% { transform: translateY(-10%) scale(.9, 1.14); }
-  26% { transform: translateY(-4%) scale(1.06, .96) translateX(-3px); }
-  34% { transform: translateY(-4%) translateX(3px); }
-  42% { transform: translateY(-4%) translateX(-3px); }
-  50% { transform: translateY(-4%) translateX(3px); }
-  58% { transform: translateY(-4%) translateX(-2px); }
-  66% { transform: translateY(-3%) translateX(2px); }
-  100% { transform: none; }
-}
 .result-hero > .bounce-in { animation: mm-in .5s cubic-bezier(.16, 1, .3, 1) both, mm-celebrate 1.1s cubic-bezier(.2, .8, .3, 1) .55s both, mm-joy 2.6s ease-in-out 1.8s infinite; }
 @keyframes mm-in { from { opacity: 0; transform: scale(.3) translateY(20%); } }
 @keyframes mm-celebrate {
@@ -2804,17 +2746,6 @@ html body .stat.gems svg, html body .stat.gems .ic { animation: f6-tilt 5s ease-
 html body .stat.heart svg, html body .stat.heart .ic { animation: f6-beat 4s ease-in-out infinite; transform-origin: 50% 60%; }
 @keyframes f6-beat { 0%, 82%, 100% { transform: scale(1); } 86% { transform: scale(1.22); } 90% { transform: scale(.94); } 94% { transform: scale(1.12); } }
 /* 5) Javob tanlanganda variant sakraydi; to'g'ri bo'lsa yashil nur va uchqunlar, xato bo'lsa silkinadi */
-html body .choice.selected { animation: f6-pick .35s cubic-bezier(.16, 1, .3, 1); }
-@keyframes f6-pick { 40% { transform: scale(.95); } 100% { transform: scale(1); } }
-html body :has(> .session-foot.ok) .choice.selected, html body .session:has(.session-foot.ok) .choice.selected { position: relative; animation: f6-right .6s cubic-bezier(.16, 1, .3, 1); box-shadow: 0 0 0 3px rgba(34, 197, 94, .45), 0 10px 28px -10px rgba(34, 197, 94, .7) !important; }
-html body .session:has(.session-foot.ok) .choice.selected::after { content: ''; position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; margin: -2.5px; border-radius: 50%; background: #22C55E;
-  box-shadow: 26px -14px 0 #86EFAC, -24px -16px 0 #4ADE80, 22px 16px 0 #4ADE80, -26px 14px 0 #86EFAC, 0 -24px 0 #BBF7D0, 0 24px 0 #BBF7D0; animation: f6-burst .65s ease-out forwards; pointer-events: none; }
-@keyframes f6-right { 0% { transform: scale(1); } 35% { transform: scale(1.06); } 100% { transform: scale(1); } }
-@keyframes f6-burst { 0% { transform: scale(.3); opacity: 1; } 100% { transform: scale(2.2); opacity: 0; } }
-html body .session:has(.session-foot.bad) .choice.selected { animation: f6-no .45s ease; box-shadow: 0 0 0 3px rgba(239, 68, 68, .45) !important; }
-@keyframes f6-no { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
-html body .session-foot:is(.ok, .bad) { animation: f6-foot .5s cubic-bezier(.16, 1, .3, 1); }
-@keyframes f6-foot { from { transform: translateY(40px); opacity: .4; } }
 /* 6) Dars tugunidagi yulduzchalar navbat bilan yaltiraydi */
 html[data-motion='reduce'] body :is(input[type='checkbox'], input[type='checkbox']::before, .flame-big, .flame-big::before, .streak-num, .stat.gems svg, .stat.gems .ic, .stat.heart svg, .stat.heart .ic, .choice, .choice::after, .session-foot) { animation: none !important; }
 /* ==== taste-pass ==== */

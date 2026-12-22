@@ -22,6 +22,9 @@ const ROW = 104; // bekatlar orasidagi vertikal masofa (px)
 const NODE = 68;
 const LANE = [0, 1, 3, 2]; // yo'lak tartibi: chap chet, chap, o'ng chet, o'ng
 
+/** Oxirgi ko'rilgan keyingi dars: qiymat o'zgargan bo'lsa, xaritada yangi bekat ochilish harakati bilan chiqadi. */
+let lastNext: string | null | undefined;
+
 const doneCount = (s: GameState, u: Unit) => u.lessons.filter((l) => s.lessonsDone[l.id]).length;
 
 export function Learn({ onStart }: { onStart: (c: SessionConfig) => void }) {
@@ -39,6 +42,15 @@ export function Learn({ onStart }: { onStart: (c: SessionConfig) => void }) {
     }
     return null;
   }, [state.lessonsDone]);
+  const [fresh, setFresh] = useState<string | null>(null);
+  useEffect(() => {
+    const id = next?.lesson.id ?? null;
+    if (lastNext !== undefined && id && lastNext !== id) {
+      setFresh(id);
+      window.setTimeout(() => activeRef.current?.scrollIntoView({ block: 'center', behavior: uiMotionAllowed() ? 'smooth' : 'auto' }), 420);
+    }
+    lastNext = id;
+  }, [next]);
   // Foydalanuvchi ochgan/yopgan liniyalar; tegilmagan bo'lsa — faqat hozirgisi ochiq.
   const [toggled, setToggled] = useState<Record<string, boolean>>({});
   const isOpen = (u: Unit, ui: number) => toggled[u.id] ?? ui === next?.ui;
@@ -136,7 +148,7 @@ export function Learn({ onStart }: { onStart: (c: SessionConfig) => void }) {
                       <Ic name="chat" size={18} /> Hori bilan gaplashish
                     </button>
                   </div>
-                  <PathMap nodes={buildPath(ui)} onOpen={setSheet} onWheel={setWheel} onStart={onStart} activeRef={activeRef} />
+                  <PathMap fresh={fresh} nodes={buildPath(ui)} onOpen={setSheet} onWheel={setWheel} onStart={onStart} activeRef={activeRef} />
                 </div>
               )}
             </div>
@@ -219,7 +231,9 @@ function PathMap({
   onWheel,
   onStart,
   activeRef,
+  fresh,
 }: {
+  fresh: string | null;
   nodes: PathNode[];
   onOpen: (n: PathNode) => void;
   onWheel: (n: PathNode) => void;
@@ -266,10 +280,10 @@ function PathMap({
         const open = () => (n.type === 'chest' && st === 'active' ? onWheel(n) : onOpen(n));
         const side = p.right ? { right: w - p.x + NODE / 2 + 14, left: 0 } : { left: p.x + NODE / 2 + 14, right: 0 };
         return (
-          <div key={n.id} className={`gt-node ${st} t-${n.type} ${isNext ? 'next' : ''} ${p.right ? 'r' : 'l'}`} style={{ top: p.y, ['--i' as string]: i } as CSSProperties}>
+          <div key={n.id} className={`gt-node ${st} t-${n.type} ${isNext ? 'next' : ''} ${fresh === n.id ? 'fresh' : ''} ${p.right ? 'r' : 'l'}`} style={{ top: p.y, ['--i' as string]: i } as CSSProperties}>
             <button type="button" className={`gt-node-btn ${i % 2 ? 'sq' : ''}`} style={{ left: p.x }} ref={isNext ? activeRef : undefined} onClick={open} aria-label={title}>
               {n.type === 'chest' ? <GoldBox className="gt-node-box" /> : n.type === 'review' ? <Ic name="trophy" size={30} /> : <b lang="ko" data-no-i18n>{firstHangul(lesson?.words[0]?.fr ?? '')}</b>}
-              {st === 'locked' && <span className="gt-node-lock"><Ic name="lock" size={13} /></span>}
+              {(st === 'locked' || fresh === n.id) && <span className="gt-node-lock"><Ic name="lock" size={13} /></span>}
             </button>
             <div className="gt-node-side" style={side}>
               <b>{title}</b>
@@ -319,7 +333,7 @@ function NodeSheet({ node, onClose, onStart }: { node: PathNode; onClose: () => 
                   ))}
                 </div>
                 <button type="button" className="btn btn-primary btn-lg" onClick={() => onStart({ kind: 'lesson', lessonId: node.id })}>
-                  {st === 'done' ? 'Takrorlash · +10 XP' : 'Darsni boshlash · +10 XP'}
+                  {st === 'done' ? 'Takrorlash' : 'Darsni boshlash · +10 XP'}
                 </button>
               </>
             )}
@@ -332,7 +346,7 @@ function NodeSheet({ node, onClose, onStart }: { node: PathNode; onClose: () => 
             <p className="muted">{st === 'locked' ? 'Avval liniyadagi barcha darslarni tugating.' : "Bo'limdagi hamma so'z va gaplarni mustahkamlang."}</p>
             {st !== 'locked' && (
               <button type="button" className="btn btn-primary btn-lg" onClick={() => onStart({ kind: 'review', unitIndex: node.unitIndex })}>
-                Takrorlashni boshlash · +15 XP
+                {st === 'done' ? 'Takrorlash' : 'Takrorlashni boshlash · +15 XP'}
               </button>
             )}
           </>

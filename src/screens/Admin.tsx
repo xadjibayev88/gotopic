@@ -1,6 +1,7 @@
 // Admin: karta orqali to'lov cheklarini ko'rib, tasdiqlash yoki rad etish (faqat ADMIN_EMAILS).
 import { useCallback, useEffect, useState } from 'react';
 import { accountApi, useAccount } from '../state/account';
+import { AdminContent } from './AdminContent';
 
 type Order = { id: number; plan: string; amountUzs: number; status: string; createdAt: number; email: string | null; name: string };
 const fmt = (n: number) => n.toLocaleString('ru-RU').replace(/[, ]/g, ' ');
@@ -75,6 +76,7 @@ export function Admin() {
         ))}
       </div>
       <AdminReviews />
+      <AdminContent />
     </div>
   );
 }

@@ -6,6 +6,13 @@ import { checkAnswer, normalize, tokenize } from './text';
 import { rng } from './random';
 import {
   applySession,
+  grantOnce,
+  libraryOf,
+  patchBook,
+  patchClip,
+  pendingLevel,
+  saveWord,
+  xpLevel,
   buyFreeze,
   buyHeartRefill,
   HEART_REGEN_MS,
@@ -288,5 +295,62 @@ describe('qiyin mashqlar', () => {
     const modes = exs.filter((e) => e.kind === 'type').map((e) => (e as { mode?: string }).mode ?? 'translate');
     expect(modes.some((m) => m === 'cloze' || m === 'dictation')).toBe(true);
     expect(exs.length).toBeGreaterThanOrEqual(13);
+  });
+});
+
+describe('mukofot ikki marta berilmaydi', () => {
+  const day = new Date(2026, 10, 2, 10);
+  it("dars qayta o'tilsa XP ham, tanga ham qo'shilmaydi, lekin yulduz va so'zlar yangilanadi", () => {
+    const first = applySession(initialState(), lessonResult('u1l1'), day);
+    const again = applySession(first.state, lessonResult('u1l1'), day);
+    expect(first.reward.xp).toBeGreaterThan(0);
+    expect(again.reward).toMatchObject({ xp: 0, gems: 0, repeat: true });
+    expect(again.state.xp).toBe(first.state.xp);
+    expect(again.state.gems).toBe(first.state.gems);
+    expect(again.state.league.weeklyXp).toBe(first.state.league.weeklyXp);
+    expect(again.state.lessonsDone.u1l1).toBe(2);
+  });
+  it('2x XP ham takroriy darsga ball bermaydi', () => {
+    const first = applySession(initialState(), lessonResult('u1l1'), day).state;
+    expect(applySession({ ...first, xpBoostUntil: day.getTime() + 1e6 }, lessonResult('u1l1'), day).reward).toMatchObject({ xp: 0, bonus: [] });
+  });
+  it("test bilan ochilgan dars birinchi haqiqiy o'tishda mukofot beradi, keyin yo'q", () => {
+    const s = { ...initialState(), lessonsDone: { u1l1: 1 }, skipped: ['u1l1'] };
+    const a = applySession(s, lessonResult('u1l1'), day);
+    expect(a.reward.xp).toBeGreaterThan(0);
+    expect(a.state.skipped).toEqual([]);
+    expect(applySession(a.state, lessonResult('u1l1'), day).reward.xp).toBe(0);
+  });
+  it('grantOnce: kalit faqat bir marta', () => {
+    const a = grantOnce(initialState(), 'clip:x', 10, 5, day);
+    const b = grantOnce(a.state, 'clip:x', 10, 5, day);
+    expect(a.granted).toBe(true);
+    expect(a.state.xp).toBe(10);
+    expect(b).toEqual({ state: a.state, granted: false });
+  });
+});
+
+describe('Hori darajasi', () => {
+  it('chegaralar', () => {
+    expect([0, 49, 50, 149, 150, 300, 500].map((x) => xpLevel(x).level)).toEqual([1, 1, 2, 2, 3, 4, 5]);
+    expect(xpLevel(100).progress).toBeCloseTo(0.5);
+  });
+  it("eski foydalanuvchiga orqaga qarab nishonlanmaydi, yangi darajada — bir marta", () => {
+    expect(pendingLevel({ ...initialState(), xp: 900 })).toBeNull();
+    const s = { ...initialState(), xp: 60, levelSeen: 1 };
+    expect(pendingLevel(s)).toBe(2);
+    expect(pendingLevel({ ...s, levelSeen: 2 })).toBeNull();
+  });
+});
+
+describe('kutubxona', () => {
+  it("progress qo'shiladi, boshqa kitobga tegmaydi, so'z takrorlanmaydi", () => {
+    let s = patchBook(initialState(), 'a', () => ({ chapter: 1 }), 1);
+    s = patchBook(s, 'b', (b) => ({ done: [...b.done, 'b1'] }), 2);
+    s = patchClip(s, 'c', () => ({ fav: true }), 3);
+    expect(libraryOf(s).books).toEqual({ a: { chapter: 1, done: [], at: 1 }, b: { chapter: 0, done: ['b1'], at: 2 } });
+    expect(libraryOf(s).clips.c.fav).toBe(true);
+    s = saveWord(saveWord(s, '별', 'yulduz'), '별', 'yulduz');
+    expect(s.customWords).toHaveLength(1);
   });
 });
