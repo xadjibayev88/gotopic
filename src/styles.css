@@ -449,7 +449,7 @@ html.app .bottombar { box-shadow: 0 2px 8px rgba(40, 30, 90, .12) !important; }
 .ad-box { border: 1px dashed var(--line); border-radius: 16px; padding: 8px; min-height: 90px; }
 .ad-label { display: block; font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 4px; }
 html.has-banner .bottombar { bottom: calc(66px + env(safe-area-inset-bottom)); }
-.legal-links a { color: #B49CFF; } .legal-links { text-align: center; font-size: 13px; color: var(--muted); }
+.legal-links a { display: inline-block; padding: 12px 4px; color: var(--primary-ink); } .legal-links { text-align: center; font-size: 13px; color: var(--muted); }
 
 /* ---------- Vivi — jonli mushukcha (GIF kabi CSS animatsiya) ---------- */
 .vivi .vivi-eyes, .vivi .vivi-eye { transform-box: fill-box; transform-origin: center; }

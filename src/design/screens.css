@@ -187,5 +187,9 @@ html[data-theme='dark'] .gt-topiklink > div a { background: rgba(238, 240, 255, 
   .gt-levels { grid-template-columns: repeat(3, 1fr); }
   .gt-topiklink > div { grid-template-columns: 1fr; }
   .gt-tab small { font-size: 10px; }
-  .gt-head h1, .gt-hello h1 { font-size: 22px; }
+  .gt-head h1 { font-size: 22px; }
 }
+
+.gt-nowrap { white-space: nowrap; }
+.speaker-big { background: var(--grad) !important; }
+.speaker-slow b { font: 800 17px/1 var(--font-display); }

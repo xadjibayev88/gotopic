@@ -13,7 +13,10 @@ export function KruaLive({
   className = '',
   emotion,
   interactive,
+  react,
 }: {
+  /** Bir martalik munosabat: `key` o'zgarganda qayta o'ynaydi. */
+  react?: { emotion: EmotionName; key: number | string };
   /** Bosilganda Hori javob beradi. */
   interactive?: boolean;
   emotion?: EmotionName;
@@ -40,7 +43,7 @@ export function KruaLive({
     >
       <div className="krua-orb" aria-hidden="true"><i /><i /><i /></div>
       <div className="krua-glow" aria-hidden="true" />
-      <Mascot cue={safeCue} emotion={emotion} interactive={interactive} level={safeLevel} size={size} className="krua-mascot" />
+      <Mascot cue={safeCue} emotion={emotion} interactive={interactive} react={react} level={safeLevel} size={size} className="krua-mascot" />
       {safeCue.state === 'thinking' && safeCue.ornament !== 'thought_dots' && (
         <div className="krua-thinking" aria-hidden="true"><i /><i /><i /></div>
       )}

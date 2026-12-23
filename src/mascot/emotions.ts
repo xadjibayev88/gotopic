@@ -6,8 +6,8 @@ export enum MascotEmotion {
 }
 export const MASCOT_EMOTIONS = Object.values(MascotEmotion);
 
-/** Klip fayli. «walk» — tepadagi yuradigan Hori, «w_…» — bosh kiyimli to'liq liboslar (tinch holat). */
-export type ClipName = Exclude<`${MascotEmotion}`, 'blinking'> | 'idle' | 'walk' | `w_${string}`;
+/** Klip fayli. «walk» — tepadagi yuradigan Hori. Liboslar alohida qatlam: dress.ts. */
+export type ClipName = Exclude<`${MascotEmotion}`, 'blinking'> | 'idle' | 'walk';
 
 export type EmotionMeta = { clip: ClipName; title: string; /** Reaksiya sifatida necha ms o'ynaydi (klip davriga karrali). */ ms: number; /** Kattasi ustun: daraja > g'alaba > javob > salom > tegish. */ priority: number };
 export const EMOTION_META: Record<MascotEmotion, EmotionMeta> = {

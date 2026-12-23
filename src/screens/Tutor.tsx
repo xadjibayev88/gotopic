@@ -5,10 +5,10 @@ import { applyChatTurn } from '../engine/game';
 import { uiMotionAllowed } from '../engine/motion';
 import { playSfx } from '../engine/audio';
 import { aiSpeak, onAiVoice, stopAiSpeak } from '../engine/voice/aiSpeak';
-import { askTutor, updateMemory, frenchParts, learnerContext, parseRich, SCENARIOS, TutorError, tutorFailureMessage, type ChatMessage, type Scenario } from '../engine/tutor';
+import { askTutor, updateMemory, frenchParts, learnerContext, SCENARIOS, TutorError, tutorFailureMessage, type ChatMessage, type Scenario } from '../engine/tutor';
 import { useStore } from '../state/store';
 import { Mascot } from '../components/Mascot';
-import { FrChip } from '../components/FrChip';
+import { RichText } from '../components/RichText';
 import { VoiceHub } from './voice/VoiceHub';
 import { loadPrefs } from '../engine/voice/prefs';
 import { answerLang } from '../engine/voice/markers';
@@ -50,26 +50,6 @@ type SR = {
 };
 const SpeechRec: (new () => SR) | undefined =
   typeof window !== 'undefined' ? ((window as unknown as Record<string, unknown>).SpeechRecognition ?? (window as unknown as Record<string, unknown>).webkitSpeechRecognition) as (new () => SR) | undefined : undefined;
-
-export function RichText({ text, streaming = false }: { text: string; streaming?: boolean }) {
-  const { state } = useStore();
-  const segs = useMemo(() => parseRich(text, streaming), [text, streaming]);
-  // Tarjima uchun kontekst: shu xabarning o'zbekcha qismi (qisqa).
-  const ctx = useMemo(() => segs.filter((x) => x.kind !== 'fr').map((x) => x.text).join(' ').slice(0, 300), [segs]);
-  return (
-    <>
-      {segs.map((s, i) =>
-        s.kind === 'fr' ? (
-          <FrChip key={i} text={s.text} context={ctx} rate={state.settings.ttsRate} />
-        ) : s.kind === 'bold' ? (
-          <b key={i}>{s.text}</b>
-        ) : (
-          <span key={i}>{s.text}</span>
-        ),
-      )}
-    </>
-  );
-}
 
 const StopIcon = () => (
   <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="3" /></svg>

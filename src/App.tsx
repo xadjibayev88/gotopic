@@ -27,7 +27,7 @@ import { GotopicMascot } from './mascot/GotopicMascot';
 import { bindMascot } from './mascot/bindings';
 import { SAY } from './mascot/events';
 import { HoriOutfit } from './hori/outfit-context';
-import { freshOutfits, wornOutfit } from './hori/unlock';
+import { freshOutfits, currentLook } from './hori/unlock';
 import { TabIcon } from './components/TabIcons';
 import { RewardedButton } from './components/RewardedButton';
 import { QuestsCard } from './components/Quests';
@@ -232,7 +232,7 @@ export function App() {
     return () => clearTimeout(t);
   }, []);
   useEffect(bindMascot, []);
-  return <HoriOutfit.Provider value={wornOutfit(state)}><AppBody /></HoriOutfit.Provider>;
+  return <HoriOutfit.Provider value={currentLook(state)}><AppBody /></HoriOutfit.Provider>;
 }
 
 function AppBody() {

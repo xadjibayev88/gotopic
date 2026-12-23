@@ -7,7 +7,7 @@ import type { SttReviewReason } from '../../engine/voice/stt';
 import { KruaLive, type LiveState } from '../../components/KruaLive';
 import { ImagePop } from '../../components/ImagePop';
 import { RevengeHud, RevengeOverlay, useRevenge } from '../../components/RevengeGame';
-import { RichText } from '../Tutor';
+import { RichText } from '../../components/RichText';
 import { setImmersive } from '../../engine/ads';
 
 const fmt = (ms: number) => {

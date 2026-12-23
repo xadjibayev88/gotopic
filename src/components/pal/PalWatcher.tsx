@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Pal, type PalKind } from './Pal';
 import { createPortal } from 'react-dom';
+import { openAssistant } from '../GoTopicAssistant';
 import { palMood, palSay, palHush, startPalEyes, usePal, type Mood } from './pal-store';
 import { mascot } from '../../mascot/controller';
 import type { MascotEvent } from '../../mascot/events';
@@ -99,9 +100,9 @@ export function PalWatcher({ app, pages, watch, hidden, kind }: Props) {
   return hidden ? null : <PalDock kind={kind} />;
 }
 
-const SIZE = 60;
+const SIZE = 72;
 /** Ustini yopadigan oynalar: maskot shu paytda yashirinadi. */
-const COVERS = '.zy-card, .cb, .in, .modal-back, .rw, .st-word';
+const COVERS = '.cb, .in, .modal-back, .rw, .st-word';
 
 /** Maskot bitta joyda — o'ng pastda, menyu ustida turadi (oldin ekran bo'ylab uchib, matn va tugmalarni to'sardi).
  *  Gapi yonidagi pufakda chiqadi (pufak bosishlarni to'smaydi); Hori bosilsa — yordamchi ochiladi. Pastga aylantirilganda chetga chekinadi. */
@@ -135,9 +136,30 @@ function PalDock({ kind }: { kind: PalKind }) {
   }, []);
   useEffect(() => { if (say) setAway(false); }, [say, sayId]);
 
-  const open = () => { palHush(); (document.querySelector('.zy-launch') as HTMLElement | null)?.click(); };
+  // Ostida tugma yoki havola qolsa — menyu ortiga cho'kadi, faqat boshi ko'rinadi. Tekshiruv faqat sahifa almashganda va aylantirish to'xtaganda.
+  const box = useRef<HTMLDivElement>(null);
+  const [tuck, setTuck] = useState(false);
+  useEffect(() => {
+    let t = 0;
+    const look = () => {
+      const x = innerWidth - SIZE * 0.62, dock = document.querySelector('.gt-dock-pill, .gt-dock')?.getBoundingClientRect().top ?? innerHeight;
+      const hit = [0.25, 0.6, 0.9].some((k) => [-0.3, 0, 0.3].some((dx) => document.elementsFromPoint(x + dx * SIZE, dock - SIZE * k)
+        .some((e) => !box.current?.contains(e) && e.closest('.content')?.contains(e.closest('button, a, input, select, [role=tab]') ?? null))));
+      setTuck(hit);
+    };
+    const later = (ms: number) => () => { clearTimeout(t); t = window.setTimeout(look, ms); };
+    const route = later(900), scrolled = later(180);
+    route();
+    const evs = ['hashchange', 'tab:change', 'resize'] as const;
+    evs.forEach((e) => window.addEventListener(e, route));
+    window.addEventListener('scroll', scrolled, { passive: true });
+    document.addEventListener('click', route, { passive: true });
+    return () => { clearTimeout(t); evs.forEach((e) => window.removeEventListener(e, route)); window.removeEventListener('scroll', scrolled); document.removeEventListener('click', route); };
+  }, []);
+
+  const open = () => { palHush(); openAssistant(); };
   return createPortal(
-    <div className={`gt-pal ${covered ? 'covered' : ''} ${away ? 'away' : ''}`}>
+    <div ref={box} className={`gt-pal ${covered ? 'covered' : ''} ${away ? 'away' : ''} ${tuck && !say ? 'tuck' : ''}`}>
       <button type="button" className="gt-pal-btn" onClick={open} aria-label="Yordamchini ochish">
         <Pal kind={kind} size={SIZE} talks="left" />
       </button>

@@ -1,4 +1,3 @@
-import { seasonal, wornOutfit } from '../hori/unlock';
 import { GotopicMascot } from '../mascot/GotopicMascot';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
@@ -187,20 +186,22 @@ function LearnHero({ next, onStart }: { next: Next; onStart: (c: SessionConfig) 
   const today = state.xpByDay[dayKey()] ?? 0;
   const goal = state.dailyGoal;
   const hit = today >= goal;
-  const worn = wornOutfit(state);
   // Kirganda bir marta: salom; maqsad bajarilganda — kubok. Keyin tinch turadi, e'tiborni tortavermaydi.
   const hello = { emotion: hit ? 'victory' : today > 0 ? 'motivation' : 'greeting', key: hit ? 'hit' : 'in' } as const;
   return (
     <section className="gt-learn-top">
       <div className="gt-hello">
         <div>
-          <h1>{state.name ? `Salom, ${state.name}!` : 'Salom!'}</h1>
-          <p>{hit ? 'Bugungi maqsad bajarildi' : `Bugungi maqsadgacha ${goal - today} XP`}</p>
+          {/* Ism so'z o'rtasidan bo'linmaydi: uzun bo'lsa shrift kichrayadi. */}
+          <h1 style={{ '--n': Math.max(8, state.name.length + 1) } as CSSProperties}>{state.name ? <>Salom, <span className="gt-hello-name" data-no-i18n>{state.name}!</span></> : 'Salom!'}</h1>
+          <div className="gt-hello-goal">
+            <Ring value={today / goal} size={54} stroke={6} tone="gold" label={`Kunlik maqsad: ${today} / ${goal} XP`}>
+              {hit ? <Ic name="check" size={20} /> : <b>{today}</b>}
+            </Ring>
+            <p>{hit ? 'Bugungi maqsad bajarildi' : `Bugungi maqsadgacha ${goal - today} XP`}</p>
+          </div>
         </div>
-        <GotopicMascot outfit={worn} clip={worn === 'default' ? seasonal() : undefined} react={hello} size={116} className="gt-hello-hori" interactive />
-        <Ring value={today / goal} size={62} stroke={6} tone="gold" label={`Kunlik maqsad: ${today} / ${goal} XP`}>
-          {hit ? <Ic name="check" size={22} /> : <b>{today}</b>}
-        </Ring>
+        <GotopicMascot react={hello} size={128} className="gt-hello-hori" interactive />
       </div>
       {next && (
         <div className="gt-night gt-next">

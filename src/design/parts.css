@@ -109,12 +109,12 @@ html:is([data-theme], :not([data-theme])) body .super .rv-form .text-input::plac
 .lvm-track .cur { box-shadow: inset 0 0 0 2px var(--primary); }
 .lvm-track .cur em { color: var(--text); }
 .lvm-track .cur::before { content: ''; position: absolute; inset: 0 auto 0 0; width: var(--w, 0%); opacity: .45; }
-.lvm-radar { display: block; width: 100%; max-width: 300px; margin: 4px auto; overflow: visible; }
+.lvm-radar { display: block; width: 100%; max-width: 272px; margin: 4px auto; overflow: visible; }
 .lvm-ring { fill: none; stroke: var(--line); }
 .lvm-axis { stroke: var(--line); }
 .lvm-shape { fill: url(#lvmG); fill-opacity: .5; stroke: var(--primary); stroke-width: 2; stroke-linejoin: round; transform-origin: 110px 110px; }
 .lvm-v { fill: var(--primary-ink); font-size: 12px; font-weight: 700; }
-.lvm-k { fill: var(--muted); font-size: 10.5px; font-weight: 600; }
+.lvm-k { fill: var(--muted); font-size: 12px; font-weight: 600; }
 .lvm-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
 .lvm-chips span { padding: 7px 12px; border-radius: 16px; background: var(--surface-2); color: var(--muted); font-size: 13.5px; }
 .lvm-chips b { color: var(--text); }

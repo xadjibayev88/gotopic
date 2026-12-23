@@ -15,10 +15,21 @@ const meta = JSON.parse(readFileSync(join(dir, 'meta.json'), 'utf8')) as Record<
 
 describe('mascot assets', () => {
   it('every emotion has its own video in both formats, a poster and metadata', () => {
-    for (const c of [...MASCOT_EMOTIONS.map((e) => EMOTION_META[e].clip), 'walk', ...OUTFIT_NAMES.filter((o) => o !== 'default').map((o) => `w_${o}`), 'w_newyear']) {
+    for (const c of [...MASCOT_EMOTIONS.map((e) => EMOTION_META[e].clip), 'walk']) {
       for (const x of ['mp4', 'webm', 'webp']) expect(existsSync(join(dir, `${c}.${x}`)), `${c}.${x}`).toBe(true);
       expect(statSync(join(dir, `${c}.mp4`)).size, c).toBeLessThan(420_000);
       expect(meta[c].lift.length, c).toBe(meta[c].n);
+    }
+  });
+  it('every outfit has a layer and a dressed poster for all clips, so clothes never swap between emotions', () => {
+    const wear = join(process.cwd(), 'src/mascot/dress'), clips = [...new Set([...MASCOT_EMOTIONS.map((e) => EMOTION_META[e].clip), 'walk'])];
+    for (const o of [...OUTFIT_NAMES.filter((n) => n !== 'default'), 'newyear']) {
+      const map = JSON.parse(readFileSync(join(wear, `${o}.json`), 'utf8')) as Record<string, { r: number[]; o: number[]; m: number[][]; c?: unknown[] }[]>;
+      expect(statSync(join(wear, `${o}.webp`)).size, o).toBeLessThan(200_000);
+      for (const c of clips) {
+        expect(existsSync(join(wear, `${o}_${c}.webp`)), `${o}_${c}`).toBe(true);
+        for (const l of map[c] ?? []) { expect(l.m.length, `${o} ${c}`).toBe(meta[c].n); if (l.c) expect(l.c.length).toBe(meta[c].n); }
+      }
     }
   });
   it('old emotion names all lead to a real emotion', () => {
@@ -98,7 +109,7 @@ describe('outfits', () => {
   });
   it('streak milestones grow and the season is picked by date', () => {
     expect([...STREAK_MILESTONES].sort((a, b) => a - b)).toEqual([...STREAK_MILESTONES]);
-    expect(seasonal(new Date(2026, 11, 25))).toBe('w_newyear');
+    expect(seasonal(new Date(2026, 11, 25))).toBe('newyear');
     expect(seasonal(new Date(2026, 5, 1))).toBeUndefined();
   });
 });

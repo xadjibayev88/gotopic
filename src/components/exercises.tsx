@@ -1,3 +1,4 @@
+import { Ic } from './Icons';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ViviPeek } from './ViviPeek';
 import { COURSE, type Word } from '../data/course';
@@ -120,7 +121,7 @@ function SpeakerButton({ text, slow = false, big = false }: { text: string; slow
       aria-label={slow ? 'Sekin tinglash' : 'Tinglash'}
       onClick={() => speak(text, slow ? 0.55 : state.settings.ttsRate)}
     >
-      {slow ? '🐢' : '🔊'}
+      {slow ? <b data-no-i18n>0.5×</b> : <Ic name="speaker" size={big ? 46 : 20} />}
     </button>
   );
 }

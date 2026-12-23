@@ -3,13 +3,13 @@
 // SVG'da chizilgan: ko'z, qosh, og'iz, qo'llar, qizarish va tana shakli hissiyotga qarab o'zgaradi.
 import { useId, type CSSProperties } from 'react';
 import { usePal, type Mood, type PalMood } from './pal-store';
-import { GotopicMascot } from '../../mascot/GotopicMascot';
+import { GotopicMascot, type GotopicMascotProps } from '../../mascot/GotopicMascot';
 import type { BubbleSide } from '../../mascot/MascotBubble';
 import './pal.css';
 
 export type PalKind = 'cat' | 'blob' | 'pilot' | 'beret';
 
-type Props = { kind: PalKind; size?: number; mood?: Mood | 'auto'; level?: number; className?: string; style?: CSSProperties; label?: string; interactive?: boolean; /** Umumiy gap pufakchasi shu Hori yonida chiqadi. */ talks?: BubbleSide };
+type Props = { kind: PalKind; size?: number; mood?: Mood | 'auto'; level?: number; className?: string; style?: CSSProperties; label?: string; interactive?: boolean; /** Umumiy gap pufakchasi shu Hori yonida chiqadi. */ talks?: BubbleSide; /** Bir martalik munosabat (faqat Hori). */ react?: GotopicMascotProps['react'] };
 
 const ROUND = 'M100 44C147 44 176 76 176 116C176 156 145 184 100 184S24 156 24 116C24 76 53 44 100 44Z';
 const BODY: Record<PalKind, string> = {
@@ -242,8 +242,8 @@ function Arms({ kind, g }: { kind: PalKind; g: (n: string) => string }) {
 export function Pal({ interactive, ...p }: Props) {
   return p.kind === 'cat' ? <HoriPal {...p} interactive={interactive} /> : <SvgPal {...p} />;
 }
-function HoriPal({ size = 96, mood = 'auto', className, style, label, interactive, talks }: Props) {
-  return <GotopicMascot emotion={mood} size={size} className={className} style={style} label={label} interactive={interactive} talks={talks} />;
+function HoriPal({ size = 96, mood = 'auto', className, style, label, interactive, talks, react }: Props) {
+  return <GotopicMascot react={react} emotion={mood} size={size} className={className} style={style} label={label} interactive={interactive} talks={talks} />;
 }
 function SvgPal({ kind, size = 96, mood = 'auto', level = 0, className = '', style, label }: Props) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '');

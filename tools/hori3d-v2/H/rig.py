@@ -36,7 +36,7 @@ def apply(p):
     """-> bodyfn, headfn, bodyrigid"""
     G,T=solve(p);sq=p.get('sq',1.);sx=1/np.sqrt(sq);y0=-1.0;lean=p.get('lean',(0,0))
     def glob(X):
-        Y=X.copy();h=(Y[:,1]-y0);k=np.exp(-np.maximum(h-0,0)*0);Y[:,1]=y0+h*sq;Y[:,0]*=sx;Y[:,2]*=sx;Y[:,0]+=lean[0]*h**1.5;Y[:,2]+=lean[1]*h**1.5;return Y+np.asarray(p.get('air',(0,0,0)),float)
+        Y=X.copy();h=(Y[:,1]-y0);k=np.exp(-np.maximum(h-0,0)*0);Y[:,1]=y0+h*sq;Y[:,0]*=sx;Y[:,2]*=sx;Y[:,0]+=lean[0]*np.maximum(h,0)**1.5;Y[:,2]+=lean[1]*np.maximum(h,0)**1.5;return Y+np.asarray(p.get('air',(0,0,0)),float)
     def rigid(n,X):
         i=IDX[n];X=np.asarray(X,float)
         if X.ndim==1:return glob(G[i].apply(X[None])+T[i])[0]

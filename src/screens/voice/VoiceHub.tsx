@@ -178,6 +178,8 @@ export function VoiceHub() {
     }
   }
 
+  const [beat, setBeat] = useState(0);
+  useEffect(() => { const id = window.setInterval(() => setBeat((n) => n + 1), 14000); return () => clearInterval(id); }, []);
   const [sampleSt, setSampleSt] = useState<'idle' | 'loading' | 'playing' | 'error'>('idle');
   const sampleQ = useRef<TtsQueue | null>(null);
   useEffect(() => () => sampleQ.current?.dispose(), []);
@@ -298,6 +300,7 @@ export function VoiceHub() {
   const voiceName = config?.voices.find((v) => v.id === prefs.voiceId)?.name ?? config?.voices[0]?.name;
   const langLabel = EXPLAIN_LANGS.find((l) => l.id === prefs.lang)?.label;
   const memLines = (state.memory ?? '').split('\n').map((l) => l.replace(/^-\s*/, '').trim()).filter(Boolean);
+  // Uslub ishorasi: tanlanganda darhol, keyin har 14 soniyada bir marta. Orada Hori tinch turadi.
   const pickChar = (c: (typeof CHARACTERS)[number]) =>
     c.adult ? (prefs.adultConfirmed ? setPrefs({ character: c.id }) : setConsentFor(c.id)) : c.consent && !prefs.strictConsent ? setConsentFor(c.id) : setPrefs({ character: c.id });
   return (
@@ -317,7 +320,7 @@ export function VoiceHub() {
         <div className="gv-stage">
           <div className="gv-orb">
             <i aria-hidden="true" /><i aria-hidden="true" />
-            <KruaLive cue={{ state: 'idle', face: 'neutral' }} emotion={sampleSt === 'playing' ? 'speaking' : sampleSt === 'loading' ? 'thinking' : ch.emotion} size={148} interactive />
+            <KruaLive cue={{ state: 'idle', face: 'neutral' }} emotion={sampleSt === 'playing' ? 'speaking' : sampleSt === 'loading' ? 'thinking' : 'idle'} react={sampleSt === 'idle' ? { emotion: ch.emotion, key: `${ch.id}-${beat}` } : undefined} size={148} interactive />
           </div>
           <div className="gv-who">
             <b>{ch.name}</b>
@@ -343,7 +346,7 @@ export function VoiceHub() {
         </div>
         <div className="gv-chars" role="list" aria-label="Xarakterni tanlang">
           {CHARACTERS.map((c) => (
-            <button key={c.id} type="button" role="listitem" className={`gv-char ${c.id === prefs.character ? 'on' : ''}`} style={{ ['--ch' as string]: c.color }} onClick={() => pickChar(c)} aria-pressed={c.id === prefs.character}>
+            <button key={c.id} type="button" role="listitem" className={`gv-char ${c.id === prefs.character ? 'on' : ''}`} style={{ ['--ch' as string]: c.color }} onClick={() => { pickChar(c); setBeat((n) => n + 1); }} aria-pressed={c.id === prefs.character}>
               <span>{c.icon}</span>
               <small>{c.name.replace(/ Hori$/, '')}</small>
             </button>

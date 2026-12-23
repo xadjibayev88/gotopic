@@ -1,6 +1,6 @@
 /* Hori 3D sahifalarda: joylashuv, liboslar javoni, seriya sahnasi, Animation Studio. Ranglar va vaqtlar — MOTION.md. */
 .gt-hello > div:first-child { flex: 1; min-width: 0; }
-.gt-hello-hori { margin: -4px -10px -12px; }
+.gt-hello-hori { margin: -2px -12px -8px -14px; }
 .guide-hori { display: flex; justify-content: center; margin: -4px 0 -6px; }
 
 .rw-streak .rw-flameback { position: absolute; inset: 0; display: grid; place-items: center; }
@@ -15,7 +15,7 @@
 .wd-card { display: flex; flex-direction: column; gap: 14px; overflow: hidden; }
 .wd-stage { display: flex; align-items: center; gap: 10px; }
 .wd-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
-.wd-info b { font: 800 18px/1.25 var(--font-display); overflow-wrap: anywhere; }
+.wd-info b { font: 800 clamp(14px, 4.8vw, 18px)/1.25 var(--font-display); }
 .wd-info small { color: var(--muted); font-size: 14px; font-weight: 600; }
 .wd-info em { font: 700 13px/1 var(--font); color: var(--muted); }
 .wd-count { align-self: flex-start; margin-top: 4px; padding: 6px 12px; border-radius: 14px; background: var(--soft, rgba(123, 92, 240, .14)); font-size: 13px; font-weight: 700; }
@@ -46,7 +46,9 @@
 /* Yuqori paneldagi yuradigan Hori: yurish modelning o'zida, CSS faqat joyini siljitadi. */
 .vw-flip { width: 46px; height: 46px; left: -3px; }
 .vw-walk .vw-wad { animation: none !important; }
-.gt-pal { bottom: calc(var(--dock-all) - 6px); }
+.gt-pal .gt-pal-btn { transition: transform 420ms var(--ease), clip-path 420ms var(--ease); clip-path: inset(-140px -40px -20px -260px); }
+.gt-pal.tuck .gt-pal-btn { transform: translateY(38px); clip-path: inset(-140px -40px 38px -260px); }
+.gt-pal { right: 8px; bottom: calc(var(--dock-all) + 2px); }
 
 /* Savol yonidagi Hori gapirganda pufak sarlavhani yopmasin — ustida joy qoldiriladi; past ekranda pufak chiqmaydi. */
 :is(.prompt-row, .listen-row):has(.prompt-mascot) { margin-top: 44px; }

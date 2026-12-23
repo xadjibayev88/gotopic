@@ -54,7 +54,7 @@ export function ViviWalker({ cheerKey }: { cheerKey: number }) {
     }
     if (modeRef.current === 'walk') {
       set('sit');
-      timer.current = window.setTimeout(next, rand(6000, 12000));
+      timer.current = window.setTimeout(next, rand(20000, 40000));
       return;
     }
     let to = rand(0, free);

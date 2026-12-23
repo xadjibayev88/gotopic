@@ -7,7 +7,8 @@ import { EMOTION_META, GESTURE_MS, MascotEmotion, type ClipName } from './emotio
 import { frameFor, place, type Frame } from './frame';
 import { MascotBubble, type BubbleSide } from './MascotBubble';
 import { mascot, useMascot } from './controller';
-import { canPlay, clipMeta, hasClip, mount, onBlocked, posterUrl, setClip, setSpeed, show, unmount, type View } from './player';
+import { dressPoster, useDress, type DressName } from './dress';
+import { canPlay, clipMeta, mount, onBlocked, posterUrl, redraw, setClip, setSpeed, show, unmount, type View } from './player';
 import { useHoriOutfit } from '../hori/outfit-context';
 import { OUTFITS, type OutfitName } from '../hori/outfits';
 import './mascot.css';
@@ -54,15 +55,15 @@ function Figure({ emotion, size = 'medium', animated = true, showShadow = true, 
     const t = window.setTimeout(() => setDone(gesture), ms);
     return () => clearTimeout(t);
   }, [gesture, live, loop, clip]); // eslint-disable-line react-hooks/exhaustive-deps
-  // To'liq libos (bosh kiyim bilan) faqat tinch holat klipida bor; boshqa holatlarda koftaning rangi almashadi.
-  const dressed = `w_${wear}`;
-  const costume = !clip && outfit !== undefined && wear !== 'default' && now === MascotEmotion.Blinking && hasClip(dressed);
-  const name = clip ?? (costume ? dressed : EMOTION_META[now].clip);
-  const tint = costume || wear === 'default' ? null : OUTFITS[wear].tint;
+  // Libos hamma holatda bir xil: kofta rangi va bosh kiyim har klipda birga yuradi (dress.ts).
+  const kit: DressName | null = wear === 'default' ? null : wear;
+  const dress = useDress(kit);
+  const name = clip ?? EMOTION_META[now].clip;
+  const tint = wear === 'default' ? null : OUTFITS[wear].tint;
 
   const box = useRef<HTMLSpanElement>(null), cv = useRef<HTMLCanvasElement>(null), view = useRef<View | null>(null), shade = useRef<HTMLElement>(null);
   const [off, setOff] = useState(false);
-  const runs = animated && !off && px >= 46;
+  const runs = animated && !off && px >= 46 && dress !== undefined;
   const want = useRef(name); want.current = name;
 
   useEffect(() => {
@@ -70,6 +71,7 @@ function Figure({ emotion, size = 'medium', animated = true, showShadow = true, 
     const w = cv.current && mount(cv.current);
     if (!w) return;
     view.current = w;
+    w.tint = look.current.tint; w.dress = look.current.dress ?? null;
     let dead = false;
     w.onFrame = (lift) => { if (shade.current) shade.current.style.transform = `scale(${(1 - Math.min(0.45, lift * 2.6)).toFixed(3)})`; };
     let first = true;
@@ -89,13 +91,14 @@ function Figure({ emotion, size = 'medium', animated = true, showShadow = true, 
 
   useEffect(() => { const w = view.current; if (w?.visible) void setClip(w, name); }, [name]);
   useEffect(() => { const w = view.current; if (turn && w?.visible && w.clip) void setClip(w, want.current, true); }, [turn]);
-  useEffect(() => { const w = view.current; if (w) w.tint = tint; }, [tint, live]);
+  const look = useRef({ tint, dress }); look.current = { tint, dress };
+  useEffect(() => { const w = view.current; if (w) { w.tint = tint; w.dress = dress ?? null; redraw(w); } }, [tint, dress]);
   useEffect(() => { const w = view.current; if (w) setSpeed(w, speed); }, [speed, live, name]);
 
   const timer = useRef(0);
   useEffect(() => () => clearTimeout(timer.current), []);
   const play = (e: MascotEmotion, ms = EMOTION_META[e].ms) => { clearTimeout(timer.current); setOwn((o) => ({ e, n: (o?.n ?? 0) + 1 })); timer.current = window.setTimeout(() => setOwn(null), ms); };
-  useEffect(() => { if (react) play(toEmotion(react.emotion), react.ms); }, [react?.key]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (react) play(toEmotion(react.emotion), react.ms); else { clearTimeout(timer.current); setOwn(null); } }, [react?.key]); // eslint-disable-line react-hooks/exhaustive-deps
   const taps = useRef({ n: 0, at: 0 });
   const tap = () => {
     onTap?.();
@@ -115,7 +118,7 @@ function Figure({ emotion, size = 'medium', animated = true, showShadow = true, 
     <span ref={box} className={`mk ${live ? 'is-live' : ''} ${px >= 100 ? 'mk-enter' : ''} ${className}`} style={{ width: px, height: px, ...style }} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label || interactive || onTap || talks ? undefined : true} data-emotion={now}>
       {showShadow && fr === 'full' && <i ref={shade} className="mk-shadow" style={{ left: pct(at.left + m.cx * at.width - sw / 2), top: pct(at.top + m.foot * at.height - sw * 0.10), width: pct(sw), height: pct(sw * 0.17) }} />}
       <span className="mk-body">
-        <img className="mk-still" src={posterUrl(name)} alt="" style={spot} draggable={false} decoding="async" />
+        <img className="mk-still" src={(kit && dressPoster(kit, name)) ?? posterUrl(name)} alt="" style={spot} draggable={false} decoding="async" />
         {runs && <canvas ref={cv} className="mk-cv" style={spot} width={cw} height={Math.round(cw * 1.125)} />}
       </span>
       {(interactive || onTap) && <button type="button" className="mk-tap" aria-label="Hori" onClick={tap} />}

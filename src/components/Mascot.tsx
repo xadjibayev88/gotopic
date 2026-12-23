@@ -151,7 +151,10 @@ export function Mascot({
   emotion,
   interactive,
   talks,
+  react,
 }: {
+  /** Bir martalik munosabat: `key` o'zgarganda qayta o'ynaydi. */
+  react?: { emotion: EmotionName; key: number | string };
   /** Hori'ning gap pufakchasi qaysi tomonda chiqadi (berilmasa — chiqmaydi). */
   talks?: 'top' | 'left' | 'right';
   /** Aniq Hori 3D hissiyoti: berilsa `mood` va `cue` dan ustun. */
@@ -179,7 +182,7 @@ export function Mascot({
     ? state === 'speaking' ? 'talk' : state === 'listening' ? 'listen' : state === 'thinking' ? 'think'
       : face === 'happy' || face === 'proud' ? 'happy' : face === 'surprised' ? 'shock' : face === 'curious' || face === 'confused' ? 'curious' : face === 'amused' ? 'wink' : 'auto'
     : ({ happy: 'auto', cheer: 'cheer', sad: 'sad', think: 'think', sleep: 'sleep' } as const)[mood];
-  if (pm !== null) return <Pal kind="cat" size={size} mood={emotion ?? pm} interactive={interactive} talks={talks} level={numericLevel} className={`mascot ${className}`.trim()} />;
+  if (pm !== null) return <Pal kind="cat" size={size} mood={emotion ?? pm} interactive={interactive} react={react} talks={talks} level={numericLevel} className={`mascot ${className}`.trim()} />;
   const classes = `mascot vivi ${cueClasses} ${className}`.trim();
 
   const closedEyes = (kind: 'sleep' | 'cheer') => (

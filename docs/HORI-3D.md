@@ -45,7 +45,9 @@ Ustuvorlik: levelUp > victory > excited > happy/sad/motivation > greeting/surpri
 
 ## Klip formati
 
-Bitta video 960×540: chapda rang (shaffoflikka ko'paytirilgan), o'ngda shaffoflik. Ilova ikkalasini birlashtiradi. Libosda faqat kofta rangi almashadi (`hori/outfits.ts`), bosh kiyimli ko'rinish — `w_<libos>` klipi (tinch holat).
+Bitta video 960×540: chapda rang (shaffoflikka ko'paytirilgan), o'ngda shaffoflik. Ilova ikkalasini birlashtiradi. Libosda kofta rangi (`hori/outfits.ts`) va alohida qatlam almashadi: bosh kiyim, sharf, medal — `src/mascot/dress/<libos>.webp` (atlas) + `.json` (har kadr uchun joylashuv va oldinda turgan panja silueti). Shuning uchun kiyim barcha 15 emotsiya va yurishda bir xil. `<libos>_<klip>.webp` — video yuklanguncha ko'rinadigan kiyingan rasm. Yasash: `H/hat.py` → `H/hands.py` → `dress.py`. Eski `w_` kliplari `tools/hori3d-v2/eski-libos/` da.
+
+Tinch holat bir marta o'ynab, 5 soniya dam oladi (`player.ts`, `REST_MS`); imo-ishora bir marta o'ynab tinch holatga qaytadi.
 Zaxira rasm chiqadigan holatlar: harakatni kamaytirish sozlamasi, `html.weak`, WebGL yo'q, trafikni tejash, videoni telefon to'xtatganda.
 
 ## Qayta chizish
@@ -56,5 +58,4 @@ Zaxira rasm chiqadigan holatlar: harakatni kamaytirish sozlamasi, `html.weak`, W
 
 1. Barmoqlari bukiladigan panja rigi (hozir panja butun; «bosh barmoq» ishorasi yo'q).
 2. Rassom ishlagan yuz blendshape'lari: A, E, I, O, U tovushlariga aniq mos og'iz.
-3. Har libosning barcha 15 emotsiyada to'liq ko'rinishi (hozir bosh kiyim faqat tinch holatda).
-4. Jonli ko'z kuzatuvi va real vaqtda aylantirish uchun yengil GLB (mo'yna kartalari bilan).
+3. Jonli ko'z kuzatuvi va real vaqtda aylantirish uchun yengil GLB (mo'yna kartalari bilan).

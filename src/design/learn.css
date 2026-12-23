@@ -2,13 +2,15 @@
 .gt-learn { display: flex; flex-direction: column; gap: 18px; padding: 6px 0 24px; }
 .gt-learn-top { display: flex; flex-direction: column; gap: 16px; }
 .gt-hello { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 2px; }
-.gt-hello h1 { font-size: 25px; line-height: 1.2; overflow-wrap: anywhere; }
-.gt-hello p { margin-top: 6px; color: var(--muted); font-size: 15px; font-weight: 500; }
+.gt-hello h1 { font-size: 25px; line-height: 1.2; }
+.gt-hello-name { display: block; font-size: clamp(15px, calc((100vw - 170px) / var(--n) / .8), 25px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gt-hello-goal { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+.gt-hello p { min-width: 0; text-wrap: balance; line-height: 1.35; color: var(--muted); font-size: 15px; font-weight: 500; }
 
 .gt-next { display: flex; flex-direction: column; align-items: flex-start; padding: 22px 20px 20px; }
 .gt-next > small { font-size: 14px; font-weight: 600; }
 .gt-next h2 { position: relative; max-width: 72%; margin-top: 8px; font: 800 23px/1.22 var(--font-display); overflow-wrap: anywhere; }
-.gt-next-glyph { position: absolute; right: -14px; top: -26px; font: 700 172px/1.2 var(--font-ko); color: transparent; -webkit-text-stroke: 2px rgba(255, 255, 255, .5); pointer-events: none; user-select: none; }
+.gt-next-glyph { position: absolute; right: 6px; top: -10px; font: 900 132px/1.2 var(--font-ko); color: transparent; background: linear-gradient(200deg, rgba(255, 255, 255, .5), rgba(255, 143, 208, .22) 55%, rgba(180, 156, 255, .06)); -webkit-background-clip: text; background-clip: text; pointer-events: none; user-select: none; }
 .gt-next-words { position: relative; display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 20px; }
 .gt-next-words button { min-height: 40px; padding: 6px 15px; border: 1px solid rgba(255, 255, 255, .22); border-radius: 20px; background: rgba(255, 255, 255, .12); color: #fff; font: 700 16px var(--font-ko); }
 .gt-next .gt-btn { background: #fff; color: #1A1640; box-shadow: none; }

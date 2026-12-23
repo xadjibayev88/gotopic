@@ -296,7 +296,7 @@ export function SuperPage({ onClose }: { onClose?: () => void }) {
       {anchor && sel && (
         <div className="price-anchor">
           <span>
-            <Ic name="sparkle" size={16} /> {anchor.label}: <s>{fmt(anchor.uzs)} so'm</s>
+            <Ic name="sparkle" size={16} /> {anchor.label}: <s className="gt-nowrap">{fmt(anchor.uzs)} so'm</s>
           </span>
           <b>
             Bizda atigi <RollNumber value={sel.uzs} format={fmt} /> so'm!
