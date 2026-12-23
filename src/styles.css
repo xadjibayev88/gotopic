@@ -764,12 +764,6 @@ html[data-theme='light'] .foot-inner { background: rgba(255, 255, 255, 0.86); }
 .buy-x { border: none; background: none; color: #a3a9cf; font-size: 16px; padding: 6px; }
 @media (min-width: 900px) { .buy-toast { bottom: 24px; } }
 /* Seriya olovchasi (Duolingo uslubida): bugun faol bo'lsa yonib qimirlaydi, aks holda kulrang */
-.streak-flame { display: inline-block; vertical-align: -5px; overflow: visible; transform-origin: 50% 90%; }
-.streak-flame .sf-outer { fill: #9ca3af; }
-.streak-flame .sf-inner { fill: #E9E6F8; }
-.streak-flame.lit .sf-outer { fill: #ff7a1a; }
-.streak-flame.lit .sf-inner { fill: #FFD23F; }
-.streak-flame.lit { filter: drop-shadow(0 0 5px rgba(255, 122, 26, .55)); }
 .stat.streak { opacity: 1 !important; filter: none !important; }
 
 /* ==========================================================
@@ -1158,7 +1152,6 @@ html[data-theme='light'] .paybtn.pb-busy { background: #F3F1FB; }
 @keyframes tbi-steam { 0% { opacity: 0; transform: translateY(2.5px); } 35% { opacity: .9; } 100% { opacity: 0; transform: translateY(-3px); } }
 .tbi-cup.empty { opacity: .5; filter: grayscale(.6); }
 .tbi-cup.empty .tbi-coffee { opacity: 0; }
-.tbi-bolt { filter: drop-shadow(0 0 4px rgba(250, 204, 21, .6)); }
 
 /* --- Yuradigan Vivi --- */
 .vw-track { position: relative; flex: 1 1 auto; min-width: 0; align-self: stretch; min-height: 32px; margin: 0 2px; }
@@ -1509,27 +1502,7 @@ html:is([lang='ja'], [lang='ko'], [lang='zh'], [lang='hi']) .tab small { font-si
    ========================================================================== */
 .stat.gems, .stat.heart { perspective: 160px; }
 /* Yuqori panel ikonkalari: animatsiya SVG'da emas, HTML o'ramda — GPU'da ishlaydi (asosiy oqimni band qilmaydi). */
-:where(html.live) .tbi-coin-shine { animation: tbi-shine 2.6s ease-in-out 1; }
-@keyframes tbi-shine { 0%, 90% { transform: translateX(0); } 100% { transform: translateX(40px); } }
-.tbi-fish { color: #FF8FD0; overflow: visible; transform-origin: 50% 55%; }
-.tbi-fish-tail { transform-box: fill-box; transform-origin: 100% 50%; }
-:where(html.live) .tbi-fish.full .tbi-fish-tail { animation: fish-tail .6s ease-in-out 4 alternate; }
-@keyframes fish-tail { from { transform: scaleY(.82) rotate(-6deg); } to { transform: scaleY(1.05) rotate(6deg); } }
-.tbi-bubbles circle { opacity: 0; }
-:where(html.live) .tbi-fish.full .tbi-bubbles .b1 { animation: fish-bub 2.2s ease-out 1 backwards; }
-:where(html.live) .tbi-fish.full .tbi-bubbles .b2 { animation: fish-bub 2.2s ease-out .4s 1 backwards; }
-@keyframes fish-bub { 0% { opacity: 0; transform: translateY(4px); } 20% { opacity: .9; } 100% { opacity: 0; transform: translateY(-6px); } }
-.tbi-fish.empty { filter: grayscale(.9); opacity: .5; }
-html[data-theme='light'] .tbi-fish { color: #E0479E; }
 /* olov: aniq ko'rinadigan raqs */
-.streak-flame.lit .sf-inner { transform-box: fill-box; transform-origin: 50% 100%; }
-:where(html.live) .streak-flame.lit .sf-inner { animation: flame-core .5s ease-in-out 4 alternate; }
-@keyframes flame-core { from { transform: scale(.82, .78); opacity: .85; } to { transform: scale(1.08, 1.15); opacity: 1; } }
-.sf-sparks circle { fill: #FFD23F; opacity: 0; transform-box: fill-box; }
-:where(html.live) .sf-sparks .s1 { animation: flame-spark 1.4s ease-out 1; }
-:where(html.live) .sf-sparks .s2 { animation: flame-spark 1.4s ease-out .5s 1 backwards; }
-:where(html.live) .sf-sparks .s3 { animation: flame-spark 1.4s ease-out 1s 1 backwards; }
-@keyframes flame-spark { 0% { opacity: 0; transform: translateY(4px); } 25% { opacity: 1; } 100% { opacity: 0; transform: translateY(-9px) translateX(1px); } }
 
 /* Hisob qatori profil kartasi ichidan sirg'alib chiqadi */
 
@@ -1561,7 +1534,6 @@ html[data-theme='light'] .tbi-fish { color: #E0479E; }
 .pop-words .ic { vertical-align: -0.2em; color: var(--primary); }
 /* Matn ichidagi SVG ikonkalar (tanga, baliqcha va h.k.) — shrift o'lchamida */
 *:not(.item-dots *) > .tbi { display: inline-block; width: 1.15em; height: 1.15em; vertical-align: -0.22em; }
-* > .tbi-coin { animation: none; }
 .flame-big .ic { filter: drop-shadow(0 6px 16px rgba(255, 107, 154, .5)); }
 .panel-big .ic { vertical-align: middle; }
 .goo-icon .ic { color: #fff; }

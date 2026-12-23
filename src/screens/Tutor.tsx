@@ -3,6 +3,7 @@ import { Ic } from '../components/Icons';
 import { Seg } from '../components/gt';
 import { applyChatTurn } from '../engine/game';
 import { uiMotionAllowed } from '../engine/motion';
+import { freeScroll } from '../engine/scrollTop';
 import { playSfx } from '../engine/audio';
 import { aiSpeak, onAiVoice, stopAiSpeak } from '../engine/voice/aiSpeak';
 import { askTutor, updateMemory, frenchParts, learnerContext, SCENARIOS, TutorError, tutorFailureMessage, type ChatMessage, type Scenario } from '../engine/tutor';
@@ -112,6 +113,7 @@ function TextChat({ handoff }: { handoff?: TutorHandoff | null }) {
   useEffect(() => {
     // Oqim paytida har bo'lakda «smooth» yangidan boshlanib qotardi — matn oqayotganda darhol, yangi xabarda silliq.
     if (all.length <= 1) return; // faqat salom: sarlavha ko'rinib tursin
+    freeScroll();
     endRef.current?.scrollIntoView({ block: 'end', behavior: streamText || !uiMotionAllowed() ? 'auto' : 'smooth' });
   }, [all.length, streamText]);
   // Yozuv maydoni matn uzunligiga qarab o'sadi (5 qatorgacha).

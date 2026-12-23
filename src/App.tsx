@@ -4,7 +4,8 @@ import { Intro } from './components/Intro';
 import { WelcomeBack } from './components/WelcomeBack';
 import { telegramBack } from './engine/telegram';
 import { closeTopSheet, onSheetChange, sheetOpen } from './engine/sheetExit';
-import { BoltIcon, CoinIcon, FishIcon } from './components/TopBarIcons';
+import { BoltIcon, CoinIcon, FishIcon, FlameIcon } from './components/TopBarIcons';
+import { openAtTop } from './engine/scrollTop';
 import { Ic } from './components/Icons';
 import { ViviWalker } from './components/ViviWalker';
 import { PaneGuard } from './components/Empty';
@@ -241,7 +242,6 @@ function AppBody() {
   const [tab, setTab] = useState<Tab>(readTab);
   // Bir marta ochilgan sahifalar xotirada qoladi (qayta chizilmaydi) — qaytib o'tish bir zumda.
   const [visited, setVisited] = useState<Tab[]>(() => [readTab()]);
-  const scrolls = useRef<Partial<Record<Tab, number>>>({});
   useEffect(() => setVisited((v) => (v.includes(tab) ? v : [...v, tab])), [tab]);
   // Asosiy bo'limlar foydalanuvchi bo'sh turganda birma-bir oldindan chizib qo'yiladi (yashirin) —
   // keyin pastki menyudan o'tish faqat ko'rsatish bo'ladi, qotmaydi (ayniqsa Android ilovada).
@@ -261,11 +261,8 @@ function AppBody() {
     timer = window.setTimeout(step, 2500);
     return () => clearTimeout(timer);
   }, []);
-  // Har sahifaning o'z joyiga qaytish (yangi sahifa — tepadan).
-  useLayoutEffect(() => {
-    // Ichki sahifalar (o'yinlar, lug'at, TOPIK, kitoblar…) har doim tepadan ochiladi.
-    window.scrollTo(0, BACK_TO[tab] ? 0 : scrolls.current[tab] ?? 0);
-  }, [tab]);
+  // Har bir sahifa har doim tepasidan ochiladi (oldingi joy eslab qolinmaydi).
+  useLayoutEffect(openAtTop, [tab]);
   const [session, setSession] = useState<SessionConfig | null>(null);
   const [blocked, setBlocked] = useState(false);
   const [aiConsentOpen, setAiConsentOpen] = useState(false);
@@ -283,7 +280,6 @@ function AppBody() {
   const tabNow = useRef(tab);
   tabNow.current = tab;
   useEffect(() => {
-    // Havola orqali o'tilganda ham joriy sahifaning joyi eslab qolinadi.
     const on = () => switchTo.current(readTab());
     window.addEventListener('hashchange', on);
     return () => window.removeEventListener('hashchange', on);
@@ -328,7 +324,6 @@ function AppBody() {
   switchTo.current = (t) => {
     const cur = tabNow.current;
     if (t === cur) return;
-    scrolls.current[cur] = window.scrollY;
     const from = TABS.findIndex((x) => x.id === (BACK_TO[cur] ?? cur));
     const to = TABS.findIndex((x) => x.id === (BACK_TO[t] ?? t));
     const deeper = Number(!!BACK_TO[t]) - Number(!!BACK_TO[cur]);
@@ -518,6 +513,11 @@ function useScrolledPast(px: number): boolean {
   return past;
 }
 
+/** «∞» belgisi shriftga bog'liq emas: hamma telefonda bir xil qalinlikda. */
+const InfinityMark = () => (
+  <svg className="gt-inf" viewBox="0 0 26 14" width="22" height="12" role="img" aria-label="∞"><path d="M13 7C10.6 3.6 8.8 2 6.4 2a5 5 0 0 0 0 10C8.8 12 10.6 10.4 13 7s4.2-5 6.6-5a5 5 0 0 1 0 10C17.2 12 15.4 10.4 13 7z" fill="none" stroke="currentColor" strokeWidth="3" strokeLinejoin="round" /></svg>
+);
+
 function TopBar({ onShop, onProfile }: { onShop: () => void; onProfile: () => void }) {
   const { state } = useStore();
   const [streakOpen, setStreakOpen] = useState(false);
@@ -531,21 +531,21 @@ function TopBar({ onShop, onProfile }: { onShop: () => void; onProfile: () => vo
         <img src="./brand/logo-badge-256.png" alt="" width={36} height={36} />
       </button>
       <ViviWalker cheerKey={state.gems + state.streak * 100000} />
-      {/* Hamyon: seriya, Hori va baliqchalar bitta shisha tabletkada */}
-      <div className="gt-wallet">
+      {/* Hamyon: seriya, tanga va baliqcha — 3D belgi tabletka chetidan chiqib turadi. */}
+      <div className={`gt-wallet ${state.xpBoostUntil > Date.now() ? 'boosted' : ''}`}>
         {state.xpBoostUntil > Date.now() && (
           <span className="gt-w boost" title="Ikki barobar XP faol">
-            <BoltIcon /> <b>2x</b>
+            <BoltIcon play={0} /> <b>2x</b>
           </span>
         )}
         <button type="button" className={`gt-w streak ${active ? 'on' : ''}`} title="Kunlik seriya" onClick={() => setStreakOpen(true)}>
-          <StreakFlame on={active} /> <b><TearDay value={state.streak}><CountUp value={state.streak} /></TearDay></b>
+          <FlameIcon on={active} play={state.streak} /> <b><TearDay value={state.streak}><CountUp value={state.streak} /></TearDay></b>
         </button>
         <button type="button" className="gt-w gems" data-coins title="Horilar" onClick={onShop}>
-          <CoinIcon /> <b><CountUp value={state.gems} /></b>
+          <CoinIcon play={state.gems} /> <b><CountUp value={state.gems} short /></b>
         </button>
         <button type="button" className={`gt-w heart ${full ? '' : 'empty'}`} title="Baliqchalar (xato qilsangiz kamayadi)" onClick={onShop}>
-          <FishIcon full={full} /> <b>{state.unlimitedHearts || premium ? '∞' : state.hearts}</b>
+          <FishIcon full={full} play={state.hearts} /> {state.unlimitedHearts || premium ? <InfinityMark /> : <b>{state.hearts}</b>}
         </button>
       </div>
       {streakOpen && <StreakSheet onClose={() => setStreakOpen(false)} />}
@@ -614,19 +614,3 @@ function SidePanels({ onGo }: { onGo: (t: Tab) => void }) {
   );
 }
 
-/** Seriya olovchasi: bugun dars qilingan bo'lsa — yonib, qimirlab turadi (Duolingo uslubida). */
-function StreakFlame({ on }: { on: boolean }) {
-  return (
-    <svg className={`streak-flame ${on ? 'lit' : ''}`} viewBox="0 0 24 28" width="22" height="26" aria-hidden="true">
-      <path className="sf-outer" d="M12 1.5c1.2 4.2 6.8 6.6 6.8 13.6A6.8 6.8 0 0 1 12 26a6.8 6.8 0 0 1-6.8-6.9c0-3.4 1.7-5.2 3-6.6.3 2 1.3 3.1 2.3 3.4C9.6 11 10.4 5.6 12 1.5z" />
-      <path className="sf-inner" d="M12 12.5c.8 2.4 3.6 3.8 3.6 7.2A3.6 3.6 0 0 1 12 23.4a3.6 3.6 0 0 1-3.6-3.7c0-2.3 1.4-3.2 2.1-4.6.4 1 .9 1.5 1.5 1.6-.4-1.6-.4-2.9 0-4.2z" />
-      {on && (
-        <g className="sf-sparks">
-          <circle className="s1" cx="9" cy="8" r="1" />
-          <circle className="s2" cx="15" cy="6" r=".8" />
-          <circle className="s3" cx="12" cy="3" r=".7" />
-        </g>
-      )}
-    </svg>
-  );
-}

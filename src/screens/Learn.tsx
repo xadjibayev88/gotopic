@@ -5,6 +5,7 @@ import { CEFR, COURSE, levelLabel, type Cefr, type Lesson, type Unit } from '../
 import { buildPath, isLessonUnlocked, nodeState, spinWheel, type GameState, type PathNode, type WheelPrize } from '../engine/game';
 import { playSfx, speak } from '../engine/audio';
 import { uiMotionAllowed } from '../engine/motion';
+import { freeScroll } from '../engine/scrollTop';
 import { dayKey } from '../engine/time';
 import { useStore } from '../state/store';
 import { Mascot } from '../components/Mascot';
@@ -48,7 +49,12 @@ export function Learn({ onStart }: { onStart: (c: SessionConfig) => void }) {
     const id = next?.lesson.id ?? null;
     if (lastNext !== undefined && id && lastNext !== id) {
       setFresh(id);
-      window.setTimeout(() => activeRef.current?.scrollIntoView({ block: 'center', behavior: uiMotionAllowed() ? 'smooth' : 'auto' }), 420);
+      window.setTimeout(() => {
+        const el = activeRef.current;
+        if (!el || el.closest('[hidden]')) return;
+        freeScroll();
+        el.scrollIntoView({ block: 'center', behavior: uiMotionAllowed() ? 'smooth' : 'auto' }); // boshqa sahifa ochilgan bo'lsa siljitmaydi
+      }, 420);
     }
     lastNext = id;
   }, [next]);

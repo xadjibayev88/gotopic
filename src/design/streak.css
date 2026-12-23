@@ -62,3 +62,4 @@
 @keyframes gt-combo-n { from { opacity: 0; transform: scale(1.7); } }
 html.weak .gt-combo, html[data-motion='reduce'] .gt-combo { display: none; }
 html.weak :is(.wk-bars i, .sk-days) { animation: none !important; }
+.st-picks .ic3 { width: 1.35em; height: 1.35em; }

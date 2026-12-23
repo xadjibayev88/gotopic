@@ -1,10 +1,11 @@
 // K-Drama & Movie Clips: rasmiy treylerlar (YouTube, faqat embed — fayl saqlanmaydi) va mavzuga oid o'quv gaplari.
 // Gaplar GoTopic tomonidan yozilgan; film subtitri emas — bu har lavhada ochiq aytiladi.
-import { useEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { clipPart, useClips, useParams } from '../engine/study';
 import { libraryOf, patchClip } from '../engine/game';
 import { speak, stopSpeaking } from '../engine/audio';
 import { uiMotionAllowed } from '../engine/motion';
+import { openAtTop } from '../engine/scrollTop';
 import { haptic } from '../engine/haptic';
 import { useStore } from '../state/store';
 import { LEVELS, type Clip } from '../shared/study';
@@ -35,7 +36,7 @@ export function Drama() {
   const [f, setF] = useState<Filter>('all');
   const [kind, setKind] = useState(0);
   const lib = libraryOf(state).clips;
-  useEffect(() => { window.scrollTo(0, 0); }, [id]);
+  useLayoutEffect(openAtTop, [id]);
 
   if (!list) return <div className="gt-page"><Head title="K-Drama & kino" /><Skeleton grid /></div>;
   const clip = list.find((c) => c.id === id);

@@ -1,5 +1,5 @@
-// Yuqori panel ikonkalari — emoji o'rniga bir uslubdagi SVG'lar (ikkala mavzuda ham aniq ko'rinadi).
-// Animatsiyalar faqat transform/opacity (CSS'da), kam harakat rejimida to'xtaydi.
+// Yuqori panel belgilari. Tanga, olov, baliqcha va chaqmoq — 3D render (tools/hud3d → public/hud), ranglar MOTION.md dan.
+// Tinch holatda qimirlamaydi: harakat faqat `play` qiymati o'zgarganda (hisob oshdi yoki kamaydi) bir marta o'ynaydi.
 
 /** Dumaloq Koreya bayrog'i (Taegeukgi) nishoni: oq maydon, qizil-ko'k taegeuk va to'rt trigramma. */
 export function FlagIcon() {
@@ -35,46 +35,6 @@ export function FlagIcon() {
   );
 }
 
-/** Oltin tanga: ichida oq yo'lbars boshi, vaqti-vaqti bilan yaltiroq o'tadi. */
-export function CoinIcon() {
-  return (
-    <svg className="tbi tbi-coin" viewBox="0 0 26 26" width="24" height="24" aria-hidden="true">
-      <defs>
-        <linearGradient id="tbi-coin-g" x1="0" x2="1" y1="0" y2="1">
-          <stop offset="0" stopColor="#FFF1A6" />
-          <stop offset=".45" stopColor="#FBBF24" />
-          <stop offset="1" stopColor="#D97706" />
-        </linearGradient>
-        <clipPath id="tbi-coin-clip">
-          <circle cx="13" cy="13" r="11" />
-        </clipPath>
-      </defs>
-      <circle cx="13" cy="13" r="11" fill="url(#tbi-coin-g)" stroke="#B45309" strokeWidth="1.4" />
-      {/* Oq Amur yo'lbarsi boshi — Go Topic tangasi. */}
-      <g stroke="#3B3760" strokeWidth=".8" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="7.7" cy="8.3" r="2.5" fill="#FBFAFF" />
-        <circle cx="18.3" cy="8.3" r="2.5" fill="#FBFAFF" />
-        <circle cx="7.7" cy="8.3" r="1.1" fill="#FFB3CC" stroke="none" />
-        <circle cx="18.3" cy="8.3" r="1.1" fill="#FFB3CC" stroke="none" />
-        <ellipse cx="13" cy="14.2" rx="7" ry="6.2" fill="#FBFAFF" />
-      </g>
-      <g fill="none" stroke="#2E2A4A" strokeWidth=".85" strokeLinecap="round">
-        <path d="M11.4 9.7h3.2M11.7 11.1h2.6M13 9.7v2.4" />
-        <path d="M6.4 13.4l1.9.6M6.6 15.6l1.8-.1M19.6 13.4l-1.9.6M19.4 15.6l-1.8-.1" />
-      </g>
-      <circle cx="10.4" cy="14" r="1" fill="#1E3A6E" />
-      <circle cx="15.6" cy="14" r="1" fill="#1E3A6E" />
-      <path d="M12 16.2h2l-1 1z" fill="#FF8FB1" />
-      <path d="M13 17.2q-.8 1-1.7.5M13 17.2q.8 1 1.7.5" fill="none" stroke="#3B3760" strokeWidth=".7" strokeLinecap="round" />
-      <g clipPath="url(#tbi-coin-clip)">
-        <g transform="rotate(24 13 13)">
-          <rect className="tbi-coin-shine" x="-8" y="-4" width="5" height="34" fill="#fff" opacity=".7" />
-        </g>
-      </g>
-    </svg>
-  );
-}
-
 /** Kofe finjoni; kofe bo'lsa — bug' ko'tariladi, tugasa — finjon bo'sh va xira. */
 export function CupIcon({ full }: { full: boolean }) {
   return (
@@ -91,39 +51,24 @@ export function CupIcon({ full }: { full: boolean }) {
   );
 }
 
-/** Baliqcha (Hori'ning «joni»): ko'k gradient, dumi qimirlaydi, har 10 soniyada suzib aylanadi; tugasa — xira. */
-export function FishIcon({ full = true }: { full?: boolean }) {
+type Hud = 'coin' | 'flame' | 'fish' | 'bolt';
+
+/** `play` berilsa — ko'p kadrli lenta: ochilganda va qiymat o'zgarganda bir marta o'ynaydi. Berilmasa — bitta kadr. */
+function Icon3D({ name, off = false, play }: { name: Hud; off?: boolean; play?: number }) {
+  const live = play !== undefined && !off;
+  const src = `./hud/${name}${off ? '-off' : ''}${live ? '' : '-1'}.webp`;
   return (
-    <svg className={`tbi tbi-fish ${full ? 'full' : 'empty'}`} viewBox="0 0 30 26" width="27" height="24" aria-hidden="true">
-      <defs>
-        <linearGradient id="tbi-fish-g" x1="0" x2="1" y1="0" y2="1">
-          <stop offset="0" stopColor="#7dd3fc" />
-          <stop offset=".55" stopColor="#38bdf8" />
-          <stop offset="1" stopColor="#0369a1" />
-        </linearGradient>
-      </defs>
-      <g className="tbi-fish-body">
-        <path className="tbi-fish-tail" d="M7.5 13 L1.5 6.5 Q1 12.5 2.2 13 Q1 13.5 1.5 19.5 Z" fill="#0ea5e9" stroke="#075985" strokeWidth="1" strokeLinejoin="round" />
-        <path d="M6.5 13 C9 5.5 20 4 27 12 Q28 13 27 14 C20 22 9 20.5 6.5 13 Z" fill="url(#tbi-fish-g)" stroke="#075985" strokeWidth="1.1" />
-        <path d="M14 7.5 Q16.5 3.5 20 6.5" fill="#0ea5e9" stroke="#075985" strokeWidth=".9" />
-        <path d="M12 9.5 Q16 7.2 21 9" fill="none" stroke="#fff" strokeWidth="1.3" strokeLinecap="round" opacity=".7" />
-        <circle cx="22.2" cy="11.6" r="1.9" fill="#fff" />
-        <circle cx="22.6" cy="11.7" r="1" fill="#0c1a3a" />
-        <path d="M17 13.5 Q18.5 15.5 17 17.5" fill="none" stroke="#075985" strokeWidth=".9" strokeLinecap="round" opacity=".6" />
-      </g>
-      <g className="tbi-bubbles" fill="none" stroke="currentColor" strokeWidth=".9">
-        <circle className="b1" cx="27" cy="7" r="1.3" />
-        <circle className="b2" cx="25" cy="3.5" r=".9" />
-      </g>
-    </svg>
+    <span className={`tbi ic3 tbi-${name} ${live ? 'live' : ''} ${off ? 'off' : ''}`} aria-hidden="true">
+      <i key={play} style={{ backgroundImage: `url("${src}")` }} />
+    </span>
   );
 }
 
+/** Oltin tanga: ikki tomonida oq yo'lbars boshi. */
+export const CoinIcon = ({ play }: { play?: number }) => <Icon3D name="coin" play={play} />;
+/** Baliqcha (Hori'ning «joni»); tugasa — rangsiz. */
+export const FishIcon = ({ full = true, play }: { full?: boolean; play?: number }) => <Icon3D name="fish" off={!full} play={play} />;
+/** Seriya olovi: bugun mashq qilinmagan bo'lsa — hali yonmagan. */
+export const FlameIcon = ({ on, play }: { on: boolean; play?: number }) => <Icon3D name="flame" off={!on} play={play} />;
 /** Ikki barobar XP chaqmog'i. */
-export function BoltIcon() {
-  return (
-    <svg className="tbi tbi-bolt" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-      <path d="M13.5 2 L5 13.5 H11 L9.8 22 L19 9.8 H12.8 Z" fill="#FACC15" stroke="#CA8A04" strokeWidth="1.2" strokeLinejoin="round" />
-    </svg>
-  );
-}
+export const BoltIcon = ({ play }: { play?: number }) => <Icon3D name="bolt" play={play} />;

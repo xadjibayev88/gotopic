@@ -16,12 +16,33 @@
 }
 .gt-top::before { content: ''; position: absolute; inset: 0 0 -10px; z-index: -1; background: linear-gradient(180deg, var(--bg) 72%, transparent); pointer-events: none; }
 .gt-top-logo { display: grid; place-items: center; height: 44px; padding: 0; border: 0; background: none; }
-.gt-wallet { display: flex; align-items: center; gap: 6px; }
-.gt-w { display: inline-flex; align-items: center; gap: 5px; min-height: 38px; padding: 5px 11px 5px 8px; border: 1px solid var(--edge); border-radius: 19px; background: var(--card); color: var(--text); font: 700 14.5px var(--font); box-shadow: var(--shadow-1); }
-.gt-w svg { width: 22px; height: 22px; }
-.gt-w.streak { color: var(--muted); }
+.gt-wallet { display: flex; align-items: center; gap: 12px; }
+.gt-w {
+  position: relative; display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 0 12px 0 2px; border: 1px solid var(--edge); border-radius: 18px;
+  background: var(--card); color: var(--text); font: 800 13px/1 var(--font-display); font-variant-numeric: tabular-nums; box-shadow: var(--shadow-1);
+}
+.gt-w::after { content: ''; position: absolute; inset: -5px -4px; } /* bosish joyi 44px dan kam emas */
+/* Matn ichidagi belgi: 3D shakl mayda bo'lib qolmasin. */
+.tbi.ic3 { width: 1.6em; height: 1.6em; margin: -.25em 0; vertical-align: -.45em; }
+.gt-w .ic3 { width: 36px; height: 36px; margin: -3px 0 -1px -9px; }
+.gt-w.streak:not(.on) { color: var(--muted); }
 .gt-w.streak.on, .gt-w.boost { color: var(--gold-ink); }
-.gt-w.heart.empty { color: var(--danger); }
+.gt-w.heart.empty { flex-direction: row; color: var(--danger); }
+.gt-inf { flex: none; }
+/* Joy qolmasa kichik Hori belgilar ostida emas — yashirinadi. */
+.gt-top .vw-track { container-type: inline-size; }
+@container (max-width: 43px) { .vw-track > .vw-pos { display: none; } }
+@media (max-width: 420px) { .gt-wallet.boosted { gap: 9px; } .boosted .gt-w { padding-right: 8px; gap: 3px; font-size: 12px; } .boosted .ic3 { width: 32px; height: 32px; } }
+
+/* 3D belgi: bitta kadr yoki 28 kadrli lenta. Lenta bir marta o'ynaydi va birinchi kadrga o'xshash oxirgi kadrda to'xtaydi. */
+.tbi.ic3 { position: relative; flex: none; overflow: hidden; filter: drop-shadow(0 2px 3px rgba(26, 22, 64, .2)); }
+.ic3 > i { position: absolute; inset: 0; background: 0 0 / 100% 100% no-repeat; }
+.ic3.live > i { width: 2800%; animation: ic3-play 1.1s steps(27) .35s 1 both; }
+.gt-w.gems .ic3.live > i { animation-delay: .5s; }
+.gt-w.heart .ic3.live > i { animation-delay: .65s; }
+@keyframes ic3-play { to { transform: translate3d(-96.42857%, 0, 0); } }
+html:is(.weak, [data-motion='reduce']) .ic3.live > i { animation: none; }
+@media (prefers-reduced-motion: reduce) { .ic3.live > i { animation: none; } }
 
 .gt-dock {
   position: fixed; left: 50%; bottom: calc(var(--dock-gap) + max(var(--sab), 4px)); z-index: 40; width: min(calc(100vw - 20px), 480px); height: var(--dock-h); margin-left: calc(min(100vw - 20px, 480px) / -2);

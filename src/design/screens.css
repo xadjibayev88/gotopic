@@ -183,7 +183,12 @@ html[data-theme='dark'] .gt-topiklink > div a { background: rgba(238, 240, 255, 
 .gt-chart-days .on { color: var(--primary-ink); font-weight: 700; }
 
 @media (max-width: 345px) {
-  .gt-w { padding: 5px 8px 5px 6px; font-size: 13.5px; }
+  .gt-wallet { gap: 10px; }
+  .gt-w { padding-right: 9px; font-size: 12px; }
+  .gt-w .ic3 { width: 32px; height: 32px; }
+  .gt-wallet.boosted { gap: 7px; }
+  .boosted .gt-w.boost > b { display: none; }
+  .boosted .gt-w.boost { padding-right: 2px; }
   .gt-levels { grid-template-columns: repeat(3, 1fr); }
   .gt-topiklink > div { grid-template-columns: 1fr; }
   .gt-tab small { font-size: 10px; }

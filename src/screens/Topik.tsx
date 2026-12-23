@@ -2,7 +2,7 @@
 // To'g'ri javob — +2 XP (turnir, seriya va kunlik maqsadga qo'shiladi). Rasmiy TOPIK savollari emas.
 import { mascot } from '../mascot/controller';
 import { useEffect, useMemo, useState } from 'react';
-import { useScrollTopOn } from '../engine/scrollTop';
+import { freeScroll, useScrollTopOn } from '../engine/scrollTop';
 import { GRAM_CATS, GRAMMAR, LISTENING, READING, type GramItemX as GramItem, type TopikTextX as TopikText } from '../data/topikAll';
 import { Glossed } from '../components/Glossed';
 import { useStore } from '../state/store';
@@ -237,6 +237,7 @@ function Texts({ items, listen }: { items: TopikText[]; listen: boolean }) {
   useEffect(() => {
     if (!now) return;
     const el = document.querySelector('.gq-sen.gq-now');
+    freeScroll();
     if (el) el.scrollIntoView({ block: 'center', behavior: reducedMotion() ? 'auto' : 'smooth' });
   }, [now?.part]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => () => stopSpeaking(), []);

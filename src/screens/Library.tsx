@@ -1,9 +1,10 @@
 // Kutubxona: katalog (qidiruv, turkum, daraja, saralash), kitob sahifasi va o'qish. To'liq matn faqat huquqi aniq asarlarda;
 // zamonaviy mashhur kitoblar — katalog ma'lumoti va rasmiy do'kon havolasi.
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { bookPart, useBooks, useParams } from '../engine/study';
 import { libraryOf, patchBook } from '../engine/game';
 import { stopSpeaking } from '../engine/audio';
+import { freeScroll, openAtTop } from '../engine/scrollTop';
 import { useStore } from '../state/store';
 import type { Book, Rights } from '../shared/study';
 import { Bar, Chevron, firstHangul, Head } from '../components/gt';
@@ -48,7 +49,7 @@ export function LibraryScreen() {
   const [sort, setSort] = useState<Sort>('level');
   const lib = libraryOf(state).books;
   useEffect(backupOld, []);
-  useEffect(() => { window.scrollTo(0, 0); }, [id, ch]);
+  useLayoutEffect(openAtTop, [id, ch]);
   const shown = useMemo(() => {
     const s = q.trim().toLowerCase();
     return (list ?? [])
@@ -168,7 +169,7 @@ function Reader({ book: b, at }: { book: Book; at: number }) {
   useEffect(() => {
     update((s) => patchBook(s, b.id, () => ({ chapter: at })));
     if (mark === undefined) return;
-    const t = window.setTimeout(() => document.getElementById(`line-${mark}`)?.scrollIntoView({ block: 'center' }), 350);
+    const t = window.setTimeout(() => { freeScroll(); document.getElementById(`line-${mark}`)?.scrollIntoView({ block: 'center' }); }, 350);
     return () => clearTimeout(t);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const more = at + 1 < b.chapters.length;

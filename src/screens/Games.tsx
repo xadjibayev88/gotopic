@@ -3,7 +3,7 @@
 import { mascot } from '../mascot/controller';
 import { GotopicMascot } from '../mascot/GotopicMascot';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useScrollTopOn } from '../engine/scrollTop';
+import { freeScroll, useScrollTopOn } from '../engine/scrollTop';
 import { playSfx, speak, stopSpeaking, vibrate } from '../engine/audio';
 import {
   applyGameXp, CATS, gameXpLeft, GAME_XP_DAILY_CAP, GAME_XP_MULT, gameXpFor, liarRound, spyRound,
@@ -205,7 +205,7 @@ function Liar({ sound, rate = 0.9, onDone }: RoundProps) {
 
 function Reveal({ ok, text, onNext }: { ok: boolean; text: string; onNext: () => void }) {
   const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => { ref.current?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, []);
+  useEffect(() => { freeScroll(); ref.current?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, []);
   return (
     <div ref={ref} className={`gm-reveal ${ok ? 'ok' : 'no'}`}>
       <b>{ok ? '🎉 Topdingiz!' : '😅 Bu safar emas'}</b>
