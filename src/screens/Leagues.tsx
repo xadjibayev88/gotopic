@@ -1,3 +1,4 @@
+import { Item3D } from '../components/Item3D';
 import { createPortal } from 'react-dom';
 import { Ic } from '../components/Icons';
 import { Celebrate } from '../components/Celebrate';
@@ -211,7 +212,7 @@ export function Leagues() {
 
       <Folder
         className="quests-folder"
-        icon={<Ic name="target" size={22} />}
+        icon={<Item3D name="target" size={42} />}
         title="Kunlik vazifalar"
         summary={`${quests.done}/${quests.total} bajarildi · hammasiga +${quests.bonus} Hori`}
       >

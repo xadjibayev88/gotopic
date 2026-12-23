@@ -1,3 +1,5 @@
+import { Item3D } from '../components/Item3D';
+import { GiftOpen, GiftStill } from '../components/GiftBox';
 import { GotopicMascot } from '../mascot/GotopicMascot';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
@@ -12,7 +14,6 @@ import { Mascot } from '../components/Mascot';
 import { AdSlot } from '../components/AdSlot';
 import { Ic } from '../components/Icons';
 import { Bar, Chevron, firstHangul, Jamo, Ring } from '../components/gt';
-import { CoinIcon, FishIcon } from '../components/TopBarIcons';
 import { FlipSheet } from '../components/FlipSheet';
 import type { SessionConfig } from './Session';
 
@@ -295,7 +296,7 @@ function PathMap({
         return (
           <div key={n.id} className={`gt-node ${st} t-${n.type} ${isNext ? 'next' : ''} ${fresh === n.id ? 'fresh' : ''} ${p.right ? 'r' : 'l'}`} style={{ top: p.y, ['--i' as string]: i } as CSSProperties}>
             <button type="button" className={`gt-node-btn ${i % 2 ? 'sq' : ''}`} style={{ left: p.x }} ref={isNext ? activeRef : undefined} onClick={open} aria-label={title}>
-              {n.type === 'chest' ? <GoldBox className="gt-node-box" /> : n.type === 'review' ? <Ic name="trophy" size={30} /> : <b lang="ko" data-no-i18n>{firstHangul(lesson?.words[0]?.fr ?? '')}</b>}
+              {n.type === 'chest' ? <GiftStill className="gt-node-box" opened={st === 'done'} /> : n.type === 'review' ? <Item3D name="trophy" size={40} /> : <b lang="ko" data-no-i18n>{firstHangul(lesson?.words[0]?.fr ?? '')}</b>}
               {(st === 'locked' || fresh === n.id) && <span className="gt-node-lock"><Ic name="lock" size={13} /></span>}
             </button>
             <div className="gt-node-side" style={side}>
@@ -354,7 +355,7 @@ function NodeSheet({ node, onClose, onStart }: { node: PathNode; onClose: () => 
         )}
         {node.type === 'review' && (
           <>
-            <span className="lsheet-badge"><Ic name="trophy" size={22} /></span>
+            <span className="lsheet-badge"><Item3D name="trophy" size={96} /></span>
             <h3>Yakuniy takrorlash</h3>
             <p className="muted">{st === 'locked' ? 'Avval liniyadagi barcha darslarni tugating.' : "Bo'limdagi hamma so'z va gaplarni mustahkamlang."}</p>
             {st !== 'locked' && (
@@ -366,7 +367,7 @@ function NodeSheet({ node, onClose, onStart }: { node: PathNode; onClose: () => 
         )}
         {node.type === 'chest' && (
           <>
-            <span className="lsheet-badge"><Ic name="gift" size={22} /></span>
+            <GiftStill className="gift-sheet" opened={st === 'done'} />
             <h3>Sirli quti</h3>
             <p className="muted">{st === 'done' ? 'Bu quti allaqachon ochilgan.' : "Qutini ochish uchun oldingi bekatlardan o'ting."}</p>
           </>
@@ -381,71 +382,13 @@ function NodeSheet({ node, onClose, onStart }: { node: PathNode; onClose: () => 
 }
 
 const PRIZE_FACE: Record<WheelPrize['kind'], { icon: React.ReactNode }> = {
-  gems: { icon: <CoinIcon /> },
-  fish: { icon: <FishIcon /> },
-  boost: { icon: <Ic name="bolt" size={26} /> },
-  freeze: { icon: <Ic name="shield" size={26} /> },
+  gems: { icon: <Item3D name="coin" size={132} /> },
+  fish: { icon: <Item3D name="fish" size={132} /> },
+  boost: { icon: <Item3D name="bolt" size={132} /> },
+  freeze: { icon: <Item3D name="umbrella" size={132} /> },
 };
 const prizeText = (p: WheelPrize) =>
   p.kind === 'gems' ? `+${p.amount} Hori` : p.kind === 'fish' ? `+${p.amount} baliqcha` : p.kind === 'boost' ? `2x XP · ${p.minutes} daqiqa` : '+1 seriya soyaboni';
-
-/** Oltin sirli quti (izometrik 3D SVG): korpus va qopqoq alohida — ochilganda qopqoq uchib ketadi. */
-function GoldBox({ className = 'gbox' }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 200 196" aria-hidden="true">
-      <defs>
-        <linearGradient id="gb-top" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#FFF4C8" />
-          <stop offset="1" stopColor="#FFD776" />
-        </linearGradient>
-        <linearGradient id="gb-left" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#FFD56E" />
-          <stop offset="1" stopColor="#E9A23A" />
-        </linearGradient>
-        <linearGradient id="gb-right" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#E7A541" />
-          <stop offset="1" stopColor="#B9741C" />
-        </linearGradient>
-        <linearGradient id="gb-gem" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#FFD23F" />
-          <stop offset=".55" stopColor="#FF6B9A" />
-          <stop offset="1" stopColor="#9B5CFF" />
-        </linearGradient>
-      </defs>
-      <ellipse cx="100" cy="186" rx="70" ry="9" fill="rgba(0,0,0,.28)" />
-      <g className="gbox-body">
-        <path d="M30 76 100 106v80L30 156z" fill="url(#gb-left)" />
-        <path d="M100 106 170 76v80l-70 30z" fill="url(#gb-right)" />
-        <path d="M58 88l14 6v80l-14-6z" fill="#FFF0C2" opacity=".75" />
-        <path d="M128 94l14-6v80l-14 6z" fill="#F6CF7E" opacity=".6" />
-        <path d="M65 112l13 15-13 17-13-15z" fill="url(#gb-gem)" stroke="#FFF6DA" strokeWidth="2.5" strokeLinejoin="round" />
-        <path d="M100 106v80" stroke="#FFF3D0" strokeWidth="1.5" opacity=".6" />
-      </g>
-      <g className="gbox-lid">
-        <path d="M22 62 100 96v16L22 78z" fill="#F2BC52" />
-        <path d="M100 96 178 62v16l-78 34z" fill="#C98526" />
-        <path d="M100 28 178 62 100 96 22 62z" fill="url(#gb-top)" />
-        <path d="M54 44l78 34M68 38l78 34" stroke="#FFF9E6" strokeWidth="9" opacity=".85" />
-        <path d="M100 58c-16-24-46-22-40-6 4 10 26 8 40 6zM100 58c18-22 48-16 40-2-5 9-27 5-40 2z" fill="#FFE59A" stroke="#E8A93E" strokeWidth="3" strokeLinejoin="round" />
-        <circle cx="100" cy="58" r="6" fill="#FFD776" stroke="#E8A93E" strokeWidth="3" />
-      </g>
-    </svg>
-  );
-}
-
-const DUST = Array.from({ length: 26 }, (_, i) => ({
-  x: (i * 37) % 100,
-  y: (i * 61) % 100,
-  s: 2 + (i % 4),
-  d: (i % 7) * 0.6,
-  t: 5 + (i % 5),
-}));
-
-const SPARKS = Array.from({ length: 18 }, (_, i) => {
-  const a = (i / 18) * Math.PI * 2;
-  const d = 90 + (i % 3) * 26;
-  return { x: Math.round(Math.cos(a) * d), y: Math.round(Math.sin(a) * d - 30), d: (i % 6) * 40, s: 4 + (i % 4) * 2 };
-});
 
 /** Sirli quti: bosiladi → silkinadi → qopqoq otilib chiqadi, nurlar va uchqunlar → sovg'a ko'tariladi. Faqat transform/opacity. */
 function BoxModal({ node, onClose }: { node: PathNode; onClose: () => void }) {
@@ -474,30 +417,20 @@ function BoxModal({ node, onClose }: { node: PathNode; onClose: () => void }) {
 
   return createPortal(
     <div className={`box-full bx-${stage}`} role="dialog" aria-modal="true" aria-label="Sirli quti" onClick={() => (result ? onClose() : open())}>
-      <span className="box-dust" aria-hidden="true">
-        {DUST.map((d, k) => (
-          <i key={k} style={{ left: `${d.x}%`, top: `${d.y}%`, width: d.s, height: d.s, animationDelay: `${d.d}s`, animationDuration: `${d.t}s` }} />
-        ))}
-      </span>
       <button type="button" className="box-x" onClick={(e) => { e.stopPropagation(); if (stage !== 'shake') onClose(); }} aria-label="Yopish">
         <Ic name="close" size={20} />
       </button>
       <small className="box-kicker">{result ? 'BONUS OCHILDI' : stage === 'idle' ? 'OCHISH UCHUN BOSING' : 'OCHILMOQDA…'}</small>
       <div className="box-stage">
-        <span className="box-rays" aria-hidden="true" />
         <span className="box-glow" aria-hidden="true" />
-        <span className="box-sparks" aria-hidden="true">
-          {SPARKS.map((p, k) => (
-            <i key={k} style={{ ['--x' as string]: `${p.x * 1.4}px`, ['--y' as string]: `${p.y * 1.4}px`, ['--d' as string]: `${p.d}ms`, width: p.s, height: p.s }} />
-          ))}
-        </span>
-        {result && <span className="box-prize">{PRIZE_FACE[result.kind].icon}</span>}
-        <GoldBox />
+        <span className="box-beam" aria-hidden="true" />
+        {result && <span className="gift-prize">{PRIZE_FACE[result.kind].icon}</span>}
+        <GiftOpen open={stage === 'open'} />
       </div>
       <div className="box-foot">
         {result ? (
           <>
-            <b className="box-prize-text">{prizeText(result)}</b>
+            <b className="gift-prize-text">{prizeText(result)}</b>
             <button type="button" className="btn btn-primary btn-lg" onClick={(e) => { e.stopPropagation(); onClose(); }}>
               감사합니다!
             </button>
