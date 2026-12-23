@@ -17,7 +17,8 @@ import { useStore } from '../state/store';
 import { LeagueBadge } from '../components/LeagueBadge';
 import { Seg } from '../components/gt';
 import { Folder } from '../components/Folder';
-import { QuestsCard, StreakRepair, useQuestSummary } from '../components/Quests';
+import { QuestsCard, useQuestSummary } from '../components/Quests';
+import { StreakRepair } from '../components/StreakScenes';
 
 function timeLeft(wid: string): string {
   const end = weekStart(wid).getTime() + 7 * 86_400_000;
@@ -154,7 +155,7 @@ export function Leagues() {
         </div>
       </section>
       {lg.weeklyXp === 0 && <p className="gt-hint">Bitta dars tugatib turnirga qo'shiling — XP to'plang!</p>}
-      <StreakRepair compact />
+      <StreakRepair />
 
       {/* Shohsupa: birinchi uch o'rin; ro'yxat 4-o'rindan davom etadi */}
       {podium && (

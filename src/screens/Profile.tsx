@@ -15,7 +15,7 @@ import { Folder } from '../components/Folder';
 import { clearPin, hasPin, setPin, verifyPin } from '../engine/applock';
 import { setThemePref } from '../engine/theme';
 import { useEffect, useState } from 'react';
-import { ACHIEVEMENTS, LEAGUES, xpLevel } from '../engine/game';
+import { ACHIEVEMENTS, clubTier, LEAGUES, xpLevel } from '../engine/game';
 import { addDays, dayKey } from '../engine/time';
 import { useStore } from '../state/store';
 import { WeekStrip } from './Result';
@@ -24,6 +24,7 @@ import { Avatar, AvatarPicker } from '../components/Avatar';
 import { useAccount } from '../state/account';
 import { Bar, Chevron } from '../components/gt';
 import { MotionSetting } from '../components/MotionSetting';
+import { ReminderSetting } from '../components/ReminderSetting';
 
 export function Profile({ onManageAiConsent }: { onManageAiConsent: () => void }) {
   const { state, update, reset } = useStore();
@@ -51,7 +52,7 @@ export function Profile({ onManageAiConsent }: { onManageAiConsent: () => void }
       {/* Profil kartasi: markazda avatar va ism, ostida ligasi; hisob ma'lumotlari shu kartada ochiladi */}
       <section className={`gt-night gt-me ${accOpen ? 'acc-open' : ''}`}>
         <button type="button" className="gt-me-ava" onClick={() => setPicking(true)} aria-label="Avatarni o'zgartirish">
-          <Avatar value={state.avatar} size={96} />
+          <Avatar value={state.avatar} size={96} club={clubTier(state)} />
           <span>
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z" /></svg>
           </span>
@@ -179,6 +180,7 @@ export function Profile({ onManageAiConsent }: { onManageAiConsent: () => void }
         <LanguageSetting />
         <ThemeSetting />
         <MotionSetting />
+        <ReminderSetting />
         <PinSetting />
       </div>
       <h2 className="gt-h2">Fikringiz</h2>

@@ -1,14 +1,14 @@
 {
-  "name": "Go Topic — Koreys tili o'zbekcha",
+  "name": "Go Topic — Learn Korean",
   "short_name": "Go Topic",
-  "description": "Koreys tilini o'zbek tilida o'rganing",
+  "description": "Learn Korean from the alphabet to TOPIK",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#0b0d24",
   "theme_color": "#0b0d24",
-  "lang": "uz",
+  "lang": "en",
   "icons": [
     {
       "src": "icon-192.png",

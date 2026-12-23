@@ -3,7 +3,9 @@
 // Hisob bog'lash: ilovadagi «Telegram orqali to'lash» → t.me/<bot>?start=pay_<kod> (kod 30 daqiqa amal qiladi).
 // Kodsiz kirgan foydalanuvchi uchun Telegram hisobi ochiladi (ilovaga «Telegram bilan kirish» orqali shu hisob bilan kiradi).
 import { randomBytes } from 'node:crypto';
-import { broadcastOpen, broadcastTargets, dueReminders, hikeBroadcasts, leftText, markBroadcast, markBlocked, markSent, setReminderOptOut } from './retention.ts';
+import { broadcastOpen, broadcastTargets, dueFriendHelp, dueReminders, hikeBroadcasts, leftText, markBroadcast, markBlocked, markSent, markTold, reachable, setReminderOptOut } from './retention.ts';
+import { cleanCode } from './friends.ts';
+import { callText } from './saver.ts';
 import { db } from './db.ts';
 import { decideReview } from './social.ts';
 import { collectStats, dashOf, dayOf, fetchPeerStats, saveDash, statsText } from './stats.ts';
@@ -364,6 +366,11 @@ export function createBot(tg: Tg, download: (fileId: string) => Promise<{ mime: 
           "<i>⚠️ Agar hozir saytda tugmani o'zingiz bosmagan bo'lsangiz — tasdiqlamang.</i>",
         ].join('\n'), { reply_markup: { inline_keyboard: [[{ text: '✅ Tasdiqlash va kirish', callback_data: `tgl:${code}` }]] } });
       }
+      // Do'stlik taklifi: ilova shu kod bilan ochiladi, qo'shilishni foydalanuvchining o'zi tasdiqlaydi.
+      if (arg.startsWith('do_')) {
+        const code = cleanCode(arg.slice(3));
+        return send(chat, "👋 <b>Do'stingiz sizni birga o'qishga chaqirdi!</b>\n\nIlovani oching va taklifni qabul qiling. Shundan keyin birgalikdagi seriyangiz boshlanadi.", { reply_markup: { inline_keyboard: [[{ text: '🤝 Taklifni ochish', web_app: { url: `${appUrl()}/?do=${code}` } }]] } });
+      }
       let uid: string | null = null;
       if (arg.startsWith('pay_')) uid = linkByCode(arg.slice(4), String(from.id));
       const linked = !!uid;
@@ -593,7 +600,15 @@ export function createBot(tg: Tg, download: (fileId: string) => Promise<{ mime: 
     }
   }
 
-  return { handle, notifyReceipt, notifyDecision, notifyReview, notifyAdmins, refreshDashboard };
+  /** Do'st chaqirig'i: faqat Telegram ulangan va eslatmani o'chirmagan odamga. */
+  async function notifyCall(userId: string, from: string) {
+    const chat = reachable(userId);
+    if (!chat) return;
+    await send(chat, callText(from || "Do'stingiz"), { reply_markup: { inline_keyboard: [[{ text: '🚀 Darsni boshlash', web_app: { url: appUrl() } }], [{ text: '🔕 Eslatmasin', callback_data: 'rem_off' }]] } })
+      .catch((e) => { if ((e as { code?: number }).code === 403) markBlocked(userId); });
+  }
+
+  return { handle, notifyCall, notifyReceipt, notifyDecision, notifyReview, notifyAdmins, refreshDashboard };
 }
 
 // ---------- Telegram API + polling ----------
@@ -670,6 +685,12 @@ export function startBot(token = env('TELEGRAM_BOT_TOKEN')): Bot | null {
       } catch (e) {
         if ((e as { code?: number }).code === 403) markBlocked(r.userId);
       }
+      await new Promise((ok) => setTimeout(ok, 60));
+    }
+    for (const r of dueFriendHelp()) {
+      markTold(r.userId);
+      await tg('sendMessage', { chat_id: r.chat, text: r.text, parse_mode: 'HTML', reply_markup: { inline_keyboard: [[{ text: "☂️ Soyabon sovg'a qilish", web_app: { url: `${appUrl()}/?friends=1` } }], [{ text: '🔕 Eslatmasin', callback_data: 'rem_off' }]] } })
+        .catch((e) => { if ((e as { code?: number }).code === 403) markBlocked(r.userId); });
       await new Promise((ok) => setTimeout(ok, 60));
     }
   };

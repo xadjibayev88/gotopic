@@ -11,9 +11,11 @@ import { ViviWalker } from './components/ViviWalker';
 import { PaneGuard } from './components/Empty';
 import { lazy, memo, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { StreakSheet, WeekRecapScene } from './components/StreakSheet';
+import { StreakWatcher } from './components/StreakScenes';
+import { useFriends } from './engine/friends';
 import { YearStory } from './components/YearStory';
 import { markYearSeen, yearReview, yearUnseen } from './engine/year';
-import { grantSuperFreeze, markRecapSeen, pendingRecap, LEAGUES, MAX_HEARTS, msToNextHeart, pendingLevel, streakActiveToday, xpLevel } from './engine/game';
+import { canEarnBack, COMEBACK_GEMS, comebackReady, daysAway, grantSuperFreeze, markRecapSeen, pendingRecap, LEAGUES, MAX_HEARTS, msToNextHeart, pendingLevel, streakActiveToday, xpLevel } from './engine/game';
 import { useParams } from './engine/study';
 import { RewardScene } from './components/RewardScene';
 import { dayKey } from './engine/time';
@@ -472,7 +474,7 @@ function AppBody() {
           return null;
         }}
       /></SafeMount>
-      <SafeMount><WelcomeBack app="gotopic" variant="gotopic" hidden={!!blocked} lost={state.lostStreak} muted={!state.settings.sound} /></SafeMount>
+      <SafeMount><WelcomeBack app="gotopic" variant="gotopic" hidden={!!blocked} lost={state.lostStreak} earn={canEarnBack(state)} gift={comebackReady(state) ? { days: daysAway(state), gems: COMEBACK_GEMS } : null} skip={!!state.freezeUsed} muted={!state.settings.sound} /></SafeMount>
       <SafeMount><GoTopicAssistant hidden={tab === 'tutor' || !!blocked || aiConsentOpen} /></SafeMount>
 
       {blocked && (
@@ -491,6 +493,7 @@ function AppBody() {
           </div>
         </div>
       )}
+      <SafeMount><StreakWatcher hold={tab !== 'learn' || !!blocked || aiConsentOpen} onStudy={() => go('learn')} /></SafeMount>
       <SafeMount><RecapWatcher hold={tab !== 'learn' || !!blocked || aiConsentOpen} /></SafeMount>
       <SafeMount><LevelWatcher hold={tab === 'games' || tab === 'tutor' || tab === 'books' || tab === 'drama' || !!blocked || aiConsentOpen} /></SafeMount>
       <SafeMount><OutfitWatcher hold={tab !== 'learn' || !!blocked || aiConsentOpen} /></SafeMount>
@@ -529,6 +532,8 @@ function TopBar({ onShop, onProfile }: { onShop: () => void; onProfile: () => vo
   const { premium } = useAccount();
   const active = streakActiveToday(state);
   const compact = useScrolledPast(28);
+  const { data } = useFriends();
+  const news = !!data && data.gifts.length + data.calls.length > 0;
   const full = state.unlimitedHearts || premium || state.hearts > 0;
   return (
     <header className={`gt-top ${compact ? 'compact' : ''}`}>
@@ -544,6 +549,7 @@ function TopBar({ onShop, onProfile }: { onShop: () => void; onProfile: () => vo
           </span>
         )}
         <button type="button" className={`gt-w streak ${active ? 'on' : ''}`} title="Kunlik seriya" onClick={() => setStreakOpen(true)}>
+          {news && <i className="st-news" aria-label="Do'stingizdan xabar bor" />}
           <FlameIcon on={active} play={state.streak} /> <b><TearDay value={state.streak}><CountUp value={state.streak} /></TearDay></b>
         </button>
         <button type="button" className="gt-w gems" data-coins title="Horilar" onClick={onShop}>
@@ -553,7 +559,7 @@ function TopBar({ onShop, onProfile }: { onShop: () => void; onProfile: () => vo
           <FishIcon full={full} play={state.hearts} /> {state.unlimitedHearts || premium ? <InfinityMark /> : <b>{state.hearts}</b>}
         </button>
       </div>
-      {streakOpen && <StreakSheet onClose={() => setStreakOpen(false)} />}
+      {streakOpen && <StreakSheet start={news ? 'friends' : 'me'} onClose={() => setStreakOpen(false)} />}
     </header>
   );
 }

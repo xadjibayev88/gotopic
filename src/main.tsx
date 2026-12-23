@@ -40,6 +40,7 @@ import { installPress } from './engine/press';
 import { initTheme } from './engine/theme';
 import { initI18n } from './i18n';
 import { initMotionPref } from './engine/reduce-motion';
+import { catchInvite } from './engine/friends';
 
 installPress();
 
@@ -51,6 +52,7 @@ installSheetExit();
 installKeyboardFlag();
 installLiveTick();
 installVisitPing();
+catchInvite();
 
 initPerf();
 initTelegramChrome();

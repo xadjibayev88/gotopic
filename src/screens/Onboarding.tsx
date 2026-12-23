@@ -35,7 +35,7 @@ const GOALS = [
   { xp: 50, label: 'Shiddatli', time: '20+ daqiqa / kun' },
 ];
 
-const REASONS = ['✈️ Sayohat', '🎓 O\'qish', '💼 Ish', '🎬 Madaniyat', '🧠 Miya mashqi', '💡 Shunchaki qiziq'];
+const REASONS = ['✈️ Sayohat', "🎓 Ta'lim", '💼 Ish', '🎬 Madaniyat', '🧠 Miya mashqi', '💡 Shunchaki qiziq'];
 
 /** Birinchi ekrandagi til tanlash (ixcham). */
 function LangPick() {

@@ -12,6 +12,7 @@ import { Mascot } from '../components/Mascot';
 import { RichText } from '../components/RichText';
 import { VoiceHub } from './voice/VoiceHub';
 import { loadPrefs } from '../engine/voice/prefs';
+import { greetIn } from '../data/greet';
 import { answerLang } from '../engine/voice/markers';
 import { KruaLive } from '../components/KruaLive';
 import { CloudStt, cloudSttSupported } from '../engine/voice/stt';
@@ -91,7 +92,7 @@ function TextChat({ handoff }: { handoff?: TutorHandoff | null }) {
   const noAnim = useRef('');
 
   const info = SCENARIOS.find((s) => s.id === scenario)!;
-  const greeting: ChatMessage = useMemo(() => ({ id: `greet-${scenario}`, role: 'tutor', text: info.greet(state.name), ts: 0 }), [scenario, info, state.name]);
+  const greeting: ChatMessage = useMemo(() => ({ id: `greet-${scenario}`, role: 'tutor', text: greetIn(loadPrefs().lang, scenario, state.name, info.greet(state.name)), ts: 0 }), [scenario, info, state.name]);
   const messages = chats[scenario] ?? [];
   const all = [greeting, ...messages];
 
@@ -362,7 +363,7 @@ function TextChat({ handoff }: { handoff?: TutorHandoff | null }) {
               {m.role === 'tutor' ? <RichText text={m.text} /> : m.text}
               {m.role === 'tutor' && !m.error && frenchParts(m.text).length > 0 && (
                 <button type="button" className="gt-msg-act" onClick={() => aiSpeak(frenchParts(m.text), voiceQuota)} title="Koreyscha qismlarni tinglash">
-                  <Ic name="play" size={14} /> koreyscha
+                  <Ic name="play" size={14} /> Koreyscha
                 </button>
               )}
               {m.upsell && (

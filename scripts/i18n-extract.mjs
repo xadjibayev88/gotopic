@@ -7,7 +7,7 @@ import { join, relative } from 'node:path';
 import ts from 'typescript';
 
 const ROOT = new URL('..', import.meta.url).pathname;
-const DIRS = ['src/App.tsx', 'src/screens', 'src/components', 'src/state', 'src/engine/game.ts', 'src/engine/ads.ts', 'src/engine/applock.ts', 'src/hori/unlock.ts', 'src/mascot/events.ts', 'src/mascot/bindings.ts'];
+const DIRS = ['src/App.tsx', 'src/screens', 'src/components', 'src/state', 'src/engine/game.ts', 'src/engine/ads.ts', 'src/engine/applock.ts', 'src/engine/friends.ts', 'server/friends.ts', 'server/friend-routes.ts', 'src/hori/unlock.ts', 'src/mascot/events.ts', 'src/mascot/bindings.ts'];
 const files = [];
 const walk = (p) => {
   const abs = join(ROOT, p);
@@ -16,9 +16,10 @@ const walk = (p) => {
 };
 DIRS.forEach(walk);
 
-const ATTRS = new Set(['title', 'aria-label', 'placeholder', 'alt', 'label', 'summary', 'subtitle', 'successTitle', 'successNote', 'doneLabel', 'busyLabel', 'note', 'text', 'message']);
+const ATTRS = new Set(['title', 'aria-label', 'placeholder', 'alt', 'label', 'summary', 'subtitle', 'successTitle', 'successNote', 'doneLabel', 'busyLabel', 'note', 'text', 'message', 'tagline', 'cta', 'question', 'desc', 'sub', 'intro', 'small', 'badge', 'holdingLabel']);
 // Foydalanuvchiga ko'rinmaydigan identifikatorlar (CSS klass, kalit, URL, kod).
 const looksCode = (s) => /^[a-z0-9_.:/#?=&%-]+$/.test(s) || /^(https?:|data:|\.\/|\/)/.test(s) || /[{}<>;]|=>|\bvar\(|px\b|rgba?\(/.test(s) || /^[A-Z_0-9]+$/.test(s);
+const isSql = (s) => /^(SELECT|INSERT|UPDATE|DELETE|CREATE) /.test(s);
 const hasWords = (s) => /\p{L}{2,}/u.test(s);
 const norm = (s) => s.replace(/\s+/g, ' ').trim();
 
@@ -31,7 +32,7 @@ const add = (s, where) => {
   // {n}, {name} kabi nomli belgilar ham shablon: {0}, {1}… ga aylantiriladi (game.ts dagi vazifalar).
   let k = 0;
   const v = norm(s).replace(/\{[a-z]+\}/g, () => `{${k++}}`);
-  if (!v || v.length > 400 || NAMES.has(v)) return;
+  if (!v || v.length > 400 || NAMES.has(v) || isSql(v)) return;
   // Shablonlarda {0} belgilari bor — «kod»mi yo'qmi, faqat qolgan statik matnga qarab hal qilamiz.
   const statics = v.replace(/\{\d+\}/g, ' ').trim();
   if (/\{\d+\}/.test(v)) {
@@ -80,6 +81,29 @@ for (const u of COURSE) {
   for (const l of u.lessons) add(l.title, 'course');
   for (const g of u.guide ?? []) add(g.title, 'course');
 }
+
+// Bo'lim nomlari: lug'at mavzulari, grammatika guruhlari, suhbat rollari, videolar.
+const pull = (f, re) => {
+  let s = '';
+  try { s = readFileSync(join(ROOT, f), 'utf8'); } catch { return; }
+  for (const m of s.matchAll(re)) add(m[2].replace(/\\'/g, "'"), f);
+};
+const block = (f, start, end, re) => {
+  let s = '';
+  try { s = readFileSync(join(ROOT, f), 'utf8'); } catch { return; }
+  const i = s.indexOf(start);
+  if (i < 0) return;
+  for (const m of s.slice(i, s.indexOf(end, i)).matchAll(re)) add(m[2], f);
+};
+block('src/data/dict/index.ts', 'export const TOPICS', '};', /: (['"])(.+?)\1,/g);
+block('src/data/topik.ts', 'export const GRAM_CATS', '];', /(")([^"]+)"/g);
+pull('src/data/characters.ts', /^\s+title: (['"])(.+?)\1,/gm);
+pull('src/data/videos.ts', /title: (['"])(.+?)\1/g);
+out.set('{0} (siz)', 'Turnir');
+// AI ustozga tayyor savollar (maqsad tildagi namunalar emas).
+pull('src/data/characters.ts', /()((?:Bu tilda|Koreyslar|Fransuzlar) qanday salomlashadi\?|Menga 3 ta foydali ibora o'rgat|Qanday javob beraman\?|Qanday tanishtiraman o'zimni\?|Ha, xatolarimni tushuntir|Eng ko'p qaysi xatoni qilyapman\?|Savolni tushunmadim|Qanday so\\?'rayman narxini\?|Inkor gap qanday tuziladi\?|Fransuzcha bir hazil aytib ber|Hangulni qanday tez o\\?'rgansam bo\\?'ladi\?)/g);
+for (const v of ['{0} ning farqi nima?', '{0} va {1} ning farqi nima?', '{0} qachon ishlatiladi?', "{0} fe'lini tushuntir", '{0} va {1} shakllarini tushuntir', 'Inkor gap qanday tuziladi?', 'Kelishiklar qanday ishlaydi?', "Fe'l zamonlarini tushuntir"]) out.set(v, 'characters');
+out.set("{0} ta so'z", 'Dictionary');
 
 mkdirSync(join(ROOT, 'src/i18n'), { recursive: true });
 const list = [...out.keys()].sort((a, b) => a.localeCompare(b));

@@ -94,3 +94,5 @@ html[data-motion='reduce'] .gt-okglow { display: none; }
 
 /* Past ekran: tugma doim ko'rinadi */
 @media (max-height: 620px) { .cb-hero { height: 158px; } .cb-hero-m { zoom: .8; } .cb-stats { margin-top: 14px; } .cb-stat { padding: 11px 8px; } .cb-cta { margin-top: 14px; } .cb-stage { padding-block: 12px calc(12px + var(--sab)); } }
+/* Qaytish sahnalari: tugma — ilovaning asosiy gradienti (och gradientda oq yozuv o'qilmasdi). */
+:is(.cb-loss, .cb-welcome) .cb-cta { background: var(--grad); }
