@@ -47,7 +47,7 @@
 .vw-flip { width: 46px; height: 46px; left: -3px; }
 .vw-walk .vw-wad { animation: none !important; }
 .gt-pal .gt-pal-btn { transition: transform 420ms var(--ease), clip-path 420ms var(--ease); clip-path: inset(-140px -40px -20px -260px); }
-.gt-pal.tuck .gt-pal-btn { transform: translateY(38px); clip-path: inset(-140px -40px 38px -260px); }
+.gt-pal.tuck .gt-pal-btn { transform: translateY(30px); clip-path: inset(-140px -40px 30px -260px); }
 .gt-pal { right: 8px; bottom: calc(var(--dock-all) + 2px); }
 
 /* Savol yonidagi Hori gapirganda pufak sarlavhani yopmasin — ustida joy qoldiriladi; past ekranda pufak chiqmaydi. */
