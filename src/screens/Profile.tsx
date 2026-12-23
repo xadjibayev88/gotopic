@@ -1,5 +1,5 @@
 import { Item3D } from '../components/Item3D';
-import { currentLang, LANG_EVENT, LANGUAGES, type Lang } from '../i18n';
+import { currentLang, dateLang, LANG_EVENT, LANGUAGES, type Lang } from '../i18n';
 import { LevelMap } from '../components/LevelMap';
 import { YearCard } from '../components/YearStory';
 import { VideoShelf } from '../components/VideoShelf';
@@ -37,8 +37,8 @@ export function Profile({ onManageAiConsent }: { onManageAiConsent: () => void }
   const MONTHS = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'];
   const c = new Date(state.createdAt);
   // Sana ilova tilida: o'zbekcha — qo'lda, boshqalar — brauzer Intl formati.
-  const since = currentLang() === 'uz' ? `${c.getFullYear()}-yil ${MONTHS[c.getMonth()]}` : new Intl.DateTimeFormat(currentLang(), { year: 'numeric', month: 'long' }).format(c);
-  const sinceLabel = `${since} dan beri`;
+  const since = currentLang() === 'uz' ? `${c.getFullYear()}-yil ${MONTHS[c.getMonth()]}` : new Intl.DateTimeFormat(dateLang(), { year: 'numeric', month: 'long' }).format(c);
+  const sinceLabel = currentLang() === 'uz' ? `${since}dan beri` : `${since} dan beri`;
 
   // So'nggi 14 kun XP grafigi
   const today = dayKey();

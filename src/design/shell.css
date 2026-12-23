@@ -53,11 +53,13 @@ html:is(.weak, [data-motion='reduce']) .ic3.live > i { animation: none; }
 .gt-dock-pill > i { display: block; height: 100%; margin: 0 2px; border-radius: 28px; background: var(--grad); }
 .gt-dock-pill.off { opacity: 0; }
 .gt-tab { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 0; padding: 0; border: 0; background: none; color: var(--muted); }
-.gt-tab small { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 11px/1.2 var(--font); }
+.gt-tab small { white-space: nowrap; font: 600 11px/1.2 var(--font); }
 .gt-tab.on { color: #fff; }
 .gt-tab-ico { display: grid; place-items: center; height: 26px; }
 @media (max-width: 380px) { .gt-dock-pill > i { margin: 0; border-radius: 24px; } .gt-tab small { font-size: 10.5px; } }
-html.kb-open .gt-dock { visibility: hidden; }
+/* Menyu ostidan kontent ko'rinib qolmaydi: sahifa rangi pastga qarab quyuqlashadi */
+.gt-dock-fade { position: fixed; z-index: 33; left: 0; right: 0; bottom: 0; height: calc(var(--dock-all) + 20px); pointer-events: none; background: linear-gradient(180deg, transparent, var(--bg) 58%); }
+html.kb-open :is(.gt-dock, .gt-dock-fade) { visibility: hidden; }
 
 .back-pill { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: 6px 0 0; padding: 4px 16px 4px 4px; border: 0; border-radius: 22px; background: none; color: var(--text); font: 700 15px var(--font); }
 .back-pill-ic { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--primary-tint); color: var(--primary-ink); }
@@ -128,7 +130,7 @@ html[data-theme='light'] .sheet { background: #F3F1FB; }
 /* Kompyuter */
 .panel { padding: 16px; border: 1px solid var(--edge); border-radius: var(--r-card); background: var(--card); box-shadow: var(--shadow-1); }
 @media (min-width: 900px) {
-  .gt-dock { display: none; }
+  :is(.gt-dock, .gt-dock-fade) { display: none; }
   .gt-main { padding-bottom: 40px; }
   .content { padding: 0 32px; }
   .sidebar { display: flex; flex-direction: column; gap: 4px; width: 240px; height: 100dvh; padding: 24px 14px; position: sticky; top: 0; }
