@@ -29,7 +29,7 @@ const POS: { id: string; label: string }[] = [
   { id: 'num', label: 'Son' },
   { id: 'intj', label: 'Undov' },
 ];
-const POS_LABEL: Record<string, string> = { noun: 'ot', verb: "fe'l", adj: 'sifat', adv: 'ravish', pron: 'olmosh', intj: 'undov', det: 'aniqlovchi', num: 'son', counter: "hisob so'zi" };
+const POS_LABEL: Record<string, string> = { noun: 'Ot', verb: "Fe'l", adj: 'Sifat', adv: 'Ravish', pron: 'Olmosh', intj: 'Undov', det: 'Aniqlovchi', num: 'Son', counter: "Hisob so'zi" };
 const fmt = (n: number) => n.toLocaleString('ru-RU').replace(/[, ]/g, ' ');
 
 export function Dictionary() {

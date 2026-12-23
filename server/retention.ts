@@ -5,6 +5,8 @@
 // 30 kundan ko'p kirmaganlarga yuborilmaydi. /eslatma_off yoki tugma bilan o'chiriladi; botni bloklaganlar avtomatik o'chiriladi.
 import { db } from './db.ts';
 import { hikeAt, hikeActive, priceUzs } from './billing.ts';
+import { ensureFriends, friendDone, friendList, learnerOf } from './friends.ts';
+import { firstName, helpText, saverText } from './saver.ts';
 
 const TZ_MS = 5 * 3600_000;
 const H = 3600_000;
@@ -27,8 +29,23 @@ function ensure() {
   if (ready === db()) return;
   db().exec(`CREATE TABLE IF NOT EXISTS retention (user_id TEXT PRIMARY KEY, last_sent INTEGER NOT NULL DEFAULT 0, sent INTEGER NOT NULL DEFAULT 0, optout INTEGER NOT NULL DEFAULT 0)`);
   db().exec(`CREATE TABLE IF NOT EXISTS broadcasts (id TEXT NOT NULL, user_id TEXT NOT NULL, sent_at INTEGER NOT NULL, PRIMARY KEY (id, user_id))`);
+  db().exec(`CREATE TABLE IF NOT EXISTS friend_tells (user_id TEXT PRIMARY KEY, at INTEGER NOT NULL)`);
   ready = db();
 }
+
+/** Ilova sozlamasi uchun: Telegram ulanganmi va eslatma yoqilganmi. */
+export function reminderState(userId: string): { linked: boolean; on: boolean } {
+  const chat = chatOf(userId);
+  return { linked: !!chat, on: !!chat && !optedOut(userId) };
+}
+const chatOf = (userId: string) => (db().prepare("SELECT subject FROM identities WHERE provider = 'telegram' AND user_id = ? LIMIT 1").get(userId) as { subject: string } | undefined)?.subject;
+const optedOut = (userId: string) => (ensure(), !!(db().prepare('SELECT optout FROM retention WHERE user_id = ?').get(userId) as { optout: number } | undefined)?.optout);
+export function setReminders(userId: string, on: boolean) {
+  ensure();
+  db().prepare('INSERT INTO retention (user_id, optout) VALUES (?, ?) ON CONFLICT(user_id) DO UPDATE SET optout = excluded.optout').run(userId, on ? 0 : 1);
+}
+/** Xabar olishga rozi bo'lgan odamning Telegram chati (bo'lmasa null). */
+export const reachable = (userId: string): string | null => (optedOut(userId) ? null : chatOf(userId) ?? null);
 
 export function setReminderOptOut(chatId: string, off: boolean): boolean {
   ensure();
@@ -38,7 +55,7 @@ export function setReminderOptOut(chatId: string, off: boolean): boolean {
   return true;
 }
 
-export type ReminderKind = 'streak' | 'comeback' | 'lesson' | 'hike';
+export type ReminderKind = 'streak' | 'comeback' | 'lesson' | 'hike' | 'friend';
 export interface Reminder { chat: string; userId: string; text: string; kind: ReminderKind }
 
 /** Hozirgi eslatma «oynasi»: ertalab yoki kechqurun, va u boshlangan vaqt. */
@@ -84,7 +101,7 @@ export function dueReminders(now = Date.now(), limit = 300): Reminder[] {
     if (studiedToday) continue; // bugun dars qilgan — bezovta qilmaymiz
     const away = now - r.upd;
     if (away > 6 * D && slot.name === 'pm') continue; // uzoq kirmaganlarga kuniga faqat bitta
-    const first = esc((r.name || '').split(/\s+/)[0].slice(0, 20) || "do'stim");
+    const first = firstName(r.name);
     const n = day * 2 + (slot.name === 'pm' ? 1 : 0) + r.sent;
     const [ko, uz] = WORDS[n % WORDS.length];
     const word = `📖 Kun so'zi: <b>${ko}</b> — ${uz}`;
@@ -96,7 +113,7 @@ export function dueReminders(now = Date.now(), limit = 300): Reminder[] {
       continue;
     }
     if (!studiedToday && (r.streak ?? 0) >= 1 && away < 44 * H) {
-      out.push({ chat: r.chat, userId: r.uid, kind: 'streak', text: `🔥 <b>${first}, ${r.streak} kunlik seriyangiz bugun yonib ketadi!</b>\n\n2 daqiqalik dars bilan saqlab qoling — Hori kutyapti 🐯\n\n${word}` });
+      out.push({ chat: r.chat, userId: r.uid, kind: 'streak', text: `${saverText({ uid: r.uid, first, streak: r.streak ?? 0, day, mascot: 'Hori', morning: slot.name === 'am', friend: slot.name === 'pm' ? friendDone(r.uid, now) : null })}\n\n${word}` });
     } else if (away >= 44 * H) {
       out.push({ chat: r.chat, userId: r.uid, kind: 'comeback', text: `🐯 <b>${first}, Hori sizni sog'indi!</b>\n\nBugun bitta kichik dars — va TOPIK sari yana bir qadam.\n\n${word}\nBilarmidingiz? 😉` });
     } else {
@@ -110,6 +127,28 @@ export function dueReminders(now = Date.now(), limit = 300): Reminder[] {
     }
   }
   return out;
+}
+
+/** Kechqurun: bugun dars qilgan odamga — do'stining soyaboni tugagan bo'lsa. Bir odamga ko'pi bilan 3 kunda bir marta. */
+export function dueFriendHelp(now = Date.now(), limit = 200): Reminder[] {
+  ensure();
+  if (slotOf(now)?.name !== 'pm') return [];
+  const rows = ensureFriends().prepare(`SELECT DISTINCT i.user_id AS uid, i.subject AS chat FROM identities i
+      JOIN friends f ON f.a = i.user_id OR f.b = i.user_id
+      LEFT JOIN retention r ON r.user_id = i.user_id LEFT JOIN friend_tells t ON t.user_id = i.user_id
+      WHERE i.provider = 'telegram' AND COALESCE(r.optout, 0) = 0 AND COALESCE(t.at, 0) < ? LIMIT ?`).all(now - 3 * D, limit) as { uid: string; chat: string }[];
+  const out: Reminder[] = [];
+  for (const r of rows) {
+    const me = learnerOf(r.uid, now);
+    if (!me.today) continue;
+    const f = friendList(r.uid, now).friends.find((x) => x.needsHelp && !x.gifted && x.streak >= 3);
+    if (f) out.push({ chat: r.chat, userId: r.uid, kind: 'friend', text: helpText(firstName(me.name), f.name || "Do'stingiz", f.streak) });
+  }
+  return out;
+}
+export function markTold(userId: string, now = Date.now()) {
+  ensure();
+  db().prepare('INSERT INTO friend_tells (user_id, at) VALUES (?, ?) ON CONFLICT(user_id) DO UPDATE SET at = excluded.at').run(userId, now);
 }
 
 export function markSent(userId: string, now = Date.now()) {
@@ -157,5 +196,3 @@ export function broadcastOpen(b: Broadcast, now = Date.now()): boolean {
   const hour = new Date(now + TZ_MS).getUTCHours();
   return now >= b.from && now < b.to && hour >= 10 && hour < 21;
 }
-
-const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');

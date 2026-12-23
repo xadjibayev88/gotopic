@@ -95,8 +95,7 @@
 .cb-cta:active { transform: scale(.97); }
 
 /* «Zarar» — maskot devor ortidan cho'chib chiqadi */
-.cb-wall { position: absolute; bottom: 8px; width: 200px; height: 70px; border-radius: 18px; background: rgba(255, 255, 255, .08); z-index: 2; }
-.cb-loss .cb-hero-m { animation: cb-peek 1.28s var(--spring) both, cb-flap 3.52s ease-in-out 3.04s infinite; }
+.cb-loss .cb-hero-m { animation: cb-peek .56s var(--ease) both; }
 @keyframes cb-peek { from { transform: translateY(90px); } to { transform: none; } }
 
 @media (prefers-reduced-motion: reduce) {
@@ -110,4 +109,4 @@
 
 /* Hori 3D: harakat modelning o'zida — ko'tarib-tushiradigan eski «parvoz» kerak emas. */
 .cb .cb-hero-m { animation: cb-arrive 1.12s var(--spring) both !important; }
-.cb.cb-loss .cb-hero-m { animation: cb-peek 1.28s var(--spring) both !important; }
+.cb.cb-loss .cb-hero-m { animation: cb-peek .56s var(--ease) both !important; }

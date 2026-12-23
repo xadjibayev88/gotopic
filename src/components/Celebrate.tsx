@@ -286,7 +286,6 @@ export function Celebrate({ kind, variant, badge, title, sub, stats = [], cta = 
         <div className="cb-stage" onClick={(e) => e.stopPropagation()}>
           {confetti && <Confetti />}
           <div className="cb-hero" ref={hero}>
-            {kind === 'loss' && <div className="cb-wall" />}
             <div className="cb-hero-m"><SceneMascot size={kind === 'loss' ? 170 : 210} face={face} fallback={mood} variant={variant} /></div>
           </div>
           <div className="cb-titlebox">

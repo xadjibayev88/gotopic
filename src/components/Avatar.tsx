@@ -4,8 +4,10 @@ import { createPortal } from 'react-dom';
 
 export const isImageAvatar = (v?: string | null) => !!v && /^(data:image\/|https:\/\/|\/api\/lb-avatar\/[\w-]+$)/.test(v);
 
-export function Avatar({ value, size = 40, className = '' }: { value?: string | null; size?: number; className?: string }) {
+/** `club` — «Olov klubi» bosqichi (1–4): avatar atrofida oltin halqa. */
+export function Avatar({ value, size = 40, className = '', club = 0 }: { value?: string | null; size?: number; className?: string; club?: number }) {
   const v = value || '🐯';
+  if (club > 0) return <span className={`av-club c${club}`} style={{ width: size, height: size }}><Avatar value={value} size={size} className={className} /></span>;
   if (isImageAvatar(v)) return <img className={`avatar-img ${className}`} src={v} alt="" width={size} height={size} referrerPolicy="no-referrer" />;
   return (
     <span className={`avatar-emoji ${className}`} style={{ fontSize: Math.round(size * 0.72) }}>

@@ -379,7 +379,7 @@ export function VoiceHub() {
             <KruaLive cue={{ state: 'idle', face: 'neutral' }} size={110} />
             <div>
               <b>Hori dam olyapti</b>
-              <p className="muted">Yaxshi suhbatlashdingiz! Keyingi suhbatdan oldin Horiga dam kerak. Yana tayyor bo'lishiga {fmtLeft(rest - now)} qoldi.</p>
+              <p className="muted"><span>Yaxshi suhbatlashdingiz! Keyingi suhbatdan oldin Horiga dam kerak.</span> <span>{`Qolgan vaqt: ${fmtLeft(rest - now)}`}</span></p>
               {isFree && (
                 <button type="button" className="btn btn-primary" onClick={() => setOffer('limit')}>
                   Hoziroq davom etish — Super

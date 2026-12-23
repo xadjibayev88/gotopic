@@ -27,7 +27,9 @@ describe('retention reminders (after the price hike)', () => {
     user('Lola', '444', noon - 14 * H, 0); // kecha kechqurun o'qigan
     const r = dueReminders(noon);
     expect(r.map((x) => [x.chat, x.kind]).sort()).toEqual([['111', 'streak'], ['222', 'comeback'], ['444', 'lesson']]);
-    expect(r.find((x) => x.chat === '111')!.text).toContain('Aziza, 4 kunlik');
+    const saver = r.find((x) => x.chat === '111')!.text; // matn har kuni boshqacha, lekin ism va seriya har doim bor
+    expect(saver).toContain('Aziza');
+    expect(saver).toContain('4 kunlik');
     expect(dueReminders(noon - 10 * H)).toEqual([]); // 02:00 Toshkent
     expect(dueReminders(noon + 3 * H)).toEqual([]); // 15:00 — oyna yo'q
     markSent(a, noon);
