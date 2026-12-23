@@ -152,7 +152,7 @@ function applyAttrs(el: Element) {
       map?.delete(a);
       continue;
     }
-    if (skip(el)) continue;
+    if (skip(el.tagName === 'TEXTAREA' ? el.parentElement : el)) continue; // yozilgan matn emas, faqat ko'rsatma
     const t = cachedTranslate(source);
     if (t === null) continue;
     if (!map) srcAttr.set(el, (map = new Map()));
@@ -165,6 +165,7 @@ function walk(root: Node) {
   if (root.nodeType === Node.TEXT_NODE) return applyText(root as Text);
   if (root.nodeType !== Node.ELEMENT_NODE) return;
   const el = root as Element;
+  if (el.tagName === 'TEXTAREA') return applyAttrs(el);
   if (skip(el)) return;
   applyAttrs(el);
   const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
