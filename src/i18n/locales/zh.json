@@ -1748,5 +1748,17 @@
  "Suhbat xotirasini tozalash": "清除聊天记忆",
  "Suhbatimizni eslab qolaman": "我会记住我们的对话",
  "TOPIK 1 ga qanday tayyorlanaman?": "如何准备 TOPIK 1?",
- "Yoki shunchaki so‘rang": "或者直接提问"
+ "Yoki shunchaki so‘rang": "或者直接提问",
+ "{0} faol kun, {1} XP": "活跃 {0} 天，{1} XP",
+ "{0}-yildagi yo'lingiz": "你的 {0} 年之旅",
+ "+{0} o'rin": "上升 {0} 名",
+ "Bu natija sizniki": "这是你的成果",
+ "Eng kuchli oyingiz: {0}, {1} XP.": "最努力的月份：{0}，{1} XP",
+ "kun o'qidingiz.": "天，你在学习。",
+ "kun o'qidingiz. Eng uzun ketma-ketlik: {0} kun.": "天，你在学习。最长连续 {0} 天。",
+ "Shu yil nimalar qilganingizga birga qaraymiz.": "一起回顾你今年的收获。",
+ "so'z bilan tanishdingiz va {0} ta dars tugatdingiz.": "个单词已认识，完成了 {0} 节课。",
+ "Tayyorlanmoqda…": "准备中…",
+ "Ulashish": "分享",
+ "Yil yakuni": "年度回顾"
 }

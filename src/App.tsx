@@ -11,6 +11,8 @@ import { ViviWalker } from './components/ViviWalker';
 import { PaneGuard } from './components/Empty';
 import { lazy, memo, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { StreakSheet, WeekRecapScene } from './components/StreakSheet';
+import { YearStory } from './components/YearStory';
+import { markYearSeen, yearReview, yearUnseen } from './engine/year';
 import { grantSuperFreeze, markRecapSeen, pendingRecap, LEAGUES, MAX_HEARTS, msToNextHeart, pendingLevel, streakActiveToday, xpLevel } from './engine/game';
 import { useParams } from './engine/study';
 import { RewardScene } from './components/RewardScene';
@@ -190,7 +192,10 @@ function RecapWatcher({ hold }: { hold: boolean }) {
   const { state, update } = useStore();
   const [free, setFree] = useState(false);
   const recap = pendingRecap(state);
-  const waiting = !hold && !!recap && !free;
+  // Yil yakuni: bir marta o'zi ochiladi, haftalik yakundan keyin.
+  const review = recap ? null : yearReview(state);
+  const year = review && yearUnseen(state, review.year) ? review : null;
+  const waiting = !hold && !!(recap || year) && !free;
   useEffect(() => {
     if (!waiting) return;
     const id = window.setInterval(() => {
@@ -198,7 +203,9 @@ function RecapWatcher({ hold }: { hold: boolean }) {
     }, 1800);
     return () => window.clearInterval(id);
   }, [waiting]);
-  if (hold || !free || !recap) return null;
+  if (hold || !free) return null;
+  if (year) return <YearStory r={year} onClose={() => update((s) => markYearSeen(s, year.year))} />;
+  if (!recap) return null;
   return <WeekRecapScene recap={recap} onClose={() => update((s) => markRecapSeen(s, recap.id))} />;
 }
 

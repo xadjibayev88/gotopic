@@ -1,5 +1,6 @@
 import { currentLang, LANG_EVENT, LANGUAGES, type Lang } from '../i18n';
 import { LevelMap } from '../components/LevelMap';
+import { YearCard } from '../components/YearStory';
 import { VideoShelf } from '../components/VideoShelf';
 import { Ic } from '../components/Icons';
 import { HoldButton } from '../components/Micro';
@@ -86,6 +87,7 @@ export function Profile({ onManageAiConsent }: { onManageAiConsent: () => void }
       <h2 className="gt-h2">Hori liboslari</h2>
       <Wardrobe />
 
+      <YearCard />
       <h2 className="gt-h2">Statistika</h2>
       <div className="gt-bento">
         <button type="button" className="gt-card streak" onClick={() => setStreakOpen(true)}>

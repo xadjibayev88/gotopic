@@ -723,7 +723,7 @@
  "O'qish": "Reading",
  "O'qituvchi, o'quvchi": "Teacher, student",
  "o'quvchi Go Topic bilan koreys tilini o'rganmoqda": "student is learning Korean with Go Topic",
- "O'rganilgan so'z": "Learned word",
+ "O'rganilgan so'z": "Words learned",
  "O'rnidan turmoq, kutmoq": "To get up, to wait",
  "O'rningiz": "Your rank",
  "O'rta": "Intermediate",
@@ -1735,5 +1735,17 @@
  "Suhbat xotirasini tozalash": "Clear chat memory",
  "Suhbatimizni eslab qolaman": "I'll remember our chat",
  "TOPIK 1 ga qanday tayyorlanaman?": "How do I prepare for TOPIK 1?",
- "Yoki shunchaki so‘rang": "Or just ask"
+ "Yoki shunchaki so‘rang": "Or just ask",
+ "{0} faol kun, {1} XP": "Active days: {0}, {1} XP",
+ "{0}-yildagi yo'lingiz": "Your journey in {0}",
+ "+{0} o'rin": "Up {0}",
+ "Bu natija sizniki": "You earned this",
+ "Eng kuchli oyingiz: {0}, {1} XP.": "Your strongest month: {0}, {1} XP.",
+ "kun o'qidingiz.": "days you studied.",
+ "kun o'qidingiz. Eng uzun ketma-ketlik: {0} kun.": "days you studied. Longest run in days: {0}.",
+ "Shu yil nimalar qilganingizga birga qaraymiz.": "Let's look back at what you did this year.",
+ "so'z bilan tanishdingiz va {0} ta dars tugatdingiz.": "words you've met. Lessons finished: {0}.",
+ "Tayyorlanmoqda…": "Preparing…",
+ "Ulashish": "Share",
+ "Yil yakuni": "Year in review"
 }

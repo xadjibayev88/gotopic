@@ -10,6 +10,8 @@ import { GroupBubbles } from '../components/GroupBubbles';
 import { uiMotionAllowed as motionAllowed } from '../engine/motion';
 import { DEMOTE, LEAGUE_PRIZE_XP, LEAGUE_SIZE, LEAGUES, leagueStandings, PROMOTE, setLeagueBoard, type LeagueRow } from '../engine/game';
 import { weekStart } from '../engine/time';
+import { useClimb } from '../engine/climb';
+import { ClimbChip } from '../components/YearStory';
 import { useStore } from '../state/store';
 import { LeagueBadge } from '../components/LeagueBadge';
 import { Seg } from '../components/gt';
@@ -68,7 +70,7 @@ export function Leagues() {
       document.removeEventListener('visibilitychange', onShow);
     };
   }, [lg.weekId, lg.tier]);
-  const rows = leagueStandings({ ...lg, weeklyXp: Math.max(lg.weeklyXp, serverMe) }, new Date(), state.name, state.avatar, others);
+  const live = leagueStandings({ ...lg, weeklyXp: Math.max(lg.weeklyXp, serverMe) }, new Date(), state.name, state.avatar, others);
   // «Ro'yxat ↔ Kartalar»: FLIP — eski joylar eslab qolinadi, yangi joyga transform bilan silliq ko'chadi.
   const [view, setView] = useState<'list' | 'cards'>(() => {
     try {
@@ -78,6 +80,7 @@ export function Leagues() {
     }
   });
   const board = useRef<HTMLOListElement>(null);
+  const { shown: rows, gained } = useClimb(board, live, `${lg.weekId}:${lg.tier}`, others !== undefined, view, live.length >= 3 && view === 'list' ? 3 : 0);
   const before = useRef<Map<string, DOMRect> | null>(null);
   const switchView = (v: 'list' | 'cards') => {
     if (v === view) return;
@@ -161,7 +164,7 @@ export function Leagues() {
               <div key={r.id} className={`p${k + 1} ${r.isMe ? 'me' : ''}`}>
                 <Avatar value={r.avatar} size={k === 0 ? 68 : 54} />
                 <b>{r.isMe && r.name === 'Siz' ? 'Siz' : r.name}</b>
-                <small>{r.xp} XP</small>
+                {r.isMe && gained > 0 ? <ClimbChip n={gained} /> : <small>{r.xp} XP</small>}
                 <span className="gt-podium-step">{k + 1}</span>
               </div>
             );
@@ -198,6 +201,7 @@ export function Leagues() {
                 <em>{rank}</em>
                 <Avatar value={r.avatar} size={38} />
                 <b>{r.isMe ? (r.name === 'Siz' ? 'Siz' : `${r.name} (siz)`) : r.name}</b>
+                {r.isMe && <ClimbChip n={gained} />}
                 <small>{r.xp} XP</small>
               </div>
             </li>
