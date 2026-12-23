@@ -15,3 +15,7 @@ Har kecha 03:00 (Toshkent) dan keyin server bazadan nusxa oladi, butunligini tek
 3. Server to'xtatilgan holatda faylni diskka `/data/salut.db` qilib qo'ying, eski `salut.db-wal` va `salut.db-shm` ni olib tashlang (avval eskisidan nusxa saqlang), so'ng serverni ishga tushiring.
 
 Ovoz keshi (`/data/say`) zaxiraga kirmaydi: u o'zi qayta yaratiladi.
+
+## Yangi serverga ko'chish
+
+Ishga tushirish buyrug'i `node server/first-run.ts && exec node server/main.ts`. Diskda `/data/salut.db` bo'lmasa, ilova o'rniga «ko'chmoqda» sahifasi turadi va bot adminga yozadi. Admin eng oxirgi `.gtbk` faylni botga qayta yuboradi — baza tiklanadi va ilova o'zi ochiladi. O'zgaruvchilar (`BACKUP_PASSWORD`, `TELEGRAM_BOT_TOKEN`, `ADMIN_TELEGRAM_CHAT_ID`, `SESSION_SECRET` …) eski serverdan avval ko'chirilgan bo'lishi kerak.
