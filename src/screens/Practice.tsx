@@ -1,3 +1,4 @@
+import { Item3D } from '../components/Item3D';
 import { ALL_LESSONS } from '../data/course';
 import { Ic } from '../components/Icons';
 import { wordRecall } from '../engine/game';
@@ -82,13 +83,13 @@ export function Practice({ onStart }: { onStart: (c: SessionConfig) => void }) {
 
       <div className="gt-duo">
         <button type="button" className="gt-card gt-tile" disabled={disabled || mistakes === 0} onClick={() => onStart({ kind: 'practice', mode: 'mistakes' })}>
-          <span className="gt-ico pink"><Ic name="target" size={24} /></span>
+          <span className="gt-ico pink"><Item3D name="target" size={52} /></span>
           {mistakes > 0 && <span className="gt-badge">{mistakes}</span>}
           <b>Xatolar ustida ishlash</b>
           <small>{mistakes ? `${mistakes} ta xato kutmoqda` : "Hozircha xato yo'q"}</small>
         </button>
         <button type="button" className="gt-card gt-tile" disabled={disabled || !ttsSupported()} onClick={() => onStart({ kind: 'practice', mode: 'listening' })}>
-          <span className="gt-ico"><Ic name="headphones" size={24} /></span>
+          <span className="gt-ico"><Item3D name="headphones" size={52} /></span>
           <b>Tinglash mashqi</b>
           <small>{ttsSupported() ? "Quloqni koreys nutqiga o'rgating" : "Brauzeringiz ovozni qo'llamaydi"}</small>
         </button>
@@ -111,7 +112,7 @@ export function Practice({ onStart }: { onStart: (c: SessionConfig) => void }) {
         <div>
           {([['gram', 'letters', 'Grammatika', '186 ta savol'], ['read', 'book', "O'qish", 'TOPIK matnlari'], ['listen', 'headphones', 'Tinglash', 'Dialoglar']] as const).map(([id, icon, name, note]) => (
             <a key={id} href={`#/topik?tab=${id}`}>
-              <span className="gt-ico"><Ic name={icon} size={24} /></span>
+              <span className="gt-ico"><Item3D name={icon} size={46} /></span>
               <b>{name}</b>
               <small>{note}</small>
             </a>
@@ -130,12 +131,12 @@ export function Practice({ onStart }: { onStart: (c: SessionConfig) => void }) {
 
       <div className="gt-duo">
         <a href="#/books" className="gt-card gt-tile">
-          <span className="gt-ico"><Ic name="book" size={24} /></span>
+          <span className="gt-ico"><Item3D name="book" size={52} /></span>
           <b>Kutubxona</b>
           <small>Kitoblar va hikoyalar</small>
         </a>
         <a href="#/drama" className="gt-card gt-tile">
-          <span className="gt-ico pink"><Ic name="film" size={24} /></span>
+          <span className="gt-ico pink"><Item3D name="film" size={52} /></span>
           <b>K-Drama & kino</b>
           <small>Mashhur lavhalar bilan</small>
         </a>

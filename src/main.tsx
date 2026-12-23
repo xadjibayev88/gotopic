@@ -31,6 +31,7 @@ import './design/motion.css';
 import './design/reward.css';
 import './design/streak.css';
 import './design/year.css';
+import './design/gift.css';
 import './design/hori-app.css';
 import './reduce-motion.css';
 import { initPerf } from './engine/perf';

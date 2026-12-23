@@ -1,3 +1,4 @@
+import { Item3D } from '../components/Item3D';
 import { currentLang, LANG_EVENT, LANGUAGES, type Lang } from '../i18n';
 import { LevelMap } from '../components/LevelMap';
 import { YearCard } from '../components/YearStory';
@@ -91,28 +92,28 @@ export function Profile({ onManageAiConsent }: { onManageAiConsent: () => void }
       <h2 className="gt-h2">Statistika</h2>
       <div className="gt-bento">
         <button type="button" className="gt-card streak" onClick={() => setStreakOpen(true)}>
-          <span className="gt-ico gold"><Ic name="flame" size={26} /></span>
+          <span className="gt-ico gold"><Item3D name={state.streak > 0 ? 'flame' : 'flame-off'} size={54} /></span>
           <b>{state.streak}</b>
           <small>Kunlik seriya</small>
           <em>{`Eng uzuni — ${state.longestStreak}`}</em>
         </button>
         <div className="gt-card">
-          <span className="gt-ico gold"><Ic name="star" size={20} /></span>
+          <span className="gt-ico gold"><Item3D name="star" size={40} /></span>
           <b>{state.xp}</b>
           <small>Jami XP</small>
         </div>
         <div className="gt-card">
-          <span className="gt-ico"><Ic name="book" size={20} /></span>
+          <span className="gt-ico"><Item3D name="book" size={40} /></span>
           <b>{words}</b>
           <small>O'rganilgan so'z</small>
         </div>
         <div className="gt-card">
-          <span className="gt-ico pink"><Ic name="shield" size={20} /></span>
+          <span className="gt-ico pink"><Item3D name="medal" size={40} /></span>
           <b>{state.perfectLessons}</b>
           <small>Xatosiz dars</small>
         </div>
         <div className="gt-card">
-          <span className="gt-ico"><Ic name="check" size={20} /></span>
+          <span className="gt-ico"><Item3D name="check" size={40} /></span>
           <b>{state.lessonsCompleted}</b>
           <small>Tugatilgan dars</small>
         </div>
@@ -148,7 +149,7 @@ export function Profile({ onManageAiConsent }: { onManageAiConsent: () => void }
 
       <Folder
         className="ach-folder"
-        icon={<Ic name="trophy" size={22} />}
+        icon={<Item3D name="trophy" size={42} />}
         title="Yutuqlar"
         summary={`${ACHIEVEMENTS.filter((a) => state.achievements[a.id]).length} / ${ACHIEVEMENTS.length} ochilgan`}
       >
