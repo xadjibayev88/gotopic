@@ -82,7 +82,6 @@ export function Profile({ onManageAiConsent }: { onManageAiConsent: () => void }
           Admin: to'lov cheklari
         </a>
       )}
-      {me.admin && <a className="gt-btn soft admin-link" href="#/hori" data-no-i18n>Hori Animation Studio</a>}
 
       <h2 className="gt-h2">Hori liboslari</h2>
       <Wardrobe />

@@ -65,7 +65,6 @@ const Library = lazy(loaders.Library);
 const Drama = lazy(loaders.Drama);
 const Games = lazy(loaders.Games);
 const Session = lazy(loaders.Session);
-const HoriStudio = lazy(() => import('./screens/HoriStudio').then((m) => ({ default: m.HoriStudio })));
 if (typeof window !== 'undefined') {
   const idle = (window as Window & { requestIdleCallback?: (f: () => void) => void }).requestIdleCallback ?? ((f: () => void) => setTimeout(f, 1500));
   idle(() => Object.values(loaders).forEach((l) => void l().catch(() => undefined)));
@@ -88,7 +87,7 @@ const Loading = () => <div className="gt-page gt-skel gt-pageskel" aria-busy="tr
 
 /** Sahifa ichi: faqat id/onStart o'zgarsa chiziladi (ko'rsatish/yashirish uni qayta chizmaydi). */
 /** Pastki menyuda yo'q sahifalar (TOPIK, Lug'at, Ilova haqida, Admin) uchun tepada «Orqaga» — qaysi bo'limga qaytadi. */
-const BACK_TO: Partial<Record<Tab, Tab>> = { dict: 'practice', topik: 'practice', books: 'practice', drama: 'practice', games: 'practice', about: 'profile', admin: 'profile', hori: 'profile' };
+const BACK_TO: Partial<Record<Tab, Tab>> = { dict: 'practice', topik: 'practice', books: 'practice', drama: 'practice', games: 'practice', about: 'profile', admin: 'profile' };
 const BACK_LABEL: Partial<Record<Tab, string>> = { practice: 'Mashqlar', profile: 'Profil' };
 
 /** «Orqaga»: ochiq kitob yoki lavhadan katalogga, katalogdan bo'limga. */
@@ -127,7 +126,6 @@ const PaneBody = memo(function PaneBody({ id, onStart, onManageAiConsent }: { id
       {id === 'drama' && <Drama />}
       {id === 'games' && <Games />}
       {id === 'admin' && <Admin />}
-      {id === 'hori' && <HoriStudio />}
     </Suspense></PaneGuard>
   );
 });
@@ -152,7 +150,7 @@ const Pane = memo(function Pane({ id, on, first, dir, onStart, onManageAiConsent
 import { initAds, loadAdsense, maybeInterstitial, setImmersive } from './engine/ads';
 import { stopSpeaking } from './engine/audio';
 
-type Tab = 'learn' | 'tutor' | 'practice' | 'leagues' | 'profile' | 'shop' | 'about' | 'admin' | 'dict' | 'topik' | 'books' | 'drama' | 'games' | 'hori';
+type Tab = 'learn' | 'tutor' | 'practice' | 'leagues' | 'profile' | 'shop' | 'about' | 'admin' | 'dict' | 'topik' | 'books' | 'drama' | 'games';
 
 const TABS: { id: Tab; label: string; icon: string }[] = [
   { id: 'learn', label: 'Darslar', icon: '🚇' },
@@ -169,7 +167,7 @@ function readTab(): Tab {
   const raw = location.hash.replace('#/', '').split('?')[0];
   if (raw === 'scenes') return 'drama'; // eski havola: Lavhalar o'rnida K-Drama bo'limi
   const h = raw as Tab;
-  return TABS.some((t) => t.id === h) || h === 'about' || h === 'admin' || h === 'dict' || h === 'topik' || h === 'books' || h === 'drama' || h === 'games' || h === 'hori' ? h : 'learn';
+  return TABS.some((t) => t.id === h) || h === 'about' || h === 'admin' || h === 'dict' || h === 'topik' || h === 'books' || h === 'drama' || h === 'games' ? h : 'learn';
 }
 
 // Maskot har sahifada qanday kayfiyatda va nima deydi (kunda bir marta).
@@ -457,7 +455,7 @@ function AppBody() {
       <SafeMount><PalWatcher
         kind="cat"
         app="gotopic"
-        hidden={!!blocked || tab === 'tutor' || tab === 'dict' || tab === 'hori' || tab === 'topik'}
+        hidden={!!blocked || tab === 'tutor' || tab === 'dict' || tab === 'topik'}
         pages={GT_PAL_PAGES}
         watch={() => {
           const h = new Date().getHours();
