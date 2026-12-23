@@ -1,6 +1,6 @@
 # Hori — GoTopic maskoti
 
-Oq yo'lbars, ko'k ko'z, pushti burun va panjalar, binafsha GoTopic koftasi. Model 3D: skelet, taralgan mo'yna, Blender Cycles'da chizilgan. Ilovaga tayyor harakat kliplari ko'rinishida keladi (telefonda mo'yna hisoblanmaydi). Sinash: Profil → Hori Animation Studio (`#/hori`).
+Oq yo'lbars, ko'k ko'z, pushti burun va panjalar, binafsha GoTopic koftasi. Model 3D: skelet, taralgan mo'yna, Blender Cycles'da chizilgan. Ilovaga tayyor harakat kliplari ko'rinishida keladi (telefonda mo'yna hisoblanmaydi).
 
 ## Kodda ishlatish
 
