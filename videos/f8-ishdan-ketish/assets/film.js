@@ -1,0 +1,25 @@
+KIT({ beat: .48, music: { src: 'assets/playful-spark.mp3', start: .435 }, logo: 'assets/gotopic-512.png', brand: 'Go Topic', bot: '@GoTopicUz_bot',
+  teases: ['Bundan ham qulay gap bor…', '수고하세요 kimga aytiladi?'],
+  map: ['먼저 가겠습니다<br>men oldinroq ketaman', '내일 뵙겠습니다<br>ertaga ko\'rishamiz', '감사합니다<br>boshliqqa rahmat'],
+  caps: [[0, '<u>Ishdan</u> ketyapsiz?'], ['Boshliqqa', 'Boshliqqa <u>demang</u>'], ['bizdagi', 'bizdagi <u>«hormang»</u>'], ['odob', '<u>odob</u> qoidasi'], ['kattalarga', 'kattalarga <u>aytilmaydi</u>'], ['Boshliqdan', '<u>oldin</u> ketsangiz'], ['먼저', '<u>먼저</u> 가겠습니다'], ['oldinroq', 'oldinroq <u>ketaman</u>'], ['bundan', 'yana <u>qulayroq</u>'], ['내일', '<u>내일</u> 뵙겠습니다'], ['Ertaga', 'ertaga <u>ko\'rishamiz</u>'], ['hurmat', '<u>hurmat</u> bilan'], ['Unda', '<u>kimga</u> aytiladi?'], ['Tengdosh', 'tengdosh <u>hamkasbga</u>'], ['Boshliqqa', 'boshliqqa <u>감사합니다</u>', 1], ['uchtasini', '<u>eslab</u> qoling']] },
+({ tl, fx, at, slam, up, cue, drift }) => {
+  const br = (s, t, d) => tl.fromTo(s, { scale: 1 }, { scale: 1.05, duration: d, ease: 'sine.inOut', immediateRender: false }, t);
+  const dm = cue('demang');
+  tl.fromTo('#s1 .h', { scale: 1.18 }, { scale: 1, duration: .5 }, 0).fromTo('#s1 .sg', { y: 260, rotation: 7 }, { y: 0, rotation: -2, duration: .6 }, .05).fromTo('#s1 .clk', { rotationX: -20, scale: 1.15, transformPerspective: 900 }, { rotationX: 0, scale: 1, duration: .5 }, 0)
+    .set('#s1 .clk', { textContent: '18:00', color: '#2DD4BF' }, 1).fromTo('#s1 .clk', { scale: 1.3 }, { scale: 1, duration: .45, immediateRender: false }, 1)
+    .to('#s1 .sg', { rotation: 1.5, scale: 1.05, duration: dm - 1.1, ease: 'sine.inOut' }, .9).fromTo('#s1 .x', { scaleX: 0, rotation: -5 }, { scaleX: 1, rotation: -5, duration: .3, ease: 'power3.out' }, dm);
+  fx('whip', 0, .6); fx('click', 1); fx('ding', dm, .5);
+  const a = at.s2, h = cue('hormang'); tl.fromTo('#s2 .kr', { y: 300, opacity: 0 }, { y: 0, opacity: 1, duration: .5 }, a + .1); up('#s2 .kick', a + .3); slam('#s2 .hm', h); slam('#s2 .eqq', h + .2); br('#s2 .kr', a + .6, 1.6); fx('pop', a + .1); fx('chime', h, .4);
+  const b = at.s3, k = cue('kattalarga'); up('#s3 > .h', b + .05); tl.fromTo('#s3 .up', { y: -300 }, { y: 0, duration: .5 }, b + .15).fromTo('#s3 .me', { y: 400 }, { y: 0, duration: .5 }, b + .25)
+    .fromTo('#s3 .go', { y: 330, scale: .5, opacity: 0 }, { y: 60, scale: 1, opacity: 1, duration: .6 }, b + .6).to('#s3 .go', { y: -90, duration: k - b - 1.2, ease: 'power1.in' }, b + 1.2).to('#s3 .go', { y: 60, rotation: -5, duration: .5 }, k + .08); slam('#s3 .no', k); tl.fromTo('#s3 .up', { scale: 1 }, { scale: 1.05, duration: .9, ease: 'sine.inOut', immediateRender: false }, k + .2); fx('whoosh', b + .6); fx('click', k, .8);
+  const m = at.m1, w1 = cue('먼저'), w2 = cue('가겠습니다'), y = cue('Yani');
+  tl.fromTo('#m1 .a1', { x: -600, rotation: -10 }, { x: 0, rotation: -2, duration: .6 }, m + .5).fromTo('#m1 .a2', { x: 600, rotation: 10 }, { x: 0, rotation: 2, duration: .6 }, m + 1).to('#m1 .tl', { y: -18, duration: w1 - m - 1.6, ease: 'sine.inOut' }, m + 1.6)
+    .fromTo('#m1 .a1', { scale: 1 }, { scale: 1.1, duration: .22, yoyo: true, repeat: 1, ease: 'power2.out', immediateRender: false }, w1).fromTo('#m1 .a2', { scale: 1 }, { scale: 1.08, duration: .25, yoyo: true, repeat: 1, ease: 'power2.out', immediateRender: false }, w2)
+    .fromTo('#m1 .al', { rotationX: -80, y: 160, opacity: 0, transformPerspective: 1600 }, { rotationX: 0, y: 0, opacity: 1, duration: .6 }, w2 + .3); br('#m1 .al', w2 + .95, at.q1 - w2 - .95);
+  tl.fromTo('#m1 .a1 span, #m1 .a2 span', { color: '#0E1233' }, { color: '#6A35E0', scale: 1.2, duration: .35, stagger: .5, immediateRender: false }, cue('oldinroq')); fx('whoosh', m + .5); fx('whoosh', m + 1); fx('pop', w1); fx('pop', w2); fx('chime', w2 + .3, .4);
+  const n = at.m2, e = cue('Ertaga'); tl.fromTo('#m2 .nk', { y: 420, scale: .8, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: .5 }, n + .1).fromTo('#m2 .cc', { rotationX: 90, transformOrigin: '50% 0%', transformPerspective: 1200 }, { rotationX: 0, duration: .55 }, n + .3)
+    .set('#m2 .cc', { textContent: '24' }, e).fromTo('#m2 .cc', { rotationX: 75 }, { rotationX: 0, duration: .5, immediateRender: false }, e).fromTo('#m2 .cc', { scale: 1 }, { scale: 1.08, duration: 1.4, ease: 'sine.inOut', immediateRender: false }, e + .5)
+    .fromTo('#m2 .p1', { x: -500 }, { x: 0, duration: .5 }, e + .1).fromTo('#m2 .p2', { x: 600 }, { x: 0, duration: .5 }, cue('korishamiz')); drift('#m2 .nk', n + .65, at.q2, 4); fx('whoosh', n + .1); fx('click', e, .8); fx('pop', cue('korishamiz'));
+  const t = cue('Tengdosh'), q = cue('Boshliqqa', 1), g = cue('감사합니다');
+  [['.r1', t - .1, 'hamkasb'], ['.r2', q - .1, '감사합니다']].forEach(([r, d, c], i) => { tl.fromTo('#m3 ' + r, { x: i ? 1000 : -1000, rotation: i ? 5 : -5 }, { x: 0, rotation: 0, duration: .6 }, d); slam(`#m3 ${r} i`, cue(c) + .1); tl.fromTo('#m3 ' + r, { scale: 1 }, { scale: 1.04, duration: 1, yoyo: true, repeat: i ? 0 : 1, ease: 'sine.inOut', immediateRender: false }, d + .65); fx('whoosh', d); fx('ding', cue(c) + .1, .4); });
+});

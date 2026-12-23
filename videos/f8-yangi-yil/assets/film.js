@@ -1,0 +1,26 @@
+KIT({ beat: .48, music: { src: 'assets/playful-spark.mp3', start: .435 }, logo: 'assets/gotopic-512.png', brand: 'Go Topic', bot: '@GoTopicUz_bot',
+  teases: ["Yaqin do'stga qisqaroq…", "Sho'rva va yoshingiz?"],
+  map: ['새해 복 많이 받으세요<br>kattalarga', "새해 복 많이 받아!<br>do'stga", '설날 · 떡국<br>bir kosa, bir yosh'],
+  caps: [[0, 'Yangi yil <u>ikki marta</u>'], ['Birinchisi', 'birinchi <u>yanvar</u>'], ['Ikkinchisi', 'ikkinchisi <u>설날</u>'], ['yettinchi', '<u>7-fevral</u>'], ['Ikkalasida', '<u>bitta</u> tabrik'], ['새해', '<u>새해 복</u> 많이'], ['받으세요', '<u>받으세요</u>'], ['yilda', "ko'p <u>baraka</u> oling"], ['Yaqin', "do'stga <u>qisqaroq</u>"], ['새해', '새해 복 많이 <u>받아!</u>', 1], ['Faqat', "oxiri <u>o'zgardi</u>"], ['Endi', "eng <u>qizig'i</u>"], ['떡국', '<u>떡국</u> yeyishadi'], ['kosa', '<u>bir kosa</u>'], ['yosh', 'bir yosh <u>ulg\'ayasiz</u>', 1], ['uchtasini', '<u>eslab</u> qoling']] },
+({ tl, fx, at, slam, up, cue, flip, drift }) => {
+  const k2 = cue('ikki');
+  tl.fromTo('#s1 .h', { scale: 1.18 }, { scale: 1, duration: .5 }, 0).fromTo('#s1 .c1', { rotation: -16, scale: 1.2 }, { rotation: -5, scale: 1, duration: .55 }, 0).fromTo('#s1 .c2', { rotation: 14, y: 90 }, { rotation: 8, y: 40, duration: k2, ease: 'power1.out' }, 0)
+    .fromTo('#s1 .c1', { y: 0 }, { y: -34, duration: 1.9, ease: 'sine.inOut', immediateRender: false }, .55).fromTo('#s1 .c2', { scale: 1.45, y: 40 }, { scale: 1.12, y: 0, rotation: 4, duration: .5, immediateRender: false }, k2).to('#s1 .c2', { rotation: 7, duration: .8, ease: 'sine.inOut' }, k2 + .5);
+  fx('whip', 0, .6); fx('pop', .1); fx('ding', k2, .5);
+  const a = at.s2; up('#s2 .h', a + .05); tl.fromTo('#s2 .cx', { rotationX: 90, scale: 1.3, transformOrigin: '50% 0%', transformPerspective: 1200 }, { rotationX: 0, scale: 1.3, duration: .55 }, a + .1).to('#s2 .cx', { scale: 1.42, duration: 1.3, ease: 'sine.inOut' }, a + .7); fx('click', a + .1);
+  const b = at.s3, s = cue('Sollal'), y7 = cue('yettinchi'); tl.fromTo('#s3 .h.ag', { scale: .7, opacity: 0 }, { scale: 1, opacity: 1, duration: .5 }, b + .1).to('#s3 .h.ag', { scale: 1.12, duration: 2, ease: 'sine.inOut' }, b + .6); up('#s3 .kick', s); tl.fromTo('#s3 .cy', { y: 900, rotation: 12 }, { y: 0, rotation: -3, duration: .55 }, y7 - .15).to('#s3 .cy', { rotation: 2, scale: 1.06, duration: 1, ease: 'sine.inOut' }, y7 + .4); up('#s3 .yr', y7 + .15); fx('chime', b + .1, .4); fx('whoosh', y7 - .15);
+  const m = at.m1, c = [cue('새해'), cue('복'), cue('많이'), cue('받으세요')];
+  // plitalar oldin orqasi bilan kirib, so'z aytilganda ochiladi
+  [0, 1, 2, 3].forEach((i) => { const q = '#m1 .t' + (i + 1); tl.fromTo(q, { x: i % 2 ? 650 : -650, scale: .9 }, { x: 0, scale: .9, duration: .5 }, m + .3 + i * .28).fromTo(q + ' b', { opacity: .18 }, { opacity: 1, duration: .2 }, c[i]).fromTo(q, { scale: .9 }, { scale: 1.09, duration: .25, ease: 'power2.out', immediateRender: false }, c[i]).to(q, { scale: 1, duration: .35, ease: 'power2.inOut' }, c[i] + .25); fx('pop', c[i], .6); });
+  tl.to('#m1 .tl', { rotation: (i) => i % 2 ? 2 : -2, duration: c[0] - m - 1.6, ease: 'sine.inOut' }, m + 1.6); fx('whoosh', m + .3);
+  tl.fromTo('#m1 .al', { rotationX: -80, y: 140, opacity: 0, transformPerspective: 1600 }, { rotationX: 0, y: 0, opacity: 1, duration: .55 }, c[3] + .35); fx('chime', c[3] + .35, .4);
+  [['yilda', '.t1'], ['kop', '.t3'], ['baraka', '.t2'], ['oling', '.t4']].forEach(([w, q]) => tl.to(`#m1 ${q} span`, { color: '#6A35E0', scale: 1.22, duration: .25 }, cue(w))); tl.fromTo('#m1 .al', { scale: 1 }, { scale: 1.05, duration: at.q1 - c[3] - 1, ease: 'sine.inOut', immediateRender: false }, c[3] + .95);
+  const n = at.m2, p = cue('받아'); tl.fromTo('#m2 .sb', { y: -260, opacity: 0 }, { y: 0, opacity: 1, duration: .4 }, n + .05).fromTo('#m2 .fp', { y: 400, scale: .8 }, { y: 0, scale: 1, duration: .45 }, n + .05).fromTo('#m2 .in', { rotationY: 0 }, { rotationY: 180, duration: .6, ease: 'power3.inOut' }, p - .3); fx('whoosh', p - .3); fx('ding', p + .1, .4);
+  const f = cue('Faqat'); tl.to('#m2 .sb', { opacity: .45, scale: .94, duration: .4 }, f).fromTo('#m2 .fp', { scale: 1 }, { scale: 1.12, duration: at.q2 - f, ease: 'sine.inOut', immediateRender: false }, f);
+  const k = at.m3, d = cue('떡국'), g = cue('guruch'), o = cue('kosa'), z = cue('yosh', 1);
+  tl.fromTo('#m3 .bowl', { y: 700, rotation: -8 }, { y: 0, rotation: 0, duration: .7 }, k + .2).fromTo('#m3 .st path', { strokeDasharray: 260, strokeDashoffset: 260 }, { strokeDashoffset: -120, duration: 5.6, stagger: .25, ease: 'none' }, k + .8)
+    .fromTo('#m3 .rc ellipse', { y: -260, opacity: 0 }, { y: 0, opacity: 1, duration: .5, stagger: .12 }, d).fromTo('#m3 .gr circle', { scale: 0, transformOrigin: '50% 50%' }, { scale: 1, duration: .3, stagger: .06 }, d + .8)
+    .fromTo('#m3 .ds', { x: -700 }, { x: 0, duration: .55 }, g).fromTo('#m3 .age', { x: 600, rotation: 10 }, { x: 0, rotation: 0, duration: .55 }, cue('Udumga'))
+    .to('#m3 .rc, #m3 .gr', { opacity: 0, y: -60, duration: .5, ease: 'power2.in' }, o).set('#m3 .n', { textContent: '25' }, z).fromTo('#m3 .age', { scale: 1.35 }, { scale: 1.1, duration: .5, immediateRender: false }, z).fromTo('#m3 .bowl', { scale: 1 }, { scale: 1.05, duration: 2.4, ease: 'sine.inOut', immediateRender: false }, g);
+  fx('whoosh', k + .2); fx('pop', d); fx('pop', d + .25); fx('whoosh', g); fx('whoosh', cue('Udumga')); fx('ding', z, .6);
+});
