@@ -87,8 +87,60 @@ def c_kubok(t):
 def c_yur(t):
     T=1.;d=base(t,T);a=S(t,T);b=abs(S(t,T,.25));d['hips']=E(0,56,0);d['hcomp']=E(-2+2*b,46,3*a);d['hd'][:]=0;d['lg']=(E(-30*a,0,0),E(30*a,0,0));d['lgY']=0;d['ft']=0
     d['aR']=unit((-.42,-.80,.24+.50*a));d['aL']=unit((.42,-.80,.24-.50*a));d['air'][:]=[0,.035*b,0];d['sq']=1+.03*(b-.5);d['op']=1;d['mouth']=dict(SMILE,w=.105);d['cheek']=.4;d['tl']=16*S(t,T);return d
+# ---------------- JONLI SUHBAT (og'iz yopiq: og'iz alohida qatlam, ovoz balandligidan ochiladi — mouth.py)
+TM=dict(w=.092,o=0,s=.013,p=.024,e=1.4)                      # gapirish kliplarida og'iz qimirlamaydi
+def g2(t,*ks):return K(t,*[(a,np.array(b,float)) for a,b in ks])
+def c_suhbat(t):
+    """oddiy suhbat: navbat bilan qo'l harakati, tabiiy bosh siljishi"""
+    T=4.;d=base(t,T);d['mouth']=dict(TM)
+    d['aR']=unit(g2(t,(0,(-.52,-.52,.66)),(.55,(-.70,.10,.70)),(.80,(-.72,.04,.70)),(1.05,(-.68,.14,.72)),(1.6,(-.54,-.50,.66)),(2.3,(-.56,-.44,.70)),(2.75,(-.66,-.02,.76)),(3.3,(-.66,-.06,.76)),(4.,(-.52,-.52,.66))))
+    d['aL']=unit(g2(t,(0,(.52,-.56,.64)),(1.2,(.54,-.50,.66)),(1.75,(.66,.06,.74)),(2.0,(.70,-.02,.72)),(2.3,(.66,.10,.74)),(2.8,(.62,-.02,.78)),(3.3,(.62,-.06,.78)),(4.,(.52,-.56,.64))))
+    d['tR']=22;d['tL']=-22;d['hd']+=[2.2*S(t,1.)*.8-1,float(K(t,(0,0),(.6,7),(1.5,5),(2.1,-7),(3.,-4),(4,0))),float(K(t,(0,0),(.6,-5),(1.6,-3),(2.2,6),(3.1,3),(4,0)))]
+    d['ch']+=[0,float(K(t,(0,0),(.7,5),(2.1,-5),(4,0))),1.5*S(t,2.)];d['op']=blink(t,.45,1.9,3.35);d['brow']=(float(K(t,(0,.004),(.55,.020),(1.2,.006),(2.75,.022),(3.4,.004),(4,.004))),0);d['cheek']=.35;d['tl']=13*S(t,2.);d['g'][:]=K(t,(0,(0,0)),(1.45,(0,0)),(1.6,(-.22,.12)),(2.0,(-.22,.12)),(2.15,(0,0)));return d
+def c_ustoz(t):
+    """qattiqqo'l ustoz: ko'zoynak, ko'rsatkich panja, qoshi jiddiy"""
+    T=3.2;d=base(t,T);d['mouth']=dict(TM,s=.004,p=.016,w=.082);b=max(0,S(t,.8))
+    d['aR']=unit(np.array((-.50,.40+.16*b,.74)));d['tR']=8;d['hRz']=-6*b;d['aL']=unit((.40,-.80,.12));d['tL']=-40
+    d['hd']+=[3+2.6*b,float(K(t,(0,-5),(1.2,-5),(1.7,6),(2.7,6),(3.2,-5))),-3+1.5*S(t,3.2)];d['ch']+=[-3,3*S(t,3.2),0];d['op']=blink(t,1.05,2.6)*.62;d['brow']=(-.020,.34);d['browR']=(-.006,.26);d['cheek']=.05;d['tl']=8*S(t,1.6)
+    gl,fg=PR.glasses();d['items']+=[('gl',lambda s:s['headfn'](gl),fg,'dark')];return d
+def c_mehr(t):
+    """mayin: panja yurakda, bosh sekin egiladi, ko'zi kuladi"""
+    T=4.;d=base(t,T);d['mouth']=dict(TM,s=.020,w=.090);b=S(t,2.)
+    d['aR']=unit((.20,-.20+.03*b,.96));d['tR']=45;d['aL']=unit(g2(t,(0,(.50,-.62,.60)),(1.1,(.62,-.12,.77)),(2.1,(.60,-.18,.78)),(3.,(.50,-.62,.60)),(4,(.50,-.62,.60))));d['tL']=-24
+    d['hd']+=[-1+1.5*b,4*S(t,4.),float(K(t,(0,6),(1.3,9),(2.6,-7),(3.2,-7),(4,6)))];d['ch']+=[0,3*S(t,4.),2*S(t,4.)];e=float(K(t,(1.7,1),(1.84,0),(2.7,0),(2.84,1)));d['op']=min(blink(t,.7,3.5),e);d['kind']='happy' if 1.74<t<2.80 else '';d['brow']=(.016,-.14);d['cheek']=.65;d['blush']=.75;d['tl']=16*S(t,2.);return d
+def c_hazil(t):
+    """quvnoq: sakrab-sakrab, qo'llar baland, bir ko'z qisadi"""
+    T=2.4;d=base(t,T);d['mouth']=dict(TM,s=.022,w=.100,p=.026);j=abs(S(t,1.2));q=S(t,2.4)
+    d['aR']=unit((-.72,.16+.24*j,.62));d['aL']=unit((.72,.30-.22*j,.62));d['tR']=12;d['tL']=-12;d['air'][:]=[0,.035*j,0];d['sq']*=1+.030*(j-.5);d['hd']+=[-4+3*j,5*q,10*q];d['ch']+=[0,4*q,4*q]
+    w=float(K(t,(1.45,0),(1.56,1,'out'),(1.95,1),(2.08,0)));d['eyeL']=dict(op=1-w,kind='happy' if w>.5 else '');d['op']=blink(t,.55);d['brow']=(.018,0);d['cheek']=.8;d['tl']=26*S(t,.6);return d
+def c_bezori(t):
+    """ko'cha uslubi: qoshi bir tomonda, yarim yumilgan ko'z, senga qarab ko'rsatadi"""
+    T=3.6;d=base(t,T);d['mouth']=dict(TM,x=.016,s=.016,w=.082,p=.018);b=max(0,S(t,.9))
+    p=float(K(t,(0,0),(.35,1,'back'),(1.75,1),(2.15,0),(3.6,0)));d['aR']=unit(np.array((-.48,-.62,.62))*(1-p)+np.array((-.30,-.02+.13*b,.95))*p);d['tR']=20;r=float(K(t,(1.9,0),(2.3,1,'back'),(3.15,1),(3.55,0)));d['aL']=unit(np.array((.42,-.82,.10))*(1-r)+np.array((.74,.16+.10*b,.60))*r);d['tL']=-30*(1-r)-8*r
+    d['hd']+=[-5+2.5*b,float(K(t,(0,8),(1.8,8),(2.3,-8),(3.1,-8),(3.6,8))),float(K(t,(0,-8),(1.8,-8),(2.3,8),(3.1,8),(3.6,-8)))];d['ch']+=[-3,0,float(K(t,(0,4),(1.8,4),(2.3,-4),(3.1,-4),(3.6,4)))];d['root'][0]=.02*S(t,3.6);d['op']=min(blink(t,1.95,3.3),.50);d['browR']=(.036,-.04);d['browL']=(-.020,.30);d['cheek']=.2;d['tl']=20*S(t,1.8);return d
+def c_diqqat(t):
+    """diqqat bilan tinglash: oldinga egilgan, ko'zi senda, bosh irg'aydi"""
+    T=3.6;d=base(t,T);d['mouth']=dict(SMILE,w=.088);n=lambda a:max(0,np.sin(np.pi*np.clip((t-a)/.42,0,1)));k=n(1.0)+n(1.45)*.6+n(2.8)
+    d['aR']=unit((-.20,-.34,.92));d['aL']=unit((.20,-.34,.92));d['tR']=38;d['tL']=-38;d['hd']+=[4+7*k,3*S(t,3.6),float(K(t,(0,7),(1.7,7),(2.3,-6),(3.,-6),(3.6,7)))];d['ch']+=[6,0,0];d['op']=blink(t,.6,2.15);d['brow']=(.016+.008*k,0);d['pup']=1.05;d['cheek']=.25;d['earx']=-5;d['tl']=10*S(t,3.6);return d
+def c_zarba(t):
+    """yengil zarba: bosh yonga ketadi, ko'z > <, so'ng o'ziga keladi"""
+    T=1.;d=base(t,T);u=float(K(t,(0,.55),(.08,1,'out'),(.30,.86),(.80,0),(1,0)));w=np.exp(-t*4.2)*np.cos(t*21);d['aR']=unit(np.array(DN)*(1-u)+np.array((-.80,.10,.45))*u);d['aL']=unit(np.array(DL)*(1-u)+np.array((.62,.36,.62))*u);d['tR']=55*(1-u);d['tL']=-55*(1-u)
+    d['hd']+=[-5*u,-20*u,-18*w-6*u];d['ch']+=[-5*u,-8*u,-6*w];d['root'][0]=.05*u;d['sq']*=1-.06*np.exp(-t*7)*np.cos(t*24);h=t<.52;d['kind']='hurt' if h else '';d['op']=0. if h else float(K(t,(.52,.1),(.66,1),(1,1)));d['mouth']=mm(SMILE,dict(w=.070,o=.058,s=-.012,p=.004,e=1.1,r=.35,y=-.020),np.clip(u,0,1));d['brow']=(.0,-.22*u);d['cheek']=.5*u;d['tl']=26*w;return d
+def c_zarba2(t):
+    """kuchli zarba: orqaga uchadi, og'zi katta ochiladi, cho'kkalab tushadi"""
+    T=1.3;d=base(t,T);u=float(K(t,(0,.5),(.10,1,'out'),(.62,1),(1.15,0),(1.3,0)));f=np.clip(t/.62,0,1);d['air'][:]=[0,.26*4*f*(1-f),0];d['root'][2]=-.10*u;d['root'][0]=.04*u
+    d['aR']=unit(np.array(DN)*(1-u)+np.array((-.78,.52,.34))*u);d['aL']=unit(np.array(DL)*(1-u)+np.array((.78,.52,.34))*u);d['tR']=55*(1-u);d['tL']=-55*(1-u);d['hd']+=[-15*u,14*u,16*u*np.cos(t*9)];d['ch']+=[-10*u,6*u,8*u];d['lg']=(E(-26*u,0,0),E(-34*u,0,0));d['lgY']=8*u;d['ft']=0
+    d['sq']*=float(K(t,(0,1.09),(.45,1.02),(.62,1.0),(.70,.86),(.86,1.05),(1.0,.985),(1.12,1)));h=.10<t<.80;d['kind']='hurt' if h else '';d['op']=0. if h else (1. if t<=.10 else float(K(t,(.80,.1),(.95,1),(1.3,1))));d['pup']=.72 if t<=.10 else 1.;d['mouth']=mm(SMILE,dict(BIG,o=.092,w=.088,s=-.004,p=.010,r=.3,y=-.016),np.clip(u,0,1));d['brow']=(.030*u,-.20*u);d['cheek']=.3*u;d['tl']=24*S(t,.4);return d
+def c_nokaut(t):
+    """nokaut: o'tirib qolgan, ko'zi spiral, boshi atrofida yulduzlar"""
+    T=2.4;d=base(t,T);a=2*np.pi*t/T;d['hd']+=[6+5*np.cos(a),4*np.sin(a),13*np.sin(a)];d['ch']+=[5+2*np.cos(a),0,5*np.sin(a)];d['aR']=unit((-.42,-.78,.46));d['aL']=unit((.42,-.78,.46));d['tR']=30;d['tL']=-30;d['kind']='dizzy';d['op']=1.;d['spin']=-t/T*3;d['mouth']=dict(w=.062,o=.034+.008*np.sin(2*a),s=-.016,p=.004,e=1.1,r=.25,y=-.014);d['brow']=(.006,-.30);d['cheek']=.1;d['blush']=.6;d['earz']=22;d['earx']=8;d['droop']=.8;d['tl']=5*S(t,T)
+    v,f=PR.star(.088)
+    for i in range(3):
+        q=a+i*2*np.pi/3;c=np.array([.52*np.cos(q),1.02+.05*np.sin(q*2),.10+.40*np.sin(q)]);R0=E(0,40*np.sin(a*2+i),18*np.sin(a+i));d['items']+=[('ko%d'%i,lambda s,c=c,R0=R0:R0.apply(v)+s['headfn'](c[None]*[1,1,1])[0],f,'gold')]
+    return sit(d,1,20)
 PALM_R=B[part==1].mean(0)+np.array([-.03,.03,.09]);PALM_L=PALM_R*[-1,1,1]+[.02,0,0]
-CL=dict(salom=(c_salom,2.5,'Salom!'),idle=(c_idle,3.,'Kutish'),xursand=(c_xursand,1.5,'Xursand'),hayajon=(c_hayajon,2.,'Hayajon'),oylash=(c_oylash,3.,"O'ylash"),kozqis=(c_kozqis,2.,"Ko'z qisish"),xafa=(c_xafa,3.,'Xafa'),hayrat=(c_hayrat,2.,'Hayrat'),dalda=(c_dalda,2.4,'Dalda berish'),uyqu=(c_uyqu,3.,'Uyqu'),tingla=(c_tingla,2.,'Tinglash'),gapir=(c_gapir,2.4,'Gapirish'),galaba=(c_galaba,2.,"G'alaba"),dars=(c_dars,3.,'Dars rejimi'),kubok=(c_kubok,2.4,'Kubok'),yur=(c_yur,1.,'Yurish'))
+CL=dict(salom=(c_salom,2.5,'Salom!'),idle=(c_idle,3.,'Kutish'),xursand=(c_xursand,1.5,'Xursand'),hayajon=(c_hayajon,2.,'Hayajon'),oylash=(c_oylash,3.,"O'ylash"),kozqis=(c_kozqis,2.,"Ko'z qisish"),xafa=(c_xafa,3.,'Xafa'),hayrat=(c_hayrat,2.,'Hayrat'),dalda=(c_dalda,2.4,'Dalda berish'),uyqu=(c_uyqu,3.,'Uyqu'),tingla=(c_tingla,2.,'Tinglash'),gapir=(c_gapir,2.4,'Gapirish'),galaba=(c_galaba,2.,"G'alaba"),dars=(c_dars,3.,'Dars rejimi'),kubok=(c_kubok,2.4,'Kubok'),yur=(c_yur,1.,'Yurish'),suhbat=(c_suhbat,4.,'Suhbat'),ustoz=(c_ustoz,3.2,"Qattiqqo'l"),mehr=(c_mehr,4.,'Mayin'),hazil=(c_hazil,2.4,'Hazilkash'),bezori=(c_bezori,3.6,'Bezori'),diqqat=(c_diqqat,3.6,'Diqqat'),zarba=(c_zarba,1.,'Zarba'),zarba2=(c_zarba2,1.3,'Kuchli zarba'),nokaut=(c_nokaut,2.4,'Nokaut'))
+ONCE={'zarba','zarba2'}                          # bir marta o'ynaydi: halqa yumshatishi qo'llanmaydi
 def soles():
     out=[]
     for s_ in(-1,1):
@@ -106,7 +158,7 @@ def smooth(D):
     return D
 def simulate(name):
     """quloq va dum prujinasi: ikki aylanish hisoblanadi, ikkinchisi olinadi"""
-    f,T,_=CL[name];n=int(round(T*FPS));D_=smooth([f(i/FPS) for i in range(n)]);sub=6;dt=1/FPS/sub;hy=np.array([[d['hd'][0]+d['ch'][0],d['hd'][1]+d['ch'][1],d['hd'][2]+d['ch'][2],d['air'][1]*160+(d['sq']-1)*120] for d in D_]);x=np.zeros(3);v=np.zeros(3);tx=0.;tv=0.;res=[]
+    f,T,_=CL[name];n=int(round(T*FPS));D_=[f(i/FPS) for i in range(n)];D_=D_ if name in ONCE else smooth(D_);sub=6;dt=1/FPS/sub;hy=np.array([[d['hd'][0]+d['ch'][0],d['hd'][1]+d['ch'][1],d['hd'][2]+d['ch'][2],d['air'][1]*160+(d['sq']-1)*120] for d in D_]);x=np.zeros(3);v=np.zeros(3);tx=0.;tv=0.;res=[]
     x[:]=[hy[0,3]*.6-hy[0,0],hy[0,2],hy[0,1]];tx=hy[0,3]
     for lp in range(3):
         for i in range(n):
@@ -123,6 +175,6 @@ def state(d,sec,i,T):
     if 'hRz' in d:p['hR']=E(0,0,d['hRz'])
     t=i/FPS;dr=d.get('droop',0);p['tail']=[E((-tk*.10 if k<3 else -tk*.16)-dr*(9 if k<2 else 5),d['tl']*(.55+.22*k)*np.cos(k*.42)*.55+0*t,0) for k in range(6)]
     p=fit(p);a=apply(p);bl=d['brow'];st=dict(a);st['mouth']=d['mouth'];st['cheek']=d['cheek'];st['blush']=d['blush'];st['brow']={-1:(*d.get('browR',bl),0),1:(*d.get('browL',bl),0)}
-    e=dict(gx=float(d['g'][0]),gy=float(d['g'][1]),op=float(np.clip(d['op'],0,1)),lo=d['lo'],pup=d['pup'],kind=d['kind'],tilt=d.get('tilt',0),wet=d.get('wet',0));st['eye']={-1:{**e,**d['eyeR']},1:{**e,**d['eyeL']}}
+    e=dict(gx=float(d['g'][0]),gy=float(d['g'][1]),op=float(np.clip(d['op'],0,1)),lo=d['lo'],pup=d['pup'],kind=d['kind'],tilt=d.get('tilt',0),wet=d.get('wet',0),spin=d.get('spin',0));st['eye']={-1:{**e,**d['eyeR']},1:{**e,**d['eyeL']}}
     cl=lambda v,m:float(np.clip(v,-m,m));st['ear']={s:E(cl(-er[0]*1.1,22)+d['earx'],0,cl(er[1]*.8,16)-s*(d['earz']+cl(er[0]*.35,8))).as_matrix() for s in(-1,1)}
     st['props']=[(n,fn(a),f,m) for n,fn,f,m in d['items']]+([('sole'+k,a['bodyrigid']('ft'+k,v),f,'sole') for k,(v,f) in zip('RL',SOLE)] if 'lg' in d else []);st['pen']=clear(p);return st

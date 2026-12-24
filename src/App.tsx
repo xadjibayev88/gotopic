@@ -12,6 +12,7 @@ import { PaneGuard } from './components/Empty';
 import { lazy, memo, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { StreakSheet, WeekRecapScene } from './components/StreakSheet';
 import { StreakWatcher } from './components/StreakScenes';
+import { ShareHost } from './components/ShareSheet';
 import { useFriends } from './engine/friends';
 import { YearStory } from './components/YearStory';
 import { markYearSeen, yearReview, yearUnseen } from './engine/year';
@@ -493,6 +494,7 @@ function AppBody() {
           </div>
         </div>
       )}
+      <SafeMount><ShareHost /></SafeMount>
       <SafeMount><StreakWatcher hold={tab !== 'learn' || !!blocked || aiConsentOpen} onStudy={() => go('learn')} /></SafeMount>
       <SafeMount><RecapWatcher hold={tab !== 'learn' || !!blocked || aiConsentOpen} /></SafeMount>
       <SafeMount><LevelWatcher hold={tab === 'games' || tab === 'tutor' || tab === 'books' || tab === 'drama' || !!blocked || aiConsentOpen} /></SafeMount>

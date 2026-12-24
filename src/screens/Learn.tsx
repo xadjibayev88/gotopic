@@ -69,16 +69,18 @@ export function Learn({ onStart }: { onStart: (c: SessionConfig) => void }) {
     let raf = 0;
     const check = () => {
       raf = 0;
-      const r = activeRef.current?.getBoundingClientRect();
+      // Yashirilgan sahifa o'z o'rnini saqlaydi: boshqa bo'lim ochiq bo'lsa tugma ko'rinmaydi.
+      const r = activeRef.current?.closest('[hidden]') ? null : activeRef.current?.getBoundingClientRect();
       const v = !r || !r.height ? 0 : r.top > window.innerHeight * 1.6 ? 1 : r.bottom < -240 ? -1 : 0;
       setAway((p) => (p === v ? p : v));
     };
     const on = () => {
       if (!raf) raf = requestAnimationFrame(check);
     };
-    window.addEventListener('scroll', on, { passive: true });
+    const evs = ['scroll', 'hashchange', 'tab:change'] as const;
+    evs.forEach((e) => window.addEventListener(e, on, { passive: true }));
     return () => {
-      window.removeEventListener('scroll', on);
+      evs.forEach((e) => window.removeEventListener(e, on));
       cancelAnimationFrame(raf);
     };
   }, []);

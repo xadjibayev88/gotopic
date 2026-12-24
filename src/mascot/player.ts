@@ -3,6 +3,7 @@
 // Ko'rinmayotgan Hori chizilmaydi, hech kim ko'rmayotgan video to'xtaydi.
 import META from './clips/meta.json';
 import type { Dress } from './dress';
+import { drawMouth, loadMouth, mouthNow, mouthOf } from './mouth';
 
 const MP4 = import.meta.glob('./clips/*.mp4', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
 const WEBM = import.meta.glob('./clips/*.webm', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
@@ -23,22 +24,30 @@ export type View = {
   ctx: CanvasRenderingContext2D; clip: Clip | null; want: string; visible: boolean; tint: Tint;
   /** Libos: bosh va bo'yindagi buyumlar har kadrda bosh bilan birga yuradi. */
   dress: Dress | null;
+  /** Og'zi ovozga qarab ochiladi (suhbatdagi katta Hori). */
+  lips?: boolean;
   /** Har yangi kadrda: oyoq yerdan qancha ko'tarilgani (soya uchun). */
   onFrame?: (lift: number) => void; onSwap?: (clip: string) => void;
 };
-type Clip = { name: string; v: HTMLVideoElement; ready: Promise<boolean>; views: Set<View>; fresh: boolean; skip: boolean; used: number; last: number; /** Ekrandagi kadr vaqti. */ at: number; /** Tinch holatning ikki aylanishi orasidagi dam. */ rest: number };
+type Clip = { name: string; v: HTMLVideoElement; ready: Promise<boolean>; views: Set<View>; fresh: boolean; skip: boolean; used: number; last: number; /** Ekrandagi kadr vaqti. */ at: number; /** Tinch holatning ikki aylanishi orasidagi dam. */ rest: number; /** Oxirgi chizilgan og'iz shakli. */ lip: number };
 
 const clips = new Map<string, Clip>();
 const views = new Set<View>();
 const blocked = new Set<() => void>();
 export const stats = { frames: 0, ms: 0, views: 0, clips: 0 };
 
-export function canPlay(): boolean {
+/** `hero` — ekrandagi yagona katta Hori (suhbat): kuchsiz telefonda ham sinab ko'riladi, ulgurmasa afishaga qaytadi. */
+export function canPlay(hero = false): boolean {
   if (typeof document === 'undefined') return false;
   const c = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
   if (c?.saveData || c?.effectiveType === 'slow-2g' || c?.effectiveType === '2g') return false;
-  return !document.documentElement.classList.contains('weak') && !!gpu();
+  if (document.documentElement.classList.contains('weak') && (!hero || tooSlow)) return false;
+  return !!gpu();
 }
+
+/** Kuchsiz telefonda katta Hori ham og'irlik qilsa: shu ilova ochiq turguncha qayta urinilmaydi. */
+let tooSlow = false;
+const DROP_MS = 34, DROP_AFTER = 24;
 
 // ---------- yig'uvchi (WebGL)
 type Gpu = { gl: WebGLRenderingContext; cv: HTMLCanvasElement; tint: WebGLUniformLocation | null };
@@ -84,7 +93,7 @@ function open(name: string): Clip {
   if (had) { had.used = performance.now(); return had; }
   const v = document.createElement('video');
   v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.preload = 'auto'; v.setAttribute('playsinline', ''); v.disablePictureInPicture = true;
-  const c: Clip = { name, v, views: new Set(), fresh: false, skip: false, used: performance.now(), last: -1, at: 0, rest: 0, ready: Promise.resolve(false) };
+  const c: Clip = { name, v, views: new Set(), fresh: false, skip: false, used: performance.now(), last: -1, at: 0, rest: 0, lip: -1, ready: Promise.resolve(false) };
   // To'liq yuklab, blob'dan o'ynaydi: aylanganda tarmoqqa qaytmaydi va iPhone talab qiladigan Range so'rovlari kerak emas.
   c.ready = fetch(source(name)).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.blob(); }).then((b) => new Promise<boolean>((ok) => {
     v.addEventListener('loadeddata', () => ok(true), { once: true }); v.addEventListener('error', () => ok(false), { once: true });
@@ -106,8 +115,8 @@ function nap(c: Clip) {
 }
 /** Klip faylini oldindan keshga oladi (birma-bir, dekodersiz): kerak bo'lganda darhol ochiladi. */
 const warmed = new Set<string>();
-export async function preload(names: string[]): Promise<void> {
-  if (!canPlay()) return;
+export async function preload(names: string[], hero = false): Promise<void> {
+  if (!canPlay(hero)) return;
   for (const n of names) {
     if (warmed.has(n)) continue;
     warmed.add(n);
@@ -132,18 +141,30 @@ function loop() {
     if (!live(c) || (c.v.paused && !c.fresh)) continue;
     any = true;
     const hasCb = 'requestVideoFrameCallback' in c.v;
-    if (hasCb ? !c.fresh : c.v.currentTime === c.last) continue;
+    const lip = [...c.views].some((w) => w.lips && w.visible) ? mouthNow() : c.lip;
+    if (hasCb ? !c.fresh : c.v.currentTime === c.last) {
+      // Video kadri o'sha, lekin og'iz shakli o'zgardi: faqat og'iz yangilanadi, kadr GPU'ga qayta yuklanmaydi.
+      if (lip !== c.lip && c.v.readyState >= 2) { c.lip = lip; paint(x, c, [...c.views].filter((w) => w.visible && w.lips), true); }
+      continue;
+    }
     if (c.v.readyState < 2) continue;
+    c.lip = lip;
     c.fresh = false; c.last = c.v.currentTime; if (!hasCb) c.at = c.last;
     if (stats.ms > SLOW_MS && (c.skip = !c.skip)) continue;
     paint(x, c, [...c.views].filter((w) => w.visible));
     stats.frames++;
   }
-  if (any) { stats.ms = stats.ms * 0.95 + (performance.now() - t0) * 0.05; wake(); }
+  if (!any) return;
+  stats.ms = stats.ms * 0.95 + (performance.now() - t0) * 0.05;
+  if (!tooSlow && stats.frames > DROP_AFTER && stats.ms > DROP_MS && document.documentElement.classList.contains('weak')) { tooSlow = true; [...blocked].forEach((f) => f()); return; }
+  wake();
 }
-function paint(x: Gpu, c: Clip, to: View[]) {
+let loaded: Clip | null = null;
+function paint(x: Gpu, c: Clip, to: View[], same = false) {
   const { gl, cv } = x;
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, c.v);
+  if (!to.length) return;
+  if (!same || loaded !== c) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, c.v);
+  loaded = c;
   const m = clipMeta(c.name), k = Math.min(m.n - 1, Math.max(0, Math.floor(c.at * m.fps + 0.25))), lift = m.lift[k] ?? 0;
   // Faqat eng katta ko'rinishga yetadigan o'lchamda yig'iladi: kichik Hori'lar uchun GPU ishi bir necha baravar kam.
   const vw = Math.min(W, Math.max(...to.map((w) => w.ctx.canvas.width))), vh = Math.min(H, Math.round((vw * H) / W));
@@ -155,6 +176,8 @@ function paint(x: Gpu, c: Clip, to: View[]) {
     const { width, height } = w.ctx.canvas;
     w.ctx.clearRect(0, 0, width, height);
     w.ctx.drawImage(cv, 0, 0, vw, vh, 0, 0, width, height);
+    const lips = w.lips && mouthOf(c.name);
+    if (lips) drawMouth(w.ctx, lips, c.lip, k);
     if (w.dress) wearOn(w.ctx, w.dress, c.name, k);
     w.onFrame?.(lift);
   }
@@ -197,6 +220,7 @@ export async function setClip(w: View, name: string, restart = false): Promise<v
   if (w.want === name && !restart) return;
   w.want = name;
   const c = open(name);
+  if (w.lips) void loadMouth(name);
   if (!(await c.ready)) { if (w.want === name) w.want = w.clip?.name ?? ''; return; }
   if (w.want !== name || !views.has(w)) return;
   const old = w.clip;

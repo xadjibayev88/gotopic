@@ -4,7 +4,8 @@
 .mk-still, .mk-cv { position: absolute; max-width: none; }
 .mk-still { transform-origin: 50% 87%; animation: mk-breathe 3s ease-in-out infinite; }
 .mk-cv { visibility: hidden; }
-.mk.is-live .mk-cv { visibility: visible; }
+.mk:is(.is-live, .is-lips) .mk-cv { visibility: visible; }
+.mk.is-lips .mk-still { animation: none; }
 .mk.is-live .mk-still { visibility: hidden; animation: none; }
 .mk-shadow { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgb(26 22 64 / .34), rgb(26 22 64 / .12) 60%, transparent); pointer-events: none; }
 :root[data-theme='dark'] .mk-shadow { background: radial-gradient(closest-side, rgb(4 4 18 / .62), rgb(4 4 18 / .24) 60%, transparent); }

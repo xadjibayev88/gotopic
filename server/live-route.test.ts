@@ -23,7 +23,7 @@ function deps(over: Partial<LiveRouteDeps> = {}) {
     instruction: () => 'Sen Hori.',
     mintToken,
     live: () => ({ model: 'gemini-3.8-live', version: 'v1alpha' }),
-    voice: 'Leda',
+    voice: () => 'Leda',
     respond,
     ...over,
   };

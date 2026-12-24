@@ -2,10 +2,11 @@
 // Taxta SVG'da chiziladi va har o'yinchiga o'z rangi pastki chap burchakda ko'rinadigan qilib buriladi.
 // Toshlar katakma-katak sakrab yuradi, urilgan tosh uyiga uchadi; tovushlar WebAudio'da sintez qilinadi.
 // Bu fayl uchala ilovada bir xil: farqi faqat props (API manzili, ranglar, fon).
-import { appLink, shareLink } from '../engine/share';
 import { GotopicMascot } from '../mascot/GotopicMascot';
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
+import { appLink, shareText } from '../engine/share';
+import { translateText } from '../i18n';
 import { BASE, FINISH, LAST_TRACK, legalMoves, SAFE_CELLS, type LudoEvent, type LudoState } from '../shared/ludo';
 import './ludo.css';
 
@@ -313,7 +314,7 @@ function Lobby({ snap, colors, act, error }: { snap: Snap; colors: string[]; act
   const count = snap.seats.filter(Boolean).length;
   const share = async () => {
     const text = `Ludo o'ynaymiz! Xona kodi: ${snap.code}`;
-    if ((await shareLink(text, appLink())) !== 'copied') return;
+    if ((await shareText(translateText(text) ?? text, await appLink())) !== 'copied') return;
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1500);
   };

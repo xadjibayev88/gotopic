@@ -57,9 +57,9 @@ button.gt-card:active:not(:disabled), a.gt-card:active, .gt-word:active, .gq-cat
 
 /* ---------- Papka, progress, grafik ---------- */
 .folder-body, .pf-acc { transition: grid-template-rows 320ms var(--ease), visibility 0s 320ms; }
-.folder.open .folder-body, .acc-open .pf-acc { transition: grid-template-rows 320ms var(--ease), visibility 0s; }
+.folder.open > .folder-body, .acc-open .pf-acc { transition: grid-template-rows 320ms var(--ease), visibility 0s; }
 .folder-chev, .gt-chev, .gt-tocur svg { transition: transform 260ms var(--ease); }
-.folder.open .folder-item { animation: gt-rise 320ms var(--ease) calc(min(var(--fi), 8) * 35ms) backwards; }
+.folder.open > .folder-body > .folder-inner > .folder-item { animation: gt-rise 320ms var(--ease) calc(min(var(--fi), 8) * 35ms) backwards; }
 .gt-bar > i { transition: transform 700ms var(--ease); }
 .gt-ring .fg { transition: stroke-dashoffset 800ms var(--ease), opacity var(--t-fast); }
 .tab-pane.first:not([hidden]) .gt-ring .fg { animation: gt-ring 900ms var(--ease) 120ms backwards; }

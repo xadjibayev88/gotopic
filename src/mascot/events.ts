@@ -1,4 +1,6 @@
 // Ilovaning haqiqiy voqealari → Hori'ning emotsiyasi, gapi va keyingi harakati. Yagona xarita: boshqa joyda tanlanmaydi.
+import type { CharacterId } from '../data/characters';
+import type { ViviCue } from '../shared/vivi-cue';
 import { MascotEmotion as E } from './emotions';
 
 export type MascotEvent =
@@ -6,7 +8,8 @@ export type MascotEvent =
   | 'correct' | 'combo' | 'wrong' | 'cheerUp' | 'struggle' | 'hardQuestion'
   | 'listenStart' | 'readStart' | 'speakStart' | 'speakEnd' | 'browse'
   | 'lessonComplete' | 'testPassed' | 'testFailed' | 'achievement' | 'levelUp'
-  | 'reward' | 'streakRisk' | 'nudge' | 'heartsEmpty' | 'error';
+  | 'reward' | 'streakRisk' | 'nudge' | 'heartsEmpty' | 'error'
+  | 'hit' | 'hitHard' | 'knockedOut' | 'gotUp';
 
 export type EventRule = {
   emotion: E;
@@ -58,4 +61,15 @@ export const EVENT_RULES: Record<MascotEvent, EventRule> = {
   nudge: { emotion: E.Motivation, as: 'reaction', ms: 7200 },
   heartsEmpty: { emotion: E.Sad, as: 'reaction', ms: 6000 },
   error: { emotion: E.Sad, as: 'reaction', ms: 3000, then: 'cheerUp' },
+  hit: { emotion: E.Hit, as: 'reaction' },
+  hitHard: { emotion: E.HitHard, as: 'reaction' },
+  knockedOut: { emotion: E.Knockout, as: 'context' },
+  gotUp: { emotion: E.Motivation, as: 'reaction', ms: 2000 },
+};
+
+/** Ovozli suhbat: qaysi xarakter qanday harakat bilan gapiradi. */
+export const TALK_BY: Record<CharacterId, E> = { classic: E.Talk, strict: E.TalkStrict, kind: E.TalkSoft, witty: E.TalkFun, adult: E.TalkCool };
+/** Gap tugagach shu gapning tuyg'usi bir marta ko'rsatiladi (yuzni AI o'z gapiga qarab tanlaydi); neytral — hech narsa. */
+export const AFTER_TALK: Partial<Record<ViviCue['face'], { emotion: E; ms: number }>> = {
+  happy: { emotion: E.Happy, ms: 1500 }, proud: { emotion: E.Excited, ms: 2000 }, amused: { emotion: E.Wink, ms: 2000 }, surprised: { emotion: E.Surprised, ms: 2000 }, supportive: { emotion: E.Motivation, ms: 2400 },
 };

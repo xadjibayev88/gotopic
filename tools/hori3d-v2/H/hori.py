@@ -178,6 +178,8 @@ def eyeimg(e,side,S=640):
         wt=e.get('wet',0)
         if wt:
             d=np.hypot((X-cx)/.42,(Y-cy+.40)/.15)-1;a=(A(d*.15)*.7*wt)[...,None];sc=sc*(1-a)+a
+    if kd=='dizzy':
+        R_=np.hypot(X/.74,Y/.73);th_=np.arctan2(Y/.73,X/.74)*sgn if False else np.arctan2(Y/.73,X/.74);ph_=(R_*2.6-(th_*side)/(2*np.pi)+e.get('spin',0))%1.;wd=.30*np.clip(R_*3.2,0,1);sc=np.tile(hx('#FFFFFF'),(S,S,1));sh=ss(.30,-.02,U-Y)[...,None]*.45;sc=sc*(1-sh)+hx('#A9A2D8')*sh;a=(ss(wd*.5+.05,wd*.5-.05,np.abs(ph_-.5))*ss(1.02,.94,R_))[...,None];sc=sc*(1-a)+hx('#2A1E6B')*a
     a=A(ins)[...,None];im=im*(1-a)+sc*a
     # kipriklar chizig'i: tepada qalin, pastda ingichka
     from scipy.ndimage import distance_transform_edt as edt
@@ -186,4 +188,8 @@ def eyeimg(e,side,S=640):
     if op<.15:th=th*np.clip((w*1.02-np.abs(X))/.25,.25,1)
     l=np.where(ins<0,0,A(D-th))
     l=np.clip(l,0,1)[...,None];im=im*(1-l)+hx('#120E1A')*l
+    if kd=='hurt':                                  # qattiq yumilgan ko'z: > <
+        def seg(p,q):
+            p=np.array(p);q=np.array(q);d=q-p;t=np.clip(((X-p[0])*d[0]+(Y-p[1])*d[1])/(d@d),0,1);return np.hypot(X-p[0]-t*d[0],Y-p[1]-t*d[1])
+        D=np.minimum(seg((-.50,-.06),(.50,.34)),seg((-.50,-.06),(.50,-.46)));l=A(D-.085);im=np.tile(skin,(S,S,1))*(1-l[...,None])+hx('#120E1A')*l[...,None];return im,1-np.clip(l*.7,0,1)
     lid=1-np.clip(a[...,0]+l[...,0]*.7,0,1);return im,lid

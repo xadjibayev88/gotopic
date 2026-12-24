@@ -9,3 +9,10 @@
 - Ilova fayllari: `python pack.py R ../../src/mascot/clips` va `python pack.py RW ../../src/mascot/clips` → mp4, webm, webp, `meta.json`.
 - Ko'rgazma roligi: `python comp.py video out.mp4`.
 - Holat: `src/mascot/` orqali ilovaga ulangan (`docs/HORI-3D.md`).
+
+## Suhbat kliplari va og'iz (2026-12-24)
+
+- Yangi kliplar: `suhbat`, `ustoz`, `mehr`, `hazil`, `bezori` (har xarakter o'z harakati bilan gapiradi), `diqqat` (tinglaydi), `zarba`, `zarba2`, `nokaut` (o'yin).
+- Gapirish kliplarida og'iz yopiq chiziladi. Ochiq shakllar alohida: `python mouth.py M suhbat,ustoz,mehr,hazil,bezori 32` → 7 ta shakl (a1–a4, o1, o2, e1) va har kadr uchun affin yurish.
+- Ilovaga: `python pack.py R ../../src/mascot/clips suhbat,...`, `python addfiles.py mouth M ../../src/mascot`, libos qatlami uchun `H/hat.py HT2 ...` + `H/hands.py HT2`, keyin `python addfiles.py dress ../../src/mascot`.
+- Qaysi shakl chiqishi ovozdan: `src/engine/voice/level.ts` → `src/mascot/mouth.ts`.
