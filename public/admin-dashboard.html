@@ -49,9 +49,10 @@
   :focus-visible { outline:3px solid var(--purple); outline-offset:2px; }
 
   header { display:flex; align-items:center; gap:12px; margin-bottom:16px; }
-  header h1 { font:800 clamp(17px, 5.4vw, 20px)/1.15 Unbounded, Onest, sans-serif; letter-spacing:-.02em; white-space:nowrap; }
+  header h1 { font:800 clamp(14px, 4.4vw, 20px)/1.15 Unbounded, Onest, sans-serif; letter-spacing:-.02em; white-space:nowrap; }
   header p { color:var(--muted); font-size:13px; margin-top:3px; white-space:nowrap; }
   .grow { flex:1; min-width:0; }
+  .logo { border-radius:14px; flex:none; }
   .ib { width:44px; height:44px; border-radius:50%; border:0; display:grid; place-items:center; background:var(--card); color:var(--text); box-shadow:var(--shadow); text-decoration:none; flex:none; transition:transform .25s cubic-bezier(.16,1,.3,1); }
   .ib:active { transform:scale(.94); }
   .ib.busy svg { animation:spin .9s linear infinite; }
@@ -65,7 +66,14 @@
   .hero .mini { display:flex; gap:22px; margin-top:18px; }
   .hero .mini b { display:block; font-size:19px; }
   .hero .mini span { font-size:13px; color:#C9C6F2; white-space:nowrap; }
-  .hero img { position:absolute; right:4px; bottom:46px; width:min(43%, 190px); aspect-ratio:1; object-fit:contain; transform:scale(1.3); transform-origin:60% 70%; pointer-events:none; }
+  .hero img { position:absolute; right:4px; top:26px; width:min(43%, 190px); aspect-ratio:1; object-fit:contain; transform:scale(1.3); transform-origin:60% 70%; pointer-events:none; }
+  /* 14 kunlik chiziq: barmoq yoki sichqoncha bilan kun tanlanadi */
+  .line { position:relative; height:104px; margin-top:16px; touch-action:pan-y; }
+  .line svg { display:block; width:100%; height:100%; overflow:visible; }
+  .line text { font:500 12px Onest, system-ui, sans-serif; fill:#C9C6F2; font-variant-numeric:normal; }
+  .tip { position:absolute; top:-30px; left:0; z-index:2; padding:7px 12px; border-radius:14px; background:#EEF0FF; color:#1A1640; font-weight:700; font-size:14px; line-height:1.25; white-space:nowrap; pointer-events:none; opacity:0; }
+  .tip small { display:block; font-weight:500; font-size:12px; color:#5E5985; }
+  .stack { display:grid; gap:12px; align-content:stretch; }
   .on { display:inline-flex; align-items:center; gap:7px; }
   .on::before { content:""; width:9px; height:9px; border-radius:50%; background:#5FDDA0; }
 
@@ -112,7 +120,7 @@
   .duo .k { color:var(--muted); font-weight:500; font-size:14px; }
   .duo .h { font-size:13px; color:var(--muted); }
   .duo .h b { color:var(--text); }
-  .duo.wait { background:var(--gold-soft); }
+  .duo { align-content:center; display:grid; }
 
   .list { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap:4px 24px; }
   .pr { display:flex; align-items:center; gap:12px; padding:9px 0; min-width:0; }
@@ -136,9 +144,9 @@
   .note { display:flex; gap:8px; align-items:center; margin:0 0 12px; padding:11px 16px; border-radius:18px; background:var(--gold-soft); color:var(--gold-ink); font-weight:700; font-size:14px; }
   .note[hidden] { display:none; }
   footer { color:var(--muted); font-size:13px; text-align:center; margin:22px auto 0; max-width:52ch; }
-  @media (min-width:820px) { .grid { grid-template-columns:repeat(4, minmax(0, 1fr)); } .half { grid-column:span 2; } .card.wide { grid-column:1 / -1; } .hero img { bottom:0; width:230px; right:24px; } }
+  @media (min-width:820px) { .grid { grid-template-columns:repeat(4, minmax(0, 1fr)); } .half { grid-column:span 2; } .card.wide { grid-column:1 / -1; } .hero img { top:14px; width:190px; right:24px; } .line { height:132px; } }
   @media (max-width:819px) { .half { grid-column:1 / -1; } }
-  @media (max-width:350px) { .hero img { transform:none; bottom:62px; } .grid { gap:9px; } .card { padding:14px; } }
+  @media (max-width:350px) { .hero img { transform:none; top:48px; } .logo { display:none; } .grid { gap:9px; } .card { padding:14px; } }
   @media (prefers-reduced-motion:reduce) { *, *::before { animation:none !important; transition:none !important; } }
 </style>
 </head>
@@ -146,10 +154,11 @@
 <main>
   <header>
     <a class="ib" id="back" href="/" aria-label="Ilovaga qaytish"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
-    <div class="grow"><h1>Go Topic paneli</h1><p id="clock">Ulanmoqda…</p></div>
+    <img class="logo" src="/icon.svg" alt="" width="44" height="44"><div class="grow"><h1>Go Topic paneli</h1><p id="clock">Ulanmoqda…</p></div>
     <button class="ib" id="refresh" type="button" aria-label="Yangilash"><svg class="i" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.2M20 5v6h-6"/></svg></button>
   </header>
   <p class="note" id="stale" role="status" hidden></p>
+  <p class="note" id="wait" role="status" hidden></p>
   <div id="app"><div class="sk" style="height:216px"></div><div class="grid"><div class="sk" style="height:138px"></div><div class="sk" style="height:138px"></div><div class="sk" style="height:138px"></div><div class="sk" style="height:138px"></div></div></div>
   <footer>Har 30 soniyada yangilanadi. «Onlayn»: so'nggi 10 daqiqada ilovani ishlatganlar. Email va telefon raqamlar ko'rsatilmaydi.</footer>
 </main>
@@ -208,7 +217,7 @@
   const day = (i, o) => new Date(Date.now() - (13 - i) * 86400000).toLocaleDateString('ru-RU', { timeZone: 'Asia/Tashkent', ...o });
 
   let s = null, first = true, mode = 'all', all = false, fails = 0, okAt = 0;
-  const sel = { sign: 13, vis: 13 };
+  const sel = { sign: 13 };
 
   function hero() {
     const d = s.visitorsToday - s.visitorsYesterday;
@@ -216,6 +225,7 @@
     const txt = d > 0 ? `Kechagidan ${fmt(d)} ta ko'p` : d < 0 ? `Kecha jami ${fmt(s.visitorsYesterday)}` : 'Kecha bilan teng';
     return `<section class="hero"><p class="k">Bugun kirganlar</p><p class="v num" data-n="${s.visitorsToday}">${fmt(s.visitorsToday)}</p><span class="delta">${txt}</span>
       <div class="mini"><div><b class="num">${fmt(s.online)}</b><span class="on">onlayn</span></div><div><b class="num">${fmt(s.activeHour)}</b><span>1 soatda</span></div><div><b class="num">${fmt(s.visitors7d)}</b><span>7 kunda</span></div></div>
+      <div class="line" role="img" aria-label="So'nggi 14 kunda har kuni kirgan qurilmalar"></div>
       <img src="./admin/hori-${face}.webp" alt=""></section>`;
   }
   const kpi = (ic, v, k, h, gold) => `<div class="card kpi ${gold ? 'gold' : ''}"><div class="ic">${icon(ic)}</div><p class="v num" data-n="${Number(v) || 0}">${fmt(v)}</p><p class="k">${k}</p><p class="h">${h}</p></div>`;
@@ -246,16 +256,20 @@
       ${kpi('star', s.supers, 'Super obunachi', `bugun to'lov: ${fmt(s.paidToday)}`, true)}
       ${kpi('book', s.activeToday, 'Bugun dars qildi', `7 kunda ${fmt(s.active7d)}`)}
       ${kpi('cap', s.learners, 'Dars qilganlar', `AI bugun: ${fmt(s.aiUsersToday)} kishi`)}
-      ${bars('vis', 'Kirgan qurilmalar', 'pink', vis)}
       ${bars('sign', "Ro'yxatdan o'tganlar", 'purple', sign)}
-      <section class="card half duo"><p class="k">Bugun ilovada o'tgan vaqt</p><p class="v num">${mins(s.minutesToday)}</p><p class="h">O'rtacha <b>${mins(s.avgMinutesToday)}</b>, 7 kunda jami <b>${mins(s.minutes7d)}</b></p></section>
-      <section class="card half duo ${s.pending ? 'wait' : ''}"><p class="k">30 kunlik tushum</p><p class="v num">${fmt(s.paidMonthUzs)} so'm</p><p class="h">${s.pending ? `Tekshirilmagan chek: <b>${fmt(s.pending)}</b>` : "Kutilayotgan chek yo'q"}</p></section>
       <section class="card half"><div class="hd"><h2>Bugun qayerdan kirdi</h2></div><div class="rows">${share('web', 'Sayt', src.web || 0, st)}${share('phone', 'Ilova', src.app || 0, st)}${share('tg', 'Telegram', src.tg || 0, st)}</div></section>
       <section class="card half"><div class="hd"><h2>Qaysi usulda ro'yxatdan o'tgan</h2><div class="seg" role="group" aria-label="Davr">${[['all', 'Jami'], ['7d', '7 kun']].map(([m, t]) => `<button type="button" data-m="${m}" aria-pressed="${mode === m}" class="${mode === m ? 'on2' : ''}">${t}</button>`).join('')}</div></div><div class="rows">${pe.length ? pe.map(([p, n]) => share(prov(p)[1], prov(p)[0], n, pt)).join('') : '<p class="none">Hali hech kim yo\'q</p>'}</div></section>
+      <div class="half stack">
+      <section class="card duo"><p class="k">Bugun ilovada o'tgan vaqt</p><p class="v num">${mins(s.minutesToday)}</p><p class="h">O'rtacha <b>${mins(s.avgMinutesToday)}</b>, 7 kunda jami <b>${mins(s.minutes7d)}</b></p></section>
+      <section class="card duo"><p class="k">30 kunlik tushum</p><p class="v num">${fmt(s.paidMonthUzs)} so'm</p><p class="h">${s.pending ? `Tekshirilmagan chek: <b>${fmt(s.pending)}</b>` : "Kutilayotgan chek yo'q"}</p></section>
+      </div>
       <section class="card wide"><div class="hd"><h2>Oxirgi ro'yxatdan o'tganlar</h2></div><div class="list">${shown.length ? shown.map((r) => `<div class="pr"><div class="av">${esc([...(r.name || '?')][0].toUpperCase())}</div><div class="grow"><p class="nm">${esc(r.name)}</p><p class="tm">${prov(r.provider)[0]}, ${ago(r.at)}</p></div><div class="rt"><b>${mins(r.mins)}</b>${r.days ? `${fmt(r.days)} kun faol` : 'faol emas'}</div></div>`).join('') : '<p class="none">Hali hech kim yo\'q</p>'}</div>${rec.length > 6 ? `<button class="more" id="more" type="button">${all ? 'Yopish' : `Yana ${rec.length - 6} kishi`}</button>` : ''}</section>
       ${top.length ? `<section class="card wide"><div class="hd"><div><h2>Eng ko'p foydalanganlar</h2><p>So'nggi 7 kun bo'yicha</p></div></div><div class="list top">${top.map((r, i) => `<div class="pr t${i + 1}"><div class="av num">${i + 1}</div><div class="grow"><p class="nm">${esc(r.name)}</p><p class="tm">bugun ${mins(r.minsToday)}, 3 kunda ${mins(r.mins3d)}</p></div><div class="rt"><b>${mins(r.mins7d)}</b>jami ${mins(r.total)}</div></div>`).join('')}</div></section>` : ''}
     </div>`;
-    for (const [id, vals] of [['vis', vis], ['sign', sign]]) {
+    $('wait').hidden = !s.pending;
+    $('wait').textContent = `${fmt(s.pending)} ta chek tasdiqlashingizni kutmoqda`;
+    line(vis);
+    for (const [id, vals] of [['sign', sign]]) {
       pick(id, vals, sel[id]);
       document.querySelectorAll(`[data-chart="${id}"] .bars button`).forEach((b, i) => { b.onclick = () => pick(id, vals, i); });
     }
@@ -264,6 +278,27 @@
     if (first) countUp();
     first = false;
   }
+
+  // Kirgan qurilmalar: 14 kunlik chiziq (asosiy kartada).
+  function line(v) {
+    const el = document.querySelector('.line');
+    if (!el) return;
+    const W = el.clientWidth, H = el.clientHeight, B = H - 22, T = 10, max = Math.max(1, ...v), n = v.length, step = (W - 12) / (n - 1);
+    const x = (i) => 6 + step * i, y = (k) => B - (k / max) * (B - T), p = v.map((k, i) => `${x(i).toFixed(1)},${y(k).toFixed(1)}`);
+    const d = (i) => day(i, { day: '2-digit', month: '2-digit' });
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><line x1="0" x2="${W}" y1="${B}" y2="${B}" stroke="rgba(238,240,255,.18)"/><polygon points="${x(0)},${B} ${p.join(' ')} ${x(n - 1)},${B}" fill="#EEF0FF" opacity=".1"/><polyline points="${p.join(' ')}" fill="none" stroke="#EEF0FF" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><line class="cur" y1="${T}" y2="${B}" stroke="#C9C6F2" opacity="0"/><circle cx="${x(n - 1)}" cy="${y(v[n - 1])}" r="4.5" fill="#FF8FD0" stroke="#12153A" stroke-width="2"/><text x="0" y="${H - 4}">${d(0)}</text><text x="${W / 2}" y="${H - 4}" text-anchor="middle">${d(6)}</text><text x="${W}" y="${H - 4}" text-anchor="end">bugun</text></svg><div class="tip"></div>`;
+    const tip = el.querySelector('.tip'), cur = el.querySelector('.cur');
+    el.onpointermove = el.onpointerdown = (e) => {
+      const i = Math.max(0, Math.min(n - 1, Math.round((e.clientX - el.getBoundingClientRect().left - 6) / step)));
+      tip.innerHTML = `${fmt(v[i])} ta<small>${i === n - 1 ? 'bugun' : d(i)}</small>`;
+      tip.style.transform = `translateX(${Math.max(0, Math.min(W - tip.offsetWidth, x(i) - tip.offsetWidth / 2))}px)`;
+      tip.style.opacity = 1;
+      cur.setAttribute('x1', x(i)); cur.setAttribute('x2', x(i)); cur.setAttribute('opacity', 0.7);
+    };
+    el.onpointerleave = el.onpointercancel = () => { tip.style.opacity = 0; cur.setAttribute('opacity', 0); };
+  }
+  let rz = 0;
+  addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => s && line(s.visitors14 || Array(14).fill(0)), 120); });
 
   // Raqamlar faqat birinchi ochilishda sanab chiqadi.
   function countUp() {
@@ -289,7 +324,7 @@
     $('refresh').classList.add('busy');
     try {
       const r = await fetch(API, { credentials: 'include', headers: { accept: 'application/json', ...(INIT ? { 'x-tg-init': INIT } : {}) } });
-      if (r.status === 403) { s = null; first = true; state('gentleNo', 'Faqat admin uchun', 'Bu sahifani ochish uchun ilovaga admin hisobi bilan kiring.', "Ilovaga o'tish", goHome); return; }
+      if (r.status === 403) { s = null; $('wait').hidden = true; first = true; state('gentleNo', 'Faqat admin uchun', 'Bu sahifani ochish uchun ilovaga admin hisobi bilan kiring.', "Ilovaga o'tish", goHome); return; }
       if (!r.ok) throw new Error(String(r.status));
       const j = await r.json();
       if (!j.gotopic) throw new Error('empty');

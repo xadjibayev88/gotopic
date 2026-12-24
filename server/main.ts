@@ -20,6 +20,7 @@ import { activePlan, click, createCardOrder, createOrder, decideOrder, isAdmin, 
 import { adminChats, bot, botUsername, createLinkCode, startBot } from './bot.ts';
 import { friendRoutes } from './friend-routes.ts';
 import { shareRoutes } from './share.ts';
+import { saveShare, shareFile } from './share-page.ts';
 import { reminderState, setReminders } from './retention.ts';
 import { decideReview, myReview, pendingReviews, publicReviews, recentPurchases, stats, submitReview } from './social.ts';
 import { aiConfigProblems, loadAiRuntimeConfig } from './ai-config.ts';
@@ -179,6 +180,7 @@ function ludoAct(a: unknown, pid: unknown, token: unknown, v: unknown): boolean 
   }
 }
 
+const SHARE_APP = 'GoTopic';
 const SECURITY: Record<string, string> = {
   'x-content-type-options': 'nosniff',
   'referrer-policy': 'strict-origin-when-cross-origin',
@@ -1048,6 +1050,7 @@ const share = shareRoutes({
     const r = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/${method}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(8000) });
     return ((await r.json()) as { result?: unknown }).result;
   },
+  page: (data, host) => `https://${host}/share/${saveShare(data)}`,
   fileName: 'gotopic.jpg',
   button: "🐯 Go Topic'ni ochish",
 });
@@ -1149,6 +1152,11 @@ const server = createServer((req, res) => {
   }
   if (path.startsWith('/api/')) return json(res, 404, { message: 'topilmadi' });
   if (req.method !== 'GET' && req.method !== 'HEAD') return json(res, 405, { message: 'method' });
+  const shared = path.startsWith('/share/') ? shareFile(path, { origin: publicOrigin(req), app: SHARE_APP, bot: botUsername() || null }) : null;
+  if (shared) {
+    res.writeHead(200, { ...SECURITY, 'content-type': shared.type, 'cache-control': 'public, max-age=86400' });
+    return void res.end(req.method === 'HEAD' ? undefined : shared.body);
+  }
   // Reklama ID'lari Railway Variables'dan (ADMOB_*): berilmasa — public/ads-config.js va public/app-ads.txt ishlaydi.
   const adsText = path === '/ads-config.js' ? adsConfigScript(env, 'SALUT_ADS') : path === '/app-ads.txt' ? appAdsTxt(env) : null;
   if (adsText !== null) {
