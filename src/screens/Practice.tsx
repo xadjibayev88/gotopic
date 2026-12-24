@@ -124,7 +124,7 @@ export function Practice({ onStart }: { onStart: (c: SessionConfig) => void }) {
         <span className="gt-games-shapes" lang="ko" aria-hidden="true"><i>ㅇ</i><i>ㅁ</i><i>ㅅ</i></span>
         <span className="gt-grow">
           <b>O'yinlar</b>
-          <small>Geo-sayohat, jonli duel, Josus kim?, Yolg'onchini top</small>
+          <small>Yo'lak poygasi, So'z yomg'iri, Mavzu charxi va yana 7 ta o'yin</small>
         </span>
         <em className="gt-gold">2x XP</em>
       </a>

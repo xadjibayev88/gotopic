@@ -35,6 +35,7 @@ import './design/share.css';
 import './design/gift.css';
 import './design/hori-app.css';
 import './design/call.css';
+import './design/games.css';
 import './reduce-motion.css';
 import { initPerf } from './engine/perf';
 import { initTelegramChrome } from './engine/telegram';

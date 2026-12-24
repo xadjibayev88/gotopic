@@ -6,11 +6,12 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { freeScroll, useScrollTopOn } from '../engine/scrollTop';
 import { playSfx, speak, stopSpeaking, vibrate } from '../engine/audio';
 import {
-  applyGameXp, CATS, gameXpLeft, GAME_XP_DAILY_CAP, GAME_XP_MULT, gameXpFor, liarRound, spyRound,
+  applyGameXp, CATS, gameXpLeft, GAME_XP_DAILY_CAP, gameXpFor, liarRound, spyRound,
   type LiarRound, type SpyRound,
 } from '../engine/minigames';
 import { useStore } from '../state/store';
 import { Confetti } from '../components/Confetti';
+import { Hub, type Tile } from '../arcade/Hub';
 import { Duel } from './Duel';
 import { Geo } from './Geo';
 import { Ludo } from './Ludo';
@@ -51,39 +52,21 @@ export function Games() {
   if (geo) return <Geo onExit={() => setGeo(false)} />;
   if (ludo) return <Ludo onExit={() => setLudo(false)} api="./api/ludo" name={state.name ?? ''} sound={state.settings.sound} appName="Go Topic" colors={['#7B5CF0', '#E0479E', '#E0A100', '#14B8A6']} bg="#0B0D24" />;
   if (game) return <Play key={game} id={game} onExit={() => setGame(null)} />;
+  const tiles: Tile[] = [
+    { id: 'ludo', name: 'Ludo', sub: "Do'stlaringiz bilan jonli o'yin yoki botlar.", chips: [{ icon: 'user', text: '4 kishi' }], onOpen: () => setLudo(true) },
+    { id: 'duel', name: 'Tezkor duel', sub: "10 ta so'z: kim tezroq topadi?", chips: [{ icon: 'bolt', text: 'Jonli 1v1' }], onOpen: () => setDuel(true) },
+    { id: 'geo', name: 'Geo-sayohat', sub: 'Davlatlar, poytaxtlar va bayroqlar.', chips: [{ icon: 'globe', text: 'Dunyo xaritasi' }], onOpen: () => setGeo(true) },
+    { id: 'spy', name: 'Josus kim?', sub: "4 kishi bir mavzuda, biri begona. Uni toping!", chips: [{ icon: 'target', text: '8 raund' }], onOpen: () => setGame('spy') },
+    { id: 'liar', name: "Yolg'onchini top", sub: "Uch do'stdan biri tarjimani noto'g'ri aytyapti.", chips: [{ icon: 'target', text: '8 raund' }], onOpen: () => setGame('liar') },
+  ];
   return (
-    <div className="gm">
-      <header className="gm-head">
-        <h1>O'yinlar <span className="gm-2x">{GAME_XP_MULT}x XP</span></h1>
-        <p>Do'stona botlar bilan o'ynang, koreyscha so'zlarni o'yin orqali eslab qoling. Har to'g'ri javob — {GAME_XP_MULT}x ball, turnirga ham qo'shiladi!</p>
-        <span className="gm-cap">Bugungi o'yin XP'si: {GAME_XP_DAILY_CAP - left}/{GAME_XP_DAILY_CAP}</span>
+    <Hub more={tiles} head={
+      <header className="ar-head">
+        <h1>O'yinlar</h1>
+        <p>O'ynang va tilingizni mashq qiling.</p>
+        <span className="ar-xp">Bugungi o'yin XP'si: <b>{GAME_XP_DAILY_CAP - left}/{GAME_XP_DAILY_CAP}</b></span>
       </header>
-      <button type="button" className="gm-card duel-feature" style={{ ['--c' as string]: '#E0479E', ['--c2' as string]: '#7B5CF0' }} onClick={() => { playSfx('tap', state.settings.sound); setLudo(true); }}>
-        <span className="gm-card-ico" aria-hidden="true">🎲</span>
-        <span className="gm-card-txt"><b>Ludo <em className="duel-live">4 KISHI</em></b><small>Do'stlaringiz bilan jonli o'yin: xona kodi, tezkor o'yin yoki botlar</small></span>
-        <span className="gm-card-go" aria-hidden="true">▶</span>
-      </button>
-      <button type="button" className="gm-card duel-feature geo-feature" style={{ ['--c' as string]: '#7B5CF0', ['--c2' as string]: '#4B36B0' }} onClick={() => { playSfx('tap', state.settings.sound); setGeo(true); }}>
-        <span className="gm-card-ico" aria-hidden="true">🌍</span>
-        <span className="gm-card-txt"><b>Geo-sayohat <em className="duel-live">YANGI</em></b><small>Dunyo xaritasi: davlatlar, poytaxtlar, bayroqlar va jonli geo-duel</small></span>
-        <span className="gm-card-go" aria-hidden="true">▶</span>
-      </button>
-      <button type="button" className="gm-card duel-feature" style={{ ['--c' as string]: '#7B5CF0', ['--c2' as string]: '#E0479E' }} onClick={() => { playSfx('tap', state.settings.sound); setDuel(true); }}>
-        <span className="gm-card-ico" aria-hidden="true">⚔️</span>
-        <span className="gm-card-txt"><b>Tezkor duel <em className="duel-live">JONLI</em></b><small>Haqiqiy raqib yoki do'stingiz bilan 1v1: 10 so'z, kim tezroq?</small></span>
-        <span className="gm-card-go" aria-hidden="true">▶</span>
-      </button>
-      <div className="gm-list">
-        {GAMES.map((g) => (
-          <button key={g.id} type="button" className="gm-card" style={{ ['--c' as string]: g.c, ['--c2' as string]: g.c2 }} onClick={() => { playSfx('tap', state.settings.sound); setGame(g.id); }}>
-            <span className="gm-card-ico" aria-hidden="true">{g.icon}</span>
-            <span className="gm-card-txt"><b>{g.name}</b><small>{g.sub}</small></span>
-            <span className="gm-card-2x">{GAME_XP_MULT}x</span>
-            <span className="gm-card-go" aria-hidden="true">▶</span>
-          </button>
-        ))}
-      </div>
-    </div>
+    } />
   );
 }
 
@@ -115,7 +98,7 @@ function Play({ id, onExit }: { id: GameId; onExit: () => void }) {
           <GotopicMascot className="gt-end-hori" size={168} emotion={score >= ROUNDS * 0.75 ? 'victory' : score >= ROUNDS / 2 ? 'happy' : 'motivation'} />
           <h2>{score >= ROUNDS * 0.75 ? "Zo'r o'yin!" : score >= ROUNDS / 2 ? 'Yaxshi!' : 'Yana urinib ko\'ring'}</h2>
           <p className="gm-end-score">{score} / {ROUNDS}</p>
-          <p className="gm-end-xp">{done.xp > 0 ? `+${done.xp} XP (${GAME_XP_MULT}x)` : "Bugungi o'yin XP chegarasi to'ldi — ertaga yana!"}</p>
+          <p className="gm-end-xp">{done.xp > 0 ? `+${done.xp} XP (2x)` : "Bugungi o'yin XP chegarasi to'ldi — ertaga yana!"}</p>
           <div className="gm-end-btns">
             <button type="button" className="gm-btn" onClick={() => { setRound(0); setScore(0); setDone(null); }}>Yana o'ynash</button>
             <button type="button" className="gm-btn ghost" onClick={onExit}>O'yinlar</button>
