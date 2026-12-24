@@ -17,7 +17,7 @@ export function useLoop(on: boolean, step: (dt: number) => void) {
     let raf = 0, last = performance.now();
     const tick = (now: number) => {
       raf = requestAnimationFrame(tick);
-      const dt = Math.min(60, now - last);
+      const dt = Math.max(0, Math.min(60, now - last));
       last = now;
       if (!document.hidden) fn.current(dt);
     };
