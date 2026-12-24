@@ -16,3 +16,10 @@
 - Gapirish kliplarida og'iz yopiq chiziladi. Ochiq shakllar alohida: `python mouth.py M suhbat,ustoz,mehr,hazil,bezori 32` → 7 ta shakl (a1–a4, o1, o2, e1) va har kadr uchun affin yurish.
 - Ilovaga: `python pack.py R ../../src/mascot/clips suhbat,...`, `python addfiles.py mouth M ../../src/mascot`, libos qatlami uchun `H/hat.py HT2 ...` + `H/hands.py HT2`, keyin `python addfiles.py dress ../../src/mascot`.
 - Qaysi shakl chiqishi ovozdan: `src/engine/voice/level.ts` → `src/mascot/mouth.ts`.
+
+## Suhbat tuyg'ulari (2026-12-24)
+
+- 11 ta klip: `shod`, `qiziq`, `hayron`, `gurur`, `yulduz`, `shubha`, `befarq`, `jahl`, `xavotir`, `afsus`, `xotir` → ilovada `talkHappy` … `talkCalm`. Yuzi va qo'llari shu tuyg'uda, og'zi yopiq chiziladi va ovozdan ochiladi.
+- Tartib: `./run.sh <python>` (4 ta jarayon, uzilsa qolgan joyidan davom etadi) → `python mouth.py M <kliplar> 32` → `python H/hat.py HT2 <kliplar> 16 2` → `python H/hands.py HT2`.
+- Ilovaga: `python pack.py R ../../src/mascot/clips <kliplar>`, `python addfiles.py mouth M ../../src/mascot`, `python addfiles.py mood ../../src/mascot`.
+- Kiyimi alohida varaqda (`dress/<libos>.mood.webp` + `.json`): faqat suhbat ekranida yuklanadi, boshqa sahifalar og'irlashmaydi.

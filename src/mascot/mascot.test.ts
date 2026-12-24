@@ -7,7 +7,7 @@ import { OUTFIT_NAMES } from '../hori/outfits';
 import { freshOutfits, OUTFIT_RULES, seasonal, wornOutfit } from '../hori/unlock';
 import { ALIAS, toEmotion } from './alias';
 import { MascotController } from './controller';
-import { EMOTION_META, MASCOT_EMOTIONS, MascotEmotion as E } from './emotions';
+import { EMOTION_META, isMoodClip, MASCOT_EMOTIONS, MascotEmotion as E } from './emotions';
 import { EVENT_RULES, type MascotEvent } from './events';
 
 const dir = join(process.cwd(), 'src/mascot/clips');
@@ -24,8 +24,10 @@ describe('mascot assets', () => {
   it('every outfit has a layer and a dressed poster for all clips, so clothes never swap between emotions', () => {
     const wear = join(process.cwd(), 'src/mascot/dress'), clips = [...new Set([...MASCOT_EMOTIONS.map((e) => EMOTION_META[e].clip), 'walk'])];
     for (const o of [...OUTFIT_NAMES.filter((n) => n !== 'default'), 'newyear']) {
-      const map = JSON.parse(readFileSync(join(wear, `${o}.json`), 'utf8')) as Record<string, { r: number[]; o: number[]; m: number[][]; c?: unknown[] }[]>;
-      expect(statSync(join(wear, `${o}.webp`)).size, o).toBeLessThan(200_000);
+      const sheet = (n: string) => { expect(statSync(join(wear, `${n}.webp`)).size, n).toBeLessThan(200_000); return JSON.parse(readFileSync(join(wear, `${n}.json`), 'utf8')) as Record<string, { r: number[]; o: number[]; m: number[][]; c?: unknown[] }[]>; };
+      const all = sheet(o), mood = sheet(`${o}.mood`), map = { ...all, ...mood };
+      expect(Object.keys(mood).sort(), o).toEqual(clips.filter(isMoodClip).sort());
+      expect(Object.keys(all).filter(isMoodClip), o).toEqual([]);
       for (const c of clips) {
         expect(existsSync(join(wear, `${o}_${c}.webp`)), `${o}_${c}`).toBe(true);
         for (const l of map[c] ?? []) { expect(l.m.length, `${o} ${c}`).toBe(meta[c].n); if (l.c) expect(l.c.length).toBe(meta[c].n); }

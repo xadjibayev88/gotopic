@@ -43,6 +43,22 @@ mascot.emit('correct');                         // ilova voqeasi → emotsiya + 
 
 Ustuvorlik: levelUp > victory > excited > happy/sad/motivation > greeting/surprised > qolganlari.
 
+## Ovozli suhbatdagi tuyg'ular
+
+Har javobning tuyg'usi serverdan keladi (`ViviCue.face`, 16 ta) va gap boshlanishidan oldin almashadi; Hori gapirganda ham, o'quvchini tinglaganda ham shu yuzda qoladi, keyingi javobda o'zgaradi.
+
+| Tuyg'u | Klip | Qachon |
+|---|---|---|
+| happy, amused | talkHappy, talkFun | salom, quvnoq gap, hazil |
+| proud, excited | talkProud, talkExcited | to'g'ri aytdi, katta yutuq |
+| curious, confused | talkCurious | savol, tushunmay qoldi |
+| surprised | talkSurprised | kutilmagan gap |
+| supportive, calm | talkSoft, talkCalm | xatodan keyin dalda, xotirjam tushuntirish |
+| skeptical, unimpressed, fired_up, sly | talkSkeptical, talkUnimpressed, talkFired, talkCool | rol o'yini, hazil bahs |
+| nervous, sad | talkNervous, talkSad | xavotirli yoki g'amgin gap |
+
+Xarita: `events.ts` → `TALK_MOOD`. Shakl va turish: `components/MoodAura.tsx`. Kiyim: `dress/<libos>.mood.*` (faqat suhbat ekranida yuklanadi).
+
 ## Klip formati
 
 Bitta video 960×540: chapda rang (shaffoflikka ko'paytirilgan), o'ngda shaffoflik. Ilova ikkalasini birlashtiradi. Libosda kofta rangi (`hori/outfits.ts`) va alohida qatlam almashadi: bosh kiyim, sharf, medal — `src/mascot/dress/<libos>.webp` (atlas) + `.json` (har kadr uchun joylashuv va oldinda turgan panja silueti). Shuning uchun kiyim barcha 15 emotsiya va yurishda bir xil. `<libos>_<klip>.webp` — video yuklanguncha ko'rinadigan kiyingan rasm. Yasash: `H/hat.py` → `H/hands.py` → `dress.py`. Eski `w_` kliplari `tools/hori3d-v2/eski-libos/` da.

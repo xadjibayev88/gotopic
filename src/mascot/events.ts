@@ -69,7 +69,8 @@ export const EVENT_RULES: Record<MascotEvent, EventRule> = {
 
 /** Ovozli suhbat: qaysi xarakter qanday harakat bilan gapiradi. */
 export const TALK_BY: Record<CharacterId, E> = { classic: E.Talk, strict: E.TalkStrict, kind: E.TalkSoft, witty: E.TalkFun, adult: E.TalkCool };
-/** Gap tugagach shu gapning tuyg'usi bir marta ko'rsatiladi (yuzni AI o'z gapiga qarab tanlaydi); neytral — hech narsa. */
-export const AFTER_TALK: Partial<Record<ViviCue['face'], { emotion: E; ms: number }>> = {
-  happy: { emotion: E.Happy, ms: 1500 }, proud: { emotion: E.Excited, ms: 2000 }, amused: { emotion: E.Wink, ms: 2000 }, surprised: { emotion: E.Surprised, ms: 2000 }, supportive: { emotion: E.Motivation, ms: 2400 },
+/** Gapning tuyg'usi → shu tuyg'uda gapirish. Neytral gapda har xarakterning o'z harakati (TALK_BY) qoladi. */
+export const TALK_MOOD: Partial<Record<ViviCue['face'], E>> = {
+  happy: E.TalkHappy, amused: E.TalkFun, curious: E.TalkCurious, confused: E.TalkCurious, surprised: E.TalkSurprised, supportive: E.TalkSoft, proud: E.TalkProud, excited: E.TalkExcited,
+  skeptical: E.TalkSkeptical, unimpressed: E.TalkUnimpressed, fired_up: E.TalkFired, nervous: E.TalkNervous, sad: E.TalkSad, sly: E.TalkCool, calm: E.TalkCalm,
 };

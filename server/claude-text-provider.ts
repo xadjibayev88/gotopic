@@ -29,7 +29,12 @@ export function claudeTextConfigFromEnv(env: NodeJS.ProcessEnv): ClaudeTextConfi
   });
 }
 
+/** Rad etilgan kalit (401/403): birinchi dam 10 daqiqa, keyin har safar 6 baravar uzun — sutkagacha. */
 export const CLAUDE_REJECTED_PAUSE_MS = 10 * 60_000;
+const CLAUDE_REJECTED_MAX_MS = 24 * 3600_000;
+/** Ovozli suhbatda javob shu vaqtda kelmasa — darhol Gemini: jimlik xatodan yomonroq. */
+export const CLAUDE_VOICE_BUDGET_MS = 6_000;
+const VOICE_OUTPUT_TOKENS = 400;
 const isRejectedKey = (status?: number): boolean => status === 401 || status === 403;
 
 function isRecord(v: unknown): v is Record<string, unknown> {
@@ -79,7 +84,8 @@ export function chatBody(prompt: AiPrompt, model: string): Record<string, unknow
 export async function claudeGenerateJson(cfg: ClaudeTextConfig, prompt: AiPrompt, signal: AbortSignal | undefined, fetchImpl: typeof fetch): Promise<unknown> {
   if (!cfg.apiKey || /\s/.test(cfg.apiKey)) throw new Error('no key');
   let last: unknown = new Error('no models');
-  const end = Date.now() + cfg.budgetMs;
+  const wanted = prompt.generationConfig?.maxOutputTokens;
+  const end = Date.now() + (typeof wanted === 'number' && wanted <= VOICE_OUTPUT_TOKENS ? Math.min(cfg.budgetMs, CLAUDE_VOICE_BUDGET_MS) : cfg.budgetMs);
   for (const model of cfg.models) {
     if (signal?.aborted) throw signal.reason ?? new Error('aborted');
     const left = end - Date.now();
@@ -126,14 +132,17 @@ export function withClaudeText(base: AiProvider, cfg: ClaudeTextConfig, fetchImp
   if (!cfg.apiKey || cfg.models.length === 0) return base;
   // Kalit rad etilsa (401/403) har xabarda qayta urinish javobni bekorga sekinlashtiradi — bir muddat to'g'ridan-to'g'ri Gemini.
   let rejectedUntil = 0;
+  let rejections = 0;
   const generateJson = async (prompt: AiPrompt, signal?: AbortSignal): Promise<unknown> => {
     if (now() < rejectedUntil) return base.generateJson(prompt, signal);
     try {
-      return await claudeGenerateJson(cfg, prompt, signal, fetchImpl);
+      const reply = await claudeGenerateJson(cfg, prompt, signal, fetchImpl);
+      rejections = 0;
+      return reply;
     } catch (e) {
       if (signal?.aborted) throw e;
       const err = e as { status?: number; message?: string };
-      if (isRejectedKey(err.status)) rejectedUntil = now() + CLAUDE_REJECTED_PAUSE_MS;
+      if (isRejectedKey(err.status)) rejectedUntil = now() + Math.min(CLAUDE_REJECTED_MAX_MS, CLAUDE_REJECTED_PAUSE_MS * 6 ** rejections++);
       log(`Claude matn javobi ishlamadi (${err.status ?? err.message ?? 'xato'}), Gemini'ga o'tildi.`);
       return base.generateJson(prompt, signal);
     }

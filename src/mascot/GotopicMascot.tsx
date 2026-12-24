@@ -3,13 +3,13 @@
 import { memo, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { reducedMotion } from '../engine/reduce-motion';
 import { toEmotion, type AnyEmotion } from './alias';
-import { EMOTION_META, GESTURE_MS, MascotEmotion, type ClipName } from './emotions';
+import { EMOTION_META, GESTURE_MS, isMoodClip, MascotEmotion, type ClipName } from './emotions';
 import { frameFor, place, type Frame } from './frame';
 import { MascotBubble, type BubbleSide } from './MascotBubble';
 import { mascot, useMascot } from './controller';
 import { dressPoster, useDress, type DressName } from './dress';
 import { drawMouth, hasMouth, loadMouth, mouthNow, MOUTH_NONE } from './mouth';
-import { canPlay, clipMeta, mount, onBlocked, posterUrl, redraw, setClip, setSpeed, show, unmount, type View } from './player';
+import { canPlay, clipMeta, mount, onBlocked, posterUrl, redraw, setClip, setQuiet, setSpeed, show, unmount, type View } from './player';
 import { useHoriOutfit } from '../hori/outfit-context';
 import { OUTFITS, type OutfitName } from '../hori/outfits';
 import './mascot.css';
@@ -26,6 +26,8 @@ export type GotopicMascotProps = {
   react?: { emotion: AnyEmotion; ms?: number; key: number | string };
   /** Ekrandagi yagona katta Hori (suhbat): og'zi ovozga bog'lanadi va kuchsiz telefonda ham jonli bo'lishga harakat qiladi. */
   hero?: boolean;
+  /** Tuyg'usi saqlanadi, lekin harakati orasida dam oladi (o'quvchi gapirayotganda). */
+  quiet?: boolean;
   outfit?: OutfitName; frame?: Frame; clip?: ClipName; speed?: number; /** Qisqa ishora ham to'xtamay aylansin (faqat Animation Studio). */ loop?: boolean; className?: string; style?: CSSProperties; label?: string;
 };
 const TAPS = [MascotEmotion.Wink, MascotEmotion.Happy, MascotEmotion.Excited, MascotEmotion.Surprised];
@@ -40,7 +42,7 @@ function Live({ emotion, talks, say, ...p }: GotopicMascotProps) {
   return <Figure {...p} emotion={emotion === 'auto' || !emotion ? s.emotion : emotion} turn={emotion === 'auto' ? s.turn : 0} talks={talks} say={say ?? (talks ? s.say : null)} sayId={s.sayId} />;
 }
 
-function Figure({ emotion, size = 'medium', animated = true, showShadow = true, onTap, interactive = false, talks = false, say, sayId = 0, react, outfit, frame, clip, speed = 1, loop = false, hero = false, className = '', style, label, turn = 0 }: Omit<GotopicMascotProps, 'emotion'> & { emotion: AnyEmotion | 'auto'; turn?: number; sayId?: number }) {
+function Figure({ emotion, size = 'medium', animated = true, showShadow = true, onTap, interactive = false, talks = false, say, sayId = 0, react, outfit, frame, clip, speed = 1, loop = false, hero = false, quiet = false, className = '', style, label, turn = 0 }: Omit<GotopicMascotProps, 'emotion'> & { emotion: AnyEmotion | 'auto'; turn?: number; sayId?: number }) {
   const px = typeof size === 'number' ? size : MASCOT_SIZES[size];
   const fr = frame ?? frameFor(px);
   const worn = useHoriOutfit();
@@ -60,8 +62,8 @@ function Figure({ emotion, size = 'medium', animated = true, showShadow = true, 
   }, [gesture, live, loop, clip]); // eslint-disable-line react-hooks/exhaustive-deps
   // Libos hamma holatda bir xil: kofta rangi va bosh kiyim har klipda birga yuradi (dress.ts).
   const kit: DressName | null = wear === 'default' ? null : wear;
-  const dress = useDress(kit);
   const name = clip ?? EMOTION_META[now].clip;
+  const dress = useDress(kit, hero || isMoodClip(name));
   const tint = wear === 'default' ? null : OUTFITS[wear].tint;
 
   const box = useRef<HTMLSpanElement>(null), cv = useRef<HTMLCanvasElement>(null), view = useRef<View | null>(null), shade = useRef<HTMLElement>(null);
@@ -75,6 +77,7 @@ function Figure({ emotion, size = 'medium', animated = true, showShadow = true, 
     if (!w) return;
     view.current = w;
     w.lips = hero;
+    w.quiet = calm.current;
     w.tint = look.current.tint; w.dress = look.current.dress ?? null;
     let dead = false;
     w.onFrame = (lift) => { if (shade.current) shade.current.style.transform = `scale(${(1 - Math.min(0.45, lift * 2.6)).toFixed(3)})`; };
@@ -95,6 +98,8 @@ function Figure({ emotion, size = 'medium', animated = true, showShadow = true, 
 
   useEffect(() => { const w = view.current; if (w?.visible) void setClip(w, name); }, [name]);
   useEffect(() => { const w = view.current; if (turn && w?.visible && w.clip) void setClip(w, want.current, true); }, [turn]);
+  const calm = useRef(quiet); calm.current = quiet;
+  useEffect(() => { const w = view.current; if (w) setQuiet(w, quiet); }, [quiet, live]);
   const look = useRef({ tint, dress }); look.current = { tint, dress };
   useEffect(() => { const w = view.current; if (w) { w.tint = tint; w.dress = dress ?? null; redraw(w); } }, [tint, dress]);
   useEffect(() => { const w = view.current; if (w) setSpeed(w, speed); }, [speed, live, name]);

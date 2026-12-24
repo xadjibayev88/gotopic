@@ -26,6 +26,8 @@ export type View = {
   dress: Dress | null;
   /** Og'zi ovozga qarab ochiladi (suhbatdagi katta Hori). */
   lips?: boolean;
+  /** Tinglayapti: klip bir marta aylanadi, dam oladi va yana — yuzi tuyg'uda qoladi, lekin to'xtovsiz qimirlamaydi. */
+  quiet?: boolean;
   /** Har yangi kadrda: oyoq yerdan qancha ko'tarilgani (soya uchun). */
   onFrame?: (lift: number) => void; onSwap?: (clip: string) => void;
 };
@@ -100,18 +102,19 @@ function open(name: string): Clip {
     v.src = URL.createObjectURL(b); v.load();
   })).catch(() => false).then((ok) => { if (!ok) { clips.delete(name); if (v.src) URL.revokeObjectURL(v.src); } return ok; });
   const rvfc = v as HTMLVideoElement & { requestVideoFrameCallback?: (f: (now: number, m: { mediaTime: number }) => void) => number };
-  if (rvfc.requestVideoFrameCallback) { const tick = (_: number, m: { mediaTime: number }) => { if (name === CALM && m.mediaTime < c.at - 1) nap(c); c.at = m.mediaTime; c.fresh = true; rvfc.requestVideoFrameCallback!(tick); }; rvfc.requestVideoFrameCallback(tick); }
+  if (rvfc.requestVideoFrameCallback) { const tick = (_: number, m: { mediaTime: number }) => { if (m.mediaTime < c.at - 0.8 && restful(c)) nap(c); c.at = m.mediaTime; c.fresh = true; rvfc.requestVideoFrameCallback!(tick); }; rvfc.requestVideoFrameCallback(tick); }
   clips.set(name, c);
   const spare = [...clips.values()].filter((x) => !x.views.size && x !== c && ![...views].some((w) => w.want === x.name)).sort((a, b) => a.used - b.used);
   for (const x of spare.slice(0, Math.max(0, spare.length - KEEP))) { clips.delete(x.name); x.v.pause(); URL.revokeObjectURL(x.v.src); x.v.removeAttribute('src'); x.v.load(); }
   return c;
 }
 /** Tinch holat: bir marta nafas olib ko'z qisadi, keyin dam oladi — Hori to'xtovsiz qimirlab turmaydi. Aylanish boshi va oxiri bir xil kadr. */
-const CALM = 'idle', REST_MS = 5200;
+const CALM = 'idle', REST_MS = 5200, QUIET_MS = 2600;
+const restful = (c: Clip) => c.name === CALM || (c.views.size > 0 && [...c.views].every((w) => w.quiet));
 function nap(c: Clip) {
   c.v.pause();
   clearTimeout(c.rest);
-  c.rest = window.setTimeout(() => { c.rest = 0; sync(c); }, REST_MS);
+  c.rest = window.setTimeout(() => { c.rest = 0; sync(c); }, c.name === CALM ? REST_MS : QUIET_MS);
 }
 /** Klip faylini oldindan keshga oladi (birma-bir, dekodersiz): kerak bo'lganda darhol ochiladi. */
 const warmed = new Set<string>();
@@ -196,7 +199,7 @@ function wearOn(ctx: CanvasRenderingContext2D, d: Dress, clip: string, k: number
       ctx.clip('evenodd');
     }
     ctx.setTransform(a * z, e * z, b * z, f * z, tx * z, ty * z);
-    ctx.drawImage(d.img, x, y, w, h, l.o[0], l.o[1], w / d.scale, h / d.scale);
+    if (l.img) ctx.drawImage(l.img, x, y, w, h, l.o[0], l.o[1], w / d.scale, h / d.scale);
     ctx.restore();
   }
 }
@@ -237,6 +240,12 @@ export async function setClip(w: View, name: string, restart = false): Promise<v
 }
 /** Kiyim yoki rang o'zgarganda kutmasdan, turgan kadrning o'zida qayta chizadi. */
 export function redraw(w: View) { const c = w.clip, x = gpu(); if (c && x && w.visible && c.v.readyState >= 2) paint(x, c, [w]); }
+/** Tinglash ↔ gapirish: gap boshlansa dam olayotgan klip darhol uyg'onadi. */
+export function setQuiet(w: View, on: boolean) {
+  w.quiet = on;
+  const c = w.clip;
+  if (!on && c?.rest) { clearTimeout(c.rest); c.rest = 0; sync(c); }
+}
 export function setSpeed(w: View, r: number) { if (w.clip) w.clip.v.playbackRate = r; }
 /** O'ynatib bo'lmasa (iPhone quvvat tejash rejimi, GPU yo'qolishi) — komponent afishaga qaytadi. */
 export function onBlocked(f: () => void) { blocked.add(f); return () => { blocked.delete(f); }; }

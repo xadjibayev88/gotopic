@@ -4,9 +4,11 @@ import numpy as np
 from PIL import Image
 SRC,OUT=sys.argv[1],sys.argv[2];only=sys.argv[3].split(',') if len(sys.argv)>3 else None
 MAP=dict(salom='greeting',xursand='happy',hayajon='excited',oylash='thinking',idle='idle',kozqis='wink',xafa='sad',hayrat='surprised',uyqu='sleeping',tingla='listening',gapir='speaking',kubok='victory',dars='reading',dalda='motivation',galaba='levelUp',yur='walk',
-    suhbat='talk',ustoz='talkStrict',mehr='talkSoft',hazil='talkFun',bezori='talkCool',diqqat='attentive',zarba='hit',zarba2='hitHard',nokaut='knockout')
+    suhbat='talk',ustoz='talkStrict',mehr='talkSoft',hazil='talkFun',bezori='talkCool',diqqat='attentive',zarba='hit',zarba2='hitHard',nokaut='knockout',
+    shod='talkHappy',qiziq='talkCurious',hayron='talkSurprised',gurur='talkProud',yulduz='talkExcited',shubha='talkSkeptical',befarq='talkUnimpressed',jahl='talkFired',xavotir='talkNervous',afsus='talkSad',xotir='talkCalm')
 PEAK=dict(salom=.95,xursand=.36,hayajon=.9,oylash=1.0,kozqis=.8,xafa=1.4,hayrat=.42,dalda=1.1,uyqu=1.,tingla=.3,gapir=.85,galaba=.42,dars=.6,kubok=1.1,idle=.3,yur=.25,
-    suhbat=.7,ustoz=.8,mehr=.8,hazil=.8,bezori=.7,diqqat=.35,zarba=.25,zarba2=.4,nokaut=.45)
+    suhbat=.7,ustoz=.8,mehr=.8,hazil=.8,bezori=.7,diqqat=.35,zarba=.25,zarba2=.4,nokaut=.45,
+    shod=1.45,qiziq=.6,hayron=.5,gurur=.92,yulduz=.42,shubha=1.6,befarq=1.2,jahl=.6,xavotir=.9,afsus=1.2,xotir=1.2)
 W,H=480,540;os.makedirs(OUT,exist_ok=True);mf=OUT+'/meta.json';meta=json.load(open(mf)) if os.path.exists(mf) else {}
 for n in sorted(os.listdir(SRC)):
     nm=MAP.get(n,n)

@@ -5,6 +5,9 @@ export enum MascotEmotion {
   Sleeping = 'sleeping', Listening = 'listening', Speaking = 'speaking', Victory = 'victory', Reading = 'reading', Motivation = 'motivation', LevelUp = 'levelUp',
   // Ovozli suhbat: diqqat bilan tinglash, har xarakterning o'z gapirish harakati (og'iz ovozga bog'langan) va o'yindagi zarbalar.
   Attentive = 'attentive', Talk = 'talk', TalkStrict = 'talkStrict', TalkSoft = 'talkSoft', TalkFun = 'talkFun', TalkCool = 'talkCool',
+  // Har gapning tuyg'usi: yuzi va qo'llari shu tuyg'uda, og'zi esa ovozga bog'langan.
+  TalkHappy = 'talkHappy', TalkCurious = 'talkCurious', TalkSurprised = 'talkSurprised', TalkProud = 'talkProud', TalkExcited = 'talkExcited', TalkSkeptical = 'talkSkeptical',
+  TalkUnimpressed = 'talkUnimpressed', TalkFired = 'talkFired', TalkNervous = 'talkNervous', TalkSad = 'talkSad', TalkCalm = 'talkCalm',
   Hit = 'hit', HitHard = 'hitHard', Knockout = 'knockout',
 }
 export const MASCOT_EMOTIONS = Object.values(MascotEmotion);
@@ -35,11 +38,24 @@ export const EMOTION_META: Record<MascotEmotion, EmotionMeta> = {
   talkSoft: { clip: 'talkSoft', title: 'Suhbat: mehribon', ms: 4000, priority: 1 },
   talkFun: { clip: 'talkFun', title: 'Suhbat: hazilkash', ms: 2400, priority: 1 },
   talkCool: { clip: 'talkCool', title: 'Suhbat: bezori', ms: 3600, priority: 1 },
+  talkHappy: { clip: 'talkHappy', title: 'Suhbat: quvnoq', ms: 2400, priority: 1 },
+  talkCurious: { clip: 'talkCurious', title: 'Suhbat: qiziqish', ms: 2800, priority: 1 },
+  talkSurprised: { clip: 'talkSurprised', title: 'Suhbat: hayrat', ms: 2400, priority: 1 },
+  talkProud: { clip: 'talkProud', title: "Suhbat: g'urur", ms: 2800, priority: 1 },
+  talkExcited: { clip: 'talkExcited', title: 'Suhbat: hayajon', ms: 2000, priority: 1 },
+  talkSkeptical: { clip: 'talkSkeptical', title: 'Suhbat: shubha', ms: 2800, priority: 1 },
+  talkUnimpressed: { clip: 'talkUnimpressed', title: 'Suhbat: hafsalasi pir', ms: 3000, priority: 1 },
+  talkFired: { clip: 'talkFired', title: 'Suhbat: jahl', ms: 1800, priority: 1 },
+  talkNervous: { clip: 'talkNervous', title: 'Suhbat: xavotir', ms: 2400, priority: 1 },
+  talkSad: { clip: 'talkSad', title: 'Suhbat: afsus', ms: 3000, priority: 1 },
+  talkCalm: { clip: 'talkCalm', title: 'Suhbat: xotirjam', ms: 3200, priority: 1 },
   hit: { clip: 'hit', title: 'Zarba', ms: 1000, priority: 4 },
   hitHard: { clip: 'hitHard', title: 'Kuchli zarba', ms: 1300, priority: 5 },
   knockout: { clip: 'knockout', title: 'Nokaut', ms: 2400, priority: 6 },
 };
 /** Qisqa ishoralar: turg'un holat qilib berilsa ham shuncha ms o'ynaydi, keyin Hori tinch turadi (cheksiz sakramaydi, qo'l silkitmaydi). */
 export const GESTURE_MS: Partial<Record<MascotEmotion, number>> = { greeting: 2500, happy: 3000, excited: 4000, wink: 2000, surprised: 2000, motivation: 4800 };
+/** Suhbat tuyg'ulari: kiyimi alohida varaqda (dress.ts) — faqat suhbat ekranida yuklanadi. */
+export const isMoodClip = (c: string) => /^talk(Happy|Curious|Surprised|Proud|Excited|Skeptical|Unimpressed|Fired|Nervous|Sad|Calm)$/.test(c);
 /** Doimiy holat bo'la oladigan emotsiyalar (sahifa/mashq holati); qolganlari reaksiya: tugagach holatga qaytadi. */
 export const isMascotEmotion = (v: unknown): v is MascotEmotion => typeof v === 'string' && v in EMOTION_META;
