@@ -8,7 +8,7 @@ export type IconName =
   | 'warning' | 'info' | 'star' | 'trophy' | 'wheel' | 'arrow' | 'back' | 'gift' | 'target' | 'brain' | 'globe'
   | 'sparkle' | 'crown' | 'medal' | 'calendar' | 'share' | 'logout' | 'user' | 'card' | 'receipt' | 'palette' | 'sun'
   | 'moon' | 'headphones' | 'pencil' | 'refresh' | 'mute' | 'history' | 'bolt' | 'heart' | 'flame' | 'puzzle'
-  | 'shield' | 'bell' | 'clock' | 'film' | 'leaf' | 'compass' | 'letters';
+  | 'shield' | 'bell' | 'clock' | 'film' | 'leaf' | 'compass' | 'letters' | 'story' | 'copy' | 'download' | 'send';
 
 const S = { fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
 /** Ikki tonli to'ldirish: rang har doim joylashgan karta matnidan olinadi. */
@@ -141,6 +141,10 @@ const P: Record<IconName, ReactNode> = {
       <path d="M12 11.5l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z" fill="currentColor" />
     </>
   ),
+  story: <g fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="12" cy="12" r="8.6" strokeDasharray="6.2 3.6" /><path d="M12 8.6v6.8M8.6 12h6.8" /></g>,
+  copy: <g fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="3" fill="currentColor" fillOpacity=".16" /><path d="M15.5 5.5A2 2 0 0 0 13.5 4H6.5A2.5 2.5 0 0 0 4 6.5v7a2 2 0 0 0 1.5 2" /></g>,
+  download: <path d="M12 4.5v10M7.5 10.5L12 15l4.5-4.5M5 19.5h14" {...S} />,
+  send: <path d="M12 19V5.5M6 11.2l6-6 6 6" {...S} strokeWidth={2.4} />,
   share: (
     <g fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 15V4M8 7.5 12 3.5l4 4" /><path d="M7 11H6a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a2 2 0 0 0-2-2h-1" /></g>
   ),

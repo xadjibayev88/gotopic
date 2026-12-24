@@ -65,7 +65,19 @@ describe('voice server helpers', () => {
     expect(typeof req).not.toBe('string');
     expect(JSON.stringify(feedbackBody(req as never, 'm'))).toContain('responseSchema');
     const fb = cleanFeedback({ summary: 'ok', strengths: ['a', 5, ''], growth: [{ text: 'x', example: 'e' }, {}], words: [{ fr: 'le chat', uz: 'yo‘lbars' }, { fr: '' }], extra: 1 });
-    expect(fb).toEqual({ summary: 'ok', strengths: ['a'], growth: [{ text: 'x', example: 'e', better: '' }], words: [{ fr: 'le chat', uz: 'yo‘lbars' }] });
+    expect(fb).toEqual({ summary: 'ok', strengths: ['a'], growth: [{ text: 'x', example: 'e', better: '' }], words: [{ fr: 'le chat', uz: 'yo‘lbars' }], next: [], scores: null, level: null });
+  });
+  it('keeps scores only when the learner spoke enough, and never an out-of-range mark or level', () => {
+    const marks = { grammar: 62, vocabulary: 55.4, interaction: 70, level: 'TOPIK 2', next: [{ fr: '주말에 뭐 해요?', uz: 'Dam olish kuni nima qilasiz?' }] };
+    expect(cleanFeedback({ ...marks, enough: true })).toMatchObject({ scores: { grammar: 62, vocabulary: 55, interaction: 70 }, level: 'TOPIK 2', next: marks.next });
+    expect(cleanFeedback({ ...marks, enough: false })).toMatchObject({ scores: null, level: null });
+    expect(cleanFeedback({ ...marks, enough: true, grammar: 400 })).toMatchObject({ scores: null, level: null });
+    expect(cleanFeedback({ ...marks, enough: true, level: 'C2' }).level).toBeNull();
+  });
+  it('writes the review in every interface language', () => {
+    const turns = [{ role: 'user', text: '안녕하세요' }, { role: 'user', text: '저는 알리예요' }];
+    for (const lang of ['tr', 'ja', 'hi', 'id'] as const) expect(parseFeedbackRequest({ turns, lang })).toMatchObject({ lang });
+    expect(parseFeedbackRequest({ turns, lang: 'constructor' })).toMatchObject({ lang: 'uz' });
   });
 });
 

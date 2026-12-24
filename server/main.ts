@@ -19,6 +19,7 @@ import { clearCookie, createSessionToken, currentAiSubject, currentUserId, delet
 import { activePlan, click, createCardOrder, createOrder, decideOrder, isAdmin, orderStatus, receiptOf, receiptOwner, reviewOrders, payme, paymeAuthError, paymeAuthorized, paymeInternalError, plansPayload } from './billing.ts';
 import { adminChats, bot, botUsername, createLinkCode, startBot } from './bot.ts';
 import { friendRoutes } from './friend-routes.ts';
+import { shareRoutes } from './share.ts';
 import { reminderState, setReminders } from './retention.ts';
 import { decideReview, myReview, pendingReviews, publicReviews, recentPurchases, stats, submitReview } from './social.ts';
 import { aiConfigProblems, loadAiRuntimeConfig } from './ai-config.ts';
@@ -33,7 +34,8 @@ import { createGeminiApiProvider } from './gemini-api-provider.ts';
 import { claudeTextConfigFromEnv, withClaudeText } from './claude-text-provider.ts';
 import { createAiKeyAlerter } from './ai-alerts.ts';
 import { createLiveTokenRoute, liveSetup, mintGeminiLiveToken } from './live-route.ts';
-import { liveCandidates, pickLive, probeLive, type LiveCandidate } from './live-probe.ts';
+import { LIVE_MODEL_DEFAULT, liveCandidates, pickLive, probeLive, type LiveCandidate } from './live-probe.ts';
+import { CHARACTERS, personaVoice, VOICE_CHOICES } from './personas.ts';
 import { liveInstruction, parseTutorRequest } from './tutor.ts';
 import { adsConfigScript, appAdsTxt, createKeyCache, verifySsv } from './admob-ssv.ts';
 import { registerClientLogRoute, type RouteTable } from './client-log.ts';
@@ -86,6 +88,7 @@ const BUCKETS: Record<string, Bucket> = {
   ludo: { perMinute: 12, perDay: 300 },
   billing: { perMinute: 10, perDay: 100 },
   friends: { perMinute: 20, perDay: 600 },
+  share: { perMinute: 20, perDay: 1500 },
   live: { perMinute: 4, perDay: num('LIVE_TOKENS_PER_DAY', 40) },
 };
 const hits = new Map<string, number[]>();
@@ -582,7 +585,7 @@ const routeHandlers: RouteTable = Object.freeze(registerClientLogRoute({
       ttsTier: ttsReady ? 'gemini' : aiReady ? 'browser' : 'text',
       ttsProvider: ttsReady ? (AI_PROVIDER_MODE === 'gemini-api' ? 'google-gemini-api' : 'google-agent-platform') : null,
       audioTags: false,
-      voices: ttsReady ? [{ name: 'Hori', id: GOOGLE_TTS_VOICE }] : [],
+      voices: ttsReady || liveReady() ? [{ name: 'Xarakterga mos', id: '' }, ...VOICE_CHOICES.map((id) => ({ name: id, id }))] : [],
       sessionMinutes: premium ? Math.max(SESSION_MIN, num('VOICE_SESSION_MINUTES_SUPER', 30)) : Math.min(SESSION_MIN, FREE_VOICE_MIN) + bonusMin(req),
       rewardMinutes: REWARD_VIVI_MIN,
       rewardsLeft: premium ? 0 : bonusClaimsLeft(req),
@@ -969,21 +972,37 @@ const gatedAiRoutes = enabledAiRoutes(aiRouteHandlers, {
   quotaReservationReady: AI_QUOTA_RESERVATION_MIDDLEWARE_READY,
 });
 // Gemini Live: faqat bepul Gemini API rejimida, AI to'liq yoqilganda va LIVE_DISABLED=1 bo'lmaganda.
-const LIVE_MODEL = env.GEMINI_LIVE_MODEL || 'gemini-3.8-live';
+const LIVE_MODEL = env.GEMINI_LIVE_MODEL || LIVE_MODEL_DEFAULT;
 // Kalit faqat AI sozlamalari modulidan olinadi (main.ts o'zi provayder kalitlarini o'qimaydi).
 const LIVE_API_KEY = geminiApiProviderConfigFromEnv(process.env).apiKey ?? '';
 function liveReady(): boolean {
   return AI_PROVIDER_MODE === 'gemini-api' && env.LIVE_DISABLED !== '1' && !!LIVE_API_KEY && aiRoutesEffectivelyReady();
 }
 let liveNow: LiveCandidate = { model: LIVE_MODEL, version: 'v1alpha' };
+const liveVoicesOff = new Set<string>();
 /** Ishga tushganda bir marta: Live haqiqatan ulanadimi, qaysi model/versiya bilan (natija logda). */
 async function checkLive(): Promise<void> {
   if (!liveReady() || env.LIVE_PROBE === '0') return;
   const picked = await pickLive(liveCandidates(LIVE_MODEL), (c) => probeLive(c, {
     apiKey: LIVE_API_KEY,
-    setup: (model) => liveSetup({ model, voice: GOOGLE_TTS_VOICE, instruction: 'Sen Hori.', react: true, manualVad: true }),
+    setup: (model, plain) => liveSetup({ model, voice: GOOGLE_TTS_VOICE, instruction: 'Sen Hori.', react: true, manualVad: true, ...(plain ? {} : { lang: 'uz' }) }),
   }), (m) => console.log(m));
-  if (picked) liveNow = picked;
+  if (!picked) return;
+  liveNow = picked;
+  // Xarakter ovozlari ham bir martadan sinaladi: qabul qilinmagani o'rniga asosiy ovoz gapiradi.
+  for (const voice of new Set([...CHARACTERS.map((c) => personaVoice(c, '', GOOGLE_TTS_VOICE)), ...VOICE_CHOICES])) {
+    const r = await probeLive(picked, {
+      apiKey: LIVE_API_KEY,
+      setup: (model, plain) => liveSetup({ model, voice, instruction: 'Sen Hori.', react: false, manualVad: true, ...(plain ? {} : { lang: 'uz' }) }),
+    });
+    if (!r.ok && r.code) { liveVoicesOff.add(voice); console.log(`Jonli ovoz «${voice}» qabul qilinmadi: ${r.code} ${r.reason}`); }
+  }
+}
+/** Shu so'rovdagi xarakter yoki qo'lda tanlangan ovoz; model qabul qilmagani — asosiy ovoz. */
+function liveVoice(body: unknown): string {
+  const b = (body ?? {}) as Record<string, unknown>;
+  const voice = personaVoice(b.character, b.voice, GOOGLE_TTS_VOICE);
+  return liveVoicesOff.has(voice) ? GOOGLE_TTS_VOICE : voice;
 }
 const liveTokenRoute = createLiveTokenRoute({
   enabled: liveReady,
@@ -1004,7 +1023,7 @@ const liveTokenRoute = createLiveTokenRoute({
   },
   mintToken: (minutes, signal, version) => mintGeminiLiveToken(LIVE_API_KEY, minutes, signal, fetch, version),
   live: () => liveNow,
-  voice: GOOGLE_TTS_VOICE,
+  voice: liveVoice,
   respond: json,
 });
 const social = friendRoutes({
@@ -1015,7 +1034,24 @@ const social = friendRoutes({
   notifyCall: (to, from) => void bot()?.notifyCall(to, from),
   reminders: { get: reminderState, set: setReminders },
 });
-const routes = Object.freeze({ ...routeHandlers, ...social, ...consentRouteHandlers, ...gatedAiRoutes });
+const share = shareRoutes({
+  json, readBody, originOk,
+  limited: (req) => take('share', clientIp(req)),
+  telegramUser: (initData) => {
+    try {
+      return env.TELEGRAM_BOT_TOKEN ? verifyTelegramWebApp(initData, env.TELEGRAM_BOT_TOKEN) : null;
+    } catch {
+      return null;
+    }
+  },
+  telegram: async (method, body) => {
+    const r = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/${method}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(8000) });
+    return ((await r.json()) as { result?: unknown }).result;
+  },
+  fileName: 'gotopic.jpg',
+  button: "🐯 Go Topic'ni ochish",
+});
+const routes = Object.freeze({ ...routeHandlers, ...social, ...share, ...consentRouteHandlers, ...gatedAiRoutes });
 
 // ---------- Statik fayllar ----------
 async function serveStatic(req: IncomingMessage, res: ServerResponse) {

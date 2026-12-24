@@ -41,15 +41,25 @@ export interface LiveRouteDeps {
   mintToken: (minutes: number, signal: AbortSignal, version: LiveApiVersion) => Promise<string | null>;
   /** Hozir ishlayotgan model va API versiyasi (server/live-probe.ts tanlaydi). */
   live: () => LiveCandidate;
-  voice: string;
+  /** Asosiy ovoz va shu so'rov (xarakter, tanlangan ovoz) uchun ovoz. */
+  voice: (body: unknown) => string;
   respond: (res: ServerResponse, status: number, body: unknown) => void;
 }
 
+/**
+ * Ovozning asosiy tili. Berilmasa tayyor ovozlar inglizcha talaffuzga moslashadi (Google hujjati: live-api/capabilities),
+ * o'zbekcha gap ham «inglizcha» eshitilardi. Koreyscha so'zlarni ovoz o'zi koreyscha o'qiydi.
+ */
+export const LIVE_LANGUAGE: Readonly<Record<string, string>> = Object.freeze({
+  uz: 'uz', ru: 'ru', en: 'en-US', kk: 'kk', ky: 'ky', tg: 'tg', tr: 'tr', zh: 'zh-Hans', hi: 'hi', ko: 'ko', ja: 'ja', id: 'id',
+});
+
 /** Live sozlamasi — brauzer ham, serverning o'z sinovi ham aynan shuni yuboradi. */
-export function liveSetup(o: { model: string; voice: string; instruction: string; react: boolean; manualVad: boolean }) {
+export function liveSetup(o: { model: string; voice: string; instruction: string; react: boolean; manualVad: boolean; lang?: string }) {
+  const languageCode = o.lang ? LIVE_LANGUAGE[o.lang] : undefined;
   return {
     model: `models/${o.model}`,
-    generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: o.voice } } } },
+    generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: o.voice } }, ...(languageCode ? { languageCode } : {}) } },
     systemInstruction: { parts: [{ text: o.instruction }] },
     inputAudioTranscription: {},
     outputAudioTranscription: {},
@@ -84,7 +94,7 @@ export function createLiveTokenRoute(d: LiveRouteDeps) {
     if (typeof instr !== 'string') return d.respond(res, 400, { code: 'bad_request', message: instr.text });
 
     const minutes = Math.max(1, Math.floor(left));
-    const { model, version } = d.live();
+    const { model, version, plain } = d.live();
     let token: string | null = null;
     try {
       token = await d.mintToken(minutes, AbortSignal.timeout(15_000), version);
@@ -93,12 +103,12 @@ export function createLiveTokenRoute(d: LiveRouteDeps) {
     }
     if (!token) return d.respond(res, 503, { code: 'upstream', message: 'Jonli rejimga ulanib bo‘lmadi — oddiy suhbatda davom eting.' });
     if (!premium) d.markStarted(req);
-    const b = (body ?? {}) as { react?: unknown; vad?: unknown };
+    const b = (body ?? {}) as { react?: unknown; vad?: unknown; lang?: unknown };
     d.respond(res, 200, {
       token,
       minutes,
       wsUrl: liveWsUrl(version),
-      setup: liveSetup({ model, voice: d.voice, instruction: instr, react: b.react === true, manualVad: b.vad === 'manual' }),
+      setup: liveSetup({ model, voice: d.voice(body), instruction: instr, react: b.react === true, manualVad: b.vad === 'manual', ...(!plain && typeof b.lang === 'string' ? { lang: b.lang } : {}) }),
     });
   };
 }

@@ -1,8 +1,11 @@
-// Hori'ning 15 emotsiyasi (yangi 3D model). Har biri — alohida animatsiya: src/mascot/clips/<nom>.{webm,mp4,webp}.
+// Hori'ning emotsiyalari (yangi 3D model). Har biri — alohida animatsiya: src/mascot/clips/<nom>.{webm,mp4,webp}.
 // Nomlar enum orqali ishlatiladi; tasodifiy tanlash yo'q — qaysi voqeada qaysi emotsiya chiqishi events.ts da.
 export enum MascotEmotion {
   Greeting = 'greeting', Happy = 'happy', Excited = 'excited', Thinking = 'thinking', Blinking = 'blinking', Wink = 'wink', Sad = 'sad', Surprised = 'surprised',
   Sleeping = 'sleeping', Listening = 'listening', Speaking = 'speaking', Victory = 'victory', Reading = 'reading', Motivation = 'motivation', LevelUp = 'levelUp',
+  // Ovozli suhbat: diqqat bilan tinglash, har xarakterning o'z gapirish harakati (og'iz ovozga bog'langan) va o'yindagi zarbalar.
+  Attentive = 'attentive', Talk = 'talk', TalkStrict = 'talkStrict', TalkSoft = 'talkSoft', TalkFun = 'talkFun', TalkCool = 'talkCool',
+  Hit = 'hit', HitHard = 'hitHard', Knockout = 'knockout',
 }
 export const MASCOT_EMOTIONS = Object.values(MascotEmotion);
 
@@ -26,6 +29,15 @@ export const EMOTION_META: Record<MascotEmotion, EmotionMeta> = {
   reading: { clip: 'reading', title: "O'qish", ms: 3000, priority: 1 },
   motivation: { clip: 'motivation', title: 'Dalda', ms: 2400, priority: 3 },
   levelUp: { clip: 'levelUp', title: 'Yangi daraja', ms: 6000, priority: 6 },
+  attentive: { clip: 'attentive', title: 'Diqqat bilan tinglash', ms: 3600, priority: 1 },
+  talk: { clip: 'talk', title: 'Suhbat', ms: 4000, priority: 1 },
+  talkStrict: { clip: 'talkStrict', title: 'Suhbat: professor', ms: 3200, priority: 1 },
+  talkSoft: { clip: 'talkSoft', title: 'Suhbat: mehribon', ms: 4000, priority: 1 },
+  talkFun: { clip: 'talkFun', title: 'Suhbat: hazilkash', ms: 2400, priority: 1 },
+  talkCool: { clip: 'talkCool', title: 'Suhbat: bezori', ms: 3600, priority: 1 },
+  hit: { clip: 'hit', title: 'Zarba', ms: 1000, priority: 4 },
+  hitHard: { clip: 'hitHard', title: 'Kuchli zarba', ms: 1300, priority: 5 },
+  knockout: { clip: 'knockout', title: 'Nokaut', ms: 2400, priority: 6 },
 };
 /** Qisqa ishoralar: turg'un holat qilib berilsa ham shuncha ms o'ynaydi, keyin Hori tinch turadi (cheksiz sakramaydi, qo'l silkitmaydi). */
 export const GESTURE_MS: Partial<Record<MascotEmotion, number>> = { greeting: 2500, happy: 3000, excited: 4000, wink: 2000, surprised: 2000, motivation: 4800 };

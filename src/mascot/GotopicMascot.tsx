@@ -8,6 +8,7 @@ import { frameFor, place, type Frame } from './frame';
 import { MascotBubble, type BubbleSide } from './MascotBubble';
 import { mascot, useMascot } from './controller';
 import { dressPoster, useDress, type DressName } from './dress';
+import { drawMouth, hasMouth, loadMouth, mouthNow, MOUTH_NONE } from './mouth';
 import { canPlay, clipMeta, mount, onBlocked, posterUrl, redraw, setClip, setSpeed, show, unmount, type View } from './player';
 import { useHoriOutfit } from '../hori/outfit-context';
 import { OUTFITS, type OutfitName } from '../hori/outfits';
@@ -23,6 +24,8 @@ export type GotopicMascotProps = {
   talks?: BubbleSide | false; say?: string | null;
   /** Bir martalik reaksiya: `key` o'zgarganda o'ynaydi va `emotion` ga qaytadi. */
   react?: { emotion: AnyEmotion; ms?: number; key: number | string };
+  /** Ekrandagi yagona katta Hori (suhbat): og'zi ovozga bog'lanadi va kuchsiz telefonda ham jonli bo'lishga harakat qiladi. */
+  hero?: boolean;
   outfit?: OutfitName; frame?: Frame; clip?: ClipName; speed?: number; /** Qisqa ishora ham to'xtamay aylansin (faqat Animation Studio). */ loop?: boolean; className?: string; style?: CSSProperties; label?: string;
 };
 const TAPS = [MascotEmotion.Wink, MascotEmotion.Happy, MascotEmotion.Excited, MascotEmotion.Surprised];
@@ -37,7 +40,7 @@ function Live({ emotion, talks, say, ...p }: GotopicMascotProps) {
   return <Figure {...p} emotion={emotion === 'auto' || !emotion ? s.emotion : emotion} turn={emotion === 'auto' ? s.turn : 0} talks={talks} say={say ?? (talks ? s.say : null)} sayId={s.sayId} />;
 }
 
-function Figure({ emotion, size = 'medium', animated = true, showShadow = true, onTap, interactive = false, talks = false, say, sayId = 0, react, outfit, frame, clip, speed = 1, loop = false, className = '', style, label, turn = 0 }: Omit<GotopicMascotProps, 'emotion'> & { emotion: AnyEmotion | 'auto'; turn?: number; sayId?: number }) {
+function Figure({ emotion, size = 'medium', animated = true, showShadow = true, onTap, interactive = false, talks = false, say, sayId = 0, react, outfit, frame, clip, speed = 1, loop = false, hero = false, className = '', style, label, turn = 0 }: Omit<GotopicMascotProps, 'emotion'> & { emotion: AnyEmotion | 'auto'; turn?: number; sayId?: number }) {
   const px = typeof size === 'number' ? size : MASCOT_SIZES[size];
   const fr = frame ?? frameFor(px);
   const worn = useHoriOutfit();
@@ -67,10 +70,11 @@ function Figure({ emotion, size = 'medium', animated = true, showShadow = true, 
   const want = useRef(name); want.current = name;
 
   useEffect(() => {
-    if (!runs || still() || !canPlay()) return;
+    if (!runs || still() || !canPlay(hero)) return;
     const w = cv.current && mount(cv.current);
     if (!w) return;
     view.current = w;
+    w.lips = hero;
     w.tint = look.current.tint; w.dress = look.current.dress ?? null;
     let dead = false;
     w.onFrame = (lift) => { if (shade.current) shade.current.style.transform = `scale(${(1 - Math.min(0.45, lift * 2.6)).toFixed(3)})`; };
@@ -95,6 +99,28 @@ function Figure({ emotion, size = 'medium', animated = true, showShadow = true, 
   useEffect(() => { const w = view.current; if (w) { w.tint = tint; w.dress = dress ?? null; redraw(w); } }, [tint, dress]);
   useEffect(() => { const w = view.current; if (w) setSpeed(w, speed); }, [speed, live, name]);
 
+  // Video ishlamagan joyda (kuchsiz telefon): afisha ustida faqat og'iz chiziladi — Hori baribir gapiradi.
+  const [lips, setLips] = useState(false);
+  useEffect(() => {
+    if (!hero || live || !runs || !hasMouth(name) || still()) { setLips(false); return; }
+    let on = true, raf = 0, last = -2;
+    void loadMouth(name).then((d) => {
+      const ctx = d && cv.current?.getContext('2d');
+      if (!on || !d || !ctx) return;
+      setLips(true);
+      const step = () => {
+        raf = requestAnimationFrame(step);
+        const i = mouthNow();
+        if (i === last) return;
+        last = i;
+        ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+        if (i !== MOUTH_NONE) drawMouth(ctx, d, i, d.p);
+      };
+      raf = requestAnimationFrame(step);
+    });
+    return () => { on = false; cancelAnimationFrame(raf); };
+  }, [hero, live, runs, name]);
+
   const timer = useRef(0);
   useEffect(() => () => clearTimeout(timer.current), []);
   const play = (e: MascotEmotion, ms = EMOTION_META[e].ms) => { clearTimeout(timer.current); setOwn((o) => ({ e, n: (o?.n ?? 0) + 1 })); timer.current = window.setTimeout(() => setOwn(null), ms); };
@@ -115,7 +141,7 @@ function Figure({ emotion, size = 'medium', animated = true, showShadow = true, 
   const cw = Math.min(480, Math.round(px * at.width * dpr));
   const sw = Math.max(0.3, m.w) * at.width * 1.25;
   return (
-    <span ref={box} className={`mk ${live ? 'is-live' : ''} ${px >= 100 ? 'mk-enter' : ''} ${className}`} style={{ width: px, height: px, ...style }} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label || interactive || onTap || talks ? undefined : true} data-emotion={now}>
+    <span ref={box} className={`mk ${live ? 'is-live' : lips ? 'is-lips' : ''} ${px >= 100 ? 'mk-enter' : ''} ${className}`} style={{ width: px, height: px, ...style }} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label || interactive || onTap || talks ? undefined : true} data-emotion={now}>
       {showShadow && fr === 'full' && <i ref={shade} className="mk-shadow" style={{ left: pct(at.left + m.cx * at.width - sw / 2), top: pct(at.top + m.foot * at.height - sw * 0.10), width: pct(sw), height: pct(sw * 0.17) }} />}
       <span className="mk-body">
         <img className="mk-still" src={(kit && dressPoster(kit, name)) ?? posterUrl(name)} alt="" style={spot} draggable={false} decoding="async" />
