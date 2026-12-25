@@ -6,13 +6,15 @@ import { dressPoster } from '../mascot/dress';
 import type { Frame } from '../mascot/frame';
 import { GotopicMascot, type MASCOT_SIZES } from '../mascot/GotopicMascot';
 import { posterUrl, preload } from '../mascot/player';
+import { thrifty } from '../engine/calm';
 import type { EmotionName } from './emotions';
 import type { OutfitName } from './outfits';
 
 export const stillUrl = (e: EmotionName) => posterUrl(EMOTION_META[toEmotion(e)].clip);
 export const wearUrl = (o: OutfitName) => (o === 'default' ? undefined : dressPoster(o, 'idle')) ?? posterUrl('idle');
-/** Darsda birinchi kerak bo'ladigan kliplar ilova bo'sh turganda yuklab qo'yiladi. */
-export const preloadHori = () => void preload(['idle', 'greeting', 'happy', 'sad', 'motivation', 'thinking', 'listening', 'excited', 'victory', 'sleeping']);
+/** Bosh sahifada bo'sh vaqtda faqat eng kerakli uch klip olinadi; qolgani dars boshlanganda (har klip ~160 KB, trafik bekorga ketmasin). */
+export const preloadHori = () => { if (!thrifty()) void preload(['idle', 'happy', 'sad']); };
+export const preloadHoriLesson = () => { if (!thrifty()) void preload(['happy', 'sad', 'thinking', 'motivation', 'listening', 'excited', 'victory']); };
 
 export type HoriProps = {
   emotion?: EmotionName; outfit?: OutfitName; size?: number | keyof typeof MASCOT_SIZES; interactive?: boolean; animation?: 'auto' | 'still';

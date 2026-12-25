@@ -29,6 +29,7 @@ import type { SessionConfig } from './screens/Session';
 import { WeekStrip } from './screens/Result';
 import { Mascot } from './components/Mascot';
 import { preloadHori } from './hori/HoriMascot';
+import { whenCalm } from './engine/calm';
 import { GotopicMascot } from './mascot/GotopicMascot';
 import { bindMascot } from './mascot/bindings';
 import { SAY } from './mascot/events';
@@ -73,8 +74,8 @@ const Games = lazy(loaders.Games);
 const Write = lazy(loaders.Write);
 const Session = lazy(loaders.Session);
 if (typeof window !== 'undefined') {
-  const idle = (window as Window & { requestIdleCallback?: (f: () => void) => void }).requestIdleCallback ?? ((f: () => void) => setTimeout(f, 1500));
-  idle(() => Object.values(loaders).forEach((l) => void l().catch(() => undefined)));
+  // Birinchi ekran, shrift va rasmlar navbatini egallamasin: qolgan sahifalar kodi keyin yuklanadi.
+  whenCalm(() => Object.values(loaders).forEach((l) => void l().catch(() => undefined)));
 }
 
 /** Ekran kengligi sharti (o'ng/chap panellar faqat kompyuterda chiziladi). */
@@ -241,8 +242,7 @@ function LevelWatcher({ hold }: { hold: boolean }) {
 export function App() {
   const { state } = useStore();
   useEffect(() => {
-    const t = window.setTimeout(preloadHori, 1800);
-    return () => clearTimeout(t);
+    return whenCalm(preloadHori);
   }, []);
   useEffect(bindMascot, []);
   return <HoriOutfit.Provider value={currentLook(state)}><AppBody /></HoriOutfit.Provider>;

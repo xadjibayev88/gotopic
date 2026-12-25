@@ -24,6 +24,7 @@
 .hw-dots i.on { background: var(--primary); }
 .hw-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
 .hw-acts button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 8px 12px; border: 0; border-radius: 26px; background: var(--primary-tint); color: var(--primary); font: 700 16px/1.2 var(--font); cursor: pointer; transition: background 240ms var(--ease), color 240ms var(--ease); }
+html[data-theme='light'] .hw-ghostbtn { color: color-mix(in srgb, var(--primary) 72%, #1B1340); }
 .hw-acts .hw-next.go { background: var(--hw-go); color: #fff; }
 .hw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 8px; }
 .hw-grid.words { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }

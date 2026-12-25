@@ -272,7 +272,7 @@ export function VoiceHub() {
       <div className="voice-intro">
         <div className="intro-hero">
           <h1>Yangi Hori bilan tanishing</h1>
-          <KruaLive cue={{ state: 'idle', face: 'happy', action: 'wave' }} size={220} />
+          <KruaLive cue={{ state: 'idle', face: 'happy', action: 'wave' }} size={184} />
           <ul className="intro-beats">
             <li>🤝 Do'stona</li>
             <li>🧘 Sabrli</li>

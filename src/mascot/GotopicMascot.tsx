@@ -149,7 +149,7 @@ function Figure({ emotion, size = 'medium', animated = true, showShadow = true, 
     <span ref={box} className={`mk ${live ? 'is-live' : lips ? 'is-lips' : ''} ${px >= 100 ? 'mk-enter' : ''} ${className}`} style={{ width: px, height: px, ...style }} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label || interactive || onTap || talks ? undefined : true} data-emotion={now}>
       {showShadow && fr === 'full' && <i ref={shade} className="mk-shadow" style={{ left: pct(at.left + m.cx * at.width - sw / 2), top: pct(at.top + m.foot * at.height - sw * 0.10), width: pct(sw), height: pct(sw * 0.17) }} />}
       <span className="mk-body">
-        <img className="mk-still" src={(kit && dressPoster(kit, name)) ?? posterUrl(name)} alt="" style={spot} draggable={false} decoding="async" />
+        <img className="mk-still" src={(kit && dressPoster(kit, name)) ?? posterUrl(name)} alt="" style={spot} draggable={false} decoding="async" fetchPriority={px >= 100 ? 'high' : 'low'} />
         {runs && <canvas ref={cv} className="mk-cv" style={spot} width={cw} height={Math.round(cw * 1.125)} />}
       </span>
       {(interactive || onTap) && <button type="button" className="mk-tap" aria-label="Hori" onClick={tap} />}

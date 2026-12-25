@@ -67,7 +67,7 @@ export function Profile({ onManageAiConsent }: { onManageAiConsent: () => void }
           {premium && <span className="gt-pill gold"><Ic name="crown" size={14} /> SUPER</span>}
           <span className="gt-pill"><Ic name="trophy" size={14} /> {`${LEAGUES[state.league.tier].name} liga`}</span>
         </div>
-        <div className="pf-acc" aria-hidden={!accOpen}>
+        <div className="pf-acc" {...(accOpen ? {} : { inert: '' })}>
           <div className="pf-acc-inner">
             <AccountCard onManageAiConsent={onManageAiConsent} />
           </div>
