@@ -16,6 +16,7 @@ import { cardBrand, groupCardNumber } from '../src/shared/card.ts';
 import { backupDue, backupPassword, sendBackup } from './backup.ts';
 import { contestReportDue, contestText, markContestSent } from './contest.ts';
 import { PLANS, hikeAt, hikeActive, activePlan, toUsd, usdRate, createCardOrder, createOrder, decideOrder, oldPriceUzs, onGrant, plansPayload, priceUzs, providers, visiblePlans, type PlanId } from './billing.ts';
+import { sendCard } from './wordcard.ts';
 
 type Tg = (method: string, body: Record<string, unknown>) => Promise<any>;
 type From = { id: number; first_name?: string; last_name?: string; username?: string };
@@ -680,7 +681,7 @@ export function startBot(token = env('TELEGRAM_BOT_TOKEN')): Bot | null {
     if ((process.env.RETENTION_REMINDERS ?? '1') === '0') return;
     for (const r of dueReminders()) {
       try {
-        await tg('sendMessage', { chat_id: r.chat, text: r.text, parse_mode: 'HTML', reply_markup: { inline_keyboard: [[{ text: r.kind === 'streak' ? '🔥 Seriyani saqlash' : r.kind === 'hike' ? '💎 Hozirgi narxda olish' : "🚀 Darsni boshlash", ...(r.kind === 'hike' ? { callback_data: 'plans' } : { web_app: { url: appUrl() } }) }], [{ text: '🔕 Eslatmasin', callback_data: 'rem_off' }]] } });
+        await sendCard(tg, r.chat, r.card, r.text, { inline_keyboard: [[{ text: r.kind === 'streak' ? '🔥 Seriyani saqlash' : r.kind === 'hike' ? '💎 Hozirgi narxda olish' : "🚀 Darsni boshlash", ...(r.kind === 'hike' ? { callback_data: 'plans' } : { web_app: { url: appUrl() } }) }], [{ text: '🔕 Eslatmasin', callback_data: 'rem_off' }]] });
         markSent(r.userId);
       } catch (e) {
         if ((e as { code?: number }).code === 403) markBlocked(r.userId);

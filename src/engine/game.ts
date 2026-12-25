@@ -1,6 +1,7 @@
 // O'yin mantiqi: XP, streak, yuraklar, olmoslar, liga, yutuqlar va SRS.
 // Hamma funksiyalar sof (pure): eski holatni olib, yangisini qaytaradi.
 import { ALL_LESSONS, COURSE } from '../data/course';
+import { recallNow, remember } from './memory';
 import { hashString, rng } from './random';
 import { addDays, dayKey, daysBetween, weekId, weekStart } from './time';
 
@@ -15,6 +16,10 @@ export interface WordStat {
   correct: number;
   wrong: number;
   lastSeen: number;
+  /** FSRS: barqarorlik (kun), qiyinlik (1–10), keyingi takror vaqti (ms) — `memory.ts`. */
+  st?: number;
+  df?: number;
+  due?: number;
 }
 
 export interface LeagueState {
@@ -51,6 +56,8 @@ export interface GameState {
   gameXpByDay?: Record<string, number>;
   /** O'yinlar rekordi (src/arcade): eng yaxshi natija va necha marta o'ynalgani. */
   arcade?: Partial<Record<'lanes' | 'wheel' | 'cloud' | 'rain' | 'spar', { best: number; plays: number }>>;
+  /** Qo'lda yozish: 1 — ustidan yozilgan, 2 — xotiradan yozilgan (screens/write). */
+  wrote?: Record<string, number>;
   chatMessages: number;
   /** AI ustoz suhbatidan lug'atga qo'shilgan so'zlar. */
   customWords: { fr: string; uz: string; addedAt: number }[];
@@ -301,14 +308,13 @@ export function updateWord(stat: WordStat | undefined, correct: boolean, now = D
     correct: s.correct + (correct ? 1 : 0),
     wrong: s.wrong + (correct ? 0 : 1),
     lastSeen: now,
+    ...remember(stat, correct, now),
   };
 }
 
-/** So'zning hozirgi "kuchi" (vaqt o'tishi bilan susayadi). 0..1 */
+/** So'zni hozir eslash ehtimoli (vaqt o'tishi bilan susayadi). 0..1 */
 export function wordRecall(stat: WordStat, now = Date.now()): number {
-  const days = (now - stat.lastSeen) / 86_400_000;
-  const halfLife = Math.pow(2, stat.strength) * 0.5; // kunlarda
-  return Math.pow(0.5, days / Math.max(0.25, halfLife));
+  return recallNow(stat, now);
 }
 
 // ---------- Dars natijasi ----------

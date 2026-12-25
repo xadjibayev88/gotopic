@@ -1,0 +1,79 @@
+{
+ "lang": "ko",
+ "name": "GoTopic",
+ "icon": "icon.png",
+ "word": "CardK",
+ "line": "CardL",
+ "looks": [
+  {
+   "bg": "#0B0D24",
+   "glow": [
+    "#7B5CF0",
+    "#E0479E"
+   ],
+   "ink": "#F3F4FF",
+   "soft": "rgba(238,240,255,0.76)",
+   "hot": "#FF8FD0",
+   "panel": "rgba(255,255,255,0.09)",
+   "edge": "rgba(255,255,255,0.17)",
+   "ghost": "rgba(238,240,255,0.07)"
+  },
+  {
+   "bg": "#F3F1FB",
+   "glow": [
+    "#CDBBFF",
+    "#FFC4E5"
+   ],
+   "ink": "#1A1640",
+   "soft": "#625F7D",
+   "hot": "#7B5CF0",
+   "panel": "#FFFFFF",
+   "edge": "rgba(26,22,64,0.08)",
+   "ghost": "rgba(123,92,240,0.12)"
+  },
+  {
+   "bg": "#7B5CF0",
+   "grad": [
+    "#7B5CF0",
+    "#E0479E"
+   ],
+   "glow": [
+    "#9C82FF",
+    "#FF7DBF"
+   ],
+   "ink": "#FFFFFF",
+   "soft": "rgba(255,255,255,0.88)",
+   "hot": "#FFE0F2",
+   "panel": "rgba(11,13,36,0.3)",
+   "edge": "rgba(255,255,255,0.22)",
+   "ghost": "rgba(255,255,255,0.13)"
+  }
+ ],
+ "fonts": {
+  "CardB": [
+   "Onest",
+   500,
+   "LC"
+  ],
+  "CardC": [
+   "Onest",
+   700,
+   "LC"
+  ],
+  "CardD": [
+   "Onest",
+   800,
+   "LC"
+  ],
+  "CardK": [
+   "NotoSansKR",
+   900,
+   "U"
+  ],
+  "CardL": [
+   "NotoSansKR",
+   600,
+   "UL"
+  ]
+ }
+}

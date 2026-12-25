@@ -1,0 +1,40 @@
+/* Qo'lda yozish (hw-): yozish kartasi, bosqich nuqtalari va harflar jadvali. Rang va shrift — tokens.css dan. */
+.hw-count { margin: 0; color: var(--muted); font-size: 14px; font-weight: 600; }
+.hw-card { position: relative; scroll-margin-top: calc(66px + var(--sat, 0px)); display: grid; justify-items: center; gap: 10px; padding: 14px 16px 16px; border: 1px solid var(--line); border-radius: var(--r-card); background: var(--surface); }
+.hw-top { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; gap: 8px; width: 100%; }
+.hw-name { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 0 12px; min-width: 0; }
+.hw-say { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--primary-tint); color: var(--primary); cursor: pointer; }
+.hw-word { font: 700 30px/1.2 var(--hw-font); color: var(--text); }
+.hw-word b { font-weight: 700; color: var(--muted); opacity: .45; transition: opacity 240ms var(--ease), color 240ms var(--ease); }
+.hw-word b.now { color: var(--text); opacity: 1; }
+.hw-word b.done { color: var(--primary); opacity: 1; }
+.hw-hint { color: var(--muted); font-size: 16px; font-weight: 600; overflow-wrap: anywhere; }
+.hw-pad { position: relative; width: clamp(220px, 34svh, min(100%, 320px)); aspect-ratio: 1; border-radius: 28px; background: var(--hw-paper); overflow: hidden; }
+/* Xoch chiziqlar: harfni katak o'rtasiga joylash uchun */
+.hw-pad::before { content: ''; position: absolute; inset: 14px; pointer-events: none; background: linear-gradient(var(--hw-rule), var(--hw-rule)) 50% 0 / 1.5px 100% no-repeat, linear-gradient(var(--hw-rule), var(--hw-rule)) 0 50% / 100% 1.5px no-repeat; }
+.hw-pad::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 3px var(--primary); opacity: 0; transition: opacity 260ms var(--ease); }
+.hw-card.ok .hw-pad::after { opacity: .45; }
+.hw-card.won .hw-pad::after { opacity: 1; }
+.hw-ink { position: absolute; inset: 0; touch-action: none; cursor: crosshair; -webkit-user-select: none; user-select: none; }
+.hw-ink svg { display: block; }
+.hw-line { margin: 0; min-height: 22px; color: var(--text); font-size: 15px; font-weight: 600; text-align: center; }
+.hw-card.won .hw-line { color: var(--primary); }
+.hw-dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.hw-dots i { width: 18px; height: 5px; border-radius: 3px; background: var(--surface-2); transition: background 220ms var(--ease); }
+.hw-dots i.on { background: var(--primary); }
+.hw-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+.hw-acts button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 8px 12px; border: 0; border-radius: 26px; background: var(--primary-tint); color: var(--primary); font: 700 16px/1.2 var(--font); cursor: pointer; transition: background 240ms var(--ease), color 240ms var(--ease); }
+.hw-acts .hw-next.go { background: var(--hw-go); color: #fff; }
+.hw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 8px; }
+.hw-grid.words { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+.hw-grid button { position: relative; display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 68px; padding: 8px 6px; border: 1.5px solid var(--line); border-radius: 20px; background: var(--surface); color: var(--text); cursor: pointer; }
+.hw-grid b { font: 700 24px/1.15 var(--hw-font); }
+.hw-grid.words b { font-size: 19px; }
+.hw-grid small { max-width: 100%; color: var(--muted); font-size: 12.5px; line-height: 1.25; overflow-wrap: anywhere; }
+.hw-grid .l2 { background: var(--primary-tint); border-color: transparent; }
+.hw-grid .l2 svg { position: absolute; top: 6px; right: 6px; color: var(--primary); }
+.hw-grid .on { border-color: var(--primary); }
+.hw-credit { margin: 0; color: var(--muted); font-size: 12px; text-align: center; }
+.hw { --hw-font: var(--font-ko); --hw-go: var(--grad); }
+:root, html[data-theme='light'] { --hw-ink: #7B5CF0; --hw-ghost: #DDD4FA; --hw-hint: #E0479E; --hw-paper: #F3F1FB; --hw-rule: rgba(26, 22, 64, .09); }
+html[data-theme='dark'] { --hw-ink: #B49CFF; --hw-ghost: #34305F; --hw-hint: #FF8FD0; --hw-paper: #0B0D24; --hw-rule: rgba(238, 240, 255, .1); }

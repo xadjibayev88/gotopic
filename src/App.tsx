@@ -56,6 +56,7 @@ const loaders = {
   Library: () => import('./screens/Library').then((m) => ({ default: m.LibraryScreen })),
   Drama: () => import('./screens/Drama').then((m) => ({ default: m.Drama })),
   Games: () => import('./screens/Games').then((m) => ({ default: m.Games })),
+  Write: () => import('./screens/write/Write').then((m) => ({ default: m.Write })),
   Session: () => import('./screens/Session').then((m) => ({ default: m.Session })),
 };
 const Tutor = lazy(loaders.Tutor);
@@ -69,6 +70,7 @@ const Admin = lazy(loaders.Admin);
 const Library = lazy(loaders.Library);
 const Drama = lazy(loaders.Drama);
 const Games = lazy(loaders.Games);
+const Write = lazy(loaders.Write);
 const Session = lazy(loaders.Session);
 if (typeof window !== 'undefined') {
   const idle = (window as Window & { requestIdleCallback?: (f: () => void) => void }).requestIdleCallback ?? ((f: () => void) => setTimeout(f, 1500));
@@ -92,7 +94,7 @@ const Loading = () => <div className="gt-page gt-skel gt-pageskel" aria-busy="tr
 
 /** Sahifa ichi: faqat id/onStart o'zgarsa chiziladi (ko'rsatish/yashirish uni qayta chizmaydi). */
 /** Pastki menyuda yo'q sahifalar (TOPIK, Lug'at, Ilova haqida, Admin) uchun tepada «Orqaga» — qaysi bo'limga qaytadi. */
-const BACK_TO: Partial<Record<Tab, Tab>> = { dict: 'practice', topik: 'practice', books: 'practice', drama: 'practice', games: 'practice', about: 'profile', admin: 'profile' };
+const BACK_TO: Partial<Record<Tab, Tab>> = { dict: 'practice', topik: 'practice', books: 'practice', drama: 'practice', games: 'practice', write: 'practice', about: 'profile', admin: 'profile' };
 const BACK_LABEL: Partial<Record<Tab, string>> = { practice: 'Mashqlar', profile: 'Profil' };
 
 /** «Orqaga»: ochiq kitob yoki lavhadan katalogga, katalogdan bo'limga. */
@@ -130,6 +132,7 @@ const PaneBody = memo(function PaneBody({ id, onStart, onManageAiConsent }: { id
       {id === 'books' && <Library />}
       {id === 'drama' && <Drama />}
       {id === 'games' && <Games />}
+      {id === 'write' && <Write />}
       {id === 'admin' && <Admin />}
     </Suspense></PaneGuard>
   );
@@ -155,7 +158,7 @@ const Pane = memo(function Pane({ id, on, first, dir, onStart, onManageAiConsent
 import { initAds, loadAdsense, maybeInterstitial, setImmersive } from './engine/ads';
 import { stopSpeaking } from './engine/audio';
 
-type Tab = 'learn' | 'tutor' | 'practice' | 'leagues' | 'profile' | 'shop' | 'about' | 'admin' | 'dict' | 'topik' | 'books' | 'drama' | 'games';
+type Tab = 'learn' | 'tutor' | 'practice' | 'leagues' | 'profile' | 'shop' | 'about' | 'admin' | 'dict' | 'topik' | 'books' | 'drama' | 'games' | 'write';
 
 const TABS: { id: Tab; label: string; icon: string }[] = [
   { id: 'learn', label: 'Darslar', icon: '🚇' },
@@ -172,7 +175,7 @@ function readTab(): Tab {
   const raw = location.hash.replace('#/', '').split('?')[0];
   if (raw === 'scenes') return 'drama'; // eski havola: Lavhalar o'rnida K-Drama bo'limi
   const h = raw as Tab;
-  return TABS.some((t) => t.id === h) || h === 'about' || h === 'admin' || h === 'dict' || h === 'topik' || h === 'books' || h === 'drama' || h === 'games' ? h : 'learn';
+  return TABS.some((t) => t.id === h) || h === 'about' || h === 'admin' || h === 'dict' || h === 'topik' || h === 'books' || h === 'drama' || h === 'games' || h === 'write' ? h : 'learn';
 }
 
 // Maskot har sahifada qanday kayfiyatda va nima deydi (kunda bir marta).
@@ -186,6 +189,7 @@ const GT_PAL_PAGES = {
   books: { mood: 'reading', rest: 'readStart' },
   drama: { mood: 'listening', rest: 'listenStart' },
   games: { mood: 'excited' },
+  write: { mood: 'reading' },
   about: { mood: 'greeting' },
 } satisfies Parameters<typeof PalWatcher>[0]['pages'];
 

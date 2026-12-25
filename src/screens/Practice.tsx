@@ -2,6 +2,8 @@ import { Item3D } from '../components/Item3D';
 import { ALL_LESSONS } from '../data/course';
 import { Ic } from '../components/Icons';
 import { wordRecall } from '../engine/game';
+import { dueToday } from '../engine/memory';
+import { MemoryPlan } from '../components/MemoryPlan';
 import { speak, ttsSupported } from '../engine/audio';
 import { useStore } from '../state/store';
 import { Mascot } from '../components/Mascot';
@@ -24,7 +26,9 @@ export function Practice({ onStart }: { onStart: (c: SessionConfig) => void }) {
     .sort((a, b) => a.r - b.r);
   const disabled = learned.length === 0;
   const avg = rows.length ? rows.reduce((a, x) => a + x.r, 0) / rows.length : 0;
-  const weak = rows.filter((x) => x.r < 0.35).length;
+  const weak = rows.filter((x) => x.r < 0.7).length;
+  const stats = rows.map(({ w }) => state.words[w.fr]);
+  const due = stats.some((x) => dueToday(x, now));
 
   // O'chirilgan so'z «Qaytarish» uchun asl joyi bilan eslab qolinadi (Inline Undo).
   type Custom = (typeof state.customWords)[number];
@@ -68,7 +72,7 @@ export function Practice({ onStart }: { onStart: (c: SessionConfig) => void }) {
             </Ring>
             <div>
               <small>So'zlar kuchi</small>
-              <h2>{avg >= 0.7 ? "Zo'r holat!" : avg >= 0.4 ? 'Takrorlash vaqti' : "So'zlar unutilyapti"}</h2>
+              <h2>{!due ? "Zo'r holat!" : avg >= 0.6 ? 'Takrorlash vaqti' : "So'zlar unutilyapti"}</h2>
               <p>
                 <span className={weak ? 'warn' : ''}>{`${weak} ta zaif`}</span>
                 <span className={mistakes ? 'bad' : ''}>{`${mistakes} ta xato`}</span>
@@ -76,6 +80,7 @@ export function Practice({ onStart }: { onStart: (c: SessionConfig) => void }) {
             </div>
           </div>
         )}
+        {!disabled && <MemoryPlan stats={stats} now={now} />}
         <button type="button" className="gt-btn main lg" disabled={disabled} onClick={() => onStart({ kind: 'practice', mode: 'smart' })}>
           <Ic name="brain" size={22} /> Aqlli takrorlash <em>+1 <FishIcon /></em>
         </button>
@@ -100,6 +105,15 @@ export function Practice({ onStart }: { onStart: (c: SessionConfig) => void }) {
         <span className="gt-grow">
           <b>Lug'at · 30 000 so'z</b>
           <small>Istalgan koreyscha so'zni toping, tinglang va saqlang</small>
+        </span>
+        <Chevron />
+      </a>
+
+      <a className="gt-card gt-dictlink" href="#/write">
+        <Jamo tone="soft" shape="circle" size={56}>ㄱ</Jamo>
+        <span className="gt-grow">
+          <b>Qo'lda yozish</b>
+          <small>Hangul harflari va so'zlarni chiziq tartibi bilan yozing</small>
         </span>
         <Chevron />
       </a>
