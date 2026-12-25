@@ -7,6 +7,7 @@ import { db } from './db.ts';
 import { hikeAt, hikeActive, priceUzs } from './billing.ts';
 import { ensureFriends, friendDone, friendList, learnerOf } from './friends.ts';
 import { firstName, helpText, saverText } from './saver.ts';
+import { cardAt, type DayCard } from './wordcard.ts';
 
 const TZ_MS = 5 * 3600_000;
 const H = 3600_000;
@@ -56,7 +57,7 @@ export function setReminderOptOut(chatId: string, off: boolean): boolean {
 }
 
 export type ReminderKind = 'streak' | 'comeback' | 'lesson' | 'hike' | 'friend';
-export interface Reminder { chat: string; userId: string; text: string; kind: ReminderKind }
+export interface Reminder { chat: string; userId: string; text: string; kind: ReminderKind; card?: DayCard | null }
 
 /** Hozirgi eslatma «oynasi»: ertalab yoki kechqurun, va u boshlangan vaqt. */
 function slotOf(now: number): { name: 'am' | 'pm'; start: number } | null {
@@ -103,7 +104,8 @@ export function dueReminders(now = Date.now(), limit = 300): Reminder[] {
     if (away > 6 * D && slot.name === 'pm') continue; // uzoq kirmaganlarga kuniga faqat bitta
     const first = firstName(r.name);
     const n = day * 2 + (slot.name === 'pm' ? 1 : 0) + r.sent;
-    const [ko, uz] = WORDS[n % WORDS.length];
+    const card = cardAt(day * 2 + (slot.name === 'pm' ? 1 : 0));
+    const [ko, uz] = card ? [card.word.w, card.word.m] : WORDS[n % WORDS.length];
     const word = `📖 Kun so'zi: <b>${ko}</b> — ${uz}`;
     const isSuper = (r.sub ?? 0) > now;
     // Narx oshishigacha: har ikkinchi eslatma (va oxirgi 2 kunda har biri) Super'siz foydalanuvchiga narx haqida.
@@ -113,9 +115,9 @@ export function dueReminders(now = Date.now(), limit = 300): Reminder[] {
       continue;
     }
     if (!studiedToday && (r.streak ?? 0) >= 1 && away < 44 * H) {
-      out.push({ chat: r.chat, userId: r.uid, kind: 'streak', text: `${saverText({ uid: r.uid, first, streak: r.streak ?? 0, day, mascot: 'Hori', morning: slot.name === 'am', friend: slot.name === 'pm' ? friendDone(r.uid, now) : null })}\n\n${word}` });
+      out.push({ chat: r.chat, userId: r.uid, kind: 'streak', text: `${saverText({ uid: r.uid, first, streak: r.streak ?? 0, day, mascot: 'Hori', morning: slot.name === 'am', friend: slot.name === 'pm' ? friendDone(r.uid, now) : null })}\n\n${word}`, card });
     } else if (away >= 44 * H) {
-      out.push({ chat: r.chat, userId: r.uid, kind: 'comeback', text: `🐯 <b>${first}, Hori sizni sog'indi!</b>\n\nBugun bitta kichik dars — va TOPIK sari yana bir qadam.\n\n${word}\nBilarmidingiz? 😉` });
+      out.push({ chat: r.chat, userId: r.uid, kind: 'comeback', text: `🐯 <b>${first}, Hori sizni sog'indi!</b>\n\nBugun bitta kichik dars — va TOPIK sari yana bir qadam.\n\n${word}\nBilarmidingiz? 😉`, card });
     } else {
       const pick = n % 3;
       const text = pick === 0
@@ -123,7 +125,7 @@ export function dueReminders(now = Date.now(), limit = 300): Reminder[] {
         : pick === 1
           ? `📚 <b>${first}, bugungi darsingiz tayyor!</b>\n\n${TIPS[n % TIPS.length]}\n\n${word}`
           : `🇰🇷 <b>${first}, bugun koreyschada yangi so'z o'rganamizmi?</b>\n\n${word}\n\nDarsni oching — Hori bilan mashq qiling 🐯`;
-      out.push({ chat: r.chat, userId: r.uid, kind: 'lesson', text });
+      out.push({ chat: r.chat, userId: r.uid, kind: 'lesson', text, card });
     }
   }
   return out;
