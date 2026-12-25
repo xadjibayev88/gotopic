@@ -2183,5 +2183,14 @@
  "8 raund": "8ラウンド",
  "30 soniya": "30秒",
  "60 soniya": "60秒",
- "Yana bir urinib ko‘ring": "もう一度やってみましょう"
+ "Yana bir urinib ko‘ring": "もう一度やってみましょう",
+ "{0} daqiqa qoldi": "残り{0}分",
+ "Bu soatdagi jonli vaqt tugadi": "この1時間のライブ時間を使い切りました",
+ "Bu soatdagi jonli vaqt tugadi — oddiy rejimda davom etamiz.": "この1時間のライブ時間を使い切りました。通常モードで続けます。",
+ "Har soatda {0} daqiqa · tirik ovozda": "1時間ごとに{0}分 · 自然な声",
+ "Jonli rejim soat {0} da yana ochiladi": "ライブモードは{0}に再開します",
+ "Jonli rejim ulanmadi — oddiy rejimda davom etamiz.": "ライブモードに接続できませんでした。通常モードで続けます。",
+ "Real vaqtda, emotsiyali; har soatda 10 daqiqa": "リアルタイムで感情豊か。1時間ごとに10分",
+ "Tezroq o'rganing: suhbatlar soni cheklanmagan, jonli rejim esa har soatda 10 daqiqa.": "もっと早く学べます：会話の回数は無制限、ライブモードは1時間ごとに10分です。",
+ "Soat {0} da yana ochiladi": "{0}に再開します"
 }

@@ -18,7 +18,7 @@ import { personaLine } from '../../data/persona-lines';
 import type { Talk } from '../../engine/voice/talk';
 import { TalkScreen } from './TalkScreen';
 import { MIN_VOLUME } from '../../engine/voice/volume';
-import { consentNeeded, consentPrefs, ConsentSheet, LivePill, liveStateOf } from './TalkSettings';
+import { consentNeeded, consentPrefs, ConsentSheet, liveHint, LivePill, liveReopens, liveStateOf } from './TalkSettings';
 import { percent } from './VolumeKey';
 import { FeedbackView } from './FeedbackView';
 import { MemoryReviewDialog, type MemoryReviewTurn } from '../../components/MemoryReviewDialog';
@@ -34,7 +34,7 @@ function useVoiceConfig(refresh = 0): VoiceConfig | null {
       .catch(() => FALLBACK_CONFIG)
       .then((c: VoiceConfig) => {
         setPremiumVoice(c.ttsTier === 'gemini');
-        if (alive) setCfg(c);
+        if (alive) setCfg({ ...c, liveResetAt: c.liveResetInMs ? Date.now() + c.liveResetInMs : undefined });
       });
     return () => {
       alive = false;
@@ -101,6 +101,10 @@ export function VoiceHub() {
     return () => clearInterval(t);
   }, []);
 
+  // Soat aylandi: jonli daqiqalar serverdan qayta o'qiladi.
+  const liveResetAt = config?.liveResetAt;
+  useEffect(() => { if (liveResetAt && now > liveResetAt) setCfgRefresh((n) => n + 1); }, [now, liveResetAt]);
+
   const setPrefs = (p: Partial<VoicePrefs>) =>
     setPrefsState((old) => {
       const n = { ...old, ...p };
@@ -114,10 +118,11 @@ export function VoiceHub() {
   const customOk = prefs.role !== 'custom' || prefs.customRole.trim().length >= CUSTOM_ROLE_MIN;
   // Super (yoki admin) — dam olish kutilmaydi, hatto oldin bepul rejimda belgilangan bo'lsa ham.
   const liveState = liveStateOf(config);
-  const liveMode = prefs.live && !!config?.live;
+  // Shu soatdagi jonli vaqt tugagan bo'lsa — vaqt yangilanguncha oddiy rejim ishlaydi.
+  const liveMode = prefs.live && liveState === 'ready';
+  const liveOut = prefs.live && liveState === 'out';
   // Jonli rejimda dam olish taymeri emas, jonli daqiqalar qoldig'i hal qiladi.
   const resting = rest > now && !config?.premium && !liveMode;
-  const liveOut = liveMode && !config?.premium && (config?.liveMinutes ?? 0) < 1;
   const canTalk = !!config?.ai && !!config.stt && cloudSttSupported();
 
   const options: CallOptions | null = useMemo(
@@ -220,6 +225,7 @@ export function VoiceHub() {
           onLocked={() => setOffer('enter')}
           onEnded={onEnded}
           onUserTurn={onUserTurn}
+          onLiveSpent={() => setCfgRefresh((n) => n + 1)}
         />
         {offer && <SuperOfferModal reason={offer} onClose={() => setOffer(null)} />}
       </>
@@ -239,7 +245,7 @@ export function VoiceHub() {
         }}
         onAgain={() => {
           setHistory(loadHistory());
-          const live = liveMode && !liveOut;
+          const live = liveMode;
           setView(!live && restUntil() > Date.now() && !config?.premium ? { kind: 'hub' } : { kind: 'call', key: Date.now(), live });
         }}
         onExam={() => {
@@ -303,7 +309,7 @@ export function VoiceHub() {
 
       <section className="gt-night gv-hero" style={{ ['--ch' as string]: ch.color }}>
         <div className="gv-top">
-          <LivePill state={liveState} on={prefs.live} onChange={(live) => setPrefs({ live })} onLocked={() => setOffer(liveState === 'out' ? 'limit' : 'enter')} />
+          <LivePill state={liveState} hint={liveHint(liveState, config)} reopens={config?.liveResetAt} on={prefs.live} onChange={(live) => setPrefs({ live })} onLocked={() => setOffer('enter')} />
           <button type="button" className="gv-icon" aria-label="Qanday gaplashish kerak" onClick={() => setShowHelp(true)}>
             <Ic name="help" size={20} />
           </button>
@@ -347,28 +353,7 @@ export function VoiceHub() {
           ))}
         </div>
       <div className="vh-start">
-        {liveOut ? (
-          <div className="rest-card">
-            <KruaLive cue={{ state: 'idle', face: 'neutral' }} size={110} />
-            <div>
-              <b>Bugungi jonli suhbat tugadi</b>
-              <p className="muted">Kuniga {10} daqiqa jonli suhbat bepul. Ertaga yana — yoki Super bilan cheklovsiz gaplashing.</p>
-              <button type="button" className="btn btn-primary" onClick={() => setOffer('limit')}>
-                Hoziroq davom etish — Super
-              </button>
-              <RewardedButton
-                kind="vivi"
-                compact
-                viviLeft={config?.rewardsLeft ?? 0}
-                onGranted={() => {
-                  setRestUntil(0);
-                  setCfgRefresh((n) => n + 1);
-                  setNow(Date.now());
-                }}
-              />
-            </div>
-          </div>
-        ) : resting ? (
+        {resting ? (
           <div className="rest-card">
             <KruaLive cue={{ state: 'idle', face: 'neutral' }} size={110} />
             <div>
@@ -405,10 +390,11 @@ export function VoiceHub() {
             disabled={!customOk}
             onClick={() => setView({ kind: 'call', key: Date.now(), live: liveMode })}
           >
-            <Ic name={prefs.live && config.live ? 'bolt' : 'mic'} size={20} /> Gaplashishni boshlash
-            <small className="gv-min">{liveMode ? 'Jonli suhbat' : 'Oddiy suhbat'} · {`${liveMode ? config.liveMinutes ?? config.sessionMinutes : config.sessionMinutes} daqiqagacha`}</small>
+            <Ic name={liveMode ? 'bolt' : 'mic'} size={20} /> Gaplashishni boshlash
+            <small className="gv-min">{liveMode ? 'Jonli suhbat' : 'Oddiy suhbat'} · {liveMode && (config.liveMinutes ?? 0) < (config.livePerHour ?? 0) ? `${config.liveMinutes} daqiqa qoldi` : `${liveMode ? config.liveMinutes ?? config.sessionMinutes : config.sessionMinutes} daqiqagacha`}</small>
           </button>
         )}
+        {liveOut && config && <p className="vh-note"><Ic name="clock" size={16} /> {liveReopens(config)}</p>}
       </div>
       </section>
 

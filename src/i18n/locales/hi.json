@@ -2183,5 +2183,14 @@
  "8 raund": "8 राउंड",
  "30 soniya": "30 सेकंड",
  "60 soniya": "60 सेकंड",
- "Yana bir urinib ko‘ring": "एक बार और कोशिश करें"
+ "Yana bir urinib ko‘ring": "एक बार और कोशिश करें",
+ "{0} daqiqa qoldi": "{0} मिनट बाकी",
+ "Bu soatdagi jonli vaqt tugadi": "इस घंटे का लाइव समय खत्म हो गया",
+ "Bu soatdagi jonli vaqt tugadi — oddiy rejimda davom etamiz.": "इस घंटे का लाइव समय खत्म हो गया — सामान्य मोड में जारी रखते हैं।",
+ "Har soatda {0} daqiqa · tirik ovozda": "हर घंटे {0} मिनट · स्वाभाविक आवाज़",
+ "Jonli rejim soat {0} da yana ochiladi": "लाइव मोड {0} बजे फिर खुलेगा",
+ "Jonli rejim ulanmadi — oddiy rejimda davom etamiz.": "लाइव मोड कनेक्ट नहीं हुआ — सामान्य मोड में जारी रखते हैं।",
+ "Real vaqtda, emotsiyali; har soatda 10 daqiqa": "रीयल टाइम, भावपूर्ण; हर घंटे 10 मिनट",
+ "Tezroq o'rganing: suhbatlar soni cheklanmagan, jonli rejim esa har soatda 10 daqiqa.": "तेज़ी से सीखें: बातचीत की संख्या असीमित, और लाइव मोड हर घंटे 10 मिनट।",
+ "Soat {0} da yana ochiladi": "{0} बजे फिर खुलेगा"
 }

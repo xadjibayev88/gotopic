@@ -2177,5 +2177,14 @@
  "8 raund": "8 ronde",
  "30 soniya": "30 detik",
  "60 soniya": "60 detik",
- "Yana bir urinib ko‘ring": "Coba sekali lagi"
+ "Yana bir urinib ko‘ring": "Coba sekali lagi",
+ "{0} daqiqa qoldi": "sisa {0} menit",
+ "Bu soatdagi jonli vaqt tugadi": "Waktu langsung untuk jam ini sudah habis",
+ "Bu soatdagi jonli vaqt tugadi — oddiy rejimda davom etamiz.": "Waktu langsung untuk jam ini sudah habis — lanjut dengan mode biasa.",
+ "Har soatda {0} daqiqa · tirik ovozda": "{0} menit setiap jam · suara alami",
+ "Jonli rejim soat {0} da yana ochiladi": "Mode Langsung dibuka lagi pukul {0}",
+ "Jonli rejim ulanmadi — oddiy rejimda davom etamiz.": "Mode Langsung gagal tersambung — lanjut dengan mode biasa.",
+ "Real vaqtda, emotsiyali; har soatda 10 daqiqa": "Waktu nyata, penuh emosi; 10 menit setiap jam",
+ "Tezroq o'rganing: suhbatlar soni cheklanmagan, jonli rejim esa har soatda 10 daqiqa.": "Belajar lebih cepat: jumlah percakapan tanpa batas, mode Langsung 10 menit setiap jam.",
+ "Soat {0} da yana ochiladi": "Dibuka lagi pukul {0}"
 }

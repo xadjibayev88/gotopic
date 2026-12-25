@@ -2172,5 +2172,14 @@
  "8 raund": "8 rounds",
  "30 soniya": "30 seconds",
  "60 soniya": "60 seconds",
- "Yana bir urinib ko‘ring": "Try once more"
+ "Yana bir urinib ko‘ring": "Try once more",
+ "{0} daqiqa qoldi": "{0} min left",
+ "Bu soatdagi jonli vaqt tugadi": "This hour's live time is used up",
+ "Bu soatdagi jonli vaqt tugadi — oddiy rejimda davom etamiz.": "This hour's live time is used up — continuing in standard mode.",
+ "Har soatda {0} daqiqa · tirik ovozda": "{0} minutes every hour · natural voice",
+ "Jonli rejim soat {0} da yana ochiladi": "Live mode opens again at {0}",
+ "Jonli rejim ulanmadi — oddiy rejimda davom etamiz.": "Live mode couldn't connect — continuing in standard mode.",
+ "Real vaqtda, emotsiyali; har soatda 10 daqiqa": "Real-time and expressive; 10 minutes every hour",
+ "Tezroq o'rganing: suhbatlar soni cheklanmagan, jonli rejim esa har soatda 10 daqiqa.": "Learn faster: unlimited conversations, plus 10 minutes of live mode every hour.",
+ "Soat {0} da yana ochiladi": "Opens again at {0}"
 }

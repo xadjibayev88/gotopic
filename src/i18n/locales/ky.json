@@ -2179,5 +2179,14 @@
  "8 raund": "8 раунд",
  "30 soniya": "30 секунд",
  "60 soniya": "60 секунд",
- "Yana bir urinib ko‘ring": "Дагы бир аракет кылыңыз"
+ "Yana bir urinib ko‘ring": "Дагы бир аракет кылыңыз",
+ "{0} daqiqa qoldi": "{0} мүнөт калды",
+ "Bu soatdagi jonli vaqt tugadi": "Бул сааттагы түз убакыт бүттү",
+ "Bu soatdagi jonli vaqt tugadi — oddiy rejimda davom etamiz.": "Бул сааттагы түз убакыт бүттү — жөнөкөй режимде улантабыз.",
+ "Har soatda {0} daqiqa · tirik ovozda": "Ар саатта {0} мүнөт · жандуу үн",
+ "Jonli rejim soat {0} da yana ochiladi": "Түз режим саат {0} кайра ачылат",
+ "Jonli rejim ulanmadi — oddiy rejimda davom etamiz.": "Түз режим туташкан жок — жөнөкөй режимде улантабыз.",
+ "Real vaqtda, emotsiyali; har soatda 10 daqiqa": "Реалдуу убакытта, эмоция менен; ар саатта 10 мүнөт",
+ "Tezroq o'rganing: suhbatlar soni cheklanmagan, jonli rejim esa har soatda 10 daqiqa.": "Тезирээк үйрөнүңүз: сүйлөшүүлөрдүн саны чексиз, ал эми түз режим ар саатта 10 мүнөт.",
+ "Soat {0} da yana ochiladi": "Саат {0} кайра ачылат"
 }

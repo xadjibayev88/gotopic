@@ -13,7 +13,7 @@ import type { VoicePrefs } from '../../engine/voice/prefs';
 import type { SttReviewReason } from '../../engine/voice/stt';
 import { Talk, type TalkOptions, type TalkSnap } from '../../engine/voice/talk';
 import { translateText } from '../../i18n';
-import { consentNeeded, consentPrefs, ConsentSheet, TalkSettings, type LiveState } from './TalkSettings';
+import { consentNeeded, consentPrefs, ConsentSheet, liveReopens, TalkSettings, type LiveState } from './TalkSettings';
 import { VolumeKey } from './VolumeKey';
 
 const fmt = (ms: number) => {
@@ -67,9 +67,9 @@ const ASKS: { icon: IconName; label: string; text: string; again?: 'same' | 'slo
 /** Shundan qisqa bosish — «bir marta bosib yoqish»; uzun bosish — qo'yib yuborilganda to'xtaydi. */
 const TAP_MS = 320;
 
-export function TalkScreen({ options, prefs, liveState, onPrefs, onLocked, onEnded, onUserTurn }: {
+export function TalkScreen({ options, prefs, liveState, onPrefs, onLocked, onEnded, onUserTurn, onLiveSpent }: {
   options: TalkOptions; prefs: VoicePrefs; liveState: LiveState;
-  onPrefs: (p: Partial<VoicePrefs>) => void; onLocked: () => void; onEnded: (t: Talk) => void; onUserTurn: () => void;
+  onPrefs: (p: Partial<VoicePrefs>) => void; onLocked: () => void; onEnded: (t: Talk) => void; onUserTurn: () => void; onLiveSpent: () => void;
 }) {
   const talk = useMemo(() => new Talk(options), []); // eslint-disable-line react-hooks/exhaustive-deps
   const [s, setS] = useState<TalkSnap>(talk.snap);
@@ -86,6 +86,7 @@ export function TalkScreen({ options, prefs, liveState, onPrefs, onLocked, onEnd
     setImmersive(true);
     talk.onUpdate = setS;
     talk.onUserTurn = onUserTurn;
+    talk.onLiveSpent = onLiveSpent;
     talk.start();
     if (prefs.fullscreen) void root.current?.requestFullscreen?.().catch(() => undefined);
     return () => {
@@ -134,6 +135,9 @@ export function TalkScreen({ options, prefs, liveState, onPrefs, onLocked, onEnd
     const need = consentNeeded(id, prefs);
     if (need) setConsent({ kind: need, id }); else if (id !== s.character) { change({ character: id }); setSheet(null); }
   };
+  // Shu soatdagi jonli vaqt tugagan: Super taklifi emas, qachon yana ochilishi aytiladi.
+  const [tip, setTip] = useState('');
+  useEffect(() => { if (!tip) return; const t = setTimeout(() => setTip(''), 4500); return () => clearTimeout(t); }, [tip]);
   const setLive = (v: boolean) => { onPrefs({ live: v }); talk.setLive(v); setSheet(null); };
 
   // Maskot bo'sh joyga qarab kattalashadi: ostidagi holat yozuvi va subtitrga doim joy qoladi.
@@ -180,7 +184,7 @@ export function TalkScreen({ options, prefs, liveState, onPrefs, onLocked, onEnd
         <button type="button" className="tk-ib" aria-label="Sozlamalar" onClick={() => setSheet('settings')}><Ic name="gear" size={20} /></button>
       </header>
       <Seg at={s.live ? 0 : 1} className="tk-mode" role="group" aria-label="Suhbat rejimi">
-        <button type="button" className={s.live ? 'on' : ''} aria-pressed={s.live} disabled={liveState === 'off'} onClick={() => (liveState === 'ready' ? !s.live && setLive(true) : onLocked())}><Ic name={liveState === 'ready' || s.live ? 'bolt' : 'lock'} size={16} /> Jonli</button>
+        <button type="button" className={s.live ? 'on' : ''} aria-pressed={s.live} disabled={liveState === 'off'} onClick={() => (s.live ? undefined : liveState === 'ready' ? setLive(true) : liveState === 'out' ? setTip(liveReopens(options.config)) : onLocked())}><Ic name={liveState === 'ready' || s.live ? 'bolt' : liveState === 'out' ? 'clock' : 'lock'} size={16} /> Jonli</button>
         <button type="button" className={!s.live ? 'on' : ''} aria-pressed={!s.live} disabled={!options.callOk} onClick={() => s.live && setLive(false)}><Ic name="mic" size={16} /> Oddiy</button>
       </Seg>
 
@@ -215,7 +219,7 @@ export function TalkScreen({ options, prefs, liveState, onPrefs, onLocked, onEnd
         ) : null}
       </main>
 
-      {(s.notice || (s.phase === 'ended' && s.error)) && <div className="tk-note" role="status">{s.phase === 'ended' && s.error ? s.error : s.noticeText || VOICE_CALL_NOTICES[s.notice!]}</div>}
+      {(s.notice || tip || (s.phase === 'ended' && s.error)) && <div className="tk-note" role="status">{s.phase === 'ended' && s.error ? s.error : s.notice ? s.noticeText || VOICE_CALL_NOTICES[s.notice] : tip}</div>}
 
       {s.phase !== 'review' && (
         <footer className="tk-foot">

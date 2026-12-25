@@ -65,7 +65,7 @@ export interface LiveOptions {
 
 /** Suhbat davomida almashtirsa bo'ladigan sozlamalar. Ovoz, xarakter va mavzu almashganda aloqa yangi ko'rsatma bilan qayta ochiladi. */
 export type LiveTuning = Partial<Pick<LiveOptions, 'character' | 'role' | 'customRole' | 'explicit' | 'voiceId' | 'volume' | 'inputMode' | 'lang'>>;
-type Token = { token?: string; wsUrl?: string; minutes?: number; setup?: unknown; code?: string; message?: string };
+type Token = { token?: string; wsUrl?: string; minutes?: number; session?: string; setup?: unknown; code?: string; message?: string };
 
 /** Uzilgan aloqa shu suhbatda necha marta o'zi tiklanadi. */
 const MAX_RESUMES = 4;
@@ -75,6 +75,8 @@ const KEPT_CHUNKS = 1400;
 const RESUME_WAIT_MS = 6000;
 /** Ketma-ket shuncha marta tiklanmasa (yoki Google limiti tugasa) — kutib o'tirmasdan oddiy rejimga o'tiladi. */
 const MAX_BROKEN = 2;
+/** Vaqt tugaganda gap o'rtasida uzilmaydi: joriy gap tugashini ko'pi bilan shuncha kutamiz (token yana 1 daqiqa yashaydi). */
+const LIMIT_GRACE_MS = 8000;
 /** O'quvchi gapirib bo'lgach ustoz ovozi shuncha vaqtda kelmasa — savol qayta beriladi, keyin aloqa yangilanadi. */
 export const LIVE_REPLY_MS = 9000;
 /** Tuyg'u chaqiruviga javob shuncha kutiladi: ovoz boshlansa — jim tasdiq, boshlanmasa — «davom et» tasdig'i. */
@@ -148,6 +150,8 @@ export class LiveSession {
   private hold: { talking: boolean; ptt: boolean } | null = null;
   private readonly fluency = new FluencyMeter();
   private startedAt = 0;
+  /** Serverdagi vaqt hisobi uchun: shu ulanishning id'si. */
+  private session = '';
   private speakingMs = 0;
   private readonly id = `live-${Date.now()}`;
 
@@ -190,6 +194,7 @@ export class LiveSession {
       const limited = tok.code === 'voice_limit' || tok.code === 'daily_limit';
       if (!askForAiConsent(tok.code) && r.status >= 500) { if (this.startedAt) this.drop(); else this.failConnect(); return null; }
       if (!r.ok || !tok.token) { this.fail(tok.message ?? "Jonli rejimga ulanib bo'lmadi.", limited ? 'limit' : 'error'); return null; }
+      this.session = tok.session ?? '';
       return tok;
     } catch {
       this.fail("Internetga ulanib bo'lmadi.");
@@ -727,7 +732,9 @@ export class LiveSession {
   private tick() {
     const elapsedMs = Date.now() - this.startedAt;
     this.set({ elapsedMs });
-    if (elapsedMs >= this.snap.limitMs) this.end('limit');
+    if (elapsedMs < this.snap.limitMs) return;
+    const talking = this.snap.phase === 'speaking' || this.vad.on || this.snap.thinking;
+    if (!talking || elapsedMs >= this.snap.limitMs + LIMIT_GRACE_MS) this.end('limit');
   }
 
   toggleMute() {
@@ -764,6 +771,7 @@ export class LiveSession {
     } catch {
       /* hisobot yetmasa ham bo'ladi */
     }
+    this.release();
     clearInterval(this.timer);
     clearTimeout(this.connectTimer);
     clearTimeout(this.replyTimer);
@@ -784,6 +792,18 @@ export class LiveSession {
     void this.ctxOut?.close().catch(() => undefined);
     voiceLevel.reset();
     this.set({ phase: 'ended', endReason: reason, thinking: false, userTalking: false });
+  }
+
+  /** Server faqat ulangan vaqtni yechishi uchun suhbat tugaganini bildiradi (sahifa yopilayotganda ham yetib boradi). */
+  private release() {
+    if (!this.session) return;
+    const body = new Blob([JSON.stringify({ session: this.session })], { type: 'application/json' });
+    this.session = '';
+    try {
+      if (!navigator.sendBeacon?.('./api/live/end', body)) void fetch('./api/live/end', { method: 'POST', body, keepalive: true }).catch(() => undefined);
+    } catch {
+      /* xabar bormasa, server berilgan vaqtni to'liq ishlatilgan deb hisoblaydi */
+    }
   }
 
   record(): SessionRecord {

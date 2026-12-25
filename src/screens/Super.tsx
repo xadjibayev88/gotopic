@@ -12,7 +12,7 @@ import { BurstCheck, GlassPayCard, KineticTitle, RollNumber, SendButton } from '
 
 const PERKS: [React.ReactNode, string, string][] = [
   [<Ic key="a" name="chat" size={22} />, 'Hori AI — faqat Super\'da', 'Koreyscha ovozli va matnli suhbat, xatolar tahlili'],
-  [<Ic key="b" name="bolt" size={22} />, 'Gemini Live — jonli suhbat', 'Real vaqtda, emotsiyali; 30 daqiqalik sessiyalar'],
+  [<Ic key="b" name="bolt" size={22} />, 'Gemini Live — jonli suhbat', 'Real vaqtda, emotsiyali; har soatda 10 daqiqa'],
   [<Ic key="c" name="sparkle" size={22} />, 'Cheksiz xabarlar', 'Kunlik 30 ta xabar chegarasi yo\'q'],
   [<FishIcon key="d" />, 'Cheksiz baliqcha', 'Xato qilsangiz ham darsdan chiqib ketmaysiz'],
   [<Ic key="e" name="shield" size={22} />, 'Reklamasiz', 'Darslar va suhbat orasida reklama yo\'q'],

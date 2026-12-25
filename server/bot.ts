@@ -185,7 +185,7 @@ function plansText(): string {
     '💎 <b>Go Topic Super</b> — koreys tilini Hori bilan cheksiz o\'rgan!',
     '',
     '🐯 Hori AI — faqat Super\'da: ovozli va matnli suhbat, xatolar tahlili',
-    '⚡ Gemini Live — jonli suhbat, 30 daqiqalik sessiyalar',
+    '⚡ Gemini Live — jonli suhbat, har soatda 10 daqiqa',
     '💬 Cheksiz xabarlar',
     '🐟 Cheksiz baliqcha — xato qilsangiz ham darsdan chiqmaysiz',
     '🚫 Reklamasiz',

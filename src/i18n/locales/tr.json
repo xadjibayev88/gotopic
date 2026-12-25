@@ -2175,5 +2175,14 @@
  "8 raund": "8 tur",
  "30 soniya": "30 saniye",
  "60 soniya": "60 saniye",
- "Yana bir urinib ko‘ring": "Bir kez daha deneyin"
+ "Yana bir urinib ko‘ring": "Bir kez daha deneyin",
+ "{0} daqiqa qoldi": "{0} dakika kaldı",
+ "Bu soatdagi jonli vaqt tugadi": "Bu saatlik canlı süre bitti",
+ "Bu soatdagi jonli vaqt tugadi — oddiy rejimda davom etamiz.": "Bu saatlik canlı süre bitti — normal modda devam ediyoruz.",
+ "Har soatda {0} daqiqa · tirik ovozda": "Her saat {0} dakika · doğal ses",
+ "Jonli rejim soat {0} da yana ochiladi": "Canlı mod saat {0} itibarıyla yeniden açılacak",
+ "Jonli rejim ulanmadi — oddiy rejimda davom etamiz.": "Canlı mod bağlanamadı — normal modda devam ediyoruz.",
+ "Real vaqtda, emotsiyali; har soatda 10 daqiqa": "Gerçek zamanlı ve duygulu; her saat 10 dakika",
+ "Tezroq o'rganing: suhbatlar soni cheklanmagan, jonli rejim esa har soatda 10 daqiqa.": "Daha hızlı öğrenin: sohbet sayısı sınırsız, canlı mod ise her saat 10 dakika.",
+ "Soat {0} da yana ochiladi": "Saat {0} itibarıyla yeniden açılacak"
 }

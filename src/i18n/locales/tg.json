@@ -2177,5 +2177,14 @@
  "8 raund": "8 давр",
  "30 soniya": "30 сония",
  "60 soniya": "60 сония",
- "Yana bir urinib ko‘ring": "Боз як бор кӯшиш кунед"
+ "Yana bir urinib ko‘ring": "Боз як бор кӯшиш кунед",
+ "{0} daqiqa qoldi": "{0} дақиқа монд",
+ "Bu soatdagi jonli vaqt tugadi": "Вақти зиндаи ин соат тамом шуд",
+ "Bu soatdagi jonli vaqt tugadi — oddiy rejimda davom etamiz.": "Вақти зиндаи ин соат тамом шуд — дар ҳолати оддӣ идома медиҳем.",
+ "Har soatda {0} daqiqa · tirik ovozda": "Ҳар соат {0} дақиқа · овози зинда",
+ "Jonli rejim soat {0} da yana ochiladi": "Ҳолати зинда соати {0} боз кушода мешавад",
+ "Jonli rejim ulanmadi — oddiy rejimda davom etamiz.": "Ҳолати зинда пайваст нашуд — дар ҳолати оддӣ идома медиҳем.",
+ "Real vaqtda, emotsiyali; har soatda 10 daqiqa": "Дар вақти воқеӣ, бо эҳсос; ҳар соат 10 дақиқа",
+ "Tezroq o'rganing: suhbatlar soni cheklanmagan, jonli rejim esa har soatda 10 daqiqa.": "Зудтар омӯзед: шумораи сӯҳбатҳо маҳдуд нест, ҳолати зинда бошад ҳар соат 10 дақиқа.",
+ "Soat {0} da yana ochiladi": "Соати {0} боз кушода мешавад"
 }

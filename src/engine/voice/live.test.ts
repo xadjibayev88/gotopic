@@ -291,4 +291,34 @@ describe('Jonli suhbat: tuyg\'u har gapga mos, uzilish suhbatni tugatmaydi (aloq
     weak.inner.lost(1006);
     expect(weak.session.snap).toMatchObject({ phase: 'ended', dropped: true });
   });
+
+  it('vaqt tugaganda gap o\'rtasida uzilmaydi: gap tugashini kutadi, lekin 8 soniyadan ortiq emas', () => {
+    const { session } = talking();
+    const tick = () => (session as unknown as { tick: () => void }).tick();
+    session.snap = { ...session.snap, limitMs: 60_000, phase: 'speaking' };
+    vi.advanceTimersByTime(60_500);
+    tick();
+    expect(session.snap.phase).toBe('speaking');
+    session.snap = { ...session.snap, phase: 'listening' };
+    tick();
+    expect(session.snap).toMatchObject({ phase: 'ended', endReason: 'limit' });
+
+    const long = talking();
+    long.session.snap = { ...long.session.snap, limitMs: 60_000, phase: 'speaking' };
+    vi.advanceTimersByTime(68_100);
+    (long.session as unknown as { tick: () => void }).tick();
+    expect(long.session.snap).toMatchObject({ phase: 'ended', endReason: 'limit' });
+  });
+
+  it('suhbat tugagani serverga bir marta aytiladi, faqat ulangan vaqt yechilishi uchun', async () => {
+    const { session } = talking();
+    const beacon = vi.fn((_url: string, _body: Blob) => true);
+    vi.stubGlobal('navigator', { sendBeacon: beacon, userAgent: 'test' });
+    (session as unknown as { session: string }).session = 'sess-1';
+    session.end('user');
+    session.end('user');
+    const ends = beacon.mock.calls.filter(([url]) => url === './api/live/end');
+    expect(ends).toHaveLength(1);
+    expect(JSON.parse(await ends[0][1].text())).toEqual({ session: 'sess-1' });
+  });
 });

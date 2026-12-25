@@ -2185,5 +2185,14 @@
  "8 raund": "8 轮",
  "30 soniya": "30 秒",
  "60 soniya": "60 秒",
- "Yana bir urinib ko‘ring": "再试一次"
+ "Yana bir urinib ko‘ring": "再试一次",
+ "{0} daqiqa qoldi": "剩余 {0} 分钟",
+ "Bu soatdagi jonli vaqt tugadi": "本小时的实时时长已用完",
+ "Bu soatdagi jonli vaqt tugadi — oddiy rejimda davom etamiz.": "本小时的实时时长已用完，将以普通模式继续。",
+ "Har soatda {0} daqiqa · tirik ovozda": "每小时 {0} 分钟 · 自然语音",
+ "Jonli rejim soat {0} da yana ochiladi": "实时模式将于 {0} 重新开放",
+ "Jonli rejim ulanmadi — oddiy rejimda davom etamiz.": "实时模式未能连接，将以普通模式继续。",
+ "Real vaqtda, emotsiyali; har soatda 10 daqiqa": "实时、富有情感；每小时 10 分钟",
+ "Tezroq o'rganing: suhbatlar soni cheklanmagan, jonli rejim esa har soatda 10 daqiqa.": "学得更快：对话次数不限，实时模式每小时 10 分钟。",
+ "Soat {0} da yana ochiladi": "将于 {0} 重新开放"
 }
