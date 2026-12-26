@@ -325,7 +325,7 @@ function BioSetting() {
   return (
     <div className="setting pin-setting">
       <span>
-        <FingerIcon size={18} /> {label} bilan ochish
+        <FingerIcon size={18} /> {`${label} bilan ochish`}
         <br />
         <small className="muted">{msg || (!can ? 'Bu qurilma yoki brauzer barmoq izi / Face ID ni qo‘llamaydi.' : bio ? 'Yoqilgan — ilova ochilganda bir tegishda ochiladi.' : 'PIN o‘rniga barmoq izi yoki yuz bilan oching.')}</small>
       </span>

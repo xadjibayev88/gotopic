@@ -2232,5 +2232,7 @@
  "{0}/{1} baliqcha · keyingisi {2} daqiqada": "{0}/{1} 条鱼 · {2} 分钟后恢复一条",
  "{0}/{1} baliqcha": "{0}/{1} 条鱼",
  "Galereyadan rasm": "从相册选择照片",
- "Siz {0}-o'rindasiz · {1} XP": "您排第 {0} 名 · {1} XP"
+ "Siz {0}-o'rindasiz · {1} XP": "您排第 {0} 名 · {1} XP",
+  "Barmoq izi / Face ID bilan ochish": "用指纹 / Face ID 解锁",
+  "Barmoq izi bilan ochish": "用指纹解锁"
 }

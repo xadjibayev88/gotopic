@@ -2231,5 +2231,7 @@
  "{0}/{1} baliqcha · keyingisi {2} daqiqada": "{0}/{1} рыбок · следующая через {2} мин",
  "{0}/{1} baliqcha": "{0}/{1} рыбок",
  "Galereyadan rasm": "Фото из галереи",
- "Siz {0}-o'rindasiz · {1} XP": "Вы на {0}-м месте · {1} XP"
+ "Siz {0}-o'rindasiz · {1} XP": "Вы на {0}-м месте · {1} XP",
+  "Barmoq izi / Face ID bilan ochish": "Вход по отпечатку или Face ID",
+  "Barmoq izi bilan ochish": "Вход по отпечатку пальца"
 }

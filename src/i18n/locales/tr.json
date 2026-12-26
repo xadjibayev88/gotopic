@@ -2222,5 +2222,7 @@
  "{0}/{1} baliqcha · keyingisi {2} daqiqada": "{0}/{1} balık · sonraki {2} dk içinde",
  "{0}/{1} baliqcha": "{0}/{1} balık",
  "Galereyadan rasm": "Galeriden fotoğraf",
- "Siz {0}-o'rindasiz · {1} XP": "{0}. sıradasınız · {1} XP"
+ "Siz {0}-o'rindasiz · {1} XP": "{0}. sıradasınız · {1} XP",
+  "Barmoq izi / Face ID bilan ochish": "Parmak izi / Face ID ile aç",
+  "Barmoq izi bilan ochish": "Parmak izi ile aç"
 }

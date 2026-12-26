@@ -2230,5 +2230,7 @@
  "{0}/{1} baliqcha · keyingisi {2} daqiqada": "{0}/{1} मछलियाँ · अगली {2} मिनट में",
  "{0}/{1} baliqcha": "{0}/{1} मछलियाँ",
  "Galereyadan rasm": "गैलरी से फ़ोटो",
- "Siz {0}-o'rindasiz · {1} XP": "आप {0}वें स्थान पर हैं · {1} XP"
+ "Siz {0}-o'rindasiz · {1} XP": "आप {0}वें स्थान पर हैं · {1} XP",
+  "Barmoq izi / Face ID bilan ochish": "फ़िंगरप्रिंट / Face ID से खोलें",
+  "Barmoq izi bilan ochish": "फ़िंगरप्रिंट से खोलें"
 }

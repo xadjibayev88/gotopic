@@ -2230,5 +2230,7 @@
  "{0}/{1} baliqcha · keyingisi {2} daqiqada": "魚 {0}/{1}匹 · 次は{2}分後",
  "{0}/{1} baliqcha": "魚 {0}/{1}匹",
  "Galereyadan rasm": "ギャラリーから写真",
- "Siz {0}-o'rindasiz · {1} XP": "{0}位です · {1} XP"
+ "Siz {0}-o'rindasiz · {1} XP": "{0}位です · {1} XP",
+  "Barmoq izi / Face ID bilan ochish": "指紋 / Face IDで開く",
+  "Barmoq izi bilan ochish": "指紋で開く"
 }

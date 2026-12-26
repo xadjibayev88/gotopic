@@ -2232,5 +2232,7 @@
  "{0}/{1} baliqcha · keyingisi {2} daqiqada": "물고기 {0}/{1} · 다음은 {2}분 후",
  "{0}/{1} baliqcha": "물고기 {0}/{1}",
  "Galereyadan rasm": "갤러리에서 사진 선택",
- "Siz {0}-o'rindasiz · {1} XP": "{0}위예요 · {1} XP"
+ "Siz {0}-o'rindasiz · {1} XP": "{0}위예요 · {1} XP",
+  "Barmoq izi / Face ID bilan ochish": "지문 / Face ID로 잠금 해제",
+  "Barmoq izi bilan ochish": "지문으로 잠금 해제"
 }

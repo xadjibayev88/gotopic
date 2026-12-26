@@ -2219,5 +2219,7 @@
  "{0}/{1} baliqcha · keyingisi {2} daqiqada": "{0}/{1} fish · next in {2} min",
  "{0}/{1} baliqcha": "{0}/{1} fish",
  "Galereyadan rasm": "Photo from gallery",
- "Siz {0}-o'rindasiz · {1} XP": "You're #{0} · {1} XP"
+ "Siz {0}-o'rindasiz · {1} XP": "You're #{0} · {1} XP",
+  "Barmoq izi / Face ID bilan ochish": "Unlock with fingerprint / Face ID",
+  "Barmoq izi bilan ochish": "Unlock with fingerprint"
 }

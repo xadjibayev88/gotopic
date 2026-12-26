@@ -2226,5 +2226,7 @@
  "{0}/{1} baliqcha · keyingisi {2} daqiqada": "{0}/{1} балык · кийинкиси {2} мүнөттө",
  "{0}/{1} baliqcha": "{0}/{1} балык",
  "Galereyadan rasm": "Галереядан сүрөт",
- "Siz {0}-o'rindasiz · {1} XP": "Сиз {0}-орундасыз · {1} XP"
+ "Siz {0}-o'rindasiz · {1} XP": "Сиз {0}-орундасыз · {1} XP",
+  "Barmoq izi / Face ID bilan ochish": "Манжа изи / Face ID менен ачуу",
+  "Barmoq izi bilan ochish": "Манжа изи менен ачуу"
 }
