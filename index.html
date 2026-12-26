@@ -68,8 +68,8 @@
     <div id="root"></div>
     <!-- Kirish: shisha tomchi tushadi, belgi ichida yig'iladi; ilova tayyor bo'lsa tomchi kattalashib, ichidan ilova ko'rinadi -->
     <div id="boot" aria-hidden="true">
-      <div class="bdrop"><img src="./ui/tomchi-sm.webp?v=2" alt="" width="200" height="200" />
-        <img class="bmark" src="./brand/logo-badge-256.png" alt="" width="76" height="76" />
+      <div class="bdrop"><img src="./ui/tomchi-sm.webp?v=2" fetchpriority="high" alt="" width="200" height="200" />
+        <img class="bmark" src="./brand/logo-badge-256.png" fetchpriority="high" alt="" width="76" height="76" />
       </div>
       <i class="bring"></i>
       <b class="bword">Go Topic</b>
@@ -104,6 +104,7 @@
         setTimeout(hide, 5000);
       })();
     </script>
+    <!--USLUB-->
     <!-- Liquid Delete uchun «goo» filtri: qizil tomchi va dum bir-biriga suyuqdek yopishadi -->
     <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
       <filter id="goo-filter"><feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b" /><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -9" result="g" /><feComposite in="SourceGraphic" in2="g" operator="atop" /></filter>

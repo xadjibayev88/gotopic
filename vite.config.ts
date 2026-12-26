@@ -29,7 +29,10 @@ export default defineConfig({
             if (l) lang[l[1]] = `./${f.fileName}`;
             if (w) font[w[1]] = `./${f.fileName}`;
           }
-          return html.replace('/*FIRST*/ {}', () => JSON.stringify({ lang, font }));
+          // Uslub fayli kirish sahnasidan (#boot) KEYIN turadi: tomchi uni kutmaydi va darhol tushadi, ilova esa uslub kelgach chiziladi
+          const css = html.match(/[ \t]*<link rel="stylesheet"[^>]*>\n?/g) ?? [];
+          const late = css.reduce((h, l) => h.replace(l, ''), html).replace('<!--USLUB-->', () => css.map((l) => l.trim()).join(''));
+          return late.replace('/*FIRST*/ {}', () => JSON.stringify({ lang, font }));
         },
       },
     },
