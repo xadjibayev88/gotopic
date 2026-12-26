@@ -56,7 +56,7 @@ export function Practice({ onStart }: { onStart: (c: SessionConfig) => void }) {
 
   return (
     <div className="page gt-page gt-stagger">
-      <Head title="Mashqlar" sub={rows.length ? `${rows.length} ta so'z xotirangizda` : 'Takrorlash — eng yaxshi xotira mashqi.'} />
+      <Head art="gears" title="Mashqlar" sub={rows.length ? `${rows.length} ta so'z xotirangizda` : 'Takrorlash — eng yaxshi xotira mashqi.'} />
 
       {/* Asosiy amal: so'zlar kuchi halqasi va aqlli takrorlash bitta kartada */}
       <section className="gt-night gt-smart">

@@ -1,5 +1,5 @@
 /* Yil yakuni hikoyasi va reytingda ko'tarilish. Faqat transform va opacity; vaqt va egri chiziq MOTION.md dan. */
-:root { --night: #0B0D24; --night-ink: #EEF0FF; --night-a: rgb(123 92 240 / .6); --night-b: rgb(224 71 158 / .36); --night-1: #B49CFF; --night-2: #7B5CF0; --night-3: #FF8FD0; --gold-fill: #FFD23F; --climb-ink: #1A1640; }
+:root { --night: #14143E; --night-ink: #EEF0FF; --night-a: rgb(90 70 230 / .6); --night-b: rgb(47 123 240 / .36); --night-1: #B9AEFF; --night-2: #5A46E6; --night-3: #7CDBFF; --gold-fill: #FFD23F; --climb-ink: #14183A; }
 .rw.yr { display: flex; flex-direction: column; align-items: center; overflow: hidden; background: var(--night); outline: none; padding: calc(10px + var(--sat)) 18px calc(18px + var(--sab)); }
 .yr-glow { position: absolute; inset: 0; opacity: 0; transition: opacity 600ms var(--ease); pointer-events: none; }
 .yr-glow.on { opacity: 1; }

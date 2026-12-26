@@ -617,6 +617,9 @@ export function createBot(tg: Tg, download: (fileId: string) => Promise<{ mime: 
 export type Bot = ReturnType<typeof createBot>;
 let active: Bot | null = null;
 let username = env('TELEGRAM_BOT_USERNAME').replace(/^@/, '');
+/** BotFather'da «Main Mini App» yoqilganmi: shunda t.me/<bot>?startapp ilovani hisob bilan ochadi. */
+let mainApp = false;
+export const botHasMainApp = () => mainApp;
 /** Ishlayotgan bot (token bo'lmasa null). */
 export const bot = () => active;
 /** Bot username (getMe orqali aniqlanadi). */
@@ -646,8 +649,9 @@ export function startBot(token = env('TELEGRAM_BOT_TOKEN')): Bot | null {
 
   void (async () => {
     await tg('deleteWebhook', {}).catch(() => {});
-    const me = (await tg('getMe', {}).catch(() => null)) as { username?: string } | null;
+    const me = (await tg('getMe', {}).catch(() => null)) as { username?: string; has_main_web_app?: boolean } | null;
     if (me?.username) username = me.username;
+    mainApp = !!me?.has_main_web_app;
     const url = appUrl();
     await tg('setChatMenuButton', { menu_button: { type: 'web_app', text: 'Go Topic App 🚀', web_app: { url } } }).catch(() => {});
     await tg('setMyShortDescription', { short_description: "GoTopic — koreys tilini o'yin tariqasida o'rganing 🇰🇷 TOPIK 1→6. Hori AI ustoz — Super'da 🐯" }).catch(() => {});

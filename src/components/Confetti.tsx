@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { uiMotionAllowed } from '../engine/motion';
 
-const COLORS = ['#7B5CF0', '#B49CFF', '#E0479E', '#FF8FD0', '#FFD23F', '#EEF0FF'];
+const COLORS = ['#5A46E6', '#B9AEFF', '#2F7BF0', '#7CDBFF', '#FFD23F', '#EEF0FF'];
 
 export function Confetti({ count = 70 }: { count?: number }) {
   const ref = useRef<HTMLCanvasElement>(null);

@@ -31,8 +31,8 @@ const post = (path: string, body: unknown) =>
   fetch(path, { method: 'POST', credentials: 'include', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
 
 const META = {
-  words: { title: '⚔️ Tezkor duel', intro: "10 ta so'z. Kim tez va to'g'ri topsa — ko'proq ochko!", c: '#7B5CF0', c2: '#E0479E' },
-  geo: { title: '🌍 Geo-duel', intro: "10 savol: bayroq, xaritadagi davlat, poytaxt va xaritaga pin. Yaqinroq va tezroq — ko'proq ochko!", c: '#0EA5A4', c2: '#7B5CF0' },
+  words: { title: '⚔️ Tezkor duel', intro: "10 ta so'z. Kim tez va to'g'ri topsa — ko'proq ochko!", c: '#5A46E6', c2: '#2F7BF0' },
+  geo: { title: '🌍 Geo-duel', intro: "10 savol: bayroq, xaritadagi davlat, poytaxt va xaritaga pin. Yaqinroq va tezroq — ko'proq ochko!", c: '#0EA5A4', c2: '#5A46E6' },
 } as const;
 
 export function Duel({ onExit, mode: kind = 'words' }: { onExit: () => void; mode?: 'words' | 'geo' }) {

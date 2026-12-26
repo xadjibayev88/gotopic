@@ -28,7 +28,7 @@ export function Result({ reward, config, onDone }: { reward: Reward; config: Ses
             { label: 'XP', value: `+${reward.xp}`, color: '#FFD23F' },
             { label: 'Hori tanga', value: `+${reward.gems}`, color: '#FFD23F' },
           ]),
-          { label: 'Aniqlik', value: `${reward.accuracy}%`, color: '#B49CFF' },
+          { label: 'Aniqlik', value: `${reward.accuracy}%`, color: '#B9AEFF' },
           ...(bonus ? [{ label: 'Bonus', value: `+${bonus}`, color: '#FFD23F' }] : []),
         ],
         coins: reward.gems,

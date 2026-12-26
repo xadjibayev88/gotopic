@@ -8,7 +8,7 @@ export type IconName =
   | 'warning' | 'info' | 'star' | 'trophy' | 'wheel' | 'arrow' | 'back' | 'gift' | 'target' | 'brain' | 'globe'
   | 'sparkle' | 'crown' | 'medal' | 'calendar' | 'share' | 'logout' | 'user' | 'card' | 'receipt' | 'palette' | 'sun'
   | 'moon' | 'headphones' | 'pencil' | 'refresh' | 'mute' | 'history' | 'bolt' | 'heart' | 'flame' | 'puzzle'
-  | 'shield' | 'bell' | 'clock' | 'film' | 'leaf' | 'compass' | 'letters' | 'story' | 'copy' | 'download' | 'send';
+  | 'shield' | 'bell' | 'clock' | 'film' | 'leaf' | 'compass' | 'letters' | 'story' | 'copy' | 'download' | 'send' | 'cup' | 'bag' | 'key';
 
 const S = { fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
 /** Ikki tonli to'ldirish: rang har doim joylashgan karta matnidan olinadi. */
@@ -16,6 +16,24 @@ const D = { fill: 'currentColor', fillOpacity: 0.16 } as const;
 
 const P: Record<IconName, ReactNode> = {
   close: <path d="M6.5 6.5l11 11M17.5 6.5l-11 11" {...S} strokeWidth={2.4} />,
+  cup: (
+    <>
+      <path d="M5 9h11v5.5A4.5 4.5 0 0 1 11.500 19h-2A4.500 4.500 0 0 1 5 14.500z" {...S} {...D} stroke="currentColor" />
+      <path d="M16 10.500h1.500a2.250 2.250 0 0 1 0 4.500H16M8.500 3.500v2M12.500 3.500v2" {...S} />
+    </>
+  ),
+  bag: (
+    <>
+      <path d="M5.500 8.500h13l-.9 9.300a2.200 2.200 0 0 1-2.200 2H8.600a2.200 2.200 0 0 1-2.200-2z" {...S} {...D} stroke="currentColor" />
+      <path d="M9 11V7.500a3 3 0 0 1 6 0V11" {...S} />
+    </>
+  ),
+  key: (
+    <>
+      <circle cx="8.500" cy="15" r="4" {...S} {...D} stroke="currentColor" />
+      <path d="M11.500 12L19 4.500M16 7.500l2.500 2.500" {...S} />
+    </>
+  ),
   check: <path d="M5 12.5l4.5 4.5L19 7.5" {...S} strokeWidth={2.6} />,
   lock: (
     <>

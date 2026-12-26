@@ -1,3 +1,4 @@
+@layer eski {
 /* Hori va gap pufakchasi. Vaqtlar MOTION.md'dan: kirish 350–600 ms, chiqish 250–400 ms, eksponensial tugash, crossfade yo'q. */
 .mk { position: relative; display: inline-block; flex: none; line-height: 0; vertical-align: middle; user-select: none; -webkit-user-select: none; }
 .mk-body { position: absolute; inset: 0; transform-origin: 50% 94%; pointer-events: none; }
@@ -30,3 +31,4 @@
 html.weak :is(.mk-enter > .mk-body, .mk-still), :root[data-motion='reduce'] :is(.mk-enter > .mk-body, .mk-still) { animation: none; }
 :root[data-motion='reduce'] .mk-say > span { animation: mk-dim 160ms linear backwards; }
 @keyframes mk-dim { from { opacity: 0; } }
+}

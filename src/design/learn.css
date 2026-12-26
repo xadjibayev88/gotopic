@@ -10,10 +10,10 @@
 .gt-next { display: flex; flex-direction: column; align-items: flex-start; padding: 22px 20px 20px; }
 .gt-next > small { font-size: 14px; font-weight: 600; }
 .gt-next h2 { position: relative; max-width: 72%; margin-top: 8px; font: 800 23px/1.22 var(--font-display); overflow-wrap: anywhere; }
-.gt-next-glyph { position: absolute; right: 6px; top: -10px; font: 900 132px/1.2 var(--font-ko); color: transparent; background: linear-gradient(200deg, rgba(255, 255, 255, .5), rgba(255, 143, 208, .22) 55%, rgba(180, 156, 255, .06)); -webkit-background-clip: text; background-clip: text; pointer-events: none; user-select: none; }
+.gt-next-glyph { position: absolute; right: 6px; top: -10px; font: 900 132px/1.2 var(--font-ko); color: transparent; background: linear-gradient(200deg, rgba(255, 255, 255, .5), rgba(124, 219, 255, .22) 55%, rgba(185, 174, 255, .06)); -webkit-background-clip: text; background-clip: text; pointer-events: none; user-select: none; }
 .gt-next-words { position: relative; display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 20px; }
 .gt-next-words button { min-height: 40px; padding: 6px 15px; border: 1px solid rgba(255, 255, 255, .22); border-radius: 20px; background: rgba(255, 255, 255, .12); color: #fff; font: 700 16px var(--font-ko); }
-.gt-next .gt-btn { background: #fff; color: #1A1640; box-shadow: none; }
+.gt-next .gt-btn { background: #fff; color: #14183A; box-shadow: none; }
 .gt-next .gt-btn em { background: rgba(224, 161, 0, .22); color: #7A5800; }
 
 .gt-levels { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
@@ -60,7 +60,7 @@
 .gt-node.locked .gt-node-btn { background: var(--surface-2); color: var(--muted); box-shadow: none; }
 .gt-node.t-chest .gt-node-btn { background: none; border-color: transparent; box-shadow: none; }
 .gt-node.t-chest.active .gt-node-btn { background: radial-gradient(circle, color-mix(in srgb, #FFD23F 60%, transparent), transparent 70%); }
-.gt-node.t-review:not(.locked) .gt-node-btn { background: #12153A; color: #FFD23F; }
+.gt-node.t-review:not(.locked) .gt-node-btn { background: #1D1C56; color: #FFD23F; }
 .gt-node-box { width: 66px; height: 66px; }
 .gt-node.locked .gt-node-box { opacity: .55; }
 .gt-node-lock { position: absolute; right: -4px; bottom: -4px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--surface); color: var(--muted); }

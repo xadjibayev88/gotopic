@@ -27,27 +27,27 @@ const SECTIONS: { title: string; modes: Mode[] }[] = [
   {
     title: '🗺️ Xarita o\'yinlari',
     modes: [
-      { id: 'findmap', name: 'Xaritadan top', sub: 'Davlat nomi beriladi — uni xaritadan bosib toping. 3 jon, taymer!', icon: '🎯', c: '#4B36B0', c2: '#7B5CF0', big: true, tag: 'QIYIN' },
-      { id: 'daily', name: 'Kunlik sayohat', sub: "Bugungi 5 poytaxt, hamma uchun bir xil — pin qo'ying", icon: '📅', c: '#B23A8E', c2: '#E0479E' },
-      { id: 'world', name: "Dunyo bo'ylab", sub: 'Poytaxtga pin: yaqinroq — ko\'proq ochko', icon: '📌', c: '#7B5CF0', c2: '#E0479E' },
-      { id: 'country', name: 'Bu qaysi davlat?', sub: 'Xaritada yonib turgan davlatni toping', icon: '📍', c: '#7B5CF0', c2: '#4B36B0' },
-      { id: 'shape', name: 'Kontur', sub: 'Faqat chegarasi — davlatni shaklidan taniy olasizmi?', icon: '✂️', c: '#4B36B0', c2: '#7B5CF0' },
+      { id: 'findmap', name: 'Xaritadan top', sub: 'Davlat nomi beriladi — uni xaritadan bosib toping. 3 jon, taymer!', icon: '🎯', c: '#4B36B0', c2: '#5A46E6', big: true, tag: 'QIYIN' },
+      { id: 'daily', name: 'Kunlik sayohat', sub: "Bugungi 5 poytaxt, hamma uchun bir xil — pin qo'ying", icon: '📅', c: '#B23A8E', c2: '#2F7BF0' },
+      { id: 'world', name: "Dunyo bo'ylab", sub: 'Poytaxtga pin: yaqinroq — ko\'proq ochko', icon: '📌', c: '#5A46E6', c2: '#2F7BF0' },
+      { id: 'country', name: 'Bu qaysi davlat?', sub: 'Xaritada yonib turgan davlatni toping', icon: '📍', c: '#5A46E6', c2: '#4B36B0' },
+      { id: 'shape', name: 'Kontur', sub: 'Faqat chegarasi — davlatni shaklidan taniy olasizmi?', icon: '✂️', c: '#4B36B0', c2: '#5A46E6' },
     ],
   },
   {
     title: '🏳️ Bayroq o\'yinlari',
     modes: [
-      { id: 'flagmap', name: 'Bayroqni xaritadan top', sub: 'Bayroq ko\'rsatiladi — shu davlatni xaritadan bosing', icon: '🧭', c: '#B23A8E', c2: '#E0479E', big: true, tag: 'QIYIN' },
-      { id: 'sprint', name: 'Bayroq sprinti', sub: '60 soniya: iloji boricha ko\'p bayroq. Xato — −3 soniya', icon: '⏱️', c: '#7B5CF0', c2: '#E0479E' },
-      { id: 'flagpick', name: 'Qaysi bayroq?', sub: 'Davlat nomi — 4 ta o\'xshash bayroqdan to\'g\'risini tanlang', icon: '🎌', c: '#7B5CF0', c2: '#4B36B0' },
-      { id: 'flag', name: 'Bayroq → davlat', sub: 'Bayroqqa qarab davlatni toping', icon: '🏳️', c: '#4B36B0', c2: '#7B5CF0' },
-      { id: 'capital', name: 'Poytaxtlar', sub: 'Davlatning poytaxti qaysi?', icon: '🏛️', c: '#B23A8E', c2: '#E0479E' },
+      { id: 'flagmap', name: 'Bayroqni xaritadan top', sub: 'Bayroq ko\'rsatiladi — shu davlatni xaritadan bosing', icon: '🧭', c: '#B23A8E', c2: '#2F7BF0', big: true, tag: 'QIYIN' },
+      { id: 'sprint', name: 'Bayroq sprinti', sub: '60 soniya: iloji boricha ko\'p bayroq. Xato — −3 soniya', icon: '⏱️', c: '#5A46E6', c2: '#2F7BF0' },
+      { id: 'flagpick', name: 'Qaysi bayroq?', sub: 'Davlat nomi — 4 ta o\'xshash bayroqdan to\'g\'risini tanlang', icon: '🎌', c: '#5A46E6', c2: '#4B36B0' },
+      { id: 'flag', name: 'Bayroq → davlat', sub: 'Bayroqqa qarab davlatni toping', icon: '🏳️', c: '#4B36B0', c2: '#5A46E6' },
+      { id: 'capital', name: 'Poytaxtlar', sub: 'Davlatning poytaxti qaysi?', icon: '🏛️', c: '#B23A8E', c2: '#2F7BF0' },
     ],
   },
 ];
 const MODES: Mode[] = [
   ...SECTIONS.flatMap((s) => s.modes),
-  { id: 'duel', name: 'Jonli geo-duel', sub: '1v1: bayroq, kontur, xarita va pin — kim kuchliroq geograf?', icon: '⚔️', c: '#7B5CF0', c2: '#E0479E', big: true },
+  { id: 'duel', name: 'Jonli geo-duel', sub: '1v1: bayroq, kontur, xarita va pin — kim kuchliroq geograf?', icon: '⚔️', c: '#5A46E6', c2: '#2F7BF0', big: true },
 ];
 
 const store = {
@@ -80,7 +80,7 @@ export function Geo({ onExit }: { onExit: () => void }) {
     );
   };
   return (
-    <div className="gm gm-play geo" style={{ ['--c' as string]: '#7B5CF0', ['--c2' as string]: '#E0479E' }}>
+    <div className="gm gm-play geo" style={{ ['--c' as string]: '#5A46E6', ['--c2' as string]: '#2F7BF0' }}>
       <div className="gm-top">
         <button type="button" className="gm-x" onClick={onExit} aria-label="Orqaga">✕</button>
         <b>🌍 Geo-sayohat</b>

@@ -1,11 +1,13 @@
 import { SafeMount } from './components/pal/SafeMount';
-import { PalWatcher } from './components/pal/PalWatcher';
 import { Intro } from './components/Intro';
 import { WelcomeBack } from './components/WelcomeBack';
 import { telegramBack } from './engine/telegram';
-import { closeTopSheet, onSheetChange, sheetOpen } from './engine/sheetExit';
+import { closeTopSheet, onSheetChange, sheetOpen } from './engine/leave';
 import { BoltIcon, CoinIcon, FishIcon, FlameIcon } from './components/TopBarIcons';
 import { openAtTop } from './engine/scrollTop';
+import { loadVoice, openVoice, VOICE_EVENT } from './voice/open';
+import { loadVoiceConfig } from './screens/voice/useTalkSetup';
+import { SideAi } from './components/SideAi';
 import { Ic } from './components/Icons';
 import { ViviWalker } from './components/ViviWalker';
 import { PaneGuard } from './components/Empty';
@@ -32,7 +34,7 @@ import { preloadHori } from './hori/HoriMascot';
 import { whenCalm } from './engine/calm';
 import { GotopicMascot } from './mascot/GotopicMascot';
 import { bindMascot } from './mascot/bindings';
-import { SAY } from './mascot/events';
+import { useMascotRoute } from './mascot/useRoute';
 import { HoriOutfit } from './hori/outfit-context';
 import { freshOutfits, currentLook } from './hori/unlock';
 import { TabIcon } from './components/TabIcons';
@@ -73,9 +75,10 @@ const Drama = lazy(loaders.Drama);
 const Games = lazy(loaders.Games);
 const Write = lazy(loaders.Write);
 const Session = lazy(loaders.Session);
+const Voice = lazy(loadVoice);
 if (typeof window !== 'undefined') {
   // Birinchi ekran, shrift va rasmlar navbatini egallamasin: qolgan sahifalar kodi keyin yuklanadi.
-  whenCalm(() => Object.values(loaders).forEach((l) => void l().catch(() => undefined)));
+  whenCalm(() => [...Object.values(loaders), loadVoice].forEach((l) => void l().catch(() => undefined)));
 }
 
 /** Ekran kengligi sharti (o'ng/chap panellar faqat kompyuterda chiziladi). */
@@ -163,14 +166,14 @@ type Tab = 'learn' | 'tutor' | 'practice' | 'leagues' | 'profile' | 'shop' | 'ab
 
 const TABS: { id: Tab; label: string; icon: string }[] = [
   { id: 'learn', label: 'Darslar', icon: '🚇' },
-  { id: 'tutor', label: 'Hori', icon: '🐯' },
   { id: 'practice', label: 'Mashq', icon: '🏋️' },
+  { id: 'tutor', label: 'Hori AI', icon: '🐯' }, // jonli tomchi: doim o'rtada
   { id: 'leagues', label: 'Turnir', icon: '🗼' },
   { id: 'shop', label: "Do'kon", icon: '🛍️' },
   { id: 'profile', label: 'Profil', icon: '👤' },
 ];
 
-const TAB_ITEMS: readonly TabItem<Tab>[] = TABS.map((t) => ({ id: t.id, label: t.label, icon: (on: boolean) => <TabIcon id={t.id} on={on} /> }));
+const TAB_ITEMS: readonly TabItem<Tab>[] = TABS.map((t) => ({ id: t.id, label: t.label, icon: (on: boolean) => <TabIcon id={t.id} on={on} />, drop: t.id === 'tutor' }));
 
 function readTab(): Tab {
   const raw = location.hash.replace('#/', '').split('?')[0];
@@ -178,21 +181,6 @@ function readTab(): Tab {
   const h = raw as Tab;
   return TABS.some((t) => t.id === h) || h === 'about' || h === 'admin' || h === 'dict' || h === 'topik' || h === 'books' || h === 'drama' || h === 'games' || h === 'write' ? h : 'learn';
 }
-
-// Maskot har sahifada qanday kayfiyatda va nima deydi (kunda bir marta).
-const GT_PAL_PAGES = {
-  learn: { mood: 'greeting', say: SAY.greeting },
-  practice: { mood: 'reading', say: 'Takrorlash — eng yaxshi xotira mashqi.' },
-  leagues: { mood: 'victory', say: 'Bu hafta reytingda ko‘tarilamiz!' },
-  shop: { mood: 'happy' },
-  profile: { mood: 'happy', say: 'Natijalaringiz bilan faxrlanaman!' },
-  tutor: { mood: 'listening' },
-  books: { mood: 'reading', rest: 'readStart' },
-  drama: { mood: 'listening', rest: 'listenStart' },
-  games: { mood: 'excited' },
-  write: { mood: 'reading' },
-  about: { mood: 'greeting' },
-} satisfies Parameters<typeof PalWatcher>[0]['pages'];
 
 /** Yangi Hori darajasi: XP qayerdan kelganidan qat'i nazar (dars, suhbat, lavha, kitob) bir marta nishonlanadi. */
 /** O'tgan hafta yakuni: haftada bir marta, boshqa oyna ochiq bo'lmaganda. */
@@ -275,6 +263,7 @@ function AppBody() {
   }, []);
   // Har bir sahifa har doim tepasidan ochiladi (oldingi joy eslab qolinmaydi).
   useLayoutEffect(openAtTop, [tab]);
+  useLayoutEffect(() => { document.documentElement.dataset.tab = tab; }, [tab]); // fon har bo'limda sal suriladi (ui/base.css)
   const [session, setSession] = useState<SessionConfig | null>(null);
   const [blocked, setBlocked] = useState(false);
   const [aiConsentOpen, setAiConsentOpen] = useState(false);
@@ -288,6 +277,16 @@ function AppBody() {
     return () => window.removeEventListener('ai-consent-needed', on);
   }, []);
   const openAiConsent = useCallback(() => setAiConsentOpen(true), []);
+  // Hori bilan ovozli suhbat: menyudagi yoki yon paneldagi tomchi ochadi (voice/open.ts).
+  const [voice, setVoice] = useState(false);
+  useMascotRoute(tab);
+  const closeVoice = useCallback(() => setVoice(false), []);
+  useEffect(() => {
+    const on = () => setVoice(true);
+    window.addEventListener(VOICE_EVENT, on);
+    return () => window.removeEventListener(VOICE_EVENT, on);
+  }, []);
+  useEffect(() => whenCalm(() => void loadVoiceConfig()), []);
 
   const tabNow = useRef(tab);
   tabNow.current = tab;
@@ -386,14 +385,22 @@ function AppBody() {
   const sheet = useSyncExternalStore(onSheetChange, sheetOpen);
   useEffect(
     () =>
-      telegramBack(sheet || !!session || !!parent, () => {
+      telegramBack(sheet || voice || !!session || !!parent, () => {
         if (closeTopSheet()) return;
+        if (voice) return void window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
         if (sessionOpen.current) history.back();
         else if (parent) location.hash = `#/${/[?&]id=/.test(location.hash) ? readTab() : parent}`; // ochiq kitob/lavha → katalog
         else setSession(null);
       }),
-    [session, parent, sheet],
+    [session, parent, sheet, voice],
   );
+
+  // Kompyuterda Escape — eng ustki oynani yopadi.
+  useEffect(() => {
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape' && !e.defaultPrevented) closeTopSheet(); };
+    window.addEventListener('keydown', esc);
+    return () => window.removeEventListener('keydown', esc);
+  }, []);
 
   // Tanishuvda «A2/B1/B2» tanlangan bo'lsa — darhol o'sha darajaga qisqa test (o'tsa, oldingi darslar ochiladi).
   useEffect(() => {
@@ -408,7 +415,7 @@ function AppBody() {
     if (lvl === 'A2' || lvl === 'B1' || lvl === 'B2') setSession({ kind: 'jump', level: lvl });
   }, [state.onboarded]);
 
-  if (!state.onboarded) return <><Onboarding /><Intro app="gotopic" variant="gotopic" color="#7B5CF0" name="GoTopic" desc="Koreys tilini o‘zbek tilida, harfdan boshlab o‘rgatadigan yordamchingiz. O‘yin kabi darslar va TOPIK mashqlari." lines={["안녕하세요!", "Hangulni birga o‘qiymiz", "TOPIK’ga birga tayyorlanamiz", "Kuniga 5 daqiqa yetadi"]} note="Yordamchi doim pastki burchakda turadi" /></>;
+  if (!state.onboarded) return <><Onboarding /><Intro app="gotopic" variant="gotopic" color="#5A46E6" name="GoTopic" desc="Koreys tilini o‘zbek tilida, harfdan boshlab o‘rgatadigan yordamchingiz. O‘yin kabi darslar va TOPIK mashqlari." lines={["안녕하세요!", "Hangulni birga o‘qiymiz", "TOPIK’ga birga tayyorlanamiz", "Kuniga 5 daqiqa yetadi"]} note="Yordamchi doim pastki burchakda turadi" /></>;
   if (session)
     return (
       <Suspense fallback={<Loading />}>
@@ -433,7 +440,7 @@ function AppBody() {
         <div className="logo">
           <img src="./brand/logo-badge-256.png" alt="" width={38} height={38} className="logo-cat" style={{ borderRadius: "50%" }} /> Go Topic
         </div>
-        {TABS.map((t) => (
+        {TABS.map((t) => t.id === 'tutor' ? <SideAi key={t.id} /> : (
           <button key={t.id} type="button" className={`nav-item ${tab === t.id ? 'active' : ''}`} onClick={() => go(t.id)}>
             <span className="nav-icon"><TabIcon id={t.id} on={tab === t.id} /></span>
             <span>{t.label}</span>
@@ -463,24 +470,12 @@ function AppBody() {
       <TabBar
         tabs={TAB_ITEMS}
         active={BACK_TO[picked ?? tab] ?? picked ?? tab}
-        onSelect={go}
+        onSelect={(t) => (t === 'tutor' ? openVoice() : go(t))}
       />
-      <PullToRefresh onRefresh={sync} disabled={tab === 'tutor' || !!blocked || aiConsentOpen} />
-      <SafeMount><PalWatcher
-        kind="cat"
-        app="gotopic"
-        hidden={!!blocked || tab === 'tutor' || tab === 'dict' || tab === 'topik'}
-        pages={GT_PAL_PAGES}
-        watch={() => {
-          const h = new Date().getHours();
-          if (h >= 19 && state.streak > 0 && !streakActiveToday(state)) return { text: `Bugun hali dars qilmadingiz. ${state.streak} kunlik seriya uzilmasin!`, mood: 'motivation' };
-          if (h >= 9 && h < 19 && !streakActiveToday(state)) return { text: 'Bugungi 5 daqiqalik darsni boshlaymizmi?', mood: 'motivation' };
-          if (state.hearts === 0) return { text: 'Yuraklar tugadi. Takrorlash mashqi bilan qayta to‘ldiramiz!', mood: 'sad' };
-          return null;
-        }}
-      /></SafeMount>
-      <SafeMount><WelcomeBack app="gotopic" variant="gotopic" hidden={!!blocked} lost={state.lostStreak} earn={canEarnBack(state)} gift={comebackReady(state) ? { days: daysAway(state), gems: COMEBACK_GEMS } : null} skip={!!state.freezeUsed} muted={!state.settings.sound} /></SafeMount>
-      <SafeMount><GoTopicAssistant hidden={tab === 'tutor' || !!blocked || aiConsentOpen} /></SafeMount>
+      {voice && <Suspense fallback={null}><Voice onClose={closeVoice} /></Suspense>}
+      <PullToRefresh onRefresh={sync} disabled={tab === 'tutor' || voice || !!blocked || aiConsentOpen} />
+      <SafeMount><WelcomeBack app="gotopic" variant="gotopic" hidden={!!blocked || voice} lost={state.lostStreak} earn={canEarnBack(state)} gift={comebackReady(state) ? { days: daysAway(state), gems: COMEBACK_GEMS } : null} skip={!!state.freezeUsed} muted={!state.settings.sound} /></SafeMount>
+      <SafeMount><GoTopicAssistant hidden={tab === 'tutor' || voice || !!blocked || aiConsentOpen} /></SafeMount>
 
       {blocked && (
         <div className="modal-back" onClick={() => setBlocked(false)}>
@@ -499,10 +494,10 @@ function AppBody() {
         </div>
       )}
       <SafeMount><ShareHost /></SafeMount>
-      <SafeMount><StreakWatcher hold={tab !== 'learn' || !!blocked || aiConsentOpen} onStudy={() => go('learn')} /></SafeMount>
-      <SafeMount><RecapWatcher hold={tab !== 'learn' || !!blocked || aiConsentOpen} /></SafeMount>
-      <SafeMount><LevelWatcher hold={tab === 'games' || tab === 'tutor' || tab === 'books' || tab === 'drama' || !!blocked || aiConsentOpen} /></SafeMount>
-      <SafeMount><OutfitWatcher hold={tab !== 'learn' || !!blocked || aiConsentOpen} /></SafeMount>
+      <SafeMount><StreakWatcher hold={tab !== 'learn' || voice || !!blocked || aiConsentOpen} onStudy={() => go('learn')} /></SafeMount>
+      <SafeMount><RecapWatcher hold={tab !== 'learn' || voice || !!blocked || aiConsentOpen} /></SafeMount>
+      <SafeMount><LevelWatcher hold={voice || tab === 'games' || tab === 'tutor' || tab === 'books' || tab === 'drama' || !!blocked || aiConsentOpen} /></SafeMount>
+      <SafeMount><OutfitWatcher hold={tab !== 'learn' || voice || !!blocked || aiConsentOpen} /></SafeMount>
       <AiConsentDialog open={aiConsentOpen} preselectAll={aiConsentNeeded} onClose={() => (setAiConsentOpen(false), setAiConsentNeeded(false))} />
     </div>
   );

@@ -16,11 +16,11 @@ export async function streakCard(days: number, label: string, still: string): Pr
   cv.width = W;
   cv.height = H;
   const c = cv.getContext('2d')!;
-  c.fillStyle = '#0B0D24';
+  c.fillStyle = '#14143E';
   c.fillRect(0, 0, W, H);
   const g = c.createLinearGradient(0, H * 0.35, W, H);
-  g.addColorStop(0, '#7B5CF0');
-  g.addColorStop(1, '#E0479E');
+  g.addColorStop(0, '#5A46E6');
+  g.addColorStop(1, '#2F7BF0');
   c.fillStyle = g;
   c.beginPath();
   if (c.roundRect) c.roundRect(60, 560, W - 120, H - 620, 80);

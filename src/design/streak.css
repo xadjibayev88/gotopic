@@ -1,8 +1,8 @@
 /* Seriya oynasi, haftalik yakun va darsdagi ketma-ketlik effekti. Faqat transform va opacity; oltin — faqat seriya va XP. */
 .st-sheet { align-items: stretch; gap: 14px; }
 .st-hero { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 18px 12px 14px 20px; border-radius: var(--r-card); color: #EEF0FF;
-  background: radial-gradient(70% 110% at 100% 0, rgba(224, 71, 158, .4), transparent 70%), #12153A; }
-.st-hero.lit { background: radial-gradient(70% 120% at 92% 10%, rgba(255, 210, 63, .42), transparent 70%), radial-gradient(60% 90% at 0 100%, rgba(224, 71, 158, .45), transparent 72%), #12153A; }
+  background: radial-gradient(70% 110% at 100% 0, rgba(47, 123, 240, .4), transparent 70%), #1D1C56; }
+.st-hero.lit { background: radial-gradient(70% 120% at 92% 10%, rgba(255, 210, 63, .42), transparent 70%), radial-gradient(60% 90% at 0 100%, rgba(47, 123, 240, .45), transparent 72%), #1D1C56; }
 .st-hero > div { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
 .st-hero strong { font: 800 56px/1 var(--font-display); color: #FFD23F; }
 .st-hero b { margin-top: 4px; font-size: 18px; }
@@ -45,7 +45,7 @@
 .rw .wk-xp { font-size: clamp(38px, 12vw, 52px); color: #FFD23F; }
 .wk-bars { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; width: 100%; height: 150px; margin-top: 10px; }
 .wk-bars span { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; min-height: 0; }
-.wk-bars i { width: 100%; max-width: 34px; border-radius: 10px; background: #7B5CF0; transform-origin: 50% 100%; animation: gt-grow 700ms var(--ease) calc(420ms + var(--i) * 60ms) backwards; }
+.wk-bars i { width: 100%; max-width: 34px; border-radius: 10px; background: #5A46E6; transform-origin: 50% 100%; animation: gt-grow 700ms var(--ease) calc(420ms + var(--i) * 60ms) backwards; }
 .wk-bars .best i { background: #FFD23F; }
 .wk-bars small { flex: none; font-size: 12.5px; color: rgba(238, 240, 255, .76); }
 .wk-stats { grid-template-columns: 1fr 1fr; }
@@ -67,7 +67,7 @@ html.weak :is(.wk-bars i, .sk-days) { animation: none !important; }
 /* ---------- Seriya oynasi: bo'limlar ---------- */
 .st-tabs { flex: none; }
 .st-tabs em { display: grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: var(--accent); color: #fff; font: 700 12px/1 var(--font); }
-html[data-theme='dark'] .st-tabs em { color: #0B0D24; }
+html[data-theme='dark'] .st-tabs em { color: #14143E; }
 .gt-w.streak { position: relative; }
 .st-news { position: absolute; z-index: 1; top: 2px; right: 2px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--surface); }
 
@@ -128,8 +128,8 @@ html[data-theme='dark'] .st-tabs em { color: #0B0D24; }
 .fr-face .avatar-img { width: 100%; height: 100%; }
 .fr { display: flex; flex-direction: column; gap: 14px; }
 .fr-hero { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; justify-items: center; gap: 6px 8px; padding: 20px 14px 16px; border-radius: var(--r-card); color: #EEF0FF; text-align: center;
-  background: radial-gradient(70% 110% at 100% 0, rgba(224, 71, 158, .4), transparent 70%), #12153A; }
-.fr-hero.lit { background: radial-gradient(60% 100% at 50% 0, rgba(255, 210, 63, .36), transparent 70%), radial-gradient(60% 90% at 0 100%, rgba(224, 71, 158, .4), transparent 72%), #12153A; }
+  background: radial-gradient(70% 110% at 100% 0, rgba(47, 123, 240, .4), transparent 70%), #1D1C56; }
+.fr-hero.lit { background: radial-gradient(60% 100% at 50% 0, rgba(255, 210, 63, .36), transparent 70%), radial-gradient(60% 90% at 0 100%, rgba(47, 123, 240, .4), transparent 72%), #1D1C56; }
 .fr-mid { display: grid; justify-items: center; }
 .fr-mid strong { font: 800 40px/1 var(--font-display); color: #FFD23F; }
 .fr-mid small { font-size: 13.5px; color: rgba(238, 240, 255, .84); }

@@ -150,7 +150,7 @@ export function PickView({ ex, locked, onAnswer }: ViewProps<'pick'>) {
   const hideRo = hidePickRomanization(ex);
   return (
     <div className="ex">
-      <div className="ex-badge">✨ Yangi so'z</div>
+      <div className="ex-badge"><Ic name="sparkle" size={16} /> Yangi so'z</div>
       <h2 className="ex-title">
         Qaysi biri <span className="accent">«{ex.word.uz}»</span>?
       </h2>

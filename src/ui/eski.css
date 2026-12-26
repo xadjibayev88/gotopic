@@ -1,0 +1,25 @@
+/* Eski uslublar pastki qatlamda: joylashuvni ular beradi. Rang, material va harakat — ustidagi ui/*.css da (qatlamsiz, doim ustun). */
+@layer asos, eski, muhim;
+@import './asos.css' layer(asos);
+@import '../styles.css' layer(eski);
+@import '../design/tokens.css' layer(eski);
+@import '../design/base.css' layer(eski);
+@import '../design/shell.css' layer(eski);
+@import '../design/parts.css' layer(eski);
+@import '../design/learn.css' layer(eski);
+@import '../design/screens.css' layer(eski);
+@import '../design/tutor.css' layer(eski);
+@import '../design/study.css' layer(eski);
+@import '../design/film.css' layer(eski);
+@import '../design/motion.css' layer(eski);
+@import '../design/reward.css' layer(eski);
+@import '../design/streak.css' layer(eski);
+@import '../design/year.css' layer(eski);
+@import '../design/share.css' layer(eski);
+@import '../design/gift.css' layer(eski);
+@import '../design/hori-app.css' layer(eski);
+@import '../design/call.css' layer(eski);
+@import '../design/games.css' layer(eski);
+@import '../design/write.css' layer(eski);
+@import '../reduce-motion.css' layer(eski);
+@import './muhim.css' layer(muhim);

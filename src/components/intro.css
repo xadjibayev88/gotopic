@@ -1,3 +1,4 @@
+@layer eski {
 /* Tanishuv sahnasi — namunadagi vaqtlar bo'yicha (11,6 s video). */
 .in {
   --ease: cubic-bezier(.22, 1, .36, 1); --spring: cubic-bezier(.34, 1.36, .64, 1);
@@ -95,3 +96,4 @@
 .in-quick *, .in-quick { animation-duration: .01s !important; animation-delay: 0s !important; }
 .in-quick .in-orb { display: none; }
 @media (prefers-reduced-motion: reduce) { .in * { animation-duration: .01s !important; animation-delay: 0s !important; } .in-orb { display: none; } }
+}

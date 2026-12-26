@@ -57,7 +57,7 @@ export function LibraryScreen() {
       .sort((a, b) => (sort === 'year' ? b.year - a.year : String(a[sort]).localeCompare(String(b[sort]))) || a.title.localeCompare(b.title));
   }, [list, q, cat, sort, lib]);
 
-  if (!list) return <div className="gt-page"><Head title="Kutubxona" /><Skeleton grid /></div>;
+  if (!list) return <div className="gt-page"><Head art="stack" title="Kutubxona" /><Skeleton grid /></div>;
   const book = list.find((b) => b.id === id);
   if (book && ch !== null && book.chapters[Number(ch)]) return <Reader key={`${id}-${ch}`} book={book} at={Number(ch)} />;
   if (book) return <BookPage book={book} />;
@@ -83,7 +83,7 @@ export function LibraryScreen() {
   );
   return (
     <div className="gt-page gt-stagger">
-      <Head title="Kutubxona" sub="Koreyscha o'qing, tinglang va so'z yig'ing" />
+      <Head art="stack" title="Kutubxona" sub="Koreyscha o'qing, tinglang va so'z yig'ing" />
       {last && (
         <button type="button" className="gt-card gt-night lb-last" onClick={() => go(last.id, Math.min(lib[last.id].chapter, last.chapters.length - 1))}>
           <Cover b={last} />

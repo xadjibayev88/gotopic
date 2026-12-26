@@ -1,3 +1,4 @@
+import { Beast } from '../nx/Beast';
 import { Item3D } from '../components/Item3D';
 import { GiftOpen, GiftStill } from '../components/GiftBox';
 import { GotopicMascot } from '../mascot/GotopicMascot';
@@ -214,7 +215,7 @@ function LearnHero({ next, onStart }: { next: Next; onStart: (c: SessionConfig) 
       </div>
       {next && (
         <div className="gt-night gt-next">
-          <span className="gt-next-glyph" lang="ko" aria-hidden="true">{firstHangul(next.lesson.words[0]?.fr ?? '')}</span>
+          <Beast kind="token" size={108} className="gt-next-glyph" stamp={`${firstHangul(next.lesson.words[0]?.fr ?? '') || '한'}|`} />
           <small>{`Liniya ${next.ui + 1} · ${next.li + 1}-dars`}</small>
           <h2>{next.lesson.title}</h2>
           <div className="gt-next-words" lang="ko" data-no-i18n>

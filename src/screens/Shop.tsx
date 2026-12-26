@@ -1,3 +1,4 @@
+import { Art3D } from '../nx/Art3D';
 import { Item3D } from '../components/Item3D';
 import { useState } from 'react';
 import { CoinIcon } from '../components/TopBarIcons';
@@ -36,7 +37,7 @@ export function Shop() {
         side={<span className="gt-balance" aria-label={`${state.gems} Hori`}><CoinIcon /> <b>{state.gems}</b></span>}
       />
       <SuperPage />
-      <h2 className="gt-h2">Yordamchi buyumlar</h2>
+      <h2 className="gt-h2 with-art">Yordamchi buyumlar <Art3D kind="gem" size={76} /></h2>
       <ShopGrid
         items={[
           {
@@ -46,9 +47,9 @@ export function Shop() {
             desc: "Xato qilganda baliqcha kamayadi. Akvariumni to'ldirsangiz, Hori to'q — darslar to'xtovsiz davom etadi.",
             price: HEART_REFILL_COST,
             level: (premium || state.unlimitedHearts ? MAX_HEARTS : state.hearts) / MAX_HEARTS,
-            levelLabel: premium || state.unlimitedHearts ? 'Cheksiz baliqcha ∞' : `${state.hearts}/${MAX_HEARTS} baliqcha${next !== null ? ` · keyingisi ${Math.ceil(next / 60000)} daqiqada` : ''}`,
-            color: '#7B5CF0',
-            color2: '#B49CFF',
+            levelLabel: premium || state.unlimitedHearts ? 'Cheksiz baliqcha ∞' : next !== null ? `${state.hearts}/${MAX_HEARTS} baliqcha · keyingisi ${Math.ceil(next / 60000)} daqiqada` : `${state.hearts}/${MAX_HEARTS} baliqcha`,
+            color: '#5A46E6',
+            color2: '#B9AEFF',
             canBuy: !premium && !state.unlimitedHearts && state.hearts < MAX_HEARTS && state.gems >= HEART_REFILL_COST,
             whyNot: premium || state.unlimitedHearts || state.hearts >= MAX_HEARTS ? "Akvarium to'la" : 'Hori yetmaydi',
             buy: () => buy(buyHeartRefill, "Akvarium to'ldi! Hori xursand"),
@@ -75,8 +76,8 @@ export function Shop() {
             price: FREEZE_COST,
             level: state.streakFreezes / freezeSlots(state),
             levelLabel: `${state.streakFreezes}/${freezeSlots(state)} jihozlangan`,
-            color: '#E0479E',
-            color2: '#FF8FD0',
+            color: '#2F7BF0',
+            color2: '#7CDBFF',
             canBuy: state.streakFreezes < freezeSlots(state) && state.gems >= FREEZE_COST,
             whyNot: state.streakFreezes >= freezeSlots(state) ? "Soyabonlar to'liq" : 'Hori yetmaydi',
             buy: () => buy(buyFreeze, 'Soyabon tayyor!'),

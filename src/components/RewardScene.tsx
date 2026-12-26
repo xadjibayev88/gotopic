@@ -36,7 +36,7 @@ function Flame() {
   return (
     <svg className="rw-flame" viewBox="0 0 120 150" aria-hidden="true">
       <path className="out" d="M62 4C70 34 104 48 108 92C110 124 88 146 60 146S10 124 12 94C14 74 26 66 30 48C40 56 44 64 44 74C58 58 64 34 62 4Z" fill="#FFD23F" />
-      <path className="in" d="M62 66C66 84 84 92 84 114C84 130 74 140 60 140S36 130 36 114C36 104 42 98 46 90C50 94 52 98 52 104C58 94 62 82 62 66Z" fill="#E0479E" />
+      <path className="in" d="M62 66C66 84 84 92 84 114C84 130 74 140 60 140S36 130 36 114C36 104 42 98 46 90C50 94 52 98 52 104C58 94 62 82 62 66Z" fill="#2F7BF0" />
     </svg>
   );
 }

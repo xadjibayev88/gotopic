@@ -86,7 +86,7 @@ export function Dictionary() {
 
   return (
     <div className="page gt-page gt-stagger">
-      <Head title="Lug'at" sub={`${fmt(30000)} ta koreyscha so'z · o'zbekcha izohlar bilan`} />
+      <Head art="token" title="Lug'at" sub={`${fmt(30000)} ta koreyscha so'z · o'zbekcha izohlar bilan`} />
 
       <div className="gt-dict-bar">
         <label className="gt-search">

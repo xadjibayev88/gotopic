@@ -38,7 +38,7 @@ export function Drama() {
   const lib = libraryOf(state).clips;
   useLayoutEffect(openAtTop, [id]);
 
-  if (!list) return <div className="gt-page"><Head title="K-Drama & kino" /><Skeleton grid /></div>;
+  if (!list) return <div className="gt-page"><Head art="star" title="K-Drama & kino" /><Skeleton grid /></div>;
   const clip = list.find((c) => c.id === id);
   if (clip) return <ClipPage key={clip.id} clip={clip} />;
 
@@ -48,7 +48,7 @@ export function Drama() {
   const seen = list.filter((c) => lib[c.id]?.watched).length;
   return (
     <div className="gt-page gt-stagger">
-      <Head title="K-Drama & kino" sub={`${seen} / ${list.length} lavha ko'rilgan`} />
+      <Head art="star" title="K-Drama & kino" sub={`${seen} / ${list.length} lavha ko'rilgan`} />
       {hero && (
         <button type="button" className="gt-card gt-night dr-hero" onClick={() => open(hero.id)}>
           <Poster c={hero} big />

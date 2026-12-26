@@ -37,5 +37,5 @@ html[data-theme='light'] .hw-ghostbtn, html[data-theme='light'] .hw-acts button:
 .hw-grid .on { border-color: var(--primary); }
 .hw-credit { margin: 0; color: var(--muted); font-size: 12px; text-align: center; }
 .hw { --hw-font: var(--font-ko); --hw-go: var(--grad); }
-:root, html[data-theme='light'] { --hw-ink: #7B5CF0; --hw-ghost: #DDD4FA; --hw-hint: #E0479E; --hw-paper: #F3F1FB; --hw-rule: rgba(26, 22, 64, .09); }
-html[data-theme='dark'] { --hw-ink: #B49CFF; --hw-ghost: #34305F; --hw-hint: #FF8FD0; --hw-paper: #0B0D24; --hw-rule: rgba(238, 240, 255, .1); }
+:root, html[data-theme='light'] { --hw-ink: #5A46E6; --hw-ghost: #DDD4FA; --hw-hint: #2F7BF0; --hw-paper: #F3F1FB; --hw-rule: rgba(20, 24, 58, .09); }
+html[data-theme='dark'] { --hw-ink: #B9AEFF; --hw-ghost: #34305F; --hw-hint: #7CDBFF; --hw-paper: #14143E; --hw-rule: rgba(238, 240, 255, .1); }

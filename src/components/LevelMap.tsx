@@ -63,8 +63,8 @@ export function LevelMap({ onPractice }: { onPractice?: () => void }) {
       <svg className="lvm-radar" viewBox="-14 -8 248 226" role="img" aria-label="Ko'nikmalar diagrammasi">
         <defs>
           <linearGradient id="lvmG" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#B49CFF" />
-            <stop offset="1" stopColor="#FF8FD0" />
+            <stop offset="0" stopColor="#B9AEFF" />
+            <stop offset="1" stopColor="#7CDBFF" />
           </linearGradient>
         </defs>
         {[1, 0.66, 0.33].map((f) => (

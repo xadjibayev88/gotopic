@@ -1,15 +1,14 @@
+import { Art3D } from '../../nx/Art3D';
 import { SuperBanner, SuperOfferModal } from '../../components/SuperOffer';
 import { Ic } from '../../components/Icons';
 import { RangeValue } from '../../components/Micro';
 // Hori ovozli suhbati: tanishuv → xarakter va rol tanlash → qo'ng'iroq → tahlil.
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { finishTalk, useTalkSetup } from './useTalkSetup';
+import { FINISHED_EVENT, takeFinished, type Finished } from '../../voice/open';
 import { CHARACTERS, CUSTOM_ROLE_MAX, CUSTOM_ROLE_MIN, EXPLAIN_LANGS, ROLES } from '../../data/characters';
-import { applyChatTurn } from '../../engine/game';
-import { learnerContext, updateMemory } from '../../engine/tutor';
-import type { CallOptions, VoiceConfig } from '../../engine/voice/call';
-import { loadHistory, loadPrefs, restUntil, savePrefs, setRestUntil, type SessionRecord, type VoicePrefs } from '../../engine/voice/prefs';
-import { cloudSttSupported } from '../../engine/voice/stt';
-import { setPremiumVoice } from '../../engine/voice/tier';
+import { updateMemory } from '../../engine/tutor';
+import { loadHistory, restUntil, setRestUntil, type SessionRecord, type VoicePrefs } from '../../engine/voice/prefs';
 import { TtsQueue, browserVoiceAvailable } from '../../engine/voice/tts';
 import { useStore } from '../../state/store';
 import { KruaLive } from '../../components/KruaLive';
@@ -18,30 +17,10 @@ import { personaLine } from '../../data/persona-lines';
 import type { Talk } from '../../engine/voice/talk';
 import { TalkScreen } from './TalkScreen';
 import { MIN_VOLUME } from '../../engine/voice/volume';
-import { consentNeeded, consentPrefs, ConsentSheet, liveHint, LivePill, liveReopens, liveStateOf } from './TalkSettings';
+import { consentNeeded, consentPrefs, ConsentSheet, liveHint, LivePill, liveReopens } from './TalkSettings';
 import { percent } from './VolumeKey';
 import { FeedbackView } from './FeedbackView';
 import { MemoryReviewDialog, type MemoryReviewTurn } from '../../components/MemoryReviewDialog';
-
-const FALLBACK_CONFIG: VoiceConfig = { ai: false, stt: false, tts: 'text', ttsTier: 'text', audioTags: false, voices: [], sessionMinutes: 10, cooldownMinutes: 20 };
-
-function useVoiceConfig(refresh = 0): VoiceConfig | null {
-  const [cfg, setCfg] = useState<VoiceConfig | null>(null);
-  useEffect(() => {
-    let alive = true;
-    fetch('./api/voice/config')
-      .then((r) => (r.ok ? r.json() : FALLBACK_CONFIG))
-      .catch(() => FALLBACK_CONFIG)
-      .then((c: VoiceConfig) => {
-        setPremiumVoice(c.ttsTier === 'gemini');
-        if (alive) setCfg({ ...c, liveResetAt: c.liveResetInMs ? Date.now() + c.liveResetInMs : undefined });
-      });
-    return () => {
-      alive = false;
-    };
-  }, [refresh]);
-  return cfg;
-}
 
 const fmtLeft = (ms: number) => {
   const m = Math.ceil(ms / 60000);
@@ -52,9 +31,7 @@ type View = { kind: 'hub' } | { kind: 'call'; key: number; live: boolean } | { k
 
 export function VoiceHub() {
   const { state, update } = useStore();
-  const [cfgRefresh, setCfgRefresh] = useState(0);
-  const config = useVoiceConfig(cfgRefresh);
-  const [prefs, setPrefsState] = useState<VoicePrefs>(loadPrefs);
+  const { config, prefs, setPrefs, options, liveState, liveMode, liveOut, resting, rest, now, setNow, canTalk, customOk, isFree, refresh, onUserTurn } = useTalkSetup();
   const [view, setView] = useState<View>({ kind: 'hub' });
   const [history, setHistory] = useState<SessionRecord[]>(loadHistory);
   const [memoryReview, setMemoryReview] = useState<{ memory: string; turns: MemoryReviewTurn[]; name: string } | null>(null);
@@ -64,7 +41,6 @@ export function VoiceHub() {
   const [consentFor, setConsentFor] = useState<'adult' | 'explicit' | 'strict' | null>(null);
   // Super taklifi: bepul foydalanuvchilarga kuniga bir marta kirganda, va bepul suhbat tugaganda.
   const [offer, setOffer] = useState<null | 'enter' | 'limit'>(null);
-  const isFree = !!config && config.premium === false;
   useEffect(() => {
     if (!isFree) return;
     let t = 0;
@@ -93,80 +69,31 @@ export function VoiceHub() {
   }, [isFree]);
   const [showHelp, setShowHelp] = useState(false);
   const [showAdvanced, setShowAdvanced] = useState(false);
-  const [now, setNow] = useState(Date.now());
-  const rest = restUntil();
-
-  useEffect(() => {
-    const t = setInterval(() => setNow(Date.now()), 15_000);
-    return () => clearInterval(t);
-  }, []);
-
-  // Soat aylandi: jonli daqiqalar serverdan qayta o'qiladi.
-  const liveResetAt = config?.liveResetAt;
-  useEffect(() => { if (liveResetAt && now > liveResetAt) setCfgRefresh((n) => n + 1); }, [now, liveResetAt]);
-
-  const setPrefs = (p: Partial<VoicePrefs>) =>
-    setPrefsState((old) => {
-      const n = { ...old, ...p };
-      savePrefs(n);
-      return n;
-    });
-
-  const role = ROLES.find((r) => r.id === prefs.role) ?? ROLES[0];
   const ch = CHARACTERS.find((c) => c.id === prefs.character) ?? CHARACTERS[0];
-  const micLang = prefs.micLang !== 'auto' ? prefs.micLang : prefs.lang === 'uz' ? role.micLang : role.micLang === 'ko-KR' ? 'ko-KR' : EXPLAIN_LANGS.find((l) => l.id === prefs.lang)!.mic;
-  const customOk = prefs.role !== 'custom' || prefs.customRole.trim().length >= CUSTOM_ROLE_MIN;
-  // Super (yoki admin) — dam olish kutilmaydi, hatto oldin bepul rejimda belgilangan bo'lsa ham.
-  const liveState = liveStateOf(config);
-  // Shu soatdagi jonli vaqt tugagan bo'lsa — vaqt yangilanguncha oddiy rejim ishlaydi.
-  const liveMode = prefs.live && liveState === 'ready';
-  const liveOut = prefs.live && liveState === 'out';
-  // Jonli rejimda dam olish taymeri emas, jonli daqiqalar qoldig'i hal qiladi.
-  const resting = rest > now && !config?.premium && !liveMode;
-  const canTalk = !!config?.ai && !!config.stt && cloudSttSupported();
-
-  const options: CallOptions | null = useMemo(
-    () =>
-      config
-        ? {
-            character: prefs.character,
-            role: prefs.role,
-            customRole: prefs.customRole.trim(),
-            explicit: prefs.explicit && prefs.adultConfirmed,
-            lang: prefs.lang,
-            voiceId: prefs.voiceId,
-            inputMode: prefs.inputMode,
-            stt: prefs.stt,
-            micLang,
-            autoMic: prefs.micLang === 'auto',
-            rate: prefs.rate,
-            volume: prefs.volume,
-            name: state.name,
-            context: () => learnerContext(state),
-            config,
-          }
-        : null,
-    [config, prefs, micLang, state],
-  );
-
-  const onUserTurn = useCallback(() => update((s) => applyChatTurn(s).state), [update]);
 
   const onEnded = useCallback(
     (t: Talk) => {
-      const rec = t.record();
-      const talked = rec.turns.some((x) => x.role === 'user');
-      const limit = t.snap.endReason === 'limit';
-      // Bepul: kunlik oddiy sessiya ishlatildi (keyingisi ertaga). Super: faqat limitda.
-      // Jonli rejimning o'z daqiqalari bor (server hisoblaydi) — u oddiy rejimni bloklamaydi.
-      if (t.used.call && config && config.cooldownMinutes > 0 && ((limit && !t.snap.live) || (talked && !config.premium))) setRestUntil(Date.now() + config.cooldownMinutes * 60_000);
-      if (t.used.live) setCfgRefresh((n) => n + 1);
-      if (config && !config.premium && (limit || talked)) setTimeout(() => setOffer('limit'), 900);
-      // Xotiraga yuborishdan oldin foydalanuvchi aynan shu turnlarni ko'rib tasdiqlaydi.
-      setMemoryOffer(!talked ? null : { memory: state.memory ?? '', turns: rec.turns.map((x) => ({ role: x.role, text: x.text })).slice(-40), name: state.name });
-      setView(talked ? { kind: 'feedback', record: rec } : { kind: 'hub' });
+      const f = finishTalk(t, config, state);
+      if (t.used.live) refresh();
+      if (f) show(f); else setView({ kind: 'hub' });
     },
-    [config, state.memory, state.name],
+    [config, state, refresh], // eslint-disable-line react-hooks/exhaustive-deps
   );
+  const show = (f: Finished) => {
+    if (config && !config.premium) setTimeout(() => setOffer('limit'), 900);
+    setMemoryOffer(f.offer);
+    setHistory(loadHistory());
+    setView({ kind: 'feedback', record: f.record });
+  };
+  // Menyudagi tomchidan boshlangan suhbat tugadi: tahlili shu sahifada ochiladi.
+  const showRef = useRef(show);
+  showRef.current = show;
+  useEffect(() => {
+    const take = () => { const f = takeFinished(); if (f) { refresh(); showRef.current(f); } };
+    take();
+    window.addEventListener(FINISHED_EVENT, take);
+    return () => window.removeEventListener(FINISHED_EVENT, take);
+  }, [refresh]);
 
   async function confirmMemoryUpdate() {
     const review = memoryReview;
@@ -225,7 +152,7 @@ export function VoiceHub() {
           onLocked={() => setOffer('enter')}
           onEnded={onEnded}
           onUserTurn={onUserTurn}
-          onLiveSpent={() => setCfgRefresh((n) => n + 1)}
+          onLiveSpent={refresh}
         />
         {offer && <SuperOfferModal reason={offer} onClose={() => setOffer(null)} />}
       </>
@@ -347,7 +274,7 @@ export function VoiceHub() {
         <div className="gv-chars" role="list" aria-label="Xarakterni tanlang">
           {CHARACTERS.map((c) => (
             <button key={c.id} type="button" role="listitem" className={`gv-char ${c.id === prefs.character ? 'on' : ''}`} style={{ ['--ch' as string]: c.color }} onClick={() => { pickChar(c); setBeat((n) => n + 1); }} aria-pressed={c.id === prefs.character}>
-              <span>{c.icon}</span>
+              <span><Ic name={c.icon} size={20} /></span>
               <small>{c.name.replace(/ Hori$/, '')}</small>
             </button>
           ))}
@@ -370,7 +297,7 @@ export function VoiceHub() {
                 viviLeft={config?.rewardsLeft ?? 0}
                 onGranted={() => {
                   setRestUntil(0);
-                  setCfgRefresh((n) => n + 1);
+                  refresh();
                   setNow(Date.now());
                 }}
               />
@@ -409,7 +336,7 @@ export function VoiceHub() {
         <div className="gv-roles">
           {ROLES.map((r) => (
             <button key={r.id} type="button" className={`gv-role ${r.id === prefs.role ? 'on' : ''}`} onClick={() => setPrefs({ role: r.id })}>
-              <span>{r.icon}</span> {r.title}
+              <span><Ic name={r.icon} size={18} /></span> {r.title}
             </button>
           ))}
         </div>
@@ -493,7 +420,7 @@ export function VoiceHub() {
                 const r = ROLES.find((x) => x.id === h.role);
                 return (
                   <button key={h.id} type="button" className="recent" onClick={() => setView({ kind: 'feedback', record: h })}>
-                    <span className="recent-icon">{c?.icon}</span>
+                    <span className="recent-icon"><Ic name={c?.icon ?? 'chat'} size={20} /></span>
                     <span className="recent-text">
                       <b>
                         {r?.title} · {c?.name}
@@ -517,6 +444,7 @@ export function VoiceHub() {
           <div className="sheet gv-sheet" onClick={(e) => e.stopPropagation()}>
             <div className="gv-sheet-h">
               <h3>Sozlamalar</h3>
+              <Art3D kind="gears" size={72} className="in-h" />
               <button type="button" className="gt-ibtn" onClick={() => setShowAdvanced(false)} aria-label="Yopish">
                 <Ic name="close" size={18} />
               </button>
@@ -615,6 +543,7 @@ export function VoiceHub() {
         <div className="modal-back" onClick={() => setShowHelp(false)}>
           <div className="sheet help" onClick={(e) => e.stopPropagation()}>
             <h3>Qanday gaplashish kerak</h3>
+            <Art3D kind="talk" size={84} className="sh-art" />
             <ol>
               <li>«Gaplashishni boshlash»ni bosing va mikrofonga ruxsat bering.</li>
               <li>Mikrofon tugmasini bosib turing yoki bir marta bosing va gapiring. Qo'lsiz rejimda hech narsa bosmasdan gapiraverasiz.</li>

@@ -1,4 +1,5 @@
 // "Biz haqimizda": ilova haqida, ijtimoiy tarmoqlar va do'stlarga ulashish.
+import { Art3D } from '../nx/Art3D';
 import { VideoShelf } from '../components/VideoShelf';
 import { useState } from 'react';
 import { appLink, shareInTelegram, shareText } from '../engine/share';
@@ -38,6 +39,7 @@ export function About() {
     <div className="page about">
       <div className="about-hero">
         <Mascot emotion="koreanFlag" size={150} interactive />
+        <Art3D kind="halo" size={92} className="ab-art" />
         <h1>Go Topic</h1>
         <p className="muted">Koreys tilini o'zbek tilida — qiziqarli, tez va samarali.</p>
       </div>

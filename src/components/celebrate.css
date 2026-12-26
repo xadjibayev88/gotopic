@@ -1,16 +1,17 @@
+@layer eski {
 /* To'liq ekranli maskot sahnasi. Ranglar har ilova uchun --cb-a / --cb-b orqali. */
 .cb {
-  --cb-a: #7B5CF0; --cb-b: #E0479E; --cb-bg: #0B0D24; --cb-ink: #EEF0FF;
+  --cb-a: #5A46E6; --cb-b: #2F7BF0; --cb-bg: #14143E; --cb-ink: #EEF0FF;
   --spring: cubic-bezier(.16, 1, .3, 1); --out: cubic-bezier(.16, 1, .3, 1);
   position: fixed; inset: 0; z-index: 1000; overflow: hidden; color: var(--cb-ink);
-  background: radial-gradient(90% 46% at 50% 18%, rgba(123, 92, 240, .42), transparent 70%), radial-gradient(70% 34% at 88% 4%, rgba(224, 71, 158, .26), transparent 70%), var(--cb-bg);
+  background: radial-gradient(90% 46% at 50% 18%, rgba(90, 70, 230, .42), transparent 70%), radial-gradient(70% 34% at 88% 4%, rgba(47, 123, 240, .26), transparent 70%), var(--cb-bg);
   display: grid; place-items: center; font-family: inherit; -webkit-tap-highlight-color: transparent;
   animation: cb-fade .29s both;
 }
-.cb-v-gotopic { --cb-a: #7B5CF0; --cb-b: #E0479E; }
+.cb-v-gotopic { --cb-a: #5A46E6; --cb-b: #2F7BF0; }
 .cb-v-voila { --cb-a: #3D7BFF; --cb-b: #FF5C7A; }
 .cb-v-apex { --cb-a: #10B981; --cb-b: #A3E635; --cb-bg: #0A1310; }
-.cb-loss { --cb-a: #B49CFF; --cb-b: #FF8FD0; }
+.cb-loss { --cb-a: #B9AEFF; --cb-b: #7CDBFF; }
 @keyframes cb-fade { from { opacity: 0; } }
 
 /* 1) Qiya tasma: maskot zarb bilan kiradi */
@@ -30,7 +31,7 @@
 @keyframes cb-word { from { transform: skewY(9deg) translateY(40px) scale(.6); opacity: 0; } }
 
 /* 2) Yumshoq nur va hangul harflari */
-.cb-burst { position: absolute; inset: 0; display: grid; place-items: center; background: radial-gradient(circle at 50% 46%, rgba(224, 71, 158, .75) 0, rgba(123, 92, 240, .7) 34%, transparent 74%); }
+.cb-burst { position: absolute; inset: 0; display: grid; place-items: center; background: radial-gradient(circle at 50% 46%, rgba(47, 123, 240, .75) 0, rgba(90, 70, 230, .7) 34%, transparent 74%); }
 .cb-jamo { position: absolute; left: 50%; top: 50%; font: 800 clamp(64px, 20vw, 96px)/1 'Noto Sans KR', sans-serif; color: rgba(238, 240, 255, .5); animation: cb-jamo 1.1s var(--out) calc(var(--i) * 60ms) both;
   --t: calc(var(--i) * 60deg - 90deg); }
 @keyframes cb-jamo { from { opacity: 0; transform: translate(-50%, -50%) scale(.4); } to { opacity: 1; transform: translate(-50%, -50%) rotate(var(--t)) translateX(min(39vw, 190px)) rotate(calc(var(--t) * -1)); } }
@@ -45,7 +46,7 @@
 @keyframes cb-jshadow { 0% { transform: scale(.5); opacity: 0; } 40% { transform: none; opacity: 1; } }
 
 /* «Qaytdingiz» — uxlab yotgan maskot uyg'onadi */
-.cb-welcome { --cb-a: #7B5CF0; --cb-b: #FF8FD0; }
+.cb-welcome { --cb-a: #5A46E6; --cb-b: #7CDBFF; }
 .cb-v-apex.cb-welcome { --cb-a: #10B981; --cb-b: #A3E635; }
 .cb-welcome .cb-jump-m { animation: cb-wake 3.36s var(--out) both; }
 .cb-welcome .cb-jump-m .zy-face { animation: cb-eyes 3.36s steps(1) both; }
@@ -89,7 +90,7 @@
 @keyframes cb-card { from { transform: translateY(22px); opacity: 0; } }
 .cb-cta {
   width: 100%; margin-top: 24px; padding: 16px; border: 0; border-radius: 26px; font: inherit; font-size: 17px; font-weight: 700; color: #fff;
-  background: linear-gradient(100deg, var(--cb-a), var(--cb-b)); box-shadow: 0 14px 34px rgba(123, 92, 240, .35); cursor: pointer;
+  background: linear-gradient(100deg, var(--cb-a), var(--cb-b)); box-shadow: 0 14px 34px rgba(90, 70, 230, .35); cursor: pointer;
   animation: cb-up .72s var(--out) calc(.8s + var(--i) * .08s) both; transition: transform .16s var(--out);
 }
 .cb-cta:active { transform: scale(.97); }
@@ -110,3 +111,4 @@
 /* Hori 3D: harakat modelning o'zida — ko'tarib-tushiradigan eski «parvoz» kerak emas. */
 .cb .cb-hero-m { animation: cb-arrive 1.12s var(--spring) both !important; }
 .cb.cb-loss .cb-hero-m { animation: cb-peek .56s var(--ease) both !important; }
+}

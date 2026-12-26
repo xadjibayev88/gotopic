@@ -47,7 +47,7 @@ export function WelcomeBack({ app, variant, hidden, title, sub, lost, muted, ear
         badge=""
         title={`${lostShow.value} kunlik seriya uzildi`}
         sub={earn ? 'Hech qisi yo‘q, hamma bilan bo‘ladi. Bugun 2 ta dars yoki mashq qilsangiz, seriyangiz bepul qaytadi.' : 'Hech qisi yo‘q, hamma bilan bo‘ladi. Bugun yangi seriyani boshlaymiz.'}
-        stats={earn ? [{ label: 'Seriya', value: `${lostShow.value} kun`, color: '#FFD23F' }, { label: 'Qaytarish uchun', value: '2 ta dars', color: '#B49CFF' }] : [{ label: 'Seriya', value: `${lostShow.value} kun`, color: '#FFD23F' }]}
+        stats={earn ? [{ label: 'Seriya', value: `${lostShow.value} kun`, color: '#FFD23F' }, { label: 'Qaytarish uchun', value: '2 ta dars', color: '#B9AEFF' }] : [{ label: 'Seriya', value: `${lostShow.value} kun`, color: '#FFD23F' }]}
         cta="Bugun davom etaman"
         onClose={() => { setLostShow(null); setAway(0); }}
       />
@@ -60,7 +60,7 @@ export function WelcomeBack({ app, variant, hidden, title, sub, lost, muted, ear
       variant={variant}
       badge=""
       title={title ?? "Qaytdingizmi?! Sizni kutgan edim!"}
-      stats={gift ? [{ label: 'Birinchi dars uchun', value: `+${gift.gems}`, color: '#FFD23F' }, { label: 'Soyabon', value: '+1', color: '#B49CFF' }] : undefined}
+      stats={gift ? [{ label: 'Birinchi dars uchun', value: `+${gift.gems}`, color: '#FFD23F' }, { label: 'Soyabon', value: '+1', color: '#B9AEFF' }] : undefined}
       sub={gift ? `${gift.days} kun ko‘rishmadik. Bugun bitta dars qiling, sizni sovg‘a kutyapti.` : sub ? sub(away) : away > 1 ? `${away} kun ko‘rishmadik. Kichik qadamdan boshlaymiz — bugun 5 daqiqa yetadi.` : 'Kecha ko‘rishmadik. Bugun 5 daqiqa ajratsangiz, odatingiz uzilmaydi.'}
       cta="Boshladik!"
       onClose={() => setAway(0)}

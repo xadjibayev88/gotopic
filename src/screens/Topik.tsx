@@ -54,7 +54,7 @@ export function Topik() {
   const at = TABS.findIndex(([id]) => id === tab);
   return (
     <div className="page gt-page gt-stagger gt-topik">
-      <Head title="TOPIK mashqlari" sub="Grammatika, o'qish va tinglash — har to'g'ri javob +2 XP" />
+      <Head art="shield" title="TOPIK mashqlari" sub="Grammatika, o'qish va tinglash — har to'g'ri javob +2 XP" />
       <Seg role="tablist" at={at}>
         {TABS.map(([id, label, icon]) => (
           <button key={id} type="button" role="tab" aria-selected={tab === id} className={tab === id ? 'on' : ''} onClick={() => (stopSpeaking(), setTab(id))}>

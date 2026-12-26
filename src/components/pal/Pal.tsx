@@ -189,7 +189,7 @@ function Muzzle({ hide }: { hide: boolean }) {
 const Crown = () => (
   <g className="pal-crown">
     <path d="M74 50L70 24L87 36L100 16L113 36L130 24L126 50Z" fill="#FFD23F" stroke="#E0A100" strokeWidth="2.4" strokeLinejoin="round" />
-    <circle cx="100" cy="41" r="4" fill="#E0479E" />
+    <circle cx="100" cy="41" r="4" fill="#2F7BF0" />
   </g>
 );
 
@@ -326,8 +326,8 @@ function SvgPal({ kind, size = 96, mood = 'auto', level = 0, className = '', sty
           <Mouth kind={kind} mood={m} level={level} />
           {m === 'love' && <path className="pal-heart" d="M160 50c-6-10-22-6-18 7 2 6 10 11 18 16 8-5 16-10 18-16 4-13-12-17-18-7z" fill="#FF5A79" />}
           {(m === 'laugh' || (m === 'sad' && kind !== 'cat')) && <path className="pal-tear" d={`M${l - 4} ${y + 12}q-5 9 0 12 5-3 0-12z`} fill="#7CC4FF" />}
-          {m === 'talk' && kind === 'cat' && <g className="pal-waves" fill="none" stroke="#B49CFF" strokeWidth="4.5" strokeLinecap="round"><path d="M176 92q8 10 0 20" /><path d="M187 84q14 18 0 36" /></g>}
-          {m === 'listen' && kind === 'cat' && <g className="pal-waves in" fill="none" stroke="#FF8FD0" strokeWidth="4.5" strokeLinecap="round"><path d="M30 40q-10 8-8 20" /><path d="M20 28q-17 14-13 34" /></g>}
+          {m === 'talk' && kind === 'cat' && <g className="pal-waves" fill="none" stroke="#B9AEFF" strokeWidth="4.5" strokeLinecap="round"><path d="M176 92q8 10 0 20" /><path d="M187 84q14 18 0 36" /></g>}
+          {m === 'listen' && kind === 'cat' && <g className="pal-waves in" fill="none" stroke="#7CDBFF" strokeWidth="4.5" strokeLinecap="round"><path d="M30 40q-10 8-8 20" /><path d="M20 28q-17 14-13 34" /></g>}
           {m === 'nervous' && <path className="pal-sweat" d={`M${r + 18} ${y - 22}q-7 11 0 14 7-3 0-14z`} fill="#7CC4FF" />}
           {m === 'angry' && <path className="pal-vein" d="M150 54l6 6m0-6l-6 6m10-2l5 5m0-5l-5 5" stroke="#FF5A5A" strokeWidth="3.4" strokeLinecap="round" />}
           {m === 'think' && <g className="pal-dots" fill="#9AA7C2"><circle cx="160" cy="58" r="4" /><circle cx="172" cy="44" r="5.5" /><circle cx="186" cy="26" r="7" /></g>}

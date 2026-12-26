@@ -1,3 +1,4 @@
+@layer eski {
 /* Hori va oilasi: bitta harakat tizimi. Bir martalik harakat — --hori egri chizig'i (sakramaydi), cheksizlari — sekin nafas.
    Har kayfiyat uchun faqat bitta qoida: tana, keyin qo'llar. Faqat transform va opacity. */
 .pal { --ex: 0; --ey: 0; --hori: cubic-bezier(.16, 1, .3, 1); --loop: cubic-bezier(.45, 0, .55, 1); display: inline-block; position: relative; line-height: 0; flex: none; }
@@ -117,3 +118,4 @@ html.lite .pal-tail, html.lite .pal-stars path, html.lite .pal-heart, html.lite 
 html.weak .pal *, html[data-motion='reduce'] .pal * { animation: none !important; transition: none !important; }
 html[data-motion='reduce'] .pal-m-cheer .pal-arm-l, html[data-motion='reduce'] .pal-m-levelup .pal-arm-l, html.weak .pal-m-cheer .pal-arm-l, html.weak .pal-m-levelup .pal-arm-l { transform: rotate(68deg) translateY(-12px); }
 html[data-motion='reduce'] .pal-m-cheer .pal-arm-r, html[data-motion='reduce'] .pal-m-levelup .pal-arm-r, html.weak .pal-m-cheer .pal-arm-r, html.weak .pal-m-levelup .pal-arm-r, html[data-motion='reduce'] .pal-m-encourage .pal-arm-r, html.weak .pal-m-encourage .pal-arm-r { transform: rotate(-68deg) translateY(-12px); }
+}

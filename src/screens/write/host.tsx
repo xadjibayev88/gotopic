@@ -69,5 +69,5 @@ export function useWriteHost() {
 }
 
 export function Page({ title, children }: { title: string; children: ReactNode }) {
-  return <div className="page gt-page gt-stagger hw"><Head title={title} />{children}</div>;
+  return <div className="page gt-page gt-stagger hw"><Head art="key" title={title} />{children}</div>;
 }

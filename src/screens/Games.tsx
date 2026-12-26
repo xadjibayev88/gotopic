@@ -1,5 +1,6 @@
 // O'yinlar: Geo-sayohat (dunyo xaritasi), Tezkor duel, Josus kim?, Yolg'onchini top.
 // Botlar bilan, qurilmaning o'zida: server so'rovi va og'ir grafika yo'q. Har g'alaba XP beradi (kuniga ko'pi 40).
+import { Art3D } from '../nx/Art3D';
 import { mascot } from '../mascot/controller';
 import { GotopicMascot } from '../mascot/GotopicMascot';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -23,8 +24,8 @@ const BOTS = [
   { name: 'Nilu', av: '🐼' }, { name: 'Timur', av: '🐯' }, { name: 'Sevara', av: '🐨' },
 ];
 const GAMES: { id: GameId; name: string; sub: string; icon: string; c: string; c2: string }[] = [
-  { id: 'spy', name: 'Josus kim?', sub: "4 kishi bir mavzuda gapiryapti, biri begona. Uni toping!", icon: '🕵️', c: '#4B36B0', c2: '#7B5CF0' },
-  { id: 'liar', name: "Yolg'onchini top", sub: "Uch do'stdan biri tarjimani noto'g'ri aytyapti", icon: '🤥', c: '#B23A8E', c2: '#E0479E' },
+  { id: 'spy', name: 'Josus kim?', sub: "4 kishi bir mavzuda gapiryapti, biri begona. Uni toping!", icon: '🕵️', c: '#4B36B0', c2: '#5A46E6' },
+  { id: 'liar', name: "Yolg'onchini top", sub: "Uch do'stdan biri tarjimani noto'g'ri aytyapti", icon: '🤥', c: '#B23A8E', c2: '#2F7BF0' },
 ];
 
 const rnd = Math.random;
@@ -50,7 +51,7 @@ export function Games() {
   }, []);
   if (duel) return <Duel onExit={() => setDuel(false)} />;
   if (geo) return <Geo onExit={() => setGeo(false)} />;
-  if (ludo) return <Ludo onExit={() => setLudo(false)} api="./api/ludo" name={state.name ?? ''} sound={state.settings.sound} appName="Go Topic" colors={['#7B5CF0', '#E0479E', '#E0A100', '#14B8A6']} bg="#0B0D24" />;
+  if (ludo) return <Ludo onExit={() => setLudo(false)} api="./api/ludo" name={state.name ?? ''} sound={state.settings.sound} appName="Go Topic" colors={['#5A46E6', '#2F7BF0', '#E0A100', '#14B8A6']} bg="#14143E" />;
   if (game) return <Play key={game} id={game} onExit={() => setGame(null)} />;
   const tiles: Tile[] = [
     { id: 'ludo', name: 'Ludo', sub: "Do'stlaringiz bilan jonli o'yin yoki botlar.", chips: [{ icon: 'user', text: '4 kishi' }], onOpen: () => setLudo(true) },
@@ -64,6 +65,7 @@ export function Games() {
       <header className="ar-head">
         <h1>O'yinlar</h1>
         <p>O'ynang va tilingizni mashq qiling.</p>
+        <Art3D kind="rocket" size={104} />
         <span className="ar-xp">Bugungi o'yin XP'si: <b>{GAME_XP_DAILY_CAP - left}/{GAME_XP_DAILY_CAP}</b></span>
       </header>
     } />

@@ -1,3 +1,4 @@
+import { Art3D } from '../nx/Art3D';
 import { Item3D } from '../components/Item3D';
 import { createPortal } from 'react-dom';
 import { Ic } from '../components/Icons';
@@ -132,7 +133,7 @@ export function Leagues() {
           title={`${LEAGUES[res.toTier].name} ligasiga o‘tdingiz!`}
           sub={`O‘tgan haftani ${res.rank}-o‘rinda yakunladingiz. Yangi ligada raqiblar kuchliroq.`}
           stats={[
-            { label: "O'RIN", value: `${res.rank}`, color: '#B49CFF' },
+            { label: "O'RIN", value: `${res.rank}`, color: '#B9AEFF' },
             { label: 'LIGA', value: LEAGUES[res.toTier].name, color: LEAGUES[res.toTier].color2 },
             ...(res.rank <= 3 ? [{ label: 'MUKOFOT', value: `+${LEAGUE_PRIZE_XP[res.rank]} XP`, color: '#FFD23F' }] : []),
           ]}
@@ -221,7 +222,7 @@ export function Leagues() {
       </Folder>
       <RewardedButton kind="xp" compact />
 
-      <h2 className="gt-h2">Ligalar</h2>
+      <h2 className="gt-h2 with-art">Ligalar <Art3D kind="star" size={76} /></h2>
       <div className="gt-ladder" ref={badges}>
         {LEAGUES.map((l, i) => (
           <div key={l.name} className={i === lg.tier ? 'cur' : i > lg.tier ? 'locked' : 'passed'} title={`${i + 1}. ${l.name} liga`}>

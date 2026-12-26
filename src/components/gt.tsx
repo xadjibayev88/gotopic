@@ -1,4 +1,5 @@
 // Yangi dizayn tizimining umumiy qismlari (design/base.css → .gt-*).
+import { Art3D, type ArtKind } from '../nx/Art3D';
 import { useLayoutEffect, useRef, type CSSProperties, type HTMLAttributes, type ReactNode, type RefObject } from 'react';
 
 const vars = (v: Record<string, string | number>) => v as CSSProperties;
@@ -42,7 +43,8 @@ export function Jamo({ children, shape = 'square', tone = 'soft', size = 48 }: {
 }
 
 /** Sahifa sarlavhasi: nom, izoh va o'ngda ixtiyoriy element. */
-export function Head({ title, sub, side }: { title: string; sub?: ReactNode; side?: ReactNode }) {
+/** `art` — sarlavha yonidagi jonli 3D shakl (nx/Art3D.tsx). */
+export function Head({ title, sub, side, art }: { title: string; sub?: ReactNode; side?: ReactNode; art?: ArtKind }) {
   return (
     <header className="gt-head">
       <div>
@@ -50,6 +52,7 @@ export function Head({ title, sub, side }: { title: string; sub?: ReactNode; sid
         {sub && <p>{sub}</p>}
       </div>
       {side}
+      {art && <Art3D kind={art} size={84} />}
     </header>
   );
 }
