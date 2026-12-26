@@ -33,3 +33,5 @@ When you have finished, check your own frames against MOTION.md, fix what fails,
 - **Qo'lda yozish (2026-12-25)**: `screens/write/` (hanzi-writer): Hangul chiziqlari `hangul.ts` da kod bilan yig'iladi (istalgan bo'g'in), ilovaga xos narsalar faqat `host.tsx` da, ko'rinish `design/write.css`. Natija `state.wrote`, mukofot `grantOnce('write-…')`.
 - **Bot kartasi (2026-12-25)**: «Kun so'zi» rasm bo'lib boradi — `server/wordcard.ts` (resvg) + `server/card/`; so'z yoki shrift o'zgarsa `node scripts/cards/words.cjs`, keyin `python3 scripts/cards/fonts.py <shriftlar>`. O'chirish: `WORD_CARDS=0`. Docker rasmida `node_modules/@resvg` bo'lishi shart.
 - **Yangi versiya chiqqanda**: ochiq ilova eski sahifa faylini topolmasa `engine/chunk.ts` uni bir marta o'zi yangilaydi (`PaneGuard`).
+- **Birinchi ekran tezligi (2026-12-25)**: og'ir narsa (3D dvigatel, belgi lentalari, tantana ovozlari, boshqa sahifalar kodi) faqat `whenCalm()` (`engine/calm.ts`) orqali yuklanadi; trafik tejash rejimi — `thrifty()`.
+- **Maskot maqtovi (2026-12-25)**: dars tugaganda o'rganilayotgan tilda ovoz bilan aytadi — so'zlar va vaqti `engine/praise.ts` da, ovoz sozlamasi o'chiq bo'lsa jim.
