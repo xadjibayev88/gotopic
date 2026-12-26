@@ -416,7 +416,7 @@ function AppBody() {
     if (lvl === 'A2' || lvl === 'B1' || lvl === 'B2') setSession({ kind: 'jump', level: lvl });
   }, [state.onboarded]);
 
-  if (!state.onboarded) return <><Onboarding /><Intro app="gotopic" variant="gotopic" color="#5A46E6" name="GoTopic" desc="Koreys tilini o‘zbek tilida, harfdan boshlab o‘rgatadigan yordamchingiz. O‘yin kabi darslar va TOPIK mashqlari." lines={["안녕하세요!", "Hangulni birga o‘qiymiz", "TOPIK’ga birga tayyorlanamiz", "Kuniga 5 daqiqa yetadi"]} note="Yordamchi doim pastki burchakda turadi" /></>;
+  if (!state.onboarded) return <><Onboarding /><Intro app="gotopic" variant="gotopic" color="#5A46E6" name="GoTopic" desc="Koreys tilini o‘zbek tilida, harfdan boshlab o‘rgatadigan yordamchingiz. O‘yin kabi darslar va TOPIK mashqlari." lines={["안녕하세요!", "Hangulni birga o‘qiymiz", "TOPIK’ga birga tayyorlanamiz", "Kuniga 5 daqiqa yetadi"]} note="Hori AI menyuning o'rtasida: bir marta bosing va gaplashing" /></>;
   if (session)
     return (
       <Suspense fallback={<Loading />}>

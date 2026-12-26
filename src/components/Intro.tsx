@@ -1,5 +1,5 @@
 // Yangi foydalanuvchiga birinchi kirishda maskot bilan tanishuv sahnasi (egasi 2026-12-19, namunaga 1:1).
-// Oq ekran → pastdan rangli nur ko'tariladi → kichik oq shar paydo bo'lib, ko'tariladi va maskotga aylanadi →
+// Kirish pardasidagi tomchi shu yerda davom etadi: ko'tariladi va maskotga aylanadi (vaqtlar ui/scenes.css da) →
 // sarlavha va matn xiralikdan tiniqlashib chiqadi → maskot ustida gap pufagi, gaplar navbat bilan almashadi.
 // Maskot bitta joyda (IntroMascot) — egasi yangi maskot bersa, faqat shu almashtiriladi.
 import { useEffect, useState, type CSSProperties } from 'react';
@@ -35,6 +35,20 @@ function IntroMascot({ variant }: { variant: ZiyoVariant }) {
   return <SceneMascot size={200} face={INTRO_FACES[i]} variant={variant} />;
 }
 
+/** Kirish pardasi (#boot) ochildimi: sahna uning tomchisi turgan joydan davom etadi, orada bo'sh ekran qolmaydi. */
+function useCurtain(): boolean {
+  const up = () => typeof document === 'undefined' || !document.getElementById('boot') || document.documentElement.dataset.on === '1';
+  const [lit, setLit] = useState(up);
+  useEffect(() => {
+    if (lit) return;
+    if (up()) { setLit(true); return; }
+    const o = new MutationObserver(() => { if (up()) { o.disconnect(); setLit(true); } });
+    o.observe(document.documentElement, { attributes: true, attributeFilter: ['data-on'] });
+    return () => o.disconnect();
+  }, [lit]);
+  return lit;
+}
+
 export function introSeen(app: string): boolean {
   try { return !!localStorage.getItem(`${app}.introSeen`); } catch { return true; }
 }
@@ -44,16 +58,18 @@ export function Intro({ app, variant, color, name, desc, lines, note, onDone }: 
   const [line, setLine] = useState(-1);
   const [leaving, setLeaving] = useState(false);
   const quick = reduced();
+  const lit = useCurtain();
 
   useEffect(() => {
-    if (!open || quick) { if (open) setLine(0); return; }
+    if (!open || !lit) return;
+    if (quick) { setLine(0); return; }
     const t = [
-      window.setTimeout(() => cbSound('whoosh', 0.35, 0.8), 700),
-      window.setTimeout(() => cbSound('chime', 0.4), 2500),
-      window.setTimeout(() => setLine(0), 3900),
+      window.setTimeout(() => cbSound('whoosh', 0.35, 0.8), 120),
+      window.setTimeout(() => cbSound('chime', 0.4), 1050),
+      window.setTimeout(() => setLine(0), 2300),
     ];
     return () => t.forEach(clearTimeout);
-  }, [open, quick]);
+  }, [open, quick, lit]);
 
   useEffect(() => {
     if (line < 0) return;
@@ -70,7 +86,7 @@ export function Intro({ app, variant, color, name, desc, lines, note, onDone }: 
   };
 
   return createPortal(
-    <div className={`in ${quick ? 'in-quick' : ''} ${leaving ? 'in-out' : ''}`} style={{ '--in-c': color } as CSSProperties} role="dialog" aria-modal="true" aria-label={`Tanishing: ${name}`}>
+    <div className={`in ${lit ? '' : 'in-wait'} ${quick ? 'in-quick' : ''} ${leaving ? 'in-out' : ''}`} style={{ '--in-c': color } as CSSProperties} role="dialog" aria-modal="true" aria-label={`Tanishing: ${name}`}>
       <div className="in-bloom" />
       <div className="in-sky" />
       <div className="in-stage">
