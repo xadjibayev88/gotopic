@@ -2208,23 +2208,6 @@ button.page-back:active { transform: scale(.96); }
 /* ===================== Egasi 2026-12-12 (kech): fon urg'usi, shisha panellar, View Transitions ===================== */
 /* Fondagi nuqtalar va samolyot — til rangiga mos ikkinchi (qarama-qarshi) rang */
 /* Tiniq «liquid glass» panellar: tepa va pastki menyu */
-/* Panellar sahifa o'tishida joyida qoladi */
-.bottombar { view-transition-name: sf-tabs; }
-::view-transition-group(sf-top), ::view-transition-group(sf-tabs), ::view-transition-old(sf-top), ::view-transition-new(sf-top), ::view-transition-old(sf-tabs), ::view-transition-new(sf-tabs) { animation: none; }
-::view-transition-new(sf-top), ::view-transition-new(sf-tabs) { opacity: 1; }
-::view-transition-old(sf-top), ::view-transition-old(sf-tabs) { display: none; }
-/* Sahifa: eski sahifa orqaga chekinadi (kichrayib, qorayib), yangisi yon tomondan ustiga suriladi */
-::view-transition-old(root) { animation: vt-recede .46s cubic-bezier(.32,.72,0,1) both; }
-::view-transition-new(root) { animation: vt-arrive .46s cubic-bezier(.32,.72,0,1) both; }
-html[data-vt='back']::view-transition-old(root) { animation-name: vt-recede-back; }
-html[data-vt='back']::view-transition-new(root) { animation-name: vt-arrive-back; }
-::view-transition-image-pair(root) { isolation: auto; }
-@keyframes vt-recede { to { transform: translate3d(-22%, 0, 0) scale(.92); opacity: 0; filter: brightness(.85); } }
-@keyframes vt-arrive { from { transform: translate3d(100%, 0, 0); box-shadow: -20px 0 40px rgba(0,0,0,.18); } to { box-shadow: none; } }
-@keyframes vt-recede-back { to { transform: translate3d(22%, 0, 0) scale(.92); opacity: 0; filter: brightness(.85); } }
-@keyframes vt-arrive-back { from { transform: translate3d(-100%, 0, 0); box-shadow: 20px 0 40px rgba(0,0,0,.18); } to { box-shadow: none; } }
-::view-transition-old(root) { z-index: 1; }
-::view-transition-new(root) { z-index: 2; }
 /* Ko'rinish sozlamasi: kunduzgi rejimda ham bir qatorda */
 .theme-setting { align-items: center; gap: 10px; }
 .theme-setting > span { min-width: 0; }

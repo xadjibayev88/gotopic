@@ -37,6 +37,7 @@ import { bindMascot } from './mascot/bindings';
 import { useMascotRoute } from './mascot/useRoute';
 import { HoriOutfit } from './hori/outfit-context';
 import { freshOutfits, currentLook } from './hori/unlock';
+import { LeagueBadge } from './components/LeagueBadge';
 import { TabIcon } from './components/TabIcons';
 import { RewardedButton } from './components/RewardedButton';
 import { QuestsCard } from './components/Quests';
@@ -572,15 +573,14 @@ function SidePanels({ onGo }: { onGo: (t: Tab) => void }) {
   const lg = LEAGUES[state.league.tier];
   return (
     <>
-      <TopBar onShop={() => onGo('shop')} onProfile={() => onGo('profile')} />
       <div className="panel" onClick={() => onGo('leagues')}>
         <div className="panel-h">
-          <b>{`${lg.icon} ${lg.name} liga`}</b>
+          <b>Turnir</b>
           <span className="link">Ko'rish</span>
         </div>
         <div className="panel-row">
-          <span className="panel-big">{lg.icon}</span>
-          <span className="muted">Bu hafta {state.league.weeklyXp} XP to'pladingiz</span>
+          <span className="panel-big"><LeagueBadge tier={state.league.tier} size={52} /></span>
+          <span><b>{lg.name}</b><br /><small className="muted">{state.league.weeklyXp} XP · <span>Bu hafta</span></small></span>
         </div>
       </div>
       <div className="panel">
@@ -608,9 +608,8 @@ function SidePanels({ onGo }: { onGo: (t: Tab) => void }) {
         <div className="panel">
           <div className="panel-h">
             <b>Baliqchalar</b>
-            <span className="muted">{Math.ceil((msToNextHeart(state) ?? 0) / 60000)} daq.</span>
           </div>
-          <div className="hearts-row">{Array.from({ length: MAX_HEARTS }, (_, i) => (i < state.hearts ? '🐟' : '▫️')).join(' ')}</div>
+          <div className="panel-row"><span className="muted">{`${state.hearts}/${MAX_HEARTS} baliqcha · keyingisi ${Math.ceil((msToNextHeart(state) ?? 0) / 60000)} daqiqada`}</span></div>
         </div>
       )}
       <div className="panel quests-panel">

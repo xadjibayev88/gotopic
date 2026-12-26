@@ -48,7 +48,7 @@
 
 /* Suyuqlik naychasi: ulush va maqsad chiziqlari */
 .gt-bar, .ach-bar, .quest-bar, .progress, html[data-theme] .progress, .gt-prog, .bk-bar, .geo-meter, .duel-timer, .strength { background: var(--well); box-shadow: var(--well-edge); overflow: hidden; }
-.gt-bar { height: 12px; border-radius: 6px; } .progress { height: 16px; border-radius: 8px; } .ach-bar, .quest-bar { height: 10px; border-radius: 5px; }
+.gt-bar { height: 12px; border-radius: 6px; } .progress { height: 16px; border-radius: 8px; } .ach-bar { height: 10px; border-radius: 5px; } .quest-bar { height: 19px; border-radius: 9.5px; } .quest-bar em { font: 600 11.5px/19px var(--f); color: var(--t1); }
 .gt-bar > i, .ach-bar i, .quest-bar i, .progress-fill, .gt-prog i, .bk-bar span, .geo-meter i { border-radius: inherit; background: var(--gloss), var(--liq); box-shadow: none; }
 .gt-bar.gold > i, .ach.done .ach-bar i, .progress-fill.gold, .gt-night .gt-bar.gold > i { background: var(--gloss), var(--gold-fill); }
 .gt-bar.light > i { background: var(--gloss), linear-gradient(90deg, #BFE9FF, #FFFFFF); }
