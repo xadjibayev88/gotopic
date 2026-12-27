@@ -331,9 +331,9 @@ export class TtsQueue {
     });
   }
 
-  /** O'zbekcha qismni server o'qiydimi: tushuntirish tili o'zbekcha va telefonning o'zida bunday ovoz yo'q. */
+  /** O'zbekcha qismni hammaga server o'qiydi — telefonda o'zbekcha ovoz bo'lsa ham (egasi 2026-12-27); u kelmasa telefon ovozi zaxirada. */
   private serverUz(): boolean {
-    return this.uzServer && this.explainLang === 'uz' && !voiceFor('uz');
+    return this.uzServer && this.explainLang === 'uz';
   }
 
   private spoken(raw: string): { fr: boolean; text: string }[] {
@@ -375,13 +375,12 @@ export class TtsQueue {
             spoke = true;
           }
         }
-      } else if (mainVoice) {
-        await this.speakUtterance(s.text, mainVoice, mainVoice.lang, this.rate);
-        spoke = true;
-      } else if (this.serverUz()) {
-        const blob = await this.uzClip(s.text);
-        if (!blob || this.stopped) continue;
-        await this.playBlob(blob);
+      } else {
+        const blob = this.serverUz() ? await this.uzClip(s.text) : null;
+        if (this.stopped) break;
+        if (blob) await this.playBlob(blob);
+        else if (mainVoice) await this.speakUtterance(s.text, mainVoice, mainVoice.lang, this.rate);
+        else continue;
         spoke = true;
       }
     }
