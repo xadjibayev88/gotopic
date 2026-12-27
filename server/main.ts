@@ -36,6 +36,7 @@ import { claudeTextConfigFromEnv, withClaudeText } from './claude-text-provider.
 import { createAiKeyAlerter } from './ai-alerts.ts';
 import { createLiveQuota, liveUseLine } from './live-quota.ts';
 import { createLiveEndRoute, createLiveTokenRoute, liveSetup, mintGeminiLiveToken } from './live-route.ts';
+import { measureLive, MEASURE_LONG, MEASURE_SHORT } from './live-measure.ts';
 import { createLivePicker, LIVE_MODELS, LIVE_MODELS_PAID, LIVE_PEOPLE, liveCandidates, pickLive, probeLive, voiceRefused } from './live-probe.ts';
 import { CHARACTERS, personaVoice, VOICE_CHOICES } from './personas.ts';
 import { liveInstruction, parseTutorRequest } from './tutor.ts';
@@ -1000,6 +1001,10 @@ async function checkLive(): Promise<void> {
   }), (m) => console.log(m));
   if (!picked) return;
   livePicker.found(picked);
+  // VAQTINCHA o'lchov (2026-12-27)
+  const base = { model: picked.model, voice: GOOGLE_TTS_VOICE, react: false, manualVad: true, lang: 'uz' };
+  await measureLive('toliq', LIVE_API_KEY, picked.model, liveSetup({ ...base, instruction: probeInstruction() }), MEASURE_LONG);
+  await measureLive('qisqa', LIVE_API_KEY, picked.model, liveSetup({ ...base, instruction: 'Sen Hori, koreys tili ustozisan.' }), MEASURE_SHORT);
   // Ovozlarni sinash har ishga tushishda 6–8 ta jonli ulanishni yeydi (bepul kvota foydalanuvchilarga kerak) — faqat so'ralganda.
   if (env.LIVE_PROBE_VOICES !== '1') return;
   for (const voice of new Set([...CHARACTERS.map((c) => personaVoice(c, '', GOOGLE_TTS_VOICE)), ...VOICE_CHOICES])) {
