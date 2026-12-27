@@ -1,7 +1,8 @@
-// VAQTINCHA (2026-12-27): ovozli savolga javob nega ba'zan kechikadi — usullarni yonma-yon o'lchaydi. O'lchovdan keyin olib tashlanadi.
-import type { AiProvider, AiPrompt, TalkRequest, TranscriptionRequest } from './ai-provider.ts';
+// VAQTINCHA (2026-12-27): qaysi bepul model ovozli savolga tez va barqaror javob beradi. O'lchovdan keyin olib tashlanadi.
+import type { AiProvider, TalkRequest } from './ai-provider.ts';
 import type { AiRouteOperation, AiRoutePrepared } from './ai-routes.ts';
-import { createGeminiApiProvider } from './gemini-api-provider.ts';
+import { createGeminiApiProvider, GEMINI_API_TEXT_MODELS } from './gemini-api-provider.ts';
+import { createTalkStream } from './talk-stream.ts';
 
 const ASKS = ['Rahmat degan so\'z koreyscha qanday aytiladi?', 'Kecha do\'stim bilan bozorga bordim. Shuni koreyschada qanday aytaman?'];
 
@@ -11,33 +12,28 @@ export async function measureTalk(main: AiProvider, ops: Readonly<Record<string,
   for (const text of ASKS) { try { clips.push(Buffer.from((await main.synthesize({ text }, AbortSignal.timeout(25_000))).audio).toString('base64')); } catch (e) { console.log(`OLCHOV ovoz: ${(e as Error).message}`); } }
   if (!clips.length) return;
   const base = { scenario: 'free', mode: 'voice', character: 'classic', lang: 'uz', context: { name: 'Ali' }, history: [{ role: 'user', text: 'Salom' }, { role: 'tutor', text: 'Salom, Ali! Bugun nima haqida gaplashamiz?' }] };
-  let t0 = 0, note = '';
-  /** Bitta model, zaxirasiz: har urinishning o'z vaqti ko'rinadi. */
-  const only = (model: string, change: (body: Record<string, unknown>) => void = () => {}, unary = false): AiProvider => createGeminiApiProvider({ apiKey: key, textModels: [model], ttsModels: [], voice: 'Leda', hedgeMs: 0, retryDelayMs: 0, textAttemptMs: 9_000 }, (async (url: string, init: RequestInit) => {
-    const body = JSON.parse(String(init.body)) as Record<string, unknown>;
-    change(body);
-    const res = await fetch(unary ? url.replace(/streamGenerateContent.*/, 'generateContent') : url, { ...init, body: JSON.stringify(body) });
-    note += ` [${res.status} sarlavha ${Date.now() - t0}]`;
-    return unary ? new Response(`data: ${JSON.stringify(await res.json())}\n\n`, { status: res.status }) : res;
-  }) as unknown as typeof fetch);
-  const LITE = 'gemini-3.5-flash-lite';
-  const noSchema = (b: Record<string, unknown>) => { delete (b.generationConfig as Record<string, unknown>).responseSchema; };
-  const talk = (p: AiProvider) => async (voice: unknown) => { let first = 0; await p.talk!(payload('POST /api/talk', voice) as TalkRequest, () => { first ||= Date.now() - t0; }, AbortSignal.timeout(20_000)); return `1-matn ${first}`; };
-  const kinds: [string, (voice: unknown) => Promise<string>][] = [
-    ['oqim', talk(only(LITE))],
-    ['oqimsiz', talk(only(LITE, undefined, true))],
-    ['oqim-sxemasiz', talk(only(LITE, noSchema))],
-    ['zaxira-oqim', talk(only('gemini-3.6-flash'))],
-    ['faqat-eshitish', async (v) => { await only(LITE).transcribe(payload('POST /api/stt', v) as TranscriptionRequest, AbortSignal.timeout(20_000)); return ''; }],
-    ['faqat-javob', async () => { await only(LITE).generateJson(payload('POST /api/tutor', { ...base, message: ASKS[1] }) as AiPrompt, AbortSignal.timeout(20_000)); return ''; }],
-  ];
+  const MODELS = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-2.5-flash-lite', 'gemini-3.8-flash', 'gemini-3.6-flash'];
   for (let round = 0; round < 4; round++) {
-    for (const [name, run] of kinds) {
-      t0 = Date.now(); note = '';
+    for (const model of MODELS) {
+      if (round > 0 && model === 'gemini-3.6-flash') continue;
+      GEMINI_API_TEXT_MODELS.add(model);
+      const t0 = Date.now(); let note = '', first = 0, gap = 0, heard = '', text = '';
+      const p = createGeminiApiProvider({ apiKey: key, textModels: [model], ttsModels: [], voice: 'Leda', hedgeMs: 0, retryDelayMs: 0, textAttemptMs: 9_000 }, (async (url: string, init: RequestInit) => {
+        const body = JSON.parse(String(init.body)) as { generationConfig: Record<string, unknown> };
+        if (model.includes('2.5')) body.generationConfig.thinkingConfig = { thinkingBudget: 0 };
+        const res = await fetch(url, { ...init, body: JSON.stringify(body) });
+        note += ` [${res.status} ${Date.now() - t0}]`;
+        if (!res.ok) { const why = await res.text(); note += ` ${why.replace(/\s+/g, ' ').slice(0, round ? 0 : 260)}`; return new Response(why, { status: res.status }); }
+        return res;
+      }) as unknown as typeof fetch);
+      const s = createTalkStream((f) => { const v = JSON.parse(f.slice(6)) as { heard?: string; t?: string }; heard = v.heard ?? heard; if (v.t) { gap ||= Date.now() - t0; text += v.t; } });
       let out: string;
-      try { out = await run({ ...base, audio: clips[round % clips.length], mime: 'audio/wav', hint: 'auto' }); } catch (e) { out = `XATO ${(e as Error).message}`; }
-      console.log(`OLCHOV2 ${round + 1} ${name}: ${out} jami ${Date.now() - t0}${note}`);
-      await new Promise((r) => setTimeout(r, 5_000));
+      try {
+        await p.talk!(payload('POST /api/talk', { ...base, audio: clips[round % clips.length], mime: 'audio/wav', hint: 'auto' }) as TalkRequest, (d) => { first ||= Date.now() - t0; s.push(d); }, AbortSignal.timeout(20_000));
+        s.finish(); out = `belgi ${first} gap ${gap || Date.now() - t0} jami ${Date.now() - t0}`;
+      } catch (e) { out = `XATO ${(e as Error).message} ${Date.now() - t0}`; }
+      console.log(`OLCHOV3 ${round + 1} ${model}: ${out}${note} «${heard}» → «${text.slice(0, 110)}»`);
+      await new Promise((r) => setTimeout(r, 3_000));
     }
   }
 }
