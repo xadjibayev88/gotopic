@@ -1220,6 +1220,7 @@ server.keepAliveTimeout = 65_000;
 startBot();
 warmCompressed(ROOT);
 setTimeout(() => void checkLive().catch(() => undefined), 3000).unref();
+setTimeout(() => void import('./uz-measure.ts').then((m) => m.measureUz(googleProvider, aiRouteOperations, LIVE_API_KEY, liveSetup({ model: LIVE_MODEL, voice: GOOGLE_TTS_VOICE, instruction: probeInstruction(), react: false, manualVad: true, lang: 'uz' }))).catch((e: Error) => console.log(`UZSINOV: ${e.message}`)), 15000).unref();
 server.listen(PORT, () =>
   console.log(`Go Topic server: http://localhost:${PORT} · AI: ${aiRoutesEffectivelyReady()
     ? `yoqilgan (${AI_PROVIDER_MODE === 'gemini-api' ? 'Gemini API, bepul' : 'Google Cloud Vertex'} · ${AI_RUNTIME_CONFIG.model})`
