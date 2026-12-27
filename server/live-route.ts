@@ -38,8 +38,8 @@ export interface LiveRouteDeps {
   /** Tutor so'rovini tahlil qilib, Live tizim ko'rsatmasini qaytaradi; xato bo'lsa — matn. */
   instruction: (subject: AiSubject, body: unknown) => string | { text: string };
   mintToken: (minutes: number, signal: AbortSignal, version: LiveApiVersion) => Promise<string | null>;
-  /** Hozir ishlayotgan model va API versiyasi (server/live-probe.ts tanlaydi). */
-  live: () => LiveCandidate;
+  /** Shu ulanish uchun model (server/live-probe.ts): band bo'lganlari va ilova aytganlari chetlab o'tiladi; qolmasa null. */
+  live: (body: unknown) => LiveCandidate | null;
   /** Asosiy ovoz va shu so'rov (xarakter, tanlangan ovoz) uchun ovoz. */
   voice: (body: unknown) => string;
   respond: (res: ServerResponse, status: number, body: unknown) => void;
@@ -53,6 +53,12 @@ export const LIVE_LANGUAGE: Readonly<Record<string, string>> = Object.freeze({
   uz: 'uz', ru: 'ru', en: 'en-US', kk: 'kk', ky: 'ky', tg: 'tg', tr: 'tr', zh: 'zh-Hans', hi: 'hi', ko: 'ko', ja: 'ja', id: 'id',
 });
 
+/**
+ * Google har gapda butun suhbatni qayta hisoblaydi (bepul tarifda daqiqasiga 65 000 token — hammaga umumiy).
+ * Eski ovoz siqib turilsa, uzun suhbat limitni yeb qo'ymaydi va bir vaqtda ko'proq odam gaplasha oladi. Ko'rsatma doim to'liq qoladi.
+ */
+export const LIVE_MEMORY = Object.freeze({ triggerTokens: 12_000, slidingWindow: { targetTokens: 6_000 } });
+
 /** Live sozlamasi — brauzer ham, serverning o'z sinovi ham aynan shuni yuboradi. */
 export function liveSetup(o: { model: string; voice: string; instruction: string; react: boolean; manualVad: boolean; lang?: string }) {
   const languageCode = o.lang ? LIVE_LANGUAGE[o.lang] : undefined;
@@ -62,6 +68,7 @@ export function liveSetup(o: { model: string; voice: string; instruction: string
     systemInstruction: { parts: [{ text: o.instruction }] },
     inputAudioTranscription: {},
     outputAudioTranscription: {},
+    contextWindowCompression: LIVE_MEMORY,
     ...(o.react ? { tools: [{ functionDeclarations: [LIVE_REACT_TOOL] }] } : {}),
     ...(o.manualVad ? { realtimeInputConfig: { automaticActivityDetection: { disabled: true } } } : {}),
   };
@@ -93,7 +100,9 @@ export function createLiveTokenRoute(d: LiveRouteDeps) {
 
     // Soniyagacha aniq: qayta ulanganda qoldiq yo'qolmaydi.
     const minutes = Math.floor(left / 1000) / 60;
-    const { model, version, plain } = d.live();
+    const pick = d.live(body);
+    if (!pick) return d.respond(res, 503, { code: 'busy', message: 'Jonli rejim hozir band — oddiy suhbatda davom eting.' });
+    const { model, version, plain } = pick;
     let token: string | null = null;
     try {
       token = await d.mintToken(minutes, AbortSignal.timeout(15_000), version);
@@ -107,6 +116,7 @@ export function createLiveTokenRoute(d: LiveRouteDeps) {
       token,
       minutes,
       session,
+      model,
       wsUrl: liveWsUrl(version),
       setup: liveSetup({ model, voice: d.voice(body), instruction: instr, react: b.react === true, manualVad: b.vad === 'manual', ...(!plain && typeof b.lang === 'string' ? { lang: b.lang } : {}) }),
     });

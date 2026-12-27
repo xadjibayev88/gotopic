@@ -66,7 +66,7 @@ export interface LiveOptions {
 
 /** Suhbat davomida almashtirsa bo'ladigan sozlamalar. Ovoz, xarakter va mavzu almashganda aloqa yangi ko'rsatma bilan qayta ochiladi. */
 export type LiveTuning = Partial<Pick<LiveOptions, 'character' | 'role' | 'customRole' | 'explicit' | 'voiceId' | 'volume' | 'inputMode' | 'lang'>>;
-type Token = { token?: string; wsUrl?: string; minutes?: number; session?: string; setup?: unknown; code?: string; message?: string };
+type Token = { token?: string; wsUrl?: string; minutes?: number; session?: string; model?: string; setup?: unknown; code?: string; message?: string };
 
 /** Uzilgan aloqa shu suhbatda necha marta o'zi tiklanadi. */
 const MAX_RESUMES = 4;
@@ -76,6 +76,10 @@ const KEPT_CHUNKS = 1400;
 const RESUME_WAIT_MS = 6000;
 /** Ketma-ket shuncha marta tiklanmasa (yoki Google limiti tugasa) — kutib o'tirmasdan oddiy rejimga o'tiladi. */
 const MAX_BROKEN = 2;
+/** Google shu modelni cheklagan yoki qabul qilmagan (kvota, sozlama, model band): keyingi model bilan darhol davom etiladi. */
+const MODEL_DOWN = new Set([1007, 1008, 1011, 1013]);
+/** Bitta suhbatda model ko'pi bilan shuncha marta almashadi. */
+const MAX_SWAPS = 4;
 /** Vaqt tugaganda gap o'rtasida uzilmaydi: joriy gap tugashini ko'pi bilan shuncha kutamiz (token yana 1 daqiqa yashaydi). */
 const LIMIT_GRACE_MS = 8000;
 /** O'quvchi gapirib bo'lgach ustoz ovozi shuncha vaqtda kelmasa — savol qayta beriladi, keyin aloqa yangilanadi. */
@@ -155,6 +159,11 @@ export class LiveSession {
   private hold: { talking: boolean; ptt: boolean } | null = null;
   private readonly fluency = new FluencyMeter();
   private startedAt = 0;
+  /** Shu ulanishning modeli; shu suhbatda ishlamaganlari va serverga aytiladigani. */
+  private model = '';
+  private skip = new Set<string>();
+  private busy: { busy?: string; why?: number } = {};
+  private swaps = 0;
   /** Serverdagi vaqt hisobi uchun: shu ulanishning id'si. */
   private session = '';
   private speakingMs = 0;
@@ -185,6 +194,8 @@ export class LiveSession {
       vad: 'manual',
       history: this.snap.turns.slice(-8).map((t) => ({ role: t.role, text: t.text.slice(0, 600) })),
       context: this.o.context(),
+      skip: [...this.skip],
+      ...this.busy,
     }),
   });
 
@@ -200,6 +211,8 @@ export class LiveSession {
       if (!askForAiConsent(tok.code) && r.status >= 500) { if (this.startedAt) this.drop(); else this.failConnect(); return null; }
       if (!r.ok || !tok.token) { this.fail(tok.message ?? "Jonli rejimga ulanib bo'lmadi.", limited ? 'limit' : 'error'); return null; }
       this.session = tok.session ?? '';
+      this.model = tok.model ?? '';
+      this.busy = {};
       return tok;
     } catch {
       this.fail("Internetga ulanib bo'lmadi.");
@@ -259,8 +272,14 @@ export class LiveSession {
   private lost(code = 0, reason = '') {
     if (this.over()) return;
     if (code) this.stats.errors.push(`ws:${code}`);
+    if (this.startedAt && this.snap.elapsedMs >= this.snap.limitMs - 5000) return this.fail('Suhbat vaqti tugadi.', 'limit');
+    // Model cheklandi yoki ochilmadi — suhbat uzilmaydi, keyingi model bilan davom etadi. Jim turgani uchun yopilgani bunga kirmaydi.
+    if (this.model && ((MODEL_DOWN.has(code) && !/inactivity/i.test(reason)) || /quota|exhausted/i.test(reason)) && this.swaps++ < MAX_SWAPS) {
+      this.skip.add(this.model);
+      this.busy = { busy: this.model, why: code };
+      return void this.reopen(this.startedAt ? 'resume' : 'first');
+    }
     if (!this.startedAt) return this.failConnect();
-    if (this.snap.elapsedMs >= this.snap.limitMs - 5000) return this.fail('Suhbat vaqti tugadi.', 'limit');
     if (/quota|exhausted|billing/i.test(reason) || ++this.broken > MAX_BROKEN || this.resumes++ >= MAX_RESUMES) return this.drop();
     void this.reopen('resume');
   }
@@ -272,10 +291,10 @@ export class LiveSession {
   }
 
   /** Yangi token bilan qayta ulanadi: mikrofon, vaqt va suhbat matni joyida qoladi, ustoz oxirgi gaplarni biladi. */
-  private async reopen(how: 'resume' | 'switch') {
+  private async reopen(how: 'resume' | 'switch' | 'first') {
     this.epoch++;
     this.resumeAt = 0;
-    this.next = how;
+    if (how !== 'first') this.next = how;
     clearTimeout(this.connectTimer);
     const old = this.ws;
     this.ws = null;

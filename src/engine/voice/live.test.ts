@@ -277,6 +277,31 @@ describe('Jonli suhbat: tuyg\'u har gapga mos, uzilish suhbatni tugatmaydi (aloq
     expect(reopen).not.toHaveBeenCalled();
   });
 
+  it('model cheklansa suhbat uzilmaydi — keyingi model bilan davom etadi', () => {
+    const { session, inner, reopen } = talking();
+    const live = inner as unknown as { model: string; skip: Set<string>; busy: unknown };
+    for (const m of ['a', 'b', 'c', 'd']) {
+      live.model = m;
+      inner.lost(1011, 'You exceeded your current quota');
+      expect(live.busy).toEqual({ busy: m, why: 1011 });
+    }
+    expect([...live.skip]).toEqual(['a', 'b', 'c', 'd']);
+    expect(reopen).toHaveBeenCalledTimes(4);
+    expect(reopen).toHaveBeenLastCalledWith('resume');
+    expect(session.snap.phase).not.toBe('ended');
+    live.model = 'e';
+    inner.lost(1011, 'You exceeded your current quota');
+    expect(session.snap).toMatchObject({ phase: 'ended', dropped: true });
+
+    // Jim turgani uchun yopilgan aloqa modelning aybi emas.
+    const quiet = talking();
+    const q = quiet.inner as unknown as { model: string; skip: Set<string> };
+    q.model = 'a';
+    quiet.inner.lost(1008, 'Session closed due to client inactivity.');
+    expect(q.skip.size).toBe(0);
+    expect(quiet.reopen).toHaveBeenCalledOnce();
+  });
+
   it('limit tugasa yoki ketma-ket uzilsa — suhbat oddiy rejimga topshiriladi', () => {
     const quota = talking();
     quota.inner.lost(1011, 'You exceeded your current quota');

@@ -36,7 +36,7 @@ import { claudeTextConfigFromEnv, withClaudeText } from './claude-text-provider.
 import { createAiKeyAlerter } from './ai-alerts.ts';
 import { createLiveQuota } from './live-quota.ts';
 import { createLiveEndRoute, createLiveTokenRoute, liveSetup, mintGeminiLiveToken } from './live-route.ts';
-import { LIVE_MODEL_DEFAULT, liveCandidates, pickLive, probeLive, voiceRefused, type LiveCandidate } from './live-probe.ts';
+import { createLivePicker, LIVE_MODEL_DEFAULT, liveCandidates, pickLive, probeLive, voiceRefused } from './live-probe.ts';
 import { CHARACTERS, personaVoice, VOICE_CHOICES } from './personas.ts';
 import { liveInstruction, parseTutorRequest } from './tutor.ts';
 import { adsConfigScript, appAdsTxt, createKeyCache, verifySsv } from './admob-ssv.ts';
@@ -96,7 +96,8 @@ const BUCKETS: Record<string, Bucket> = {
   billing: { perMinute: 10, perDay: 100 },
   friends: { perMinute: 20, perDay: 600 },
   share: { perMinute: 20, perDay: 1500 },
-  live: { perMinute: 4, perDay: num('LIVE_TOKENS_PER_DAY', 40) },
+  // Hisob bo'yicha (IP emas: mobil operatorda yuzlab odam bitta IP'dan chiqadi). Zaxira modelga o'tish ham ulanish.
+  live: { perMinute: 8, perDay: num('LIVE_TOKENS_PER_DAY', 200) },
 };
 const hits = new Map<string, number[]>();
 const daily = new Map<string, { day: string; n: number }>();
@@ -978,7 +979,7 @@ const LIVE_API_KEY = geminiApiProviderConfigFromEnv(process.env).apiKey ?? '';
 function liveReady(): boolean {
   return AI_PROVIDER_MODE === 'gemini-api' && env.LIVE_DISABLED !== '1' && !!LIVE_API_KEY && aiRoutesEffectivelyReady();
 }
-let liveNow: LiveCandidate = { model: LIVE_MODEL, version: 'v1alpha' };
+const livePicker = createLivePicker(LIVE_MODEL);
 const liveVoicesOff = new Set<string>();
 /** Ishga tushganda bir marta: Live haqiqatan ulanadimi, qaysi model/versiya bilan (natija logda). */
 async function checkLive(): Promise<void> {
@@ -988,7 +989,7 @@ async function checkLive(): Promise<void> {
     setup: (model, plain) => liveSetup({ model, voice: GOOGLE_TTS_VOICE, instruction: 'Sen Hori.', react: true, manualVad: true, ...(plain ? {} : { lang: 'uz' }) }),
   }), (m) => console.log(m));
   if (!picked) return;
-  liveNow = picked;
+  livePicker.found(picked);
   // Ovozlarni sinash har ishga tushishda 6–8 ta jonli ulanishni yeydi (bepul kvota foydalanuvchilarga kerak) — faqat so'ralganda.
   if (env.LIVE_PROBE_VOICES !== '1') return;
   for (const voice of new Set([...CHARACTERS.map((c) => personaVoice(c, '', GOOGLE_TTS_VOICE)), ...VOICE_CHOICES])) {
@@ -1013,7 +1014,7 @@ const liveTokenRoute = createLiveTokenRoute({
   subject: currentAiSubject,
   hasConsent: (subject) => hasAiConsent(subject, 'live_session', 'google-gemini-api'),
   killSwitchActive: isAiQuotaKillSwitchActive,
-  rateLimited: (req) => take('live', clientIp(req)),
+  rateLimited: (req) => take('live', quotaKey(req)),
   leftMs: liveLeftMs,
   start: (req, maxMs) => liveQuota.start(quotaKey(req), maxMs),
   readBody,
@@ -1023,7 +1024,11 @@ const liveTokenRoute = createLiveTokenRoute({
     return typeof parsed === 'string' ? { text: parsed } : liveInstruction(parsed, (body as { react?: unknown } | null)?.react === true);
   },
   mintToken: (minutes, signal, version) => mintGeminiLiveToken(LIVE_API_KEY, minutes, signal, fetch, version),
-  live: () => liveNow,
+  live: (body) => {
+    const b = (body ?? {}) as { skip?: unknown; busy?: unknown; why?: unknown };
+    if (livePicker.markBusy(b.busy)) console.log(`Jonli rejim: ${String(b.busy)} band (${typeof b.why === 'number' ? b.why : '?'}), zaxira modelga o'tildi`);
+    return livePicker.pick(b.skip);
+  },
   voice: liveVoice,
   respond: json,
 });

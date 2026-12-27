@@ -38,6 +38,8 @@ describe('Gemini Live token route', () => {
     expect(body.token).toBe('auth_tokens/abc');
     expect(body.wsUrl).toMatch(/^wss:\/\/generativelanguage\.googleapis\.com\/ws\/.*v1alpha.*Constrained$/);
     expect(body.setup.model).toBe('models/gemini-3.8-live');
+    expect(body.model).toBe('gemini-3.8-live');
+    expect(body.setup.contextWindowCompression.slidingWindow.targetTokens).toBeLessThan(body.setup.contextWindowCompression.triggerTokens);
     expect(body.setup.tools[0].functionDeclarations[0]).toBe(LIVE_REACT_TOOL);
     expect(body.setup.realtimeInputConfig.automaticActivityDetection.disabled).toBe(true);
     expect(JSON.stringify(body)).not.toMatch(/slap|punch|angry|spit/);
@@ -66,6 +68,16 @@ describe('Gemini Live token route', () => {
     await createLiveTokenRoute(d)(req, res);
     expect(mintToken).toHaveBeenCalledWith(6.5, expect.anything(), 'v1alpha');
     expect(respond.mock.calls[0][2].minutes).toBe(6.5);
+  });
+
+  it('passes the request to the model picker and says «busy» when no model is left', async () => {
+    const live = vi.fn(() => null);
+    const { d, respond, mintToken } = deps({ live, readBody: async () => ({ skip: ['x'], busy: 'x' }) });
+    await createLiveTokenRoute(d)(req, res);
+    expect(live).toHaveBeenCalledWith({ skip: ['x'], busy: 'x' });
+    expect(respond.mock.calls[0].slice(1)).toMatchObject([503, { code: 'busy' }]);
+    expect(mintToken).not.toHaveBeenCalled();
+    expect(d.start).not.toHaveBeenCalled();
   });
 
   it('does not start the clock when Google refuses the token', async () => {
