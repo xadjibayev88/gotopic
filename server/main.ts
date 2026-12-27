@@ -583,7 +583,7 @@ const routeHandlers: RouteTable = Object.freeze(registerClientLogRoute({
       ttsTier: ttsReady ? 'gemini' : aiReady ? 'browser' : 'text',
       ttsProvider: ttsReady ? (AI_PROVIDER_MODE === 'gemini-api' ? 'google-gemini-api' : 'google-agent-platform') : null,
       audioTags: false,
-      talk: sttReady && !!googleProvider.talk,
+      talk: false, // vaqtincha: o'lchov tugaguncha eski yo'l
       voices: ttsReady || liveReady() ? [{ name: 'Xarakterga mos', id: '' }, ...VOICE_CHOICES.map((id) => ({ name: id, id }))] : [],
       sessionMinutes: premium ? Math.max(SESSION_MIN, num('VOICE_SESSION_MINUTES_SUPER', 30)) : Math.min(SESSION_MIN, FREE_VOICE_MIN) + bonusMin(req),
       rewardMinutes: REWARD_VIVI_MIN,
@@ -1203,7 +1203,7 @@ startBot();
 warmCompressed(ROOT);
 setTimeout(() => void checkLive().catch(() => undefined), 3000).unref();
 // VAQTINCHA o'lchov (2026-12-27)
-setTimeout(() => void import('./talk-measure.ts').then((m) => m.measureTalk(googleProvider, aiRouteOperations)).catch((e: Error) => console.log(`OLCHOV: ${e.message}`)), 9000).unref();
+setTimeout(() => void import('./talk-measure.ts').then((m) => m.measureTalk(googleProvider, aiRouteOperations, process.env.GEMINI_API_KEY ?? '')).catch((e: Error) => console.log(`OLCHOV: ${e.message}`)), 9000).unref();
 server.listen(PORT, () =>
   console.log(`Go Topic server: http://localhost:${PORT} · AI: ${aiRoutesEffectivelyReady()
     ? `yoqilgan (${AI_PROVIDER_MODE === 'gemini-api' ? 'Gemini API, bepul' : 'Google Cloud Vertex'} · ${AI_RUNTIME_CONFIG.model})`
