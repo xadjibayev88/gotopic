@@ -13,7 +13,7 @@ import { NEUTRAL_VIVI_CUE, validateViviCue, type ViviCue } from '../../shared/vi
 import type { SttResult } from './stt-result';
 import { askForAiConsent } from '../../state/ai-consent';
 import { gainOf } from './volume';
-import { heardAs, uzScript } from './heard';
+import { correction, heardAs, heardWrong, uzScript } from './heard';
 
 /** Live cue data uses the same strict versioned semantic contract as the rest of the app. */
 export type LiveCue = ViviCue;
@@ -745,18 +745,39 @@ export class LiveSession {
     this.set({ turns: [...this.snap.turns, { role, text }].slice(-60) });
   }
 
-  /** Google yozgan gap o'rniga o'zbekcha tanish natijasi: tayyor bo'lsa darhol, kechiksa — o'sha qator almashadi. */
-  private spoken: { text: string | null; turn: LiveSnap['turns'][number] | null } = { text: null, turn: null };
+  /**
+   * O'quvchining gapini o'zimiz ham yozamiz. Yozuv ekranda to'g'rilanadi; Google gapni butunlay boshqacha eshitgan
+   * bo'lsa (o'zbekchani nemischa yoki turkcha deb), xato javob to'xtaydi va model aslida aytilgan gapga javob beradi.
+   */
+  private spoken: { text: string | null; google: string; turn: LiveSnap['turns'][number] | null } = { text: null, google: '', turn: null };
   private pushSpoken() {
-    this.pushTurn('user', this.spoken.text ?? (uzScript(this.snap.liveUser) || '…'));
-    this.spoken.turn = this.snap.turns[this.snap.turns.length - 1] ?? null;
+    const s = this.spoken;
+    s.google = this.snap.liveUser;
+    this.pushTurn('user', s.text ?? (uzScript(this.snap.liveUser) || '…'));
+    s.turn = this.snap.turns[this.snap.turns.length - 1] ?? null;
+    this.correct(s);
   }
   private async rewrite(chunks: Uint8Array[]) {
-    const mine = (this.spoken = { text: null, turn: null } as typeof this.spoken);
+    const mine: typeof this.spoken = (this.spoken = { text: null, google: '', turn: null });
     const text = await heardAs(chunks, displayText(this.snap.turns.filter((t) => t.role === 'tutor').pop()?.text ?? ''));
     if (!text) return;
     mine.text = text;
     if (mine.turn) this.set({ turns: this.snap.turns.map((t) => (t === mine.turn ? (mine.turn = { ...t, text }) : t)) });
+    this.correct(mine);
+  }
+  private correct(s: typeof this.spoken) {
+    if (!s.text || !s.google || s !== this.spoken || this.vad.on || !this.ready() || !heardWrong(s.google, s.text)) return;
+    s.google = ''; // bir gap bir marta tuzatiladi
+    this.stats.errors.push('misheard');
+    // Model hali gapirayotgan bo'lsa, xato javobning qolgani ham chalinmaydi.
+    this.quiet = this.reply.audio;
+    this.stopPlayback();
+    this.set({ liveTutor: '', thinking: true });
+    this.ws!.send(JSON.stringify({ realtimeInput: { activityStart: {} } }));
+    this.say(correction(s.text));
+    this.ws!.send(JSON.stringify({ realtimeInput: { activityEnd: {} } }));
+    this.asked = 0;
+    this.awaitReply(true);
   }
 
   private startMic() {

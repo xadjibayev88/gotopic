@@ -14,6 +14,19 @@ export function uzScript(text: string): string {
   return /[^\p{Script=Latin}\p{Script=Hangul}\P{L}]/u.test(out) ? '' : out;
 }
 
+/** Google gapni butunlay boshqacha eshitdimi (masalan, o'zbekchani nemischa deb)? Imlo farqi hisobga olinmaydi. */
+export function heardWrong(google: string, ours: string): boolean {
+  const pairs = (s: string) => { const t = (uzScript(s) || s).toLowerCase().replace(/[^\p{L}\p{N}]/gu, ''); return Array.from({ length: Math.max(0, t.length - 1) }, (_, i) => t.slice(i, i + 2)); };
+  const a = pairs(google), b = pairs(ours);
+  if (!a.length || b.length < 4) return false;
+  const left = [...b];
+  const same = a.filter((x) => { const i = left.indexOf(x); if (i >= 0) left.splice(i, 1); return i >= 0; }).length;
+  return (2 * same) / (a.length + b.length) < 0.45;
+}
+
+/** Modelga: gapni xato eshitding, mana aslida nima deyilgan. */
+export const correction = (text: string) => `[TUZATISH] Gapim xato eshitildi. Aslida o'zbekcha shunday dedim: «${text}». Uzr so'ramasdan, to'g'ridan-to'g'ri shunga javob ber.`;
+
 /** 16 kHz PCM bo'laklari → WAV (base64). */
 export function pcmWav(chunks: Uint8Array[]): string {
   const n = chunks.reduce((s, c) => s + c.byteLength, 0);

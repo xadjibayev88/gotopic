@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { heardAs, pcmWav, uzScript } from './heard';
+import { heardAs, heardWrong, pcmWav, uzScript } from './heard';
 
 afterEach(() => vi.unstubAllGlobals());
 describe("jonli rejimda o'quvchining gapi", () => {
@@ -10,6 +10,13 @@ describe("jonli rejimda o'quvchining gapi", () => {
   });
   it("boshqa yozuv ekranga chiqmaydi", () => {
     for (const t of ['سلام', '你好吗', 'नमस्ते', 'こんにちは']) expect(uzScript(t)).toBe('');
+  });
+  it("butunlay boshqa tilda eshitilgan gap topiladi, mayda farq emas", () => {
+    expect(heardWrong('Mein Gesicht ist trocken, bitte Bering.', 'Menga sekinroq tushuntirib bering, iltimos.')).toBe(true);
+    expect(heardWrong('سلام', 'Salom, qalaysiz?')).toBe(true);
+    expect(heardWrong('ja', 'Ha')).toBe(false); // juda qisqa: taqqoslashga yetmaydi
+    expect(heardWrong('"Rahma" degan so\'zni koreyschada qanday aytamiz?', "Rahmat degan so'zni koreyschada qanday aytamiz?")).toBe(false);
+    expect(heardWrong('Кеча дўстим билан бозорга бордим', "Kecha do'stim bilan bozorga bordim")).toBe(false);
   });
   it("ovoz o'zbekcha tanish so'roviga WAV bo'lib boradi", async () => {
     const f = vi.fn(async (_u: string, _i: { body: string }) => new Response(JSON.stringify({ text: "Bugun nima o'rganamiz?" })));
