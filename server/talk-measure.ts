@@ -37,7 +37,7 @@ export async function measureTalk(main: AiProvider, ops: Readonly<Record<string,
       let out: string;
       try { out = await run({ ...base, audio: clips[round % clips.length], mime: 'audio/wav', hint: 'auto' }); } catch (e) { out = `XATO ${(e as Error).message}`; }
       console.log(`OLCHOV2 ${round + 1} ${name}: ${out} jami ${Date.now() - t0}${note}`);
-      await new Promise((r) => setTimeout(r, 2_500));
+      await new Promise((r) => setTimeout(r, 5_000));
     }
   }
 }
