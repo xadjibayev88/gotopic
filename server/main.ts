@@ -1202,8 +1202,6 @@ server.keepAliveTimeout = 65_000;
 startBot();
 warmCompressed(ROOT);
 setTimeout(() => void checkLive().catch(() => undefined), 3000).unref();
-// VAQTINCHA o'lchov (2026-12-27)
-setTimeout(() => void import('./talk-measure.ts').then((m) => m.measureTalk(googleProvider, aiRouteOperations)).catch((e: Error) => console.log(`OLCHOV: ${e.message}`)), 9000).unref();
 server.listen(PORT, () =>
   console.log(`Go Topic server: http://localhost:${PORT} · AI: ${aiRoutesEffectivelyReady()
     ? `yoqilgan (${AI_PROVIDER_MODE === 'gemini-api' ? 'Gemini API, bepul' : 'Google Cloud Vertex'} · ${AI_RUNTIME_CONFIG.model})`
