@@ -25,7 +25,7 @@ export function heardWrong(google: string, ours: string): boolean {
 }
 
 /** Modelga: gapni xato eshitding, mana aslida nima deyilgan. */
-export const correction = (text: string) => `[TUZATISH] Gapim xato eshitildi. Aslida o'zbekcha shunday dedim: «${text}». Uzr so'ramasdan, to'g'ridan-to'g'ri shunga javob ber.`;
+export const correction = (text: string) => `[TUZATISH] Gapim xato eshitildi. Aslida o'zbekcha shunday dedim: «${text}». Uzr so'ramasdan, to'g'ridan-to'g'ri shunga o'zbekcha javob ber.`;
 
 /** 16 kHz PCM bo'laklari → WAV (base64). */
 export function pcmWav(chunks: Uint8Array[]): string {

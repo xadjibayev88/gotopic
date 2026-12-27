@@ -772,10 +772,10 @@ export class LiveSession {
     // Model hali gapirayotgan bo'lsa, xato javobning qolgani ham chalinmaydi.
     this.quiet = this.reply.audio;
     this.stopPlayback();
-    this.set({ liveTutor: '', thinking: true });
-    this.ws!.send(JSON.stringify({ realtimeInput: { activityStart: {} } }));
+    const at = s.turn ? this.snap.turns.indexOf(s.turn) : -1;
+    this.set({ liveTutor: '', thinking: true, ...(at >= 0 ? { turns: this.snap.turns.slice(0, at + 1) } : {}) });
+    // Oddiy matn modelni o'zi to'xtatadi (sinov 2026-12-27: 0,9 s da yangi javob). activityStart/End ichida yuborilsa ulanish 1007 bilan uziladi.
     this.say(correction(s.text));
-    this.ws!.send(JSON.stringify({ realtimeInput: { activityEnd: {} } }));
     this.asked = 0;
     this.awaitReply(true);
   }
