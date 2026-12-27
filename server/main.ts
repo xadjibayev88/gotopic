@@ -1228,6 +1228,7 @@ server.keepAliveTimeout = 65_000;
 console.log(`Kunlik AI chegarasi: hammaga ${AI_RUNTIME_CONFIG.quota.requestsPerDay} so'rov, ${AI_RUNTIME_CONFIG.quota.tokensPerDay} token, ${AI_RUNTIME_CONFIG.quota.sttAudioSecondsPerDay} s nutq; bir kishiga ${AI_RUNTIME_CONFIG.quota.subjectRequestsPerDay} so'rov, ${AI_RUNTIME_CONFIG.quota.subjectTokensPerDay} token, ${AI_RUNTIME_CONFIG.quota.subjectSttAudioSecondsPerDay} s nutq`);
 startBot();
 limitWatch.start();
+if (env.MODEL_TRY === '1' && env.GEMINI_API_KEY) setTimeout(() => void import('./model-try.ts').then((m) => m.tryModels(env.GEMINI_API_KEY!)).catch((e) => console.log('SINOV xato', (e as Error).message)), 20_000).unref();
 console.log(`Google modellari bugun: ${limitWatch.models().map((m) => `${m.model} ${m.used}${m.cap ? `/${m.cap}` : ''}${m.out ? ' (tugagan)' : ''}`).join(', ') || 'hali ishlatilmagan'}`);
 if (LIVE_API_KEY) void keyTrace(LIVE_API_KEY).then((t) => console.log(`Gemini kaliti izi: ${t.key}, loyiha izi: ${t.project ?? 'nomalum'}`));
 warmCompressed(ROOT);
