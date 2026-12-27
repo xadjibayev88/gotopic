@@ -1002,9 +1002,9 @@ async function checkLive(): Promise<void> {
   if (!picked) return;
   livePicker.found(picked);
   // VAQTINCHA o'lchov (2026-12-27)
-  const base = { model: picked.model, voice: GOOGLE_TTS_VOICE, react: false, manualVad: true, lang: 'uz' };
-  await measureLive('toliq', LIVE_API_KEY, picked.model, liveSetup({ ...base, instruction: probeInstruction() }), MEASURE_LONG);
-  await measureLive('qisqa', LIVE_API_KEY, picked.model, liveSetup({ ...base, instruction: 'Sen Hori, koreys tili ustozisan.' }), MEASURE_SHORT);
+  const base = { voice: GOOGLE_TTS_VOICE, react: false, manualVad: true, lang: 'uz', instruction: probeInstruction() };
+  for (const model of ['gemini-live-1', 'gemini-4-live']) await measureLive('suhbat', LIVE_API_KEY, model, liveSetup({ ...base, model }), MEASURE_SHORT);
+  await measureLive('xotira', LIVE_API_KEY, picked.model, liveSetup({ ...base, model: picked.model }), MEASURE_LONG);
   // Ovozlarni sinash har ishga tushishda 6–8 ta jonli ulanishni yeydi (bepul kvota foydalanuvchilarga kerak) — faqat so'ralganda.
   if (env.LIVE_PROBE_VOICES !== '1') return;
   for (const voice of new Set([...CHARACTERS.map((c) => personaVoice(c, '', GOOGLE_TTS_VOICE)), ...VOICE_CHOICES])) {

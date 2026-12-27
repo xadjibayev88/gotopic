@@ -13,7 +13,9 @@ export async function measureLive(name: string, apiKey: string, model: string, s
     const stop = setTimeout(() => { console.log(`OLCHOV ${name}: vaqt tugadi (${i})`); ws.close(1000); resolve(); }, 80_000);
     const next = () => {
       if (i >= asks.length) { clearTimeout(stop); ws.close(1000); return resolve(); }
-      ws.send(JSON.stringify({ realtimeInput: { text: asks[i++] } }));
+      const ask = asks[i++];
+      if (ask.startsWith('[ESLATMA')) { ws.send(JSON.stringify({ clientContent: { turns: [{ role: 'user', parts: [{ text: ask }] }], turnComplete: false } })); setTimeout(next, 2500); return; }
+      ws.send(JSON.stringify({ realtimeInput: { text: ask } }));
     };
     ws.onopen = () => ws.send(JSON.stringify({ setup }));
     ws.onmessage = async (ev) => {
@@ -31,5 +33,5 @@ export async function measureLive(name: string, apiKey: string, model: string, s
   });
 }
 
-export const MEASURE_LONG = ['[SUHBAT BOSHLANDI]', "Mening ismim Anvar, Samarqanddanman. Bir gap bilan javob ber.", `Buni eshit va faqat «ha» de: ${long(45)}`, `Buni ham eshit va faqat «ha» de: ${long(45)}`, `Yana, faqat «ha» de: ${long(45)}`, "Ismim nima va qayerdanman? Bir gap bilan ayt."];
-export const MEASURE_SHORT = ['[SUHBAT BOSHLANDI]', 'Salom! Bir gap bilan javob ber.'];
+export const MEASURE_LONG = ['[SUHBAT BOSHLANDI]', "Mening ismim Anvar, Samarqanddanman. Bir gap bilan javob ber.", `Buni eshit va faqat «ha» de: ${long(60)}`, `Buni ham eshit va faqat «ha» de: ${long(60)}`, "[ESLATMA: javob berma] O'quvchi bu suhbatda avval aytgan: Mening ismim Anvar, Samarqanddanman", "Ismim nima va qayerdanman? Bir gap bilan ayt."];
+export const MEASURE_SHORT = ['[SUHBAT BOSHLANDI]', 'Salom! Kafeda kofe buyurtma qilishni mashq qilaylik.', '커피 한 잔 주세요. To\'g\'rimi?', 'Yana bitta gap ayttir.'];
