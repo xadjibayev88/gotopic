@@ -3,7 +3,6 @@
 // Qotmaslik uchun: hamma narsa asinxron va bekor qilinadigan; birinchi gap tayyor bo'lishi bilan ovoz;
 // keyingi gap ovozi oldindan yuklanadi; tarmoq uzilsa bir marta avtomatik qayta urinadi.
 import { ROLES, type CharacterId, type ExplainLang, type RoleId } from '../../data/characters';
-import { greetIn } from '../../data/greet';
 import { answerLang, displayText, SentenceSplitter, talkStats } from './markers';
 import { FluencyMeter } from './fluency';
 import { voiceLevel } from './level';
@@ -53,6 +52,8 @@ export interface VoiceConfig {
   talk?: boolean;
   tts: 'elevenlabs' | 'browser' | 'text';
   audioTags: boolean;
+  /** Server o'zbekcha gapni o'zi o'qiy oladi. */
+  uzVoice?: boolean;
   voices: { id: string; name: string }[];
   sessionMinutes: number;
   cooldownMinutes: number;
@@ -185,6 +186,7 @@ export class VoiceCall {
     this.tts.volume = clampVolume(o.volume);
     this.tts.explainLang = o.lang;
     this.tts.audioTags = o.config.audioTags;
+    this.tts.uzServer = !!o.config.uzVoice;
     // Bepul Gemini ovozida so'rovlar kam bo'lsin (daqiqalik limit) — gaplar birlashtiriladi.
     this.tts.merge = o.config.ttsTier === 'gemini';
     this.snap = {
@@ -268,7 +270,7 @@ export class VoiceCall {
       return;
     }
     const role = ROLES.find((r) => r.id === this.o.role) ?? ROLES[0];
-    const greet = greetIn(this.o.lang, role.id, this.o.name, role.voiceGreet(this.o.name));
+    const greet = role.voiceGreet(this.o.name);
     this.addTurn('tutor', greet);
     // Salomlashish: AI so'rovisiz (faqat o'quvchi gapirgandan keyin so'raladi), doim ovozda — jim boshlangan suhbat «ishlamayapti» deb tushuniladi.
     this.set({ phase: 'speaking', live: '', cue: GREET_CUE });

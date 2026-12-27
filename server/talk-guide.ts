@@ -56,7 +56,7 @@ export function spokenStyle(persona: string | undefined, mood: ViviCueFace): str
 
 /** O'quvchini tushunish: aralash til, chala gap, ovozdan xato yozilgan so'z, qisqa buyruqlar. */
 export function understandGuide(t: TalkTarget): string {
-  const mix = [...new Set(["o'zbekcha", 'ruscha', 'inglizcha', t.word])];
+  const mix = [...new Set(["o'zbekcha", t.word])];
   return `O'QUVCHINI TUSHUNISH:
 - O'quvchi ${mix.slice(0, -1).join(', ')} va ${mix.at(-1)} so'zlarni bitta gapda aralashtirishi, shevada, chala yoki grammatikasi buzuq gapirishi mumkin. Gapi ovozdan yozilgan, shuning uchun ayrim so'zlar xato eshitilgan bo'ladi: talaffuzi yaqin so'zni va suhbat mavzusini hisobga olib, eng ehtimoliy ma'noni top va o'shanga javob ber. Yozuvdagi xatoni o'quvchining xatosi deb tuzatma.
 - «Tushunmadim» deb qaytarma. Ikki ma'no teng ehtimolli bo'lsagina bitta qisqa savol ber: «… demoqchimisiz yoki …?»

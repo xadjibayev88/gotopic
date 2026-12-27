@@ -1,6 +1,6 @@
 // Suhbat sozlamasi — bitta joyda: Hori sahifasi (VoiceHub) ham, menyudagi tomchidan ochiladigan oyna (voice/VoiceWindow) ham shundan oladi.
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { CUSTOM_ROLE_MIN, EXPLAIN_LANGS, ROLES } from '../../data/characters';
+import { CUSTOM_ROLE_MIN, ROLES } from '../../data/characters';
 import { applyChatTurn, type GameState } from '../../engine/game';
 import { learnerContext } from '../../engine/tutor';
 import type { CallOptions, VoiceConfig } from '../../engine/voice/call';
@@ -56,7 +56,7 @@ export function useTalkSetup() {
   }), []);
 
   const role = ROLES.find((r) => r.id === prefs.role) ?? ROLES[0];
-  const micLang = prefs.micLang !== 'auto' ? prefs.micLang : prefs.lang === 'uz' ? role.micLang : role.micLang === 'ko-KR' ? 'ko-KR' : EXPLAIN_LANGS.find((l) => l.id === prefs.lang)!.mic;
+  const micLang = prefs.micLang !== 'auto' ? prefs.micLang : role.micLang;
   const customOk = prefs.role !== 'custom' || prefs.customRole.trim().length >= CUSTOM_ROLE_MIN;
   const liveState = liveStateOf(config);
   // Shu soatdagi jonli vaqt tugagan bo'lsa — vaqt yangilanguncha oddiy rejim ishlaydi.

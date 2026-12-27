@@ -144,7 +144,7 @@ export function AuthScreen({ initial = 'register', onDone, onSkip, title }: { in
             else finish();
           },
         });
-        window.google.accounts.id.renderButton(gBtn.current, { theme: 'outline', size: 'large', shape: 'pill', text: 'continue_with', width: Math.min(360, gBtn.current.clientWidth || 320), locale: currentLang() === 'zh' ? 'zh_CN' : currentLang() });
+        window.google.accounts.id.renderButton(gBtn.current, { theme: 'outline', size: 'large', shape: 'pill', text: 'continue_with', width: Math.min(360, gBtn.current.clientWidth || 320), locale: currentLang() });
       })
       .catch(() => alive && setError("Google bilan kirish yuklanmadi — email orqali kiring"));
     return () => {

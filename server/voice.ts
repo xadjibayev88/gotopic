@@ -62,17 +62,6 @@ export const FEEDBACK_SCHEMA = {
 
 const LANG_NAME: Record<Lang, string> = {
   uz: "o'zbek (lotin)",
-  ru: 'rus',
-  en: 'ingliz',
-  kk: 'qozoq (kirill)',
-  ky: "qirg'iz (kirill)",
-  tg: 'tojik (kirill)',
-  tr: 'turk',
-  zh: 'xitoy (soddalashtirilgan)',
-  hi: 'hind',
-  ko: 'koreys',
-  ja: 'yapon',
-  id: 'indonez',
 };
 
 export function feedbackBody(req: FeedbackRequest, model: string): Record<string, unknown> {

@@ -6,3 +6,5 @@ data
 *.log
 legacy
 media
+server/uz-voice/node_modules
+server/uz-voice/model

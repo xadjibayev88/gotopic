@@ -34,8 +34,8 @@ describe('Ustoz xarakterlari', () => {
     }
   });
 
-  it('o‘zbekcha bo‘lmagan tilda namunalar tarjima qilinishi aytiladi', () => {
-    expect(systemInstruction(ask({ character: 'adult', lang: 'ru' }))).toContain("o'zbekcha namuna");
+  it('boshqa til so‘ralsa ham Hori o‘zbekcha tushuntiradi', () => {
+    for (const lang of ['ru', 'en', 'tr']) expect(systemInstruction(ask({ character: 'adult', lang }))).toBe(systemInstruction(ask({ character: 'adult', lang: 'uz' })));
     expect(systemInstruction(ask({ character: 'adult', lang: 'uz' }))).not.toContain("o'zbekcha namuna");
   });
 
@@ -51,7 +51,7 @@ describe('Jonli rejim sozlamasi', () => {
     const base = { model: 'gemini-live-1', voice: 'Puck', instruction: 'x', react: false, manualVad: false };
     expect(liveSetup({ ...base, lang: 'uz' }).generationConfig.speechConfig).toEqual({ voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Puck' } }, languageCode: 'uz' });
     expect(liveSetup(base).generationConfig.speechConfig).not.toHaveProperty('languageCode');
-    expect(Object.keys(LIVE_LANGUAGE)).toHaveLength(12);
+    expect(Object.keys(LIVE_LANGUAGE)).toEqual(['uz']);
   });
 
   it('xarakter almashganda suhbat davom etadi, salomlashish takrorlanmaydi', () => {

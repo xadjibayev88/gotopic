@@ -52,6 +52,20 @@ describe('Gemini Live input mode', () => {
     expect(inner.vad.ptt).toBe(false);
   });
 
+  it("Google boshqa tilda yozgan gap o'zbekcha tanish natijasi bilan almashadi", async () => {
+    let answer!: (r: Response) => void;
+    vi.stubGlobal('fetch', vi.fn(() => new Promise<Response>((r) => { answer = r; })));
+    const session = new LiveSession(options('handsfree'));
+    const inner = session as unknown as { rewrite: (c: Uint8Array[]) => Promise<void>; pushSpoken: () => void };
+    const done = inner.rewrite([new Uint8Array(20_000)]);
+    session.snap = { ...session.snap, liveUser: 'سلام' };
+    inner.pushSpoken();
+    expect(session.snap.turns.at(-1)).toEqual({ role: 'user', text: '…' });
+    answer(new Response(JSON.stringify({ text: 'Salom, qalaysiz?' })));
+    await done;
+    expect(session.snap.turns.at(-1)).toEqual({ role: 'user', text: 'Salom, qalaysiz?' });
+  });
+
   it('keeps automatic voice activity detection in hands-free mode', () => {
     const session = new LiveSession(options('handsfree'));
     session.snap = { ...session.snap, phase: 'listening' };

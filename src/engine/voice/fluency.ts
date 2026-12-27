@@ -61,20 +61,7 @@ const TARGET = /[\uac00-\ud7a3]/;
 const TARGET_FILLERS = ['음', '어', '으음'];
 const FILLERS: Record<ExplainLang, string[]> = {
   uz: ['eee', 'eem', 'mmm', 'haligi', 'anaqa', 'nima edi'],
-  ru: ['эээ', 'эм', 'ммм', 'типа', 'короче', 'как бы', 'это самое'],
-  en: ['um', 'umm', 'uh', 'uhm', 'erm', 'hmm', 'you know', 'i mean'],
-  kk: ['эээ', 'ммм', 'әлгі', 'жаңағы'],
-  ky: ['эээ', 'ммм', 'тиги', 'жанагы'],
-  tg: ['эээ', 'ммм', 'ҳалиги'],
-  tr: ['eee', 'ııı', 'şey', 'hani'],
-  zh: ['嗯', '呃'],
-  hi: ['उम', 'हम्म'],
-  ko: [],
-  ja: ['えっと', 'ええと', 'えーと'],
-  id: ['eee', 'emm', 'anu'],
 };
-/** Bu tillarda so'zlar orasida bo'sh joy yo'q. */
-const SOLID = new Set<ExplainLang>(['zh', 'ja']);
 
 const clean = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{M}\s'’-]/gu, ' ').replace(/\s+/g, ' ').trim();
 
@@ -82,7 +69,7 @@ export function countFillers(turns: string[], lang: ExplainLang): number {
   const list = [...new Set([...FILLERS[lang], ...TARGET_FILLERS])];
   return turns.reduce((n, t) => {
     const text = ` ${clean(t).replace(/ /g, '  ')} `;
-    return n + list.reduce((k, f) => k + (text.split(SOLID.has(lang) && !TARGET.test(f) ? f : ` ${f.replace(/ /g, '  ')} `).length - 1), 0);
+    return n + list.reduce((k, f) => k + (text.split(` ${f.replace(/ /g, '  ')} `).length - 1), 0);
   }, 0);
 }
 

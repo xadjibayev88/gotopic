@@ -6,6 +6,7 @@ import { personaLine } from '../../data/persona-lines';
 import { NEUTRAL_VIVI_CUE, type ViviCue } from '../../shared/vivi-cue';
 import { VoiceCall, type CallOptions, type Notice } from './call';
 import { addNumbers, type SpeechNumbers } from './fluency';
+import { uzScript } from './heard';
 import { LiveSession } from './live';
 import { displayText, talkStats } from './markers';
 import type { InputMode, SessionRecord } from './prefs';
@@ -106,7 +107,7 @@ export class Talk {
       this.set({
         live: true,
         phase: v.phase === 'ended' || v.phase === 'connecting' ? v.phase : v.userTalking ? 'listening' : v.phase === 'speaking' ? 'speaking' : v.thinking ? 'thinking' : 'ready',
-        cue: v.cue, turns: v.turns, tutorNow: displayText(v.liveTutor), userNow: v.liveUser.trim(), draft: '', sttResult: null, retryAvailable: false, image: null,
+        cue: v.cue, turns: v.turns, tutorNow: displayText(v.liveTutor), userNow: uzScript(v.liveUser), draft: '', sttResult: null, retryAvailable: false, image: null,
         error: v.error, elapsedMs: this.before.ms + v.elapsedMs, limitMs: this.before.ms + v.limitMs, muted: v.muted, endReason: v.endReason,
       });
     };

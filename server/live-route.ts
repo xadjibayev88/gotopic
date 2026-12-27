@@ -50,7 +50,7 @@ export interface LiveRouteDeps {
  * o'zbekcha gap ham «inglizcha» eshitilardi. Koreyscha so'zlarni ovoz o'zi koreyscha o'qiydi.
  */
 export const LIVE_LANGUAGE: Readonly<Record<string, string>> = Object.freeze({
-  uz: 'uz', ru: 'ru', en: 'en-US', kk: 'kk', ky: 'ky', tg: 'tg', tr: 'tr', zh: 'zh-Hans', hi: 'hi', ko: 'ko', ja: 'ja', id: 'id',
+  uz: 'uz',
 });
 
 /**

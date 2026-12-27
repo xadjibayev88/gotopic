@@ -3,41 +3,21 @@
 // Lug'atlar (src/i18n/locales/*.json) scripts/i18n-extract.mjs + scripts/i18n-translate.mjs bilan yaratiladi.
 // Kurs mazmuni (so'z/gap tarjimalari) hozircha o'zbekcha qoladi.
 
-export type Lang = 'uz' | 'ru' | 'en' | 'kk' | 'ky' | 'tg' | 'tr' | 'zh' | 'hi' | 'ko' | 'ja' | 'id';
+export type Lang = 'uz' | 'ko';
 
 export const LANGUAGES: readonly { id: Lang; name: string; flag: string }[] = [
   { id: 'uz', name: "O'zbekcha", flag: '🇺🇿' },
-  { id: 'ru', name: 'Русский', flag: '🇷🇺' },
-  { id: 'en', name: 'English', flag: '🇬🇧' },
-  { id: 'kk', name: 'Қазақша', flag: '🇰🇿' },
-  { id: 'ky', name: 'Кыргызча', flag: '🇰🇬' },
-  { id: 'tg', name: 'Тоҷикӣ', flag: '🇹🇯' },
-  { id: 'tr', name: 'Türkçe', flag: '🇹🇷' },
-  { id: 'zh', name: '中文', flag: '🇨🇳' },
-  { id: 'hi', name: 'हिन्दी', flag: '🇮🇳' },
   { id: 'ko', name: '한국어', flag: '🇰🇷' },
-  { id: 'ja', name: '日本語', flag: '🇯🇵' },
-  { id: 'id', name: 'Bahasa Indonesia', flag: '🇮🇩' },
 ];
 
 const KEY = 'voila.lang';
 const EVENT = 'voila:lang';
 const loaders = import.meta.glob<Record<string, string>>('./locales/*.json', { import: 'default' });
 
-/** Standart til — English (egasi 2026-12-23). Til tanlanmagan qurilmada shu til ochiladi. */
-export const DEFAULT_LANG: Lang = 'en';
+/** Standart til — o'zbekcha (egasi 2026-12-27): ilovada faqat o'zbekcha va koreyscha qoldirildi. */
+export const DEFAULT_LANG: Lang = 'uz';
 const TITLE_UZ = "Go Topic — Koreys tili o'zbekcha";
-const TITLE = "Go Topic — Learn Korean and prepare for TOPIK";
-/** Ilovadan avval foydalanilganini bildiradigan yozuv. */
-const USED = /^salut\.state\./;
-
-/** Bu qurilmada ilova English standart bo'lishidan oldin qaysi tilda ochilgan bo'lsa — o'sha. */
-function langBefore(): Lang {
-  const nav = (typeof navigator !== 'undefined' ? navigator.languages?.[0] || navigator.language : '') || '';
-  const code = nav.toLowerCase().split('-')[0];
-  return (LANGUAGES.find((l) => l.id === code)?.id ?? 'uz') as Lang;
-}
-
+const TITLE = 'Go Topic — 한국어와 TOPIK';
 export function readLang(): Lang {
   try {
     const v = localStorage.getItem(KEY) as Lang | null;
@@ -48,17 +28,15 @@ export function readLang(): Lang {
   return DEFAULT_LANG;
 }
 
-/** Birinchi ochilishda til bir marta yozib qo'yiladi: yangi odamga English, avvaldan ishlatayotganga — ko'rib yurgan tili. */
+/** Oldin boshqa til tanlagan yoki hali tanlamagan qurilmada o'zbekcha yozib qo'yiladi. */
 export function settleLang(): Lang {
+  const lang = readLang();
   try {
-    if (!localStorage.getItem(KEY)) {
-      const used = Array.from({ length: localStorage.length }, (_, i) => localStorage.key(i) ?? '').some((k) => USED.test(k));
-      localStorage.setItem(KEY, used ? langBefore() : DEFAULT_LANG);
-    }
+    localStorage.setItem(KEY, lang);
   } catch {
     /* saqlash bloklangan */
   }
-  return readLang();
+  return lang;
 }
 
 // ---------- Tarjimon ----------
@@ -259,7 +237,6 @@ export function initI18n(): Promise<void> {
 
 export const currentLang = () => current;
 
-/** Sana va hafta kunlari tili: brauzerda qirg'iz, qozoq yoki tojik taqvimi bo'lmasa, inglizcha emas, ruscha nomlar chiqadi. */
-export const dateLang = (): string =>
-  ['ky', 'kk', 'tg'].includes(current) && !Intl.DateTimeFormat.supportedLocalesOf([current]).length ? 'ru' : current;
+/** Sana va hafta kunlari tili. */
+export const dateLang = (): string => current;
 export const LANG_EVENT = EVENT;

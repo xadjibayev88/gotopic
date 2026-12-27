@@ -21,8 +21,6 @@ describe('nutq ravonligi', () => {
   });
   it('to\'ldiruvchi so\'zlarni ikki tilda ham sanaydi, so\'z ichidagisini sanamaydi', () => {
     expect(countFillers(['Haligi, men 음 커피 xohlayman', 'Demakki yaxshi'], 'uz')).toBe(2);
-    expect(countFillers(['Um, um, I like coffee, you know'], 'en')).toBe(3);
-    expect(countFillers(['嗯我想喝咖啡'], 'zh')).toBe(1);
   });
   it('tezlik va maqsad til ulushi haqiqiy gapdan chiqadi', () => {
     const r = speechReport(['저는 커피를 좋아해요', 'men qahva ichaman'], { talkMs: 6000, pauses: 0, longestMs: 0, streakMs: 5000 }, 'uz');

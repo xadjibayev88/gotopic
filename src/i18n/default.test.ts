@@ -1,4 +1,4 @@
-// Standart til — English (egasi 2026-12-23): yangi odamga English, avvaldan ishlatayotganga ko'rib yurgan tili.
+// Ilovada faqat o'zbekcha va koreyscha (egasi 2026-12-27).
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { readLang, settleLang } from './index';
 
@@ -16,19 +16,20 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals());
 
 describe('standart til', () => {
-  it('yangi qurilmada English, telefon tili boshqa bo‘lsa ham', () => {
-    box.set('salut.device', 'x');
-    expect(settleLang()).toBe('en');
-    box.set('salut.state.v1', '1'); // keyingi ochilishda ham almashib ketmaydi
-    expect(settleLang()).toBe('en');
-  });
-  it('avvaldan ishlatayotgan odamning tili o‘zgarmaydi', () => {
-    box.set('salut.state.v1', '1');
+  it("yangi qurilmada o'zbekcha, telefon tili boshqa bo'lsa ham", () => {
+    vi.stubGlobal('navigator', { languages: ['en-US'], language: 'en-US' });
     expect(settleLang()).toBe('uz');
+    expect(box.get('voila.lang')).toBe('uz');
   });
-  it('tanlangan til saqlanadi', () => {
-    box.set('voila.lang', 'ru');
-    expect(settleLang()).toBe('ru');
-    expect(readLang()).toBe('ru');
+  it("olib tashlangan til saqlangan bo'lsa o'zbekchaga o'tadi", () => {
+    for (const l of ['en', 'ru', 'tr', 'kk']) {
+      box.set('voila.lang', l);
+      expect(settleLang()).toBe('uz');
+      expect(readLang()).toBe('uz');
+    }
+  });
+  it('koreyscha interfeys tanlovi saqlanadi', () => {
+    box.set('voila.lang', 'ko');
+    expect(settleLang()).toBe('ko');
   });
 });

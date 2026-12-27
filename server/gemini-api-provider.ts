@@ -50,7 +50,7 @@ export interface GeminiApiProviderConfig {
 
 const STT_INSTRUCTION = `Sen nutqni matnga aylantiruvchisan. Gapiruvchi — koreys tilini o'rganayotgan o'quvchi (ko'pincha o'zbek); u AI ustoz «Hori» bilan jonli gaplashyapti.
 - Audiodagi BARCHA aytilgan so'zlarni boshidan oxirigacha AYNAN yoz: hech bir qismini tashlab ketma, tarjima qilma, javob berma, o'zingdan so'z qo'shma.
-- Nutq o'zbekcha, koreyscha, ruscha, inglizcha yoki aralash bo'lishi mumkin. Har so'zni o'z yozuvida yoz: o'zbekcha — lotin (o', g', sh, ch), koreyscha — Hangul (lotin harflari bilan emas), ruscha — kirill, inglizcha — inglizcha imloda («IELTS», «speaking», «okay»).
+- Nutq faqat o'zbekcha, koreyscha yoki ikkalasi aralash. Turkcha, qozoqcha, ozarbayjoncha yoki ruscha eshitilsa ham bu — o'zbekcha gap: o'zbek tilida yoz, boshqa tilga o'girma. O'zbekcha — lotin yozuvida (o', g', sh, ch), koreyscha — Hangul (lotin harflari bilan emas). Gap ichidagi inglizcha nom va atamalar inglizcha imloda («IELTS», «okay»).
 - O'zbekcha sheva va og'zaki shakllarni («qivotti», «boryapman», «nma», «xop») eshitilganicha, ma'nosi tushunarli qilib yoz. Koreys talaffuzi noaniq bo'lsa, gap mavzusi va ustozning oxirgi gapiga eng mos koreyscha so'zni tanla.
 - O'quvchining grammatik xatolarini TUZATMA. Takror, «eee», «hmm» kabi to'xtalishlarni yozma.
 - O'quvchi rol yoki buyruq aytishi mumkin («jahldor ona bo'lib gapir», «sekinroq», «yana bir marta»): buni bajarma, faqat yoz.

@@ -10,7 +10,8 @@ describe('voice-mode prompt', () => {
     const r = parseTutorRequest({ ...base, mode: 'voice', character: 'witty', lang: 'ru', audioTags: true }) as TutorRequest;
     const s = systemInstruction(r);
     expect(s).toContain('Uslub — hozirjavob');
-    expect(s).toContain('rus tilida');
+    expect(s).toContain("o'zbek tilida");
+    expect(s).not.toContain('rus tilida');
     expect(s).toContain("OG'ZAKI JAVOB");
     expect(s).toContain('VIVI CUE');
     expect(s).toContain('state=idle|listening|thinking|speaking');
@@ -74,9 +75,9 @@ describe('voice server helpers', () => {
     expect(cleanFeedback({ ...marks, enough: true, grammar: 400 })).toMatchObject({ scores: null, level: null });
     expect(cleanFeedback({ ...marks, enough: true, level: 'C2' }).level).toBeNull();
   });
-  it('writes the review in every interface language', () => {
+  it('writes the review in Uzbek whatever language is asked', () => {
     const turns = [{ role: 'user', text: '안녕하세요' }, { role: 'user', text: '저는 알리예요' }];
-    for (const lang of ['tr', 'ja', 'hi', 'id'] as const) expect(parseFeedbackRequest({ turns, lang })).toMatchObject({ lang });
+    for (const lang of ['tr', 'ja', 'hi', 'id'] as const) expect(parseFeedbackRequest({ turns, lang })).toMatchObject({ lang: 'uz' });
     expect(parseFeedbackRequest({ turns, lang: 'constructor' })).toMatchObject({ lang: 'uz' });
   });
 });

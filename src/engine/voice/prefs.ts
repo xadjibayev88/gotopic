@@ -1,7 +1,6 @@
 // Ovozli suhbat sozlamalari, dam olish (cooldown) va suhbatlar tarixi — qurilmada saqlanadi.
-import { EXPLAIN_LANGS, type CharacterId, type ExplainLang, type RoleId } from '../../data/characters';
+import type { CharacterId, ExplainLang, RoleId } from '../../data/characters';
 
-const EXPLAIN_IDS = new Set<string>(EXPLAIN_LANGS.map((l) => l.id));
 import type { SpeechNumbers } from './fluency';
 import type { TalkStats } from './markers';
 import { clampVolume, defaultVolume } from './volume';
@@ -17,7 +16,7 @@ export interface VoicePrefs {
   voiceId: string;
   inputMode: InputMode;
   stt: SttEngine;
-  micLang: 'auto' | 'uz-UZ' | 'ko-KR' | 'ru-RU' | 'en-US';
+  micLang: 'auto' | 'uz-UZ' | 'ko-KR';
   subtitles: boolean;
   fullscreen: boolean;
   rate: number;
@@ -68,7 +67,7 @@ export const DEFAULT_PREFS: VoicePrefs = {
   character: 'classic',
   role: 'free',
   customRole: '',
-  lang: 'en',
+  lang: 'uz',
   voiceId: '',
   // Yangi o'quvchi hech narsa bosmasdan gapiradi; shovqinli joyda suhbat ekranidagi «Bosib gapirish» bir bosishda yoqiladi.
   inputMode: 'handsfree',
@@ -115,15 +114,9 @@ export function loadPrefs(): VoicePrefs {
   } catch {
     /* saqlash bloklangan */
   }
-  // Tushuntirish tili hali tanlanmagan bo'lsa — ilova tili (12 tildan biri) olinadi.
-  let uiLang: string | null = null;
-  try {
-    uiLang = localStorage.getItem('voila.lang');
-  } catch {
-    /* e'tiborsiz */
-  }
-  const lang = saved.lang ?? (uiLang && EXPLAIN_IDS.has(uiLang) ? (uiLang as VoicePrefs['lang']) : DEFAULT_PREFS.lang);
-  return { ...DEFAULT_PREFS, ...saved, lang, volume: clampVolume(saved.volume), ...(migrated ? {} : { live: true }) };
+  // Tushuntirish tili bitta — o'zbekcha: oldin saqlangan boshqa til yoki mikrofon tili e'tiborga olinmaydi.
+  const micLang = saved.micLang === 'uz-UZ' || saved.micLang === 'ko-KR' ? saved.micLang : 'auto';
+  return { ...DEFAULT_PREFS, ...saved, lang: 'uz', micLang, volume: clampVolume(saved.volume), ...(migrated ? {} : { live: true }) };
 }
 export const savePrefs = (p: VoicePrefs) => write(PREFS_KEY, p);
 

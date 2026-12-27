@@ -13,6 +13,7 @@ import { NEUTRAL_VIVI_CUE, validateViviCue, type ViviCue } from '../../shared/vi
 import type { SttResult } from './stt-result';
 import { askForAiConsent } from '../../state/ai-consent';
 import { gainOf } from './volume';
+import { heardAs, uzScript } from './heard';
 
 /** Live cue data uses the same strict versioned semantic contract as the rest of the app. */
 export type LiveCue = ViviCue;
@@ -382,7 +383,7 @@ export class LiveSession {
 
   /** Aytilib bo'lgan, lekin hali yozilmagan gaplarni suhbat matniga qo'shadi. */
   private flush() {
-    if (this.snap.liveUser.trim()) this.pushTurn('user', this.snap.liveUser.trim());
+    if (this.snap.liveUser.trim()) this.pushSpoken();
     if (this.snap.liveTutor.trim()) this.pushTurn('tutor', this.snap.liveTutor.trim());
     this.set({ liveUser: '', liveTutor: '' });
   }
@@ -525,7 +526,7 @@ export class LiveSession {
     }
     if (sc.outputTranscription?.text) {
       if (this.snap.liveUser.trim()) {
-        this.pushTurn('user', this.snap.liveUser.trim());
+        this.pushSpoken();
         this.set({ liveUser: '' });
       }
       this.set({ liveTutor: this.snap.liveTutor + sc.outputTranscription.text });
@@ -620,6 +621,7 @@ export class LiveSession {
       this.vad.pre = [];
     } else {
       this.ws.send(JSON.stringify({ realtimeInput: { activityEnd: {} } }));
+      void this.rewrite([...this.kept]);
     }
     this.fluency.turn(start);
     this.set({ userTalking: start, thinking: !start });
@@ -741,6 +743,20 @@ export class LiveSession {
 
   private pushTurn(role: 'user' | 'tutor', text: string) {
     this.set({ turns: [...this.snap.turns, { role, text }].slice(-60) });
+  }
+
+  /** Google yozgan gap o'rniga o'zbekcha tanish natijasi: tayyor bo'lsa darhol, kechiksa — o'sha qator almashadi. */
+  private spoken: { text: string | null; turn: LiveSnap['turns'][number] | null } = { text: null, turn: null };
+  private pushSpoken() {
+    this.pushTurn('user', this.spoken.text ?? (uzScript(this.snap.liveUser) || '…'));
+    this.spoken.turn = this.snap.turns[this.snap.turns.length - 1] ?? null;
+  }
+  private async rewrite(chunks: Uint8Array[]) {
+    const mine = (this.spoken = { text: null, turn: null } as typeof this.spoken);
+    const text = await heardAs(chunks, displayText(this.snap.turns.filter((t) => t.role === 'tutor').pop()?.text ?? ''));
+    if (!text) return;
+    mine.text = text;
+    if (mine.turn) this.set({ turns: this.snap.turns.map((t) => (t === mine.turn ? (mine.turn = { ...t, text }) : t)) });
   }
 
   private startMic() {

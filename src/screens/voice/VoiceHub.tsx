@@ -127,6 +127,7 @@ export function VoiceHub() {
     q.voiceId = prefs.voiceId;
     q.character = prefs.character;
     q.explainLang = prefs.lang;
+    q.uzServer = !!config.uzVoice;
     q.onSentence = () => setSampleSt('playing');
     q.onDrain = () => setSampleSt((s) => (s === 'error' ? s : 'idle'));
     q.onFail = () => {
@@ -365,8 +366,8 @@ export function VoiceHub() {
         )}
       </section>
 
-      {config && config.tts === 'browser' && !browserVoiceAvailable(prefs.lang) && (
-        <p className="vh-note"><Ic name="info" size={16} /> {`Qurilmangizda ${EXPLAIN_LANGS.find((l) => l.id === prefs.lang)!.label.toLowerCase()} ovoz topilmadi — Hori koreyscha qismlarni o'qiydi, qolgani subtitrda chiqadi.`}</p>
+      {config && config.tts === 'browser' && !browserVoiceAvailable(prefs.lang) && !(prefs.lang === 'uz' && config.uzVoice) && (
+        <p className="vh-note"><Ic name="info" size={16} /> {`Qurilmangizda o'zbekcha ovoz topilmadi — Hori koreyscha qismlarni o'qiydi, qolgani subtitrda chiqadi.`}</p>
       )}
 
       {config && config.messagesLeft != null && (
@@ -450,17 +451,6 @@ export function VoiceHub() {
               </button>
             </div>
             <section className="vh-section two">
-              <label className="vh-field">
-                <span>Tushuntirish tili</span>
-                <select value={prefs.lang} onChange={(e) => setPrefs({ lang: e.target.value as VoicePrefs['lang'] })}>
-                  {EXPLAIN_LANGS.map((l) => (
-                    <option key={l.id} value={l.id}>
-                      {l.label}
-                    </option>
-                  ))}
-                </select>
-                <small className="muted">Hori shu tilda tushuntiradi, mashq — koreyscha.</small>
-              </label>
               {config && config.voices.length > 0 && (
                 <label className="vh-field">
                   <span>Ovoz</span>

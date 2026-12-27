@@ -7,7 +7,8 @@ import { VIVI_CUE_ACTIONS, VIVI_CUE_FACES, VIVI_CUE_ORNAMENTS, VIVI_CUE_STATES, 
 export const SCENARIOS = ['free', 'cafe', 'meet', 'grammar', 'mistakes', 'shop', 'hotel', 'exam', 'custom', 'assistant'] as const;
 export type Scenario = (typeof SCENARIOS)[number];
 export { CHARACTERS, type Character } from './personas.ts';
-export const LANGS = ['uz', 'ru', 'en', 'kk', 'ky', 'tg', 'tr', 'zh', 'hi', 'ko', 'ja', 'id'] as const;
+/** Hori faqat o'zbekcha tushuntiradi (egasi 2026-12-27); boshqa til so'ralsa ham o'zbekcha. */
+export const LANGS = ['uz'] as const;
 export type Lang = (typeof LANGS)[number];
 
 export interface ChatTurn {
@@ -116,17 +117,6 @@ const SCENARIO_GUIDE: Record<Scenario, string> = {
 
 const LANG_NAME: Record<Lang, string> = {
   uz: "o'zbek tilida (lotin yozuvida)",
-  ru: 'rus tilida',
-  en: 'ingliz tilida',
-  kk: 'qozoq tilida (kirill yozuvida)',
-  ky: "qirg'iz tilida (kirill yozuvida)",
-  tg: 'tojik tilida (kirill yozuvida)',
-  tr: 'turk tilida',
-  zh: 'xitoy tilida (soddalashtirilgan iyerogliflar)',
-  hi: 'hind tilida (devanagari)',
-  ko: 'koreys tilida',
-  ja: 'yapon tilida',
-  id: 'indonez tilida',
 };
 
 /** Umumiy o'qitish qoidalari. Hazil me'yori va murojaat xarakterga bog'liq, qolgani hammaga bir xil. */
@@ -628,6 +618,7 @@ export function liveInstruction(req: TutorRequest, react = true): string {
   const last = req.history.slice(-8).map((t) => `${t.role === 'user' ? "O'quvchi" : 'Sen'}: ${t.text.slice(0, 300)}`);
   return [
     `JONLI OVOZLI SUHBAT. Sen — Go Topic ilovasidagi koreys tili ustozi Hori; koreys tilini TOPIK 1–6 darajasida o'rgatasan. ${LANG_NAME[req.lang]} tabiiy va ixcham gapir.`,
+    "TIL: o'quvchi faqat o'zbekcha yoki koreyscha gapiradi. Gapi turkcha, qozoqcha, ozarbayjoncha yoki ruscha eshitilsa ham bu — o'zbekcha: o'zbekcha tushun. Sen ham faqat o'zbekcha gapir, o'rgatayotgan so'zlaring koreyscha. Boshqa tilda gapirma va boshqa tilga tarjima qilma.",
     characterGuide(req),
     p.speech,
     tutorBehaviorContract(req.lang, req.character),
