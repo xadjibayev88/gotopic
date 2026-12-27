@@ -2233,6 +2233,11 @@
  "{0}/{1} baliqcha": "물고기 {0}/{1}",
  "Galereyadan rasm": "갤러리에서 사진 선택",
  "Siz {0}-o'rindasiz · {1} XP": "{0}위예요 · {1} XP",
-  "Barmoq izi / Face ID bilan ochish": "지문 / Face ID로 잠금 해제",
-  "Barmoq izi bilan ochish": "지문으로 잠금 해제"
+ "Barmoq izi / Face ID bilan ochish": "지문 / Face ID로 잠금 해제",
+ "Barmoq izi bilan ochish": "지문으로 잠금 해제",
+ "Bepul: har soatda 10 daqiqa suhbat": "무료: 매시간 10분 대화",
+ "Bu soatdagi 10 daqiqa tugadi": "이번 시간의 10분을 다 썼어요",
+ "Har soatda {0} daqiqa bepul ovozli suhbat. Hozir {1} daqiqa qoldi.": "매시간 {0}분 무료 음성 대화. 지금 {1}분 남았어요.",
+ "Hozir bepul ovoz ishlayapti.": "지금 무료 음성을 사용 중이에요.",
+ "Bu soatdagi 10 daqiqa tugadi, jonim 😿": "이번 시간의 10분이 끝났어요, 아쉬워요 😿"
 }
