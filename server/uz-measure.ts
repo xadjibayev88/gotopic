@@ -33,8 +33,8 @@ export async function measureUz(p: AiProvider, ops: Readonly<Record<string, AiRo
   for (const [text, voice] of ASKS) {
     const wav = await uzVoice.speak(text, { voice, manner: 'default' }); if (!wav) { console.log('UZSINOV ovoz yoq'); continue; }
     const op = ops['POST /api/stt'], x = op.prepare({ audio: wav.toString('base64'), mime: 'audio/wav', hint: 'auto' }) as AiRoutePrepared;
-    const [stt, l] = await Promise.all([
-      p.transcribe(op.minimize(x.input) as TranscriptionRequest, AbortSignal.timeout(20_000)).then((r) => JSON.stringify((op.sanitizeResult(r, x.input) as { text?: string }).text), (e: Error) => `XATO ${e.message}`),
+    const [stt, l]: string[] = await Promise.all([
+      p.transcribe(op.minimize(x.input) as TranscriptionRequest, AbortSignal.timeout(20_000)).then((r) => JSON.stringify(r).slice(0, 300), (e: Error) => `XATO ${e.message}`),
       live(key, setup, pcm16k(wav)).catch((e: Error) => `XATO ${e.message}`),
     ]);
     console.log(`UZSINOV aytildi «${text}» | yozildi ${stt} | JONLI ${l}`);
