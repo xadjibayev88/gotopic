@@ -477,6 +477,11 @@ export function aiUsageTotal(now = Date.now()): { day: string; used: AiUsage; li
   }
 }
 
+/** Bir kishining kunlik so'rov chegarasi (boshqaruv paneli uchun). */
+export function aiPersonLimit(): number {
+  try { return quotaLimitsFromRuntime().subject.requests; } catch { return 0; }
+}
+
 export function reserveAiUsage(subject: AiSubject, usage: AiUsage, requestId: string): AiQuotaReservationResult {
   return defaultStore.reserveAiUsage(subject, usage, requestId);
 }

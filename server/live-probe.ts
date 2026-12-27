@@ -113,6 +113,16 @@ export function createLivePicker(model: string, rest: readonly string[] = LIVE_M
     /** `skip` — shu odamda hozirgina ishlamagan modellar. Hammasi o'tib bo'lingan bo'lsa null. */
     /** Hamma jonli model Google cheklovida: suhbatlar oddiy rejimga o'tyapti. */
     allBusy: (): boolean => [...new Set([first.model, ...models])].every((m) => (busy.get(m) ?? 0) > now()),
+    /**
+     * Boshqaruv paneli uchun: jonli rejimda bir vaqtda nechta joy bor va nechtasi bo'sh. Google cheklagan modelning joyi bo'sh emas.
+     * Kuniga atigi 20 ta ulanish beradigan zaxira (`gemini-live-1`, bepul tarif) umumiy joyga qo'shilmaydi.
+     */
+    room(people: (model: string) => number, skip: string | null = 'gemini-live-1'): { seats: number; free: number; taken: number; models: number } {
+      const main = models.filter((m) => m !== skip);
+      const seats = main.reduce((n, m) => n + perModel(m), 0);
+      const free = main.reduce((n, m) => n + ((busy.get(m) ?? 0) > now() ? 0 : Math.max(0, perModel(m) - people(m))), 0);
+      return { seats, free, taken: models.reduce((n, m) => n + people(m), 0), models: main.length };
+    },
     pick(skip: unknown, people: (model: string) => number = () => 0): LiveCandidate | null {
       const bad = new Set(Array.isArray(skip) ? skip.slice(0, 8) : []);
       const free = [first, ...models.filter((m) => m !== first.model).map((m): LiveCandidate => ({ model: m, version: 'v1alpha' }))].filter((c) => !bad.has(c.model));

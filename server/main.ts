@@ -28,7 +28,8 @@ import { aiConfigProblems, loadAiRuntimeConfig } from './ai-config.ts';
 import { AI_CONSENT_POLICY_VERSION, AI_PROVIDER_MODE, aiConsentRequirements, deleteAiMemory, getAiConsent, grantAiConsent, hasAiConsent, hasRouteConsent, revokeAiConsent, sanitizeTutorBodyForMemoryConsent } from './ai-consent.ts';
 import { createAiConsentRoutes, createAiRoutes, deriveTrustedExternalOrigin, effectiveAiRouteReady, enabledAiRoutes, strictRequestOriginAllowed } from './ai-routes.ts';
 import { createLimitWatch, keyTrace } from './limit-watch.ts';
-import { abortAiUsage, aiUsageTotal, applyFreshKillSwitchFromEnv, isAiQuotaKillSwitchActive, isAiQuotaStorageReady, reserveAiUsage, settleAiUsage } from './ai-quota.ts';
+import { aiPeople, recordLive } from './ai-people.ts';
+import { abortAiUsage, aiPersonLimit, aiUsageTotal, applyFreshKillSwitchFromEnv, isAiQuotaKillSwitchActive, isAiQuotaStorageReady, reserveAiUsage, settleAiUsage } from './ai-quota.ts';
 import { createAiRouteOperations } from './ai-route-operations.ts';
 import { createGoogleCloudProvider } from './google-cloud-provider.ts';
 import { createGoogleAdcTokenSource } from './google-auth.ts';
@@ -844,7 +845,7 @@ const routeHandlers: RouteTable = Object.freeze(registerClientLogRoute({
       }
     }
     if (!ok) return json(res, 403, { message: "Ruxsat yo'q" });
-    json(res, 200, { at: Date.now(), 'gotopic': collectStats() });
+    json(res, 200, { at: Date.now(), 'gotopic': { ...collectStats(), ai: { ...aiPeople(aiPersonLimit()), models: limitWatch.models(), live: liveReady() ? { ...livePicker.room((m) => liveQuota.people(m), LIVE_PAID ? null : 'gemini-live-1'), tpm: LIVE_TOKENS } : null } } });
   },
   'GET /api/admin/orders': (req, res) => {
     const uid = currentUserId(req);
@@ -998,7 +999,8 @@ const gatedAiRoutes = enabledAiRoutes(aiRouteHandlers, {
 const LIVE_PAID = env.LIVE_PAID === '1';
 const LIVE_ORDER = LIVE_PAID ? LIVE_MODELS_PAID : LIVE_MODELS;
 const LIVE_MODEL = env.GEMINI_LIVE_MODEL || LIVE_ORDER[0];
-const LIVE_PER_MODEL = livePeople(Number(env.LIVE_TPM) || (LIVE_PAID ? LIVE_TPM.paid : LIVE_TPM.free));
+const LIVE_TOKENS = Number(env.LIVE_TPM) || (LIVE_PAID ? LIVE_TPM.paid : LIVE_TPM.free);
+const LIVE_PER_MODEL = livePeople(LIVE_TOKENS);
 // Kalit faqat AI sozlamalari modulidan olinadi (main.ts o'zi provayder kalitlarini o'qimaydi).
 const LIVE_API_KEY = geminiApiProviderConfigFromEnv(process.env).apiKey ?? '';
 function liveReady(): boolean {
@@ -1069,7 +1071,10 @@ const liveEndRoute = createLiveEndRoute({
   readBody,
   end: (req, session, use) => {
     const r = liveQuota.end(quotaKey(req), session);
-    if (r) console.log(liveUseLine(r, use));
+    if (!r) return;
+    console.log(liveUseLine(r, use));
+    const uid = currentUserId(req);
+    if (uid) try { recordLive(uid, r.ms, use); } catch (e) { console.warn('jonli hisob:', (e as Error).message); }
   },
   respond: json,
 });
@@ -1223,6 +1228,7 @@ server.keepAliveTimeout = 65_000;
 console.log(`Kunlik AI chegarasi: hammaga ${AI_RUNTIME_CONFIG.quota.requestsPerDay} so'rov, ${AI_RUNTIME_CONFIG.quota.tokensPerDay} token, ${AI_RUNTIME_CONFIG.quota.sttAudioSecondsPerDay} s nutq; bir kishiga ${AI_RUNTIME_CONFIG.quota.subjectRequestsPerDay} so'rov, ${AI_RUNTIME_CONFIG.quota.subjectTokensPerDay} token, ${AI_RUNTIME_CONFIG.quota.subjectSttAudioSecondsPerDay} s nutq`);
 startBot();
 limitWatch.start();
+console.log(`Google modellari bugun: ${limitWatch.models().map((m) => `${m.model} ${m.used}${m.cap ? `/${m.cap}` : ''}${m.out ? ' (tugagan)' : ''}`).join(', ') || 'hali ishlatilmagan'}`);
 if (LIVE_API_KEY) void keyTrace(LIVE_API_KEY).then((t) => console.log(`Gemini kaliti izi: ${t.key}, loyiha izi: ${t.project ?? 'nomalum'}`));
 warmCompressed(ROOT);
 setTimeout(() => void checkLive().catch(() => undefined), 3000).unref();

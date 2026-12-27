@@ -53,7 +53,7 @@ export function createLimitWatch(d: LimitWatchDeps) {
     if (!dirty) return;
     try { mkdirSync(dirname(file), { recursive: true }); writeFileSync(`${file}.tmp`, JSON.stringify(s)); renameSync(`${file}.tmp`, file); dirty = false; } catch { /* keyingi safar */ }
   };
-  const tell = (html: string) => { try { void Promise.resolve(d.send(html)).catch(() => undefined); } catch { /* ogohlantirish ishni to'xtatmaydi */ } };
+  const tell = (html: string) => { console.log(`AI ogohlantirishi: ${html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ')}`); try { void Promise.resolve(d.send(html)).catch(() => undefined); } catch { /* ogohlantirish ishni to'xtatmaydi */ } };
   const turn = () => { const g = googleDay(now()); if (g !== s.gday) { s.gday = g; s.used = {}; s.warned = {}; dirty = true; } };
 
   const checkOwn = () => {
@@ -87,7 +87,7 @@ export function createLimitWatch(d: LimitWatchDeps) {
       s.cap[model] = cap; dirty = true;
       if ((s.warned[model] ?? 0) >= 100) return;
       s.warned[model] = 100;
-      tell(`⛔ <b>${d.app}: Google limiti tugadi</b>\n\n${model}: kunlik ${spaced(cap)} so'rov ishlatildi. Ilova zaxira modelda davom etadi. Limit Tinch okeani vaqti bilan yarim tunda yangilanadi.`);
+      tell(`⛔ <b>${d.app}: bitta Google modeli limiti tugadi</b>\n\n${model}: Google'ning shu modelga bergan kunlik ${spaced(cap)} so'rovi tugadi. Bu ilovaning umumiy limiti emas: suhbat boshqa modelda davom etyapti, hech narsa qilish shart emas. Toshkent vaqti bilan 12:00–13:00 da yangilanadi.`);
     },
     /** Hamma jonli model band: kuniga bir marta xabar. */
     liveGone() {
@@ -95,6 +95,13 @@ export function createLimitWatch(d: LimitWatchDeps) {
       if (s.warned.live) return;
       s.warned.live = 100; dirty = true;
       tell(`⛔ <b>${d.app}: jonli AI limiti tugadi</b>\n\nGoogle hamma jonli modelni vaqtincha chekladi. Suhbat oddiy ovozli rejimda davom etyapti, bir-ikki daqiqadan keyin jonli rejim yana sinaladi.`);
+    },
+    /** Boshqaruv paneli uchun: Google modellari bugun qancha so'rov oldi; `out` — kunlik limiti tugagan. */
+    models(): { model: string; used: number; cap: number | null; out: boolean }[] {
+      turn();
+      return [...new Set([...Object.keys(s.used), ...Object.keys(s.warned)])].filter((m) => m !== 'live')
+        .map((model) => ({ model, used: s.used[model] ?? 0, cap: s.cap[model] ?? null, out: (s.warned[model] ?? 0) >= 100 }))
+        .sort((a, b) => b.used - a.used);
     },
     check() { checkOwn(); save(); },
     start() { const t = setInterval(() => { try { checkOwn(); save(); } catch { /* keyingi safar */ } }, CHECK_MS); t.unref(); return t; },

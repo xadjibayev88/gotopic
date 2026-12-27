@@ -18,6 +18,9 @@ export function aiKeyAlertText(problem: AiKeyProblemDetail): string {
       + `Google kalitni rad etdi (model: <code>${problem.model}</code>). Kalit o‘chirilgan yoki noto‘g‘ri bo‘lishi mumkin.\n\n`
       + 'Yangi kalit: aistudio.google.com/apikey → serverdagi <code>GEMINI_API_KEY</code> ni almashtiring va serverni qayta ishga tushiring.';
   }
+  if (/tts/.test(problem.model)) {
+    return `🔈 <b>Gemini ovozi limiti tugadi</b>\nBu faqat Super obunachilar eshitadigan ovozga tegishli. Suhbat to‘xtamaydi: javobni serverdagi bepul ovoz o‘qiydi. Hech narsa qilish shart emas.`;
+  }
   return `⚠️ <b>Hori AI ${problem.daily ? 'kunlik' : 'bepul'} limiti tugadi</b>\n`
     + `Google so‘rovlarni rad etyapti (model: <code>${problem.model}</code>). Foydalanuvchilar hozir Hori javobini olmaydi.\n\n`
     + (problem.daily
