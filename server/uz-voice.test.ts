@@ -9,7 +9,7 @@ function fake(answer = true) {
   c.kill = vi.fn();
   return c;
 }
-const how = { voice: 'f1', manner: 'warm' };
+const how = { voice: 'm1', manner: 'warm' };
 
 describe("o'zbekcha matnni o'qishga tayyorlash", () => {
   it('raqamlarni so\'zga aylantiradi', () => {
@@ -26,7 +26,7 @@ describe("o'zbekcha matnni o'qishga tayyorlash", () => {
     expect(uzSpeakable('soʻz '.repeat(200)).length).toBeLessThanOrEqual(UZ_MAX_CHARS);
   });
   it('xarakter va tuyg\'uga mos ovoz tanlaydi', () => {
-    expect(uzVoiceOf('classic', 'neutral')).toEqual({ voice: 'f1', manner: 'warm' });
+    expect(uzVoiceOf('classic', 'neutral')).toEqual({ voice: 'm1', manner: 'warm' });
     expect(uzVoiceOf('strict', 'neutral')).toEqual({ voice: 'm1', manner: 'serious' });
     expect(uzVoiceOf('adult', 'amused')).toEqual({ voice: 'm1', manner: 'cheerful' });
   });

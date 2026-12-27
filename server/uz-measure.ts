@@ -31,7 +31,7 @@ async function live(key: string, setup: unknown, pcm: Buffer): Promise<string> {
 }
 export async function measureUz(p: AiProvider, ops: Readonly<Record<string, AiRouteOperation>>, key: string, setup: unknown): Promise<void> {
   for (const [text, voice] of ASKS) {
-    const wav = await uzVoice.speak(text, { voice, manner: 'default' }); if (!wav) { console.log('UZSINOV ovoz yoq'); continue; }
+    const wav = await uzVoice.speak(text, { voice, manner: 'warm' }); if (!wav) { console.log('UZSINOV ovoz yoq'); continue; }
     const op = ops['POST /api/stt'], x = op.prepare({ audio: wav.toString('base64'), mime: 'audio/wav', hint: 'auto' }) as AiRoutePrepared;
     const [stt, l]: string[] = await Promise.all([
       p.transcribe(op.minimize(x.input) as TranscriptionRequest, AbortSignal.timeout(20_000)).then((r) => JSON.stringify(r).slice(0, 300), (e: Error) => `XATO ${e.message}`),
