@@ -47,12 +47,12 @@ export function uzSpeakable(raw: unknown): string {
   return /\p{L}/u.test(t) ? t : '';
 }
 
-const MALE = new Set(['strict', 'witty', 'adult']);
 const CHEERFUL = new Set(['happy', 'amused', 'excited', 'proud', 'fired_up', 'surprised']);
 const SOFT = new Set(['supportive', 'sad', 'nervous']);
-export function uzVoiceOf(character: unknown, mood: unknown): { voice: 'f1' | 'm1'; manner: string } {
+/** Hamma xarakterda erkak ovozi (egasi 2026-12-27), faqat ohang o'zgaradi. */
+export function uzVoiceOf(character: unknown, mood: unknown): { voice: 'm1'; manner: string } {
   const manner = CHEERFUL.has(String(mood)) ? 'cheerful' : SOFT.has(String(mood)) ? 'empathetic' : character === 'strict' ? 'serious' : character === 'kind' ? 'soothing' : 'warm';
-  return { voice: MALE.has(String(character)) ? 'm1' : 'f1', manner };
+  return { voice: 'm1', manner };
 }
 
 /** Konteynerda ovoz jarayoniga joy bormi (cgroup). O'qib bo'lmasa — bor deb olinadi. */
