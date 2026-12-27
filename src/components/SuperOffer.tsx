@@ -36,7 +36,7 @@ export function SuperOfferModal({ reason = 'enter', onClose }: { reason?: 'enter
         <div className="super-badge">SUPER</div>
         <h3>{reason === 'limit' ? "Bugungi 5 daqiqa tugadi, jonim 😿" : 'Hori bilan cheklovsiz gaplashing'}</h3>
         <p className="muted">
-          {reason === 'limit' ? "Suhbatni hoziroq davom ettirmoqchimisiz? Super bilan Hori siz bilan istalgancha gaplashadi." : "Tezroq o'rganing: suhbatlar soni cheklanmagan, jonli rejim esa har soatda 10 daqiqa."}
+          {reason === 'limit' ? "Suhbatni hoziroq davom ettirmoqchimisiz? Super bilan Hori siz bilan istalgancha gaplashadi." : "Tezroq o'rganing: suhbatlar soni cheklanmagan, jonli rejim esa har soatda 5 daqiqa."}
         </p>
         <ul className="super-perks">
           {PERKS.map(([i, t, d]) => (

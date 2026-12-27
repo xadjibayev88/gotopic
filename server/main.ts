@@ -262,7 +262,7 @@ function bonusMin(req: IncomingMessage): number {
   return r && r.day === tashkentDay() ? r.claims * REWARD_VIVI_MIN : 0;
 }
 // Jonli rejim (Gemini Live): har kishiga — Super va adminga ham — soatiga shuncha daqiqa (server/live-quota.ts).
-const LIVE_MIN_PER_HOUR = num('LIVE_MINUTES_PER_HOUR', 10);
+const LIVE_MIN_PER_HOUR = num('LIVE_MINUTES_PER_HOUR', 5);
 const liveQuota = createLiveQuota(LIVE_MIN_PER_HOUR);
 const liveLeftMs = (req: IncomingMessage) => liveQuota.leftMs(quotaKey(req), isPremium(req) ? 0 : bonusMin(req) * 60_000);
 function bonusClaimsLeft(req: IncomingMessage): number {
