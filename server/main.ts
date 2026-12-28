@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { compressible, encodeFor, warmCompressed } from './compress.ts';
 import { listContent, publishedContent, saveContent, setContent } from './content.ts';
 import type { ContentInput } from '../src/shared/study.ts';
-import { telegramBotId } from './accounts.ts';
+import { telegramBotId, publicName, renameUser } from './accounts.ts';
 import { collectStats, dashSigOk, recordVisit, statsTokenOk, type VisitSource } from './stats.ts';
 import { db } from './db.ts';
 const lbAvatars = new Map<string, string>();
@@ -97,6 +97,8 @@ const BUCKETS: Record<string, Bucket> = {
   ludo: { perMinute: 12, perDay: 300 },
   billing: { perMinute: 10, perDay: 100 },
   friends: { perMinute: 20, perDay: 600 },
+  // Hisob bo'yicha: ism o'zgartirish.
+  rename: { perMinute: 6, perDay: 30 },
   share: { perMinute: 20, perDay: 1500 },
   // O'zbekcha server ovozi: bir javob 2–5 gap. IP limiti keng (mobil operator).
   sayUz: { perMinute: 60, perDay: 1500 },
@@ -331,7 +333,7 @@ async function clickRoute(req: IncomingMessage, res: ServerResponse, action: 0 |
   }
 }
 
-type LbRow = { uid: string; name: string | null; avatar: string | null; xp: number };
+type LbRow = { uid: string; name: string | null; chosen: number; avatar: string | null; xp: number };
 const lbRows = new Map<string, { at: number; rows: LbRow[] }>();
 
 const routeHandlers: RouteTable = Object.freeze(registerClientLogRoute({
@@ -725,6 +727,20 @@ const routeHandlers: RouteTable = Object.freeze(registerClientLogRoute({
     json(res, 200, { ok: true });
   },
 
+  // Profil → qalamcha: foydalanuvchi ismini (username) o'zi o'zgartiradi.
+  'POST /api/me/name': async (req, res) => {
+    if (!originOk(req)) return json(res, 403, { message: 'Ruxsat etilmagan manba' });
+    const uid = currentUserId(req);
+    if (!uid) return json(res, 401, { message: 'Hisobingizga qayta kiring' });
+    const limited = take('rename', uid);
+    if (limited) return json(res, 429, { message: limited });
+    const b = ((await readBody(req, 1024).catch(() => null)) ?? {}) as { name?: unknown };
+    const r = renameUser(uid, b.name);
+    if (!r.ok) return json(res, r.status, { message: r.message });
+    lbRows.clear(); // turnirda yangi ism darhol ko'rinsin
+    json(res, 200, { user: r.user });
+  },
+
   'DELETE /api/account': (req, res) => {
     if (!originOk(req)) return json(res, 403, { message: 'Ruxsat etilmagan manba' });
     const uid = currentUserId(req);
@@ -746,7 +762,7 @@ const routeHandlers: RouteTable = Object.freeze(registerClientLogRoute({
     // Har mijoz 20 soniyada so'raydi, so'rov esa barcha progress JSON'larini o'qiydi — 10 soniyalik umumiy kesh.
     const cacheKey = `${week}:${tier}`;
     const hit = lbRows.get(cacheKey);
-    const rows = hit && Date.now() - hit.at < 10_000 ? hit.rows : db().prepare(`SELECT p.user_id AS uid, u.name AS name, json_extract(p.state, '$.avatar') AS avatar,
+    const rows = hit && Date.now() - hit.at < 10_000 ? hit.rows : db().prepare(`SELECT p.user_id AS uid, u.name AS name, u.name_set AS chosen, json_extract(p.state, '$.avatar') AS avatar,
         CAST(json_extract(p.state, '$.league.weeklyXp') AS INTEGER) AS xp
       FROM progress p JOIN users u ON u.id = p.user_id
       WHERE json_extract(p.state, '$.league.weekId') = ? AND CAST(json_extract(p.state, '$.league.tier') AS INTEGER) = ?
@@ -769,7 +785,7 @@ const routeHandlers: RouteTable = Object.freeze(registerClientLogRoute({
       return a && a.length <= 16 && !/[<>"']/.test(a) ? a : '🐯';
     };
     json(res, 200, {
-      rows: rows.map((r, i) => ({ id: `u${i}`, name: (r.name || 'Foydalanuvchi').split(/\s+/)[0].slice(0, 24), avatar: avatarOf(r), xp: Number(r.xp) || 0, isMe: r.uid === me })),
+      rows: rows.map((r, i) => ({ id: `u${i}`, name: publicName(r.name, r.chosen, 24) || 'Foydalanuvchi', avatar: avatarOf(r), xp: Number(r.xp) || 0, isMe: r.uid === me })),
     });
   },
 
@@ -786,7 +802,11 @@ const routeHandlers: RouteTable = Object.freeze(registerClientLogRoute({
   'GET /api/progress': (req, res) => {
     const uid = currentUserId(req);
     if (!uid) return json(res, 401, { message: 'Kirilmagan' });
-    json(res, 200, getProgress(uid) ?? { state: null, updatedAt: 0 });
+    const p = getProgress(uid);
+    // Ismni o'zi tanlagan bo'lsa, boshqa telefondan yozilgan progressdagi eski ism uni qaytarib yubormaydi.
+    const user = getUser(uid);
+    if (p && user?.nameSet && p.state && typeof p.state === 'object') p.state = { ...p.state, name: user.name };
+    json(res, 200, p ?? { state: null, updatedAt: 0 });
   },
 
   'PUT /api/progress': async (req, res) => {

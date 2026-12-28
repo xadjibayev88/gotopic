@@ -5,6 +5,7 @@ import { join, resolve } from 'node:path';
 import type { IncomingMessage } from 'node:http';
 import { db } from './db.ts';
 import type { AiSubject } from './ai-consent.ts';
+import { nameProblem, tidyName } from '../src/shared/user-name.ts';
 
 export const SESSION_COOKIE = 'salut_session';
 const SESSION_DAYS = 60;
@@ -16,6 +17,8 @@ export interface User {
   avatar: string | null;
   provider: 'email' | 'google';
   createdAt: number;
+  /** Ismni o'zi tanlagan (Profil → qalamcha). */
+  nameSet: boolean;
 }
 
 // ---------- Sessiya kaliti ----------
@@ -114,16 +117,30 @@ export function checkPassword(password: string, stored: string | null): boolean 
 
 // ---------- Foydalanuvchilar ----------
 
-type Row = { id: string; email: string | null; name: string; avatar: string | null; password_hash: string | null; google_sub: string | null; created_at: number };
+type Row = { id: string; email: string | null; name: string; avatar: string | null; password_hash: string | null; google_sub: string | null; created_at: number; name_set: number };
 
 function toUser(r: Row): User {
-  return { id: r.id, email: r.email, name: r.name, avatar: r.avatar, provider: r.google_sub ? 'google' : 'email', createdAt: r.created_at };
+  return { id: r.id, email: r.email, name: r.name, avatar: r.avatar, provider: r.google_sub ? 'google' : 'email', createdAt: r.created_at, nameSet: !!r.name_set };
 }
 
 export function getUser(id: string): User | null {
   const r = db().prepare('SELECT * FROM users WHERE id = ?').get(id) as Row | undefined;
   return r ? toUser(r) : null;
 }
+
+/** Foydalanuvchi ismini o'zi o'zgartiradi. Ism takrorlanishi mumkin: hisob ID bilan ajratiladi. */
+export function renameUser(id: string, nameRaw: unknown): AuthResult {
+  const name = tidyName(nameRaw);
+  const problem = nameProblem(name);
+  if (problem) return { ok: false, status: 400, message: problem };
+  db().prepare('UPDATE users SET name = ?, name_set = 1 WHERE id = ?').run(name, id);
+  const user = getUser(id);
+  return user ? { ok: true, user } : { ok: false, status: 401, message: 'Kirilmagan' };
+}
+
+/** Boshqalarga ko'rinadigan ism: o'zi tanlagani to'liq, Google yoki Telegram bergani — faqat birinchi so'zi. */
+export const publicName = (name: string | null | undefined, chosen: unknown, max: number): string =>
+  (chosen ? String(name ?? '').trim() : String(name ?? '').trim().split(/\s+/)[0].slice(0, max));
 
 const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,24}$/;
 

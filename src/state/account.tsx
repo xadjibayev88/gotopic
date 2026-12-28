@@ -10,6 +10,8 @@ export interface AccountUser {
   name: string;
   avatar: string | null;
   provider: 'email' | 'google';
+  /** Ismni o'zi tanlagan: serverdagi ism shu telefondagidan ustun. */
+  nameSet?: boolean;
 }
 
 export type PlanId = 'week' | 'month' | 'quarter' | 'year';
@@ -50,6 +52,8 @@ interface AccountCtx {
   signInSocial: (provider: 'facebook' | 'apple' | 'telegram', payload: Record<string, unknown>) => Promise<string | null>;
   /** Telegram ichida, lekin hisob noma'lum: ilovani bot orqali qayta ochadi va kirishni kutadi. false — bo'lmadi. */
   rejoin: () => Promise<boolean>;
+  /** Ismni o'zgartiradi (hisobda va shu telefonda). null — saqlandi, aks holda xato matni. */
+  rename: (name: string) => Promise<string | null>;
   signOut: () => Promise<void>;
   deleteAccount: () => Promise<boolean>;
 }
@@ -177,6 +181,13 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     else ready.current = false;
   }, [me.user, pull]);
 
+  // Tanlangan ism hisobda turadi: yangi telefonda, qayta kirganda va progress tozalanganda ham shu ism qaytadi.
+  const noName = !state.name;
+  useEffect(() => {
+    const u = me.user;
+    if (u?.nameSet && u.name) update((s) => (s.name === u.name ? s : { ...s, name: u.name }));
+  }, [me.user, noName, update]);
+
   // Boshqa qurilmada dars qilingan bo'lsa ham XP/turnir yangilansin: ilova qayta ochilganda va har 2 daqiqada serverdan olinadi.
   useEffect(() => {
     if (!me.user) return;
@@ -226,6 +237,17 @@ export function AccountProvider({ children }: { children: ReactNode }) {
       afterAuth(await api<{ message?: string }>(`auth/${provider}`, { method: 'POST', body: JSON.stringify(payload) })),
     [refresh], // eslint-disable-line react-hooks/exhaustive-deps
   );
+  const rename = useCallback(async (name: string) => {
+    if (me.user) {
+      const r = await api<{ user?: AccountUser; message?: string }>('me/name', { method: 'POST', body: JSON.stringify({ name }) });
+      const user = r.body.user;
+      if (!r.ok || !user) return r.body.message ?? (r.status === 0 ? "Internetga ulanib bo'lmadi" : 'Xatolik yuz berdi');
+      setMe((m) => ({ ...m, user }));
+      name = user.name;
+    } else if (!online && stamp()) return "Internetga ulanib bo'lmadi"; // hisobi bor, lekin server javob bermagan
+    update((s) => ({ ...s, name }));
+    return null;
+  }, [me.user, online, update]);
   const signOut = useCallback(async () => {
     wentOut(true);
     await api('auth/logout', { method: 'POST' });
@@ -253,7 +275,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     if (me.user) await pull();
   }, [refresh, pull, me.user]);
 
-  return <Ctx.Provider value={{ me, loaded, online, premium, refresh, sync, signIn, signInGoogle, signInSocial, rejoin: () => rejoin(me.auth?.telegramBot), signOut, deleteAccount }}>{children}</Ctx.Provider>;
+  return <Ctx.Provider value={{ me, loaded, online, premium, refresh, sync, signIn, signInGoogle, signInSocial, rename, rejoin: () => rejoin(me.auth?.telegramBot), signOut, deleteAccount }}>{children}</Ctx.Provider>;
 }
 
 export function useAccount(): AccountCtx {

@@ -3,7 +3,7 @@ import { createHash, createHmac, generateKeyPairSync, sign as cryptoSign } from 
 process.env.SALUT_DB = ':memory:';
 process.env.SESSION_SECRET = 'x'.repeat(40);
 import { resetDbForTests } from './db.ts';
-import { createSessionToken, getProgress, login, putProgress, register, upsertGoogleUser, upsertSocialUser, verifyFacebookToken, verifyGoogleIdToken, verifySessionToken, verifyTelegramLogin, verifyTelegramWebApp } from './accounts.ts';
+import { createSessionToken, getProgress, getUser, login, publicName, putProgress, register, renameUser, upsertGoogleUser, upsertSocialUser, verifyFacebookToken, verifyGoogleIdToken, verifySessionToken, verifyTelegramLogin, verifyTelegramWebApp } from './accounts.ts';
 import { activePlan, click, createOrder, payme, paymeAuthorized } from './billing.ts';
 
 beforeEach(() => {
@@ -238,5 +238,34 @@ describe('telegram bot id for Telegram.Login.auth', () => {
     expect(String(telegramBotId(fake))).not.toContain('x');
     expect(telegramBotId('')).toBeNull();
     expect(telegramBotId('not-a-token')).toBeNull();
+  });
+});
+
+describe('username', () => {
+  it('changes the name for any account and keeps it after the next Google sign-in', () => {
+    const u = upsertGoogleUser('g-1', 'g1@example.com', 'Islomjon Xojibayev', null);
+    expect(u.nameSet).toBe(false);
+    expect(renameUser(u.id, '  Hori   Fan ')).toMatchObject({ ok: true, user: { name: 'Hori Fan', nameSet: true, email: 'g1@example.com' } });
+    expect(upsertGoogleUser('g-1', 'g1@example.com', 'Islomjon Xojibayev', null)).toMatchObject({ id: u.id, name: 'Hori Fan' });
+    const tg = upsertSocialUser('telegram', '42', null, 'Ali', null);
+    renameUser(tg.id, "O‘ktam_7");
+    expect(upsertSocialUser('telegram', '42', null, 'Ali', null).name).toBe("O'ktam_7");
+  });
+
+  it('refuses names that are empty, too long or carry markup, and leaves the old one', () => {
+    const u = register('n@example.com', 'parol12345', 'Ali');
+    if (!u.ok) throw new Error('reg');
+    for (const bad of ['', ' ', 'A', '...', 'x'.repeat(25), '<b>Ali</b>', 'Ali\u202Etest@', null, { a: 1 }]) expect(renameUser(u.user.id, bad), String(bad)).toMatchObject({ ok: false, status: 400 });
+    expect(getUser(u.user.id)).toMatchObject({ name: 'Ali', nameSet: false });
+    for (const good of ['김민수', 'Аня', 'x'.repeat(24), 'user_77']) expect(renameUser(u.user.id, good).ok, good).toBe(true);
+    expect(renameUser('ghost', 'Ali').ok).toBe(false);
+  });
+
+  it('lets two people share a name, and shows only the first word of a name nobody chose', () => {
+    const a = register('a1@example.com', 'parol12345', 'A1'), b = register('b1@example.com', 'parol12345', 'B1');
+    if (!a.ok || !b.ok) throw new Error('reg');
+    expect(renameUser(a.user.id, 'Hori').ok && renameUser(b.user.id, 'Hori').ok).toBe(true);
+    expect(publicName('Islomjon Xojibayev', 0, 24)).toBe('Islomjon');
+    expect(publicName('Hori Fan', 1, 24)).toBe('Hori Fan');
   });
 });

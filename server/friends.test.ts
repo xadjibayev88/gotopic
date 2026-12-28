@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 process.env.SALUT_DB = ':memory:';
 process.env.SESSION_SECRET = 'x'.repeat(40);
-import { deleteUser, register } from './accounts.ts';
+import { deleteUser, register, renameUser } from './accounts.ts';
 import { db, resetDbForTests } from './db.ts';
 import { addFriend, callFriend, claimGift, cleanCode, dayOf, friendDone, friendList, giftFreeze, learnerOf, MAX_FRIENDS, myCode, peekCode, removeFriend, sharedStreak, shift } from './friends.ts';
 import { friendRoutes } from './friend-routes.ts';
@@ -58,6 +58,13 @@ describe('friends', () => {
     expect(JSON.stringify(list)).not.toMatch(/Aliyev|Karimova|@t\.uz/);
     expect(JSON.stringify(list)).not.toContain(b);
   });
+  it('shows a self-chosen username in full, even when an old phone still sends the old name', () => {
+    const uid = user('Islomjon Xojibayev', active(1, 0, { name: 'Islomjon Xojibayev' }));
+    expect(learnerOf(uid, EVE).name).toBe('Islomjon');
+    expect(renameUser(uid, 'Hori Fan').ok).toBe(true);
+    expect(learnerOf(uid, EVE).name).toBe('Hori Fan');
+  });
+
   it('accepts a code typed with spaces, dashes and small letters', () => {
     const a = user('A'), b = user('B');
     const c = myCode(b);

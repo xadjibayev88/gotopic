@@ -2239,5 +2239,12 @@
  "Bu soatdagi 10 daqiqa tugadi": "이번 시간의 10분을 다 썼어요",
  "Har soatda {0} daqiqa bepul ovozli suhbat. Hozir {1} daqiqa qoldi.": "매시간 {0}분 무료 음성 대화. 지금 {1}분 남았어요.",
  "Hozir bepul ovoz ishlayapti.": "지금 무료 음성을 사용 중이에요.",
- "Bu soatdagi 10 daqiqa tugadi, jonim 😿": "이번 시간의 10분이 끝났어요, 아쉬워요 😿"
+ "Bu soatdagi 10 daqiqa tugadi, jonim 😿": "이번 시간의 10분이 끝났어요, 아쉬워요 😿",
+ "Profilni tahrirlash": "프로필 편집",
+ "Username": "사용자 이름",
+ "Turnir va do'stlaringiz ro'yxatida shu ism ko'rinadi.": "토너먼트와 친구 목록에 이 이름이 표시돼요.",
+ "Ism kamida 2 ta belgidan iborat bo'lsin": "이름은 2자 이상이어야 해요",
+ "Ism 24 ta belgidan oshmasin": "이름은 24자를 넘을 수 없어요",
+ "Ismda faqat harf, raqam, bo'sh joy va . _ - ' belgilari bo'lsin": "이름에는 글자, 숫자, 공백과 . _ - ' 기호만 쓸 수 있어요",
+ "Hisobingizga qayta kiring": "계정에 다시 로그인해 주세요"
 }

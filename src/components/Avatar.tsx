@@ -2,6 +2,7 @@
 import { Art3D } from '../nx/Art3D';
 import { useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { NAME_MAX, nameProblem, tidyName } from '../shared/user-name';
 
 export const isImageAvatar = (v?: string | null) => !!v && /^(data:image\/|https:\/\/|\/api\/lb-avatar\/[\w-]+$)/.test(v);
 
@@ -39,19 +40,60 @@ async function toAvatar(file: File): Promise<string> {
   }
 }
 
-export function AvatarPicker({ value, googlePhoto, onPick, onClose }: { value?: string; googlePhoto?: string | null; onPick: (v: string) => void; onClose: () => void }) {
+/** Profildagi qalamcha: username va avatar bitta oynada. `onRename` — null qaytsa saqlandi, aks holda xato matni. */
+export function ProfileEditor({ name, value, googlePhoto, onRename, onPick, onClose }: { name: string; value?: string; googlePhoto?: string | null; onRename: (name: string) => Promise<string | null>; onPick: (v: string) => void; onClose: () => void }) {
   const fileRef = useRef<HTMLInputElement>(null);
   const [err, setErr] = useState<string | null>(null);
+  const [draft, setDraft] = useState(name);
+  const [nameErr, setNameErr] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+  // Yozilgan, lekin hali saqlanmagan ism bo'lsa, avatar tanlash oynani yopib uni yo'qotmaydi.
   const pick = (v: string) => {
     onPick(v);
-    onClose();
+    if (tidyName(draft) === name) onClose();
+  };
+  const save = async () => {
+    if (saving) return;
+    const next = tidyName(draft);
+    const problem = nameProblem(next);
+    setNameErr(problem);
+    if (problem) return;
+    setSaving(true);
+    const failed = await onRename(next);
+    setSaving(false);
+    if (failed) setNameErr(failed);
+    else onClose();
   };
   // Portal: oyna sahifadagi shisha kartochkalar ostida qolib ketmasligi uchun body ga chiqariladi.
   return createPortal(
     <div className="modal-back" onClick={onClose}>
       <div className="sheet avatar-sheet" onClick={(e) => e.stopPropagation()}>
-        <h3>Avatarni tanlang</h3>
+        <h3>Profilni tahrirlash</h3>
         <Art3D kind="star" size={84} className="sh-art" />
+        <form className="name-form" noValidate onSubmit={(e) => { e.preventDefault(); void save(); }}>
+          <label htmlFor="pf-name">Username</label>
+          <div>
+            <input
+              id="pf-name"
+              className="text-input"
+              value={draft}
+              maxLength={NAME_MAX}
+              placeholder="Ismingiz"
+              autoComplete="nickname"
+              autoCapitalize="words"
+              spellCheck={false}
+              enterKeyHint="done"
+              aria-invalid={!!nameErr}
+              aria-describedby="pf-name-note"
+              onChange={(e) => { setDraft(e.target.value); setNameErr(null); }}
+            />
+            <button type="submit" className="btn btn-primary" disabled={saving}>{saving ? 'Saqlanmoqda…' : 'Saqlash'}</button>
+          </div>
+          <p id="pf-name-note" className={nameErr ? 'auth-error' : 'muted'} role={nameErr ? 'alert' : undefined}>
+            {nameErr ?? "Turnir va do'stlaringiz ro'yxatida shu ism ko'rinadi."}
+          </p>
+        </form>
+        <h4>Avatarni tanlang</h4>
         <div className="avatar-actions">
           <button type="button" className="btn btn-primary" onClick={() => fileRef.current?.click()}>
             Galereyadan rasm

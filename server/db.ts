@@ -139,6 +139,8 @@ export function db(): DatabaseSync {
   // Migratsiya: sessiyalarni bekor qilish uchun versiya (parol o'zgarsa / hisob egallansa — eski tokenlar o'ladi).
   const cols = d.prepare('PRAGMA table_info(users)').all() as { name: string }[];
   if (!cols.some((c) => c.name === 'token_version')) d.exec('ALTER TABLE users ADD COLUMN token_version INTEGER NOT NULL DEFAULT 0');
+  // Ismni o'zi tanlagan (Profil → qalamcha): u hammaga to'liq ko'rinadi va qurilmalardagi eski ismdan ustun turadi.
+  if (!cols.some((c) => c.name === 'name_set')) d.exec('ALTER TABLE users ADD COLUMN name_set INTEGER NOT NULL DEFAULT 0');
   const quotaReservationCols = new Set((d.prepare('PRAGMA table_info(ai_quota_reservations)').all() as { name: string }[]).map((c) => c.name));
   if (!quotaReservationCols.has('overrun')) {
     d.exec('ALTER TABLE ai_quota_reservations ADD COLUMN overrun INTEGER NOT NULL DEFAULT 0 CHECK (overrun IN (0, 1))');

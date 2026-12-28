@@ -22,7 +22,7 @@ import { addDays, dayKey } from '../engine/time';
 import { useStore } from '../state/store';
 import { WeekStrip } from './Result';
 import { AccountCard } from '../components/AccountCard';
-import { Avatar, AvatarPicker } from '../components/Avatar';
+import { Avatar, ProfileEditor } from '../components/Avatar';
 import { useAccount } from '../state/account';
 import { Bar, Chevron } from '../components/gt';
 import { MotionSetting } from '../components/MotionSetting';
@@ -30,11 +30,10 @@ import { ReminderSetting } from '../components/ReminderSetting';
 
 export function Profile({ onManageAiConsent }: { onManageAiConsent: () => void }) {
   const { state, update, reset } = useStore();
-  const [name, setName] = useState(state.name);
   const [streakOpen, setStreakOpen] = useState(false);
-  const [picking, setPicking] = useState(false);
+  const [editing, setEditing] = useState(false);
   const [accOpen, setAccOpen] = useState(false);
-  const { me, premium } = useAccount();
+  const { me, premium, rename } = useAccount();
   const level = xpLevel(state.xp);
   const words = Object.keys(state.words).length;
   const MONTHS = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'];
@@ -53,13 +52,15 @@ export function Profile({ onManageAiConsent }: { onManageAiConsent: () => void }
     <div className="page gt-page gt-stagger">
       {/* Profil kartasi: markazda avatar va ism, ostida ligasi; hisob ma'lumotlari shu kartada ochiladi */}
       <section className={`gt-night gt-me ${accOpen ? 'acc-open' : ''}`}>
-        <button type="button" className="gt-me-ava" onClick={() => setPicking(true)} aria-label="Avatarni o'zgartirish">
+        <button type="button" className="gt-me-ava" onClick={() => setEditing(true)} aria-label="Profilni tahrirlash">
           <Avatar value={state.avatar} size={96} club={clubTier(state)} />
           <span>
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z" /></svg>
           </span>
         </button>
-        <input className="gt-me-name" value={name} placeholder="Ismingiz" aria-label="Ismingiz" onChange={(e) => setName(e.target.value)} onBlur={() => update((s) => ({ ...s, name: name.trim() }))} />
+        <button type="button" className={`gt-me-name ${state.name ? '' : 'empty'}`} onClick={() => setEditing(true)}>
+          {state.name ? <span data-no-i18n>{state.name}</span> : 'Ismingiz'}
+        </button>
         <p>{sinceLabel}</p>
         <div className="gt-me-level">
           <span><b>{`Hori darajasi: ${level.level}`}</b><small data-no-i18n>{state.xp - level.from}/{level.to - level.from} XP</small></span>
@@ -80,7 +81,7 @@ export function Profile({ onManageAiConsent }: { onManageAiConsent: () => void }
       </section>
 
       {streakOpen && <StreakSheet onClose={() => setStreakOpen(false)} />}
-      {picking && <AvatarPicker value={state.avatar} googlePhoto={me.user?.avatar} onPick={(v) => update((s) => ({ ...s, avatar: v }))} onClose={() => setPicking(false)} />}
+      {editing && <ProfileEditor name={state.name} value={state.avatar} googlePhoto={me.user?.avatar} onRename={rename} onPick={(v) => update((s) => ({ ...s, avatar: v }))} onClose={() => setEditing(false)} />}
 
       {me.admin && (
         <a className="gt-btn soft admin-link" href="#/admin">

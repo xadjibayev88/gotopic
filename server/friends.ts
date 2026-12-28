@@ -1,8 +1,8 @@
 // Do'stlar bilan birgalikdagi seriya. Do'stlik faqat taklif kodi orqali va ikkala tomon xohlagandagina bo'ladi.
-// Do'stlar ko'radigani: birinchi ism, avatar, seriya va bugun dars qilgani. Email, familiya va ID hech qachon yuborilmaydi.
+// Do'stlar ko'radigani: birinchi ism (Profilda ismni o'zi tanlagan bo'lsa — o'sha ism), avatar, seriya va bugun dars qilgani. Email, familiya va ID hech qachon yuborilmaydi.
 // Birgalikdagi seriya saqlanmaydi: har safar ikkala odamning haqiqiy dars kunlaridan hisoblanadi.
 import { randomInt } from 'node:crypto';
-import { progressStates } from './accounts.ts';
+import { progressStates, publicName } from './accounts.ts';
 import { db, tx } from './db.ts';
 
 export const MAX_FRIENDS = 30;
@@ -68,7 +68,7 @@ const num = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) && v > 
 
 /** O'quvchining haqiqiy holati (Safar'da — hamma til kurslari birga: qaysi kursda bo'lsa ham dars qilgan kuni hisoblanadi). */
 export function learnerOf(uid: string, now = Date.now()): Learner {
-  const u = db().prepare('SELECT name FROM users WHERE id = ?').get(uid) as { name: string } | undefined;
+  const u = db().prepare('SELECT name, name_set FROM users WHERE id = ?').get(uid) as { name: string; name_set: number } | undefined;
   const today = dayOf(now);
   const out: Learner = { name: '', avatar: '', streak: 0, best: 0, freezes: 0, gems: 0, today: false, on: new Set(), frozen: new Set() };
   for (const raw of progressStates(uid)) {
@@ -89,7 +89,7 @@ export function learnerOf(uid: string, now = Date.now()): Learner {
     out.avatar ||= av;
   }
   out.today = out.on.has(today);
-  out.name = (out.name || String(u?.name ?? '').trim()).split(/\s+/)[0].slice(0, 16);
+  out.name = u?.name_set ? publicName(u.name, true, 24) : publicName(out.name || u?.name, false, 16);
   return out;
 }
 
