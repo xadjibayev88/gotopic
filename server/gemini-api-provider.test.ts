@@ -265,7 +265,7 @@ describe('free mode configuration and consent', () => {
   it('defaults to flash TTS (lite as backup), Leda voice, and a refusal-only fallback text model', () => {
     const config = geminiApiProviderConfigFromEnv({ GEMINI_API_KEY: KEY });
     expect(config.textModels).toEqual(['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.8-flash', 'gemini-3.6-flash']);
-    expect(geminiApiProviderConfigFromEnv({ GEMINI_API_KEY: KEY, GEMINI_FALLBACK_MODEL: 'gemini-3.6-flash' }).textModels).toEqual(['gemini-3.5-flash-lite', 'gemini-3.6-flash', 'gemini-3.1-flash-lite']);
+    expect(geminiApiProviderConfigFromEnv({ GEMINI_API_KEY: KEY, GEMINI_FALLBACK_MODEL: 'gemini-3.6-flash' }).textModels).toEqual(['gemini-3.5-flash-lite', 'gemini-3.6-flash', 'gemini-3.1-flash-lite', 'gemini-3.8-flash']);
     expect(config.ttsModels).toEqual(['gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts']);
     expect(config.voice).toBe('Leda');
   });
