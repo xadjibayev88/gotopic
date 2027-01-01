@@ -57,8 +57,9 @@ function list(value: string | undefined, fallback: readonly string[]): readonly 
 export function geminiApiProviderConfigFromEnv(env: NodeJS.ProcessEnv): GeminiApiProviderConfig {
   const primary = env.VIVI_AI_MODEL ?? 'gemini-3.5-flash-lite';
   // Live check (27 Dec 2026): 3.1-flash-lite answers voice in ~1.2 s and has its own free limit; 3.6-flash runs out
-  // after a few requests a day, 2.5-flash-lite is closed to new keys, 3.8-flash refuses minimal thinking.
-  const spares = [...list(env.GEMINI_FALLBACK_MODEL, []), 'gemini-3.1-flash-lite', 'gemini-3.6-flash'];
+  // after a few requests a day, 2.5-flash-lite is closed to new keys. 1 Jan 2027: 3.8-flash with `low` thinking wrote the
+  // best Uzbek (~2.5 s); Gemma 4 was unusable (up to 26 s, garbled text, no audio).
+  const spares = [...list(env.GEMINI_FALLBACK_MODEL, []), 'gemini-3.1-flash-lite', 'gemini-3.8-flash', 'gemini-3.6-flash'];
   return Object.freeze({
     apiKey: env.GEMINI_API_KEY,
     textModels: Object.freeze([...new Set([primary, ...spares])]),
@@ -66,6 +67,8 @@ export function geminiApiProviderConfigFromEnv(env: NodeJS.ProcessEnv): GeminiAp
     talkModels: Object.freeze([...new Set(['gemini-3.1-flash-lite', primary, ...spares])]),
     // flash-tts first: in a live Uzbek test it was natural and tight (7 s) while lite padded long pauses (25 s).
     ttsModels: list(env.VIVI_TTS_MODELS, ['gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts']),
+    // 2027-01-01 sinovi: to'rtala o'zbekcha gapni ~0,5 s da aynan yozdi; bepul kunlik limiti alohida (300). O'chirish: VIVI_STT_MODEL=off.
+    ...(env.VIVI_STT_MODEL === 'off' ? {} : { sttModel: env.VIVI_STT_MODEL ?? 'gemini-transcribe-1' }),
     voice: env.VIVI_TTS_VOICE ?? env.GEMINI_TTS_VOICE ?? 'Leda',
     style: ttsStyle(env),
   });

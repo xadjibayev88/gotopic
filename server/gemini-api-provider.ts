@@ -14,7 +14,10 @@ import { pcmToWav } from './google-cloud-provider.ts';
 import type { AiKeyProblemDetail } from './ai-alerts.ts';
 
 export const GEMINI_API_BASE = 'https://generativelanguage.googleapis.com/v1beta/models';
-export const GEMINI_API_TEXT_MODELS = new Set(['gemini-3.5-flash-lite', 'gemini-3.6-flash', 'gemini-3.1-flash-lite']);
+export const GEMINI_API_TEXT_MODELS = new Set(['gemini-3.5-flash-lite', 'gemini-3.6-flash', 'gemini-3.1-flash-lite', 'gemini-3.8-flash']);
+/** Faqat nutqni yozadigan model: kunlik limiti alohida, suhbat modellarining so'rovini tejaydi. */
+export const GEMINI_API_STT_MODELS = new Set(['gemini-transcribe-1']);
+const STT_ATTEMPT_MS = 5_000;
 const TEXT_ATTEMPT_MS = 8_000;
 const TTS_ATTEMPT_MS = 25_000;
 /** Typical replies take 1–2.5 s; past this the next model starts beside the slow one. */
@@ -35,6 +38,8 @@ export interface GeminiApiProviderConfig {
   /** Order for spoken questions (default: `textModels`); after that the model that answered last goes first. */
   readonly talkModels?: readonly string[];
   readonly ttsModels: readonly string[];
+  /** Nutqni birinchi bo'lib shu yozadi; rad etsa yoki tushunmasa — `textModels`. Berilmasa — faqat `textModels`. */
+  readonly sttModel?: string;
   readonly voice: string;
   readonly style?: string;
   /** Per-attempt time limits (defaults 8 s text, 25 s speech). */
@@ -109,6 +114,14 @@ function promptBody(prompt: AiPrompt): Record<string, unknown> {
   };
 }
 
+/** `gemini-3.8-flash` eng kam o'ylash darajasini qabul qilmaydi (400): unga `low` yuboriladi, qisqa javob kesilmasligi uchun joy ham ko'proq. */
+function bodyFor(model: string, body: Record<string, unknown>): string {
+  const g = body.generationConfig;
+  if (model !== 'gemini-3.8-flash' || !isRecord(g) || !isRecord(g.thinkingConfig)) return JSON.stringify(body);
+  const room = typeof g.maxOutputTokens === 'number' ? { maxOutputTokens: g.maxOutputTokens + 400 } : {};
+  return JSON.stringify({ ...body, generationConfig: { ...g, ...room, thinkingConfig: { thinkingLevel: 'low' } } });
+}
+
 /** `alt=sse` oqimi: har bo'lakdagi matn. Oxirgi (matnsiz) bo'laklar o'tkazib yuboriladi. */
 async function* streamedText(res: Response): AsyncGenerator<string> {
   if (!res.body) return;
@@ -180,7 +193,7 @@ export function createGeminiApiProvider(config: GeminiApiProviderConfig, fetchIm
         res = await fetchImpl(`${GEMINI_API_BASE}/${encodeURIComponent(model)}:${onText ? 'streamGenerateContent?alt=sse' : 'generateContent'}`, {
           method: 'POST',
           headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
-          body: JSON.stringify(body),
+          body: bodyFor(model, body),
           signal: AbortSignal.any([...(signal ? [signal] : []), lane, AbortSignal.timeout(ms)]),
         });
       } catch {
@@ -278,7 +291,7 @@ export function createGeminiApiProvider(config: GeminiApiProviderConfig, fetchIm
       launch(model);
     }
     // Every model refused on quota → the key's free limit is used up.
-    if (order.every((m) => quotaRefused.has(m))) report({ kind: 'quota', model: usable[0], daily });
+    if (order.every((m) => quotaRefused.has(m) && !GEMINI_API_STT_MODELS.has(m))) report({ kind: 'quota', model: usable[0], daily });
     throw lastError;
   };
 
@@ -319,6 +332,23 @@ export function createGeminiApiProvider(config: GeminiApiProviderConfig, fetchIm
       const mime = (request.mimeType ?? 'audio/webm').split(';')[0];
       if (!(request.audio instanceof Uint8Array) || request.audio.byteLength === 0 || !AUDIO_MIME.test(mime)) {
         throw new AiProviderError('provider_unavailable');
+      }
+      const quick = config.sttModel;
+      if (quick && (resting.get(quick) ?? 0) <= Date.now()) {
+        try {
+          const text = await post([quick], GEMINI_API_STT_MODELS, {
+            contents: [{ role: 'user', parts: [{ inlineData: { mimeType: mime, data: Buffer.from(request.audio).toString('base64') } }] }],
+            generationConfig: { audioTranscriptionConfig: { languageCodes: ['uz-UZ', 'ko-KR'] } },
+          }, signal, STT_ATTEMPT_MS, 0, (value) => candidateText(value).trim().slice(0, 4000));
+          const korean = /\p{Script=Hangul}/u.test(text), latin = /\p{Script=Latin}/u.test(text);
+          // Begona yozuv — gap xato eshitilgan: uni ko'rsatmali model qayta yozadi.
+          if ((korean || latin) && !/[^\p{Script=Latin}\p{Script=Hangul}\P{L}]/u.test(text)) {
+            const first = { languageCode: korean && !latin ? 'ko-KR' : 'uz-UZ', alternatives: [{ transcript: text }] };
+            return { segments: korean && latin ? [first, { languageCode: 'ko-KR', alternatives: [] }] : [first] };
+          }
+        } catch (error) {
+          if (signal?.aborted) throw error;
+        }
       }
       const expected = request.autoLanguage ? 'aralash yoki noma\'lum' : request.languageCode === 'ko-KR' ? 'koreyscha' : 'o\'zbekcha';
       const body = {

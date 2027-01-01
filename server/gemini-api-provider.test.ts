@@ -128,6 +128,41 @@ describe('Gemini API (free) provider', () => {
     expect(body.contents[0].parts[0].inlineData.mimeType).toBe('audio/webm');
   });
 
+  const say = (text: string) => json({ candidates: [{ content: { parts: [{ text }] } }] });
+  const voice = { audio: new Uint8Array([1, 2, 3]), languageCode: 'uz-UZ' as const, mimeType: 'audio/webm', autoLanguage: true };
+  it('asks the transcription model first and keeps the chat models free', async () => {
+    const { p, fetchImpl } = provider([say('Menga sekinroq tushuntirib bering.')], { sttModel: 'gemini-transcribe-1' });
+    const r = await p.transcribe(voice);
+    expect(r.segments).toEqual([{ languageCode: 'uz-UZ', alternatives: [{ transcript: 'Menga sekinroq tushuntirib bering.' }] }]);
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+    const [url, init] = fetchImpl.mock.calls[0] as unknown as [string, RequestInit];
+    expect(url).toContain('gemini-transcribe-1');
+    expect(JSON.parse(String(init.body)).generationConfig.audioTranscriptionConfig.languageCodes).toEqual(['uz-UZ', 'ko-KR']);
+  });
+  it('tags mixed speech and falls back when the transcription model refuses, errs or hears a foreign script', async () => {
+    const mixed = provider([say('감사합니다 nima degani?')], { sttModel: 'gemini-transcribe-1' });
+    expect((await mixed.p.transcribe(voice)).segments.map((s) => s.languageCode)).toEqual(['uz-UZ', 'ko-KR']);
+    for (const bad of [json({}, 429), json({}, 400), say('Мақул'), say('')]) {
+      const alerts: unknown[] = [];
+      const { p, fetchImpl } = provider([bad, textReply({ text: "Ma'qul", language: 'uz' })], { sttModel: 'gemini-transcribe-1', onKeyProblem: (x: unknown) => alerts.push(x) });
+      expect((await p.transcribe(voice)).segments[0].alternatives[0].transcript).toBe("Ma'qul");
+      expect(fetchImpl).toHaveBeenCalledTimes(2);
+      expect(alerts).toEqual([]);
+    }
+  });
+  it('does not ask a transcription model whose limit has just run out', async () => {
+    const { p, fetchImpl } = provider([json({}, 429), textReply({ text: 'bir', language: 'uz' }), textReply({ text: 'ikki', language: 'uz' })], { sttModel: 'gemini-transcribe-1' });
+    await p.transcribe(voice); await p.transcribe(voice);
+    expect(fetchImpl.mock.calls.map((c) => String(c[0]).includes('transcribe-1'))).toEqual([true, false, false]);
+  });
+
+  it('gives gemini-3.8-flash the thinking level it accepts and leaves other models on minimal', async () => {
+    const { p, fetchImpl } = provider([json({}, 429), textReply({ uz: 'salom' })], { textModels: ['gemini-3.1-flash-lite', 'gemini-3.8-flash'] });
+    await p.generateJson({ contents: [{ role: 'user', parts: [{ text: 'x' }] }], generationConfig: { maxOutputTokens: 320 } });
+    const cfg = fetchImpl.mock.calls.map((c) => JSON.parse(String((c as unknown as [string, RequestInit])[1].body)).generationConfig);
+    expect(cfg.map((g) => [g.thinkingConfig.thinkingLevel, g.maxOutputTokens])).toEqual([['minimal', 320], ['low', 720]]);
+  });
+
   it('wraps Gemini TTS PCM into WAV with the Uzbek delivery style', async () => {
     const pcm = Buffer.alloc(2400 * 2, 3);
     const { p, fetchImpl } = provider([
@@ -229,7 +264,7 @@ describe('free mode configuration and consent', () => {
 
   it('defaults to flash TTS (lite as backup), Leda voice, and a refusal-only fallback text model', () => {
     const config = geminiApiProviderConfigFromEnv({ GEMINI_API_KEY: KEY });
-    expect(config.textModels).toEqual(['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.6-flash']);
+    expect(config.textModels).toEqual(['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.8-flash', 'gemini-3.6-flash']);
     expect(geminiApiProviderConfigFromEnv({ GEMINI_API_KEY: KEY, GEMINI_FALLBACK_MODEL: 'gemini-3.6-flash' }).textModels).toEqual(['gemini-3.5-flash-lite', 'gemini-3.6-flash', 'gemini-3.1-flash-lite']);
     expect(config.ttsModels).toEqual(['gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts']);
     expect(config.voice).toBe('Leda');
